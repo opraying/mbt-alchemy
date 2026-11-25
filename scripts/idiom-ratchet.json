@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "description": "Ratchet upper-bound caps for MoonBit hand-written overlays and pkg.generated.mbti surface idioms. Numbers may only decrease or stay equal.",
+  "repos": {
+    "mbt-objc2": {
+      "undocumented_hand_pub_fns": 0,
+      "hand_legacy_result_fns": 6,
+      "hand_array_input_fns": 28,
+      "raw_runtime_dispatch_files": 8,
+      "untested_overlay_pkgs": 0,
+      "mbti_non_escape_raw_handle_fns": 5369,
+      "mbti_array_input_fns": 30,
+      "mbti_legacy_result_fns": 6
+    },
+    "mbt-jni": {
+      "undocumented_hand_pub_fns": 0,
+      "hand_legacy_result_fns": 0,
+      "hand_array_input_fns": 0,
+      "raw_runtime_dispatch_files": 0,
+      "untested_overlay_pkgs": 0,
+      "mbti_non_escape_raw_handle_fns": 2673,
+      "mbti_array_input_fns": 0,
+      "mbti_legacy_result_fns": 0
+    },
+    "mbt-win32": {
+      "undocumented_hand_pub_fns": 1132,
+      "hand_legacy_result_fns": 643,
+      "hand_array_input_fns": 0,
+      "raw_runtime_dispatch_files": 0,
+      "untested_overlay_pkgs": 202,
+      "mbti_non_escape_raw_handle_fns": 1329,
+      "mbti_array_input_fns": 10,
+      "mbti_legacy_result_fns": 1563
+    },
+    "mbt-linux": {
+      "undocumented_hand_pub_fns": 0,
+      "hand_legacy_result_fns": 0,
+      "hand_array_input_fns": 9,
+      "raw_runtime_dispatch_files": 0,
+      "untested_overlay_pkgs": 0,
+      "mbti_non_escape_raw_handle_fns": 0,
+      "mbti_array_input_fns": 16,
+      "mbti_legacy_result_fns": 0
+    },
+    "mbt-js": {
+      "undocumented_hand_pub_fns": 0,
+      "hand_legacy_result_fns": 0,
+      "hand_array_input_fns": 0,
+      "raw_runtime_dispatch_files": 0,
+      "untested_overlay_pkgs": 0,
+      "mbti_non_escape_raw_handle_fns": 2323,
+      "mbti_array_input_fns": 0,
+      "mbti_legacy_result_fns": 0
+    },
+    "mbt-hermes": {
+      "undocumented_hand_pub_fns": 0,
+      "hand_legacy_result_fns": 0,
+      "hand_array_input_fns": 0,
+      "raw_runtime_dispatch_files": 0,
+      "untested_overlay_pkgs": 0,
+      "mbti_non_escape_raw_handle_fns": 0,
+      "mbti_array_input_fns": 0,
+      "mbti_legacy_result_fns": 0
+    },
+    "mbt-effect": {
+      "undocumented_hand_pub_fns": 0,
+      "hand_legacy_result_fns": 0,
+      "hand_array_input_fns": 41,
+      "raw_runtime_dispatch_files": 0,
+      "untested_overlay_pkgs": 0,
+      "mbti_non_escape_raw_handle_fns": 0,
+      "mbti_array_input_fns": 41,
+      "mbti_legacy_result_fns": 0
+    },
+    "mbt-alchemy": {
+      "undocumented_hand_pub_fns": 0,
+      "hand_legacy_result_fns": 0,
+      "hand_array_input_fns": 1,
+      "raw_runtime_dispatch_files": 0,
+      "untested_overlay_pkgs": 0,
+      "mbti_non_escape_raw_handle_fns": 0,
+      "mbti_array_input_fns": 393,
+      "mbti_legacy_result_fns": 0
+    }
+  }
+}

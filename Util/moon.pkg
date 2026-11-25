@@ -1,0 +1,13 @@
+// Utility helpers (stable hashing, dedent, camelCase, platform services) over alchemy/Util/*.
+
+import {
+  "opraying/alchemy/internal/ffi",
+  "opraying/effect/Effect",
+}
+
+import {
+  "opraying/alchemy/Async",
+  "moonbitlang/async",
+} for "test"
+
+supported_targets = "js"

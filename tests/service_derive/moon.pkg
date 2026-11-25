@@ -1,0 +1,14 @@
+import {
+  "opraying/effect/Effect",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/State",
+}
+
+import {
+  "opraying/alchemy/Async",
+  "moonbitlang/async",
+} for "test"
+
+supported_targets = "js"
+
+warnings = "-struct_never_constructed"

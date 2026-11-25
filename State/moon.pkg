@@ -1,0 +1,14 @@
+// Persisted and in-memory state backends over alchemy/State/*.
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/alchemy/internal/ffi",
+  "opraying/effect/Effect",
+}
+
+import {
+  "opraying/alchemy/Async",
+  "moonbitlang/async",
+} for "test"
+
+supported_targets = "js"

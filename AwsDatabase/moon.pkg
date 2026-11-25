@@ -1,0 +1,18 @@
+// Generated Alchemy binding package AwsDatabase.
+
+import {
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/internal/ffi",
+  "opraying/effect/Effect",
+}
+
+import {
+  "opraying/alchemy/Async",
+  "opraying/alchemy/Engine",
+  "opraying/alchemy/State",
+  "moonbitlang/async",
+} for "test"
+
+supported_targets = "js"
+
+warnings = "-unused_value-unused_constructor-unused_field-missing_priv-unused_package"

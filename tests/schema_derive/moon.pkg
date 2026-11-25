@@ -1,0 +1,5 @@
+import {
+  "opraying/effect/Schema",
+}
+
+supported_targets = "js"

@@ -1,0 +1,15 @@
+// The TypeScript-facing edge for Alchemy: re-exports and extends opraying/effect/Interop
+// for Alchemy tagged errors, JsError decoding, and JS proxy inspection.
+
+import {
+  "opraying/alchemy/internal/ffi",
+  "opraying/effect/Effect",
+  "opraying/effect/Interop" @effect_interop,
+}
+
+import {
+  "opraying/alchemy/Async",
+  "moonbitlang/async",
+} for "test"
+
+supported_targets = "js"

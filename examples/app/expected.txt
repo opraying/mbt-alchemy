@@ -1,0 +1,1 @@
+app: stack=pure-core-app state=inmemory status=ready eval=edge/sessions:ready

@@ -1,0 +1,20 @@
+.direnv/
+.DS_Store
+_build/
+_cache/
+_release/
+target/
+.mooncakes/
+node_modules/
+scratchpad/
+reference/
+
+# moon-written interfaces (`moon info`); scripts/gen-dts.mjs reads them.
+**/pkg.generated.mbti
+
+# Example bundles for TypeScript (`./scripts/alchemy-build.sh example`).
+/examples/*/dist/
+
+# scripts/check-inference.mjs and check-infer-env.mjs work areas.
+/tests/inference/_gen/
+/tests/infer-env/_gen/

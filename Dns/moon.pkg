@@ -1,0 +1,15 @@
+// Pluggable DNS adapter types and resolution over alchemy/DNS/*.
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/alchemy/internal/ffi",
+  "opraying/alchemy/Alchemy",
+  "opraying/effect/Effect",
+}
+
+import {
+  "opraying/alchemy/Async",
+  "moonbitlang/async",
+} for "test"
+
+supported_targets = "js"

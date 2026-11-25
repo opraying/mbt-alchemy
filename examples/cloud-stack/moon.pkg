@@ -1,0 +1,13 @@
+import {
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Engine",
+  "opraying/alchemy/State",
+  "opraying/alchemy/GitHub",
+  "opraying/alchemy/Cloudflare",
+  "opraying/alchemy/Aws",
+  "opraying/effect/Effect",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "js"

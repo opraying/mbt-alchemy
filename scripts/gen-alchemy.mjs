@@ -1,0 +1,673 @@
+#!/usr/bin/env node
+// Semantic MoonBit binding generator for Alchemy v2 and all 37 `@alchemy.run/*` packages.
+// Reads sharded IR from `_build/tsrs-ir.json` (or computes via `loadAlchemyIR`) and emits
+// write-if-changed `.generated.mbt` + `moon.pkg` files across all 56 sharded packages.
+//
+// Usage:
+//   node scripts/gen-alchemy.mjs [--pkg Name]... [--check] [--dry-run]
+import { spawnSync } from "node:child_process"
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
+import { ALL_MBT_PACKAGES, GENERATED_PACKAGE_SPECS } from "./alchemy-manifest.mjs"
+import { loadAlchemyIR } from "./tsrs-ir.mjs"
+
+const argv = process.argv.slice(2)
+const checkMode = argv.includes("--check")
+const dryRun = argv.includes("--dry-run")
+const noFormat = argv.includes("--no-fmt")
+const requestedPkgs = []
+for (let i = 0; i < argv.length; i++) {
+  if (argv[i] === "--pkg" && argv[i + 1]) requestedPkgs.push(argv[++i])
+}
+
+const EXTERNAL_GENERATED_FILES = new Set([
+  "resources.generated.mbt",
+  "schemas.generated.mbt",
+  "services.generated.mbt",
+])
+
+const RESERVED_IDENT = new Set([
+  "type", "match", "loop", "fn", "let", "mut", "if", "else", "for", "while",
+  "in", "is", "as", "pub", "priv", "enum", "struct", "trait", "impl", "with",
+  "raise", "try", "catch", "async", "test", "const", "return", "break",
+  "continue", "guard", "defer", "self", "local", "resume", "declare",
+  "extern", "module", "method", "open", "sealed", "abstract", "derive",
+  "noraise", "using", "include", "namespace", "ref", "use", "where", "import",
+  "export", "default", "class", "interface", "void", "null", "undefined",
+  "typeof", "instanceof", "new", "delete", "yield", "await", "static",
+  "super", "this", "true", "false", "do", "switch", "case", "finally",
+  "throw", "var", "function", "package", "implements", "protected", "public",
+  "private", "alias", "typealias", "traitalias", "fnalias", "suberror",
+  "view", "bench", "main", "init", "isnot", "not", "and", "or", "xor",
+  "lsl", "lsr", "asr", "land", "lor", "lxor", "shl", "shr", "final",
+  "unsafe", "mod", "throws", "extends", "virtual", "override", "synchronized",
+  "volatile", "transient", "debugger", "native", "become", "box", "macro",
+  "dyn", "move", "operator", "constructor", "assert", "ignore", "lazy",
+  "opaque", "rec", "inline", "readonly", "string", "bool", "int", "double", "member",
+])
+
+const RESERVED_TYPES = new Set([
+  "Option", "Result", "Array", "FixedArray", "ReadonlyArray", "Map", "Set",
+  "String", "Bytes", "Bool", "Boolean", "Byte", "Char", "Int", "Int16",
+  "Int32", "Int64", "UInt", "UInt16", "UInt64", "Float", "Double", "BigInt",
+  "Unit", "Error", "Failure", "Self", "Any", "Never", "Unknown", "Object",
+  "Function", "Symbol", "Json", "Ref", "Iter", "Iter2", "StringView",
+  "BytesView", "ArrayView", "E", "R", "A", "T",
+  ...ALL_MBT_PACKAGES,
+])
+
+function snake(s) {
+  return String(s ?? "")
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1_$2")
+    .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+    .replace(/[^A-Za-z0-9_]/g, "_")
+    .replace(/_+/g, "_")
+    .replace(/^_|_$/g, "")
+    .toLowerCase()
+}
+
+function pascal(s) {
+  const parts = String(s ?? "")
+    .replace(/[^A-Za-z0-9_]/g, " ")
+    .split(/[\s_]+/)
+    .filter(Boolean)
+  if (parts.length === 0) return "ResourceHandle"
+  const out = parts.map((w) => w[0].toUpperCase() + w.slice(1)).join("")
+  return /^[A-Z]/.test(out) ? out : "R" + out
+}
+
+function safeIdent(s) {
+  let out = snake(s)
+  if (!out) out = "arg"
+  if (/^\d/.test(out)) out = "p_" + out
+  if (RESERVED_IDENT.has(out)) out = out + "_"
+  return out
+}
+
+function cleanDoc(raw) {
+  if (!raw) return ""
+  return String(raw)
+    .replace(/[\r\n\t]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 200)
+}
+
+function allocUnique(usedSet, preferred, fallbackSuffix = "_2") {
+  let cand = preferred
+  if (!usedSet.has(cand)) {
+    usedSet.add(cand)
+    return cand
+  }
+  let idx = 2
+  while (usedSet.has(`${preferred}_${idx}`)) idx++
+  cand = idx === 2 && fallbackSuffix !== "_2" && !usedSet.has(`${preferred}${fallbackSuffix}`)
+    ? `${preferred}${fallbackSuffix}`
+    : `${preferred}_${idx}`
+  usedSet.add(cand)
+  return cand
+}
+
+function scanHandWrittenOverlay(pkgDir) {
+  const types = new Set(RESERVED_TYPES)
+  const fns = new Set()
+  if (!existsSync(pkgDir)) return { types, fns }
+  for (const f of readdirSync(pkgDir)) {
+    if (!f.endsWith(".mbt") || f.endsWith("_test.mbt") || (f.endsWith(".generated.mbt") && !EXTERNAL_GENERATED_FILES.has(f))) {
+      continue
+    }
+    const src = readFileSync(join(pkgDir, f), "utf8")
+    for (const m of src.matchAll(/^pub(?:\(all\))?\s+(?:type|struct|enum|suberror|typealias)\s+(\w+)/gm)) {
+      types.add(m[1])
+    }
+    for (const m of src.matchAll(/^pub(?:\s+async)?\s+fn(?:\[[^\]]+\])?\s+(?:\w+::)?(\w+)\s*\(/gm)) {
+      if (!m[0].includes("::")) fns.add(m[1])
+    }
+  }
+  return { types, fns }
+}
+
+function prefixDeclName(spec, modSubpath, declName, forType = false) {
+  if (!spec.prefix || modSubpath === ".") {
+    return forType ? pascal(declName) : safeIdent(declName)
+  }
+  const subParts = modSubpath.split("/").filter(Boolean)
+  const subPrefix = subParts.map((p) => pascal(p)).join("")
+  const cleanDecl = declName
+  if (forType) {
+    const pDecl = pascal(cleanDecl)
+    if (pDecl.toLowerCase().startsWith(subPrefix.toLowerCase())) return pDecl
+    return subPrefix + pDecl
+  } else {
+    const sDecl = safeIdent(cleanDecl)
+    const sSub = snake(subParts.join("_"))
+    if (!sSub) return sDecl
+    if (sDecl.startsWith(sSub + "_") || sDecl === sSub) return sDecl
+    return safeIdent(`${sSub}_${cleanDecl}`)
+  }
+}
+
+function exprFromMbtToJs(varName, mbtKind) {
+  switch (mbtKind) {
+    case "String":
+    case "Bool":
+    case "Double":
+      return `@ffi.js(${varName})`
+    case "Array[String]":
+      return `@ffi.ffi_str_array_to_js(${varName})`
+    case "Map[String, String]":
+      return `@ffi.ffi_str_map_to_js(${varName})`
+    default:
+      return `@ffi.ffi_json_to_js(${varName})`
+  }
+}
+
+function attrMbtType(mbtKind) {
+  if (mbtKind === "String" || mbtKind === "Bool" || mbtKind === "Double") return mbtKind
+  return "Json"
+}
+
+function isErrorClassDecl(d) {
+  const n = d.name
+  if (/^(Provider|Adapter|Config|Statement|Prepared|Client|Channel)$/.test(n)) return false
+  if (/(Error|Failed|Exception|Conflict|Denied|NotFound|AlreadyExists|Timeout)$/.test(n)) return true
+  return Boolean(d.tsType && (d.tsType.includes("YieldableError") || d.tsType.includes("TaggedError")))
+}
+
+function isNamespaceReexportValue(d) {
+  if (d.kind !== "value") return false
+  const t = d.tsType ?? ""
+  return /^typeof import\(/.test(t) || /^typeof [A-Z]/.test(t)
+}
+
+function formatWithMoonfmt(fileMap) {
+  if (noFormat) return fileMap
+  const keys = Object.keys(fileMap)
+  if (keys.length === 0) return fileMap
+  const work = mkdtempSync(join(tmpdir(), "mbt-alchemy-fmt-"))
+  const out = {}
+  try {
+    const tmpPaths = []
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i]
+      const tmpFile = join(work, `f${i}.mbt`)
+      writeFileSync(tmpFile, fileMap[k])
+      tmpPaths.push([k, tmpFile])
+    }
+    const BATCH = 150
+    for (let i = 0; i < tmpPaths.length; i += BATCH) {
+      const batch = tmpPaths.slice(i, i + BATCH).map((x) => x[1])
+      spawnSync("moonfmt", ["-w", ...batch], { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 })
+    }
+    for (const [origKey, tmpFile] of tmpPaths) {
+      out[origKey] = readFileSync(tmpFile, "utf8")
+    }
+  } finally {
+    rmSync(work, { recursive: true, force: true })
+  }
+  return out
+}
+
+function generatePackage(spec, shardData) {
+  const pkgDir = spec.mbtPkg
+  const overlay = scanHandWrittenOverlay(pkgDir)
+  const usedTypes = new Set(overlay.types)
+  const usedFns = new Set(overlay.fns)
+
+  // Sort non-barrel modules before `"."` / `"index"` so primary submodule exports take precedence over barrel re-exports.
+  const isBarrel = (sub) => sub === "." || sub === "index"
+  const modules = [...(shardData?.modules ?? [])].sort((a, b) => {
+    if (isBarrel(a.subpath) && !isBarrel(b.subpath)) return 1
+    if (!isBarrel(a.subpath) && isBarrel(b.subpath)) return -1
+    return a.subpath.localeCompare(b.subpath)
+  })
+
+  const seenResourceTypes = new Set()
+  const seenBindingIds = new Set()
+  const seenRootNames = new Set()
+  const seenFileSlugs = new Set(["ffi", "resources", "schemas", "services"])
+
+  const files = {}
+  const loaderEntries = []
+  let resourceCount = 0
+  let bindingCount = 0
+  let declCount = 0
+
+  for (let mi = 0; mi < modules.length; mi++) {
+    const mod = modules[mi]
+    const modLoaderFn = `ffi_mod_${mi}`
+    let modLoaderUsed = false
+    const lines = []
+    lines.push(`// Generated by scripts/gen-alchemy.mjs from ${mod.importSpec} — DO NOT EDIT BY HAND.`)
+    lines.push("")
+
+    for (const d of mod.decls) {
+      const rootKey = `${d.kind}:${d.name}`
+      if (isBarrel(mod.subpath) && seenRootNames.has(rootKey)) continue
+
+      if (d.kind === "resource") {
+        if (seenResourceTypes.has(d.resourceType)) {
+          seenRootNames.add(rootKey)
+          continue
+        }
+        seenResourceTypes.add(d.resourceType)
+        seenRootNames.add(rootKey)
+
+        const baseType = prefixDeclName(spec, mod.subpath, d.name, true)
+        const handleType = allocUnique(usedTypes, baseType, "Handle")
+        const baseCtor = prefixDeclName(spec, mod.subpath, d.name, false)
+        const ctorFn = allocUnique(usedFns, baseCtor, "_resource")
+        const jsonFn = allocUnique(usedFns, `${ctorFn}_json`)
+        const refFn = allocUnique(usedFns, `${ctorFn}_ref`)
+
+        const docText = cleanDoc(d.doc) || `Alchemy resource \`${d.resourceType}\`.`
+        lines.push(`///|`)
+        lines.push(`/// ${docText}`)
+        lines.push(`#external`)
+        lines.push(`pub type ${handleType}`)
+        lines.push("")
+
+        lines.push(`///|`)
+        lines.push(`/// View \`${handleType}\` as a generic \`@Alchemy.Resource\`.`)
+        lines.push(`///`)
+        lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
+        lines.push(`pub fn ${handleType}::as_resource(self : ${handleType}) -> @Alchemy.Resource[${handleType}] {`)
+        lines.push(`  @ffi.Js::cast(@ffi.js(self))`)
+        lines.push(`}`)
+        lines.push("")
+
+        lines.push(`///|`)
+        lines.push(`/// Return the resource FQN.`)
+        lines.push(`///`)
+        lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
+        lines.push(`pub fn ${handleType}::fqn(self : ${handleType}) -> String {`)
+        lines.push(`  self.as_resource().fqn()`)
+        lines.push(`}`)
+        lines.push("")
+
+        lines.push(`///|`)
+        lines.push(`/// Return the resource logical ID.`)
+        lines.push(`///`)
+        lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
+        lines.push(`pub fn ${handleType}::logical_id(self : ${handleType}) -> String {`)
+        lines.push(`  self.as_resource().logical_id()`)
+        lines.push(`}`)
+        lines.push("")
+
+        lines.push(`///|`)
+        lines.push(`/// Return the resource declared props as MoonBit \`Json\`.`)
+        lines.push(`///`)
+        lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
+        lines.push(`pub fn ${handleType}::props_json(self : ${handleType}) -> Json {`)
+        lines.push(`  self.as_resource().props_json()`)
+        lines.push(`}`)
+        lines.push("")
+
+        const usedMethods = new Set(["as_resource", "fqn", "logical_id", "props_json"])
+        for (const attr of (d.attrFields ?? []).slice(0, 12)) {
+          const mName = allocUnique(usedMethods, safeIdent(attr.name))
+          const mTy = attrMbtType(attr.mbtKind)
+          const aDoc = cleanDoc(attr.doc) || `Attribute \`${attr.name}\` output expression.`
+          lines.push(`///|`)
+          lines.push(`/// ${aDoc}`)
+          lines.push(`///`)
+          lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}.${attr.name}\``)
+          lines.push(`pub fn ${handleType}::${mName}(self : ${handleType}) -> @Alchemy.Output[${mTy}, @Effect.NoEnv] {`)
+          lines.push(`  self.as_resource().attr(${JSON.stringify(attr.name)})`)
+          lines.push(`}`)
+          lines.push("")
+        }
+
+        // Constructor parameter list (required~ first, then optional?, then extra?)
+        const reqRaw = (d.propsFields ?? []).filter((f) => !f.optional)
+        const optRaw = (d.propsFields ?? []).filter((f) => f.optional)
+        const maxOpt = Math.max(0, 10 - reqRaw.length)
+        const chosenFields = [...reqRaw, ...optRaw.slice(0, maxOpt)]
+        const usedParams = new Set(["id", "extra"])
+        const paramSpecs = chosenFields.map((f) => {
+          const pName = allocUnique(usedParams, safeIdent(f.name))
+          return {
+            jsKey: f.name,
+            pName,
+            optional: f.optional,
+            mbtKind: f.mbtKind,
+          }
+        })
+
+        const sigParts = ["id : String"]
+        for (const p of paramSpecs) {
+          sigParts.push(`${p.pName}${p.optional ? "?" : "~"} : ${p.mbtKind}`)
+        }
+        sigParts.push("extra? : Json")
+
+        modLoaderUsed = true
+        lines.push(`///|`)
+        lines.push(`/// ${docText}`)
+        lines.push(`///`)
+        lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
+        lines.push(`pub fn ${ctorFn}(`)
+        for (let pi = 0; pi < sigParts.length; pi++) {
+          lines.push(`  ${sigParts[pi]}${pi < sigParts.length - 1 ? "," : ""}`)
+        }
+        lines.push(`) -> @Effect.Effect[${handleType}, @Effect.NoError, @Effect.Provided[@Alchemy.StackSpec]] {`)
+        lines.push(`  let _props = @ffi.ffi_obj_new()`)
+        for (const p of paramSpecs) {
+          if (p.optional) {
+            lines.push(`  match ${p.pName} {`)
+            lines.push(`    Some(_v) => @ffi.ffi_obj_set(_props, ${JSON.stringify(p.jsKey)}, ${exprFromMbtToJs("_v", p.mbtKind)})`)
+            lines.push(`    None => ()`)
+            lines.push(`  }`)
+          } else {
+            lines.push(`  @ffi.ffi_obj_set(_props, ${JSON.stringify(p.jsKey)}, ${exprFromMbtToJs(p.pName, p.mbtKind)})`)
+          }
+        }
+        lines.push(`  match extra {`)
+        lines.push(`    Some(_j) => @ffi.ffi_obj_merge_json(_props, _j)`)
+        lines.push(`    None => ()`)
+        lines.push(`  }`)
+        lines.push(`  @Effect.unsafe_from_js(@ffi.ffi_lazy_resource_create(${modLoaderFn}(), ${JSON.stringify(d.name)}, id, _props))`)
+        lines.push(`}`)
+        lines.push("")
+
+        lines.push(`///|`)
+        lines.push(`/// Declare resource \`${d.resourceType}\` using a raw MoonBit \`Json\` properties object.`)
+        lines.push(`///`)
+        lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
+        lines.push(`pub fn ${jsonFn}(id : String, props : Json) -> @Effect.Effect[${handleType}, @Effect.NoError, @Effect.Provided[@Alchemy.StackSpec]] {`)
+        lines.push(`  @Effect.unsafe_from_js(@ffi.ffi_lazy_resource_create(${modLoaderFn}(), ${JSON.stringify(d.name)}, id, @ffi.ffi_json_to_js(props)))`)
+        lines.push(`}`)
+        lines.push("")
+
+        lines.push(`///|`)
+        lines.push(`/// Reference an existing \`${d.resourceType}\` resource managed in another stack or stage.`)
+        lines.push(`///`)
+        lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}.ref\``)
+        lines.push(`pub fn ${refFn}(id : String, stack? : String, stage? : String) -> @Effect.Effect[${handleType}, @Effect.NoError, @Effect.Provided[@Alchemy.StackSpec]] {`)
+        lines.push(`  @Effect.unsafe_from_js(@ffi.ffi_lazy_resource_ref(${modLoaderFn}(), ${JSON.stringify(d.name)}, id, stack, stage))`)
+        lines.push(`}`)
+        lines.push("")
+
+        resourceCount++
+        declCount += 4 + (d.attrFields?.length ?? 0)
+        continue
+      }
+
+      if (d.kind === "binding") {
+        if (seenBindingIds.has(d.serviceId)) {
+          seenRootNames.add(rootKey)
+          continue
+        }
+        seenBindingIds.add(d.serviceId)
+        seenRootNames.add(rootKey)
+
+        const baseBind = prefixDeclName(spec, mod.subpath, d.name, false)
+        const bindFn = allocUnique(usedFns, baseBind, "_bind")
+        const bDoc = cleanDoc(d.doc) || `Alchemy capability binding \`${d.serviceId}\`.`
+        modLoaderUsed = true
+        lines.push(`///|`)
+        lines.push(`/// ${bDoc}`)
+        lines.push(`///`)
+        lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
+        lines.push(`pub fn[A] ${bindFn}(resource : @Alchemy.Resource[A], data? : Json) -> @Effect.Effect[Json, @Alchemy.AlchemyError, @Effect.Provided[@Alchemy.StackSpec]] {`)
+        lines.push(`  let _raw : @Effect.Effect[@ffi.Js, @Effect.RawError, @Effect.Provided[@Alchemy.StackSpec]] = @Effect.unsafe_from_js(@ffi.ffi_lazy_binding_call(${modLoaderFn}(), ${JSON.stringify(d.name)}, @ffi.js(resource), data))`)
+        lines.push(`  @Alchemy.decode_alchemy_error(_raw).map(@ffi.ffi_js_to_json)`)
+        lines.push(`}`)
+        lines.push("")
+        bindingCount++
+        declCount++
+        continue
+      }
+
+      if (d.kind === "layer_const") {
+        seenRootNames.add(rootKey)
+        const baseFn = prefixDeclName(spec, mod.subpath, d.name, false)
+        const fnName = allocUnique(usedFns, baseFn, "_layer")
+        const docText = cleanDoc(d.doc) || `Provide layer \`${d.name}\` from \`${mod.importSpec}\`.`
+        modLoaderUsed = true
+        lines.push(`///|`)
+        lines.push(`/// ${docText}`)
+        lines.push(`///`)
+        lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
+        lines.push(`pub fn ${fnName}() -> @Effect.Layer[@Effect.NoEnv, @Alchemy.AlchemyError, @Effect.NoEnv] {`)
+        lines.push(`  @Effect.Layer::unsafe_from_promise(@ffi.ffi_lazy_layer_const_promise(${modLoaderFn}(), ${JSON.stringify(d.name)}))`)
+        lines.push(`}`)
+        lines.push("")
+        declCount++
+        continue
+      }
+
+      if (d.kind === "layer_fn" || d.kind === "fn") {
+        seenRootNames.add(rootKey)
+        const baseFn = prefixDeclName(spec, mod.subpath, d.name, false)
+        const fnName = allocUnique(usedFns, baseFn)
+        const rawParams = (d.params ?? []).slice(0, 6)
+        const usedParams = new Set()
+        const paramSpecs = rawParams.map((p, idx) => ({
+          pName: allocUnique(usedParams, safeIdent(p.name || `arg_${idx}`)),
+          optional: Boolean(p.optional),
+          mbtKind: p.mbtKind || "Json",
+        }))
+        const docText = cleanDoc(d.doc) || `Invoke \`${mod.importSpec}.${d.name}\`.`
+        modLoaderUsed = true
+        const sigStr = paramSpecs.map((p) => `${p.pName}${p.optional ? "?" : "~"} : ${p.mbtKind}`).join(", ")
+        lines.push(`///|`)
+        lines.push(`/// ${docText}`)
+        lines.push(`///`)
+        lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
+        if (d.kind === "layer_fn") {
+          lines.push(`pub fn ${fnName}(${sigStr}) -> @Effect.Layer[@Effect.NoEnv, @Alchemy.AlchemyError, @Effect.NoEnv] {`)
+        } else {
+          lines.push(`pub fn ${fnName}(${sigStr}) -> @Effect.Effect[Json, @Alchemy.AlchemyError, @Effect.NoEnv] {`)
+        }
+        if (paramSpecs.length === 0) {
+          lines.push(`  let _args : FixedArray[@ffi.Js] = []`)
+        } else {
+          lines.push(`  let _args : FixedArray[@ffi.Js] = [`)
+          for (let pi = 0; pi < paramSpecs.length; pi++) {
+            const p = paramSpecs[pi]
+            const expr = p.optional
+              ? `match ${p.pName} { Some(_v) => ${exprFromMbtToJs("_v", p.mbtKind)}; None => @ffi.ffi_undefined() }`
+              : exprFromMbtToJs(p.pName, p.mbtKind)
+            lines.push(`    ${expr}${pi < paramSpecs.length - 1 ? "," : ""}`)
+          }
+          lines.push(`  ]`)
+        }
+        const hasArgs = paramSpecs.length > 0 ? "true" : "false"
+        if (d.kind === "layer_fn") {
+          lines.push(`  @Effect.Layer::unsafe_from_promise(@ffi.ffi_lazy_layer_call_promise(${modLoaderFn}(), ${JSON.stringify(d.name)}, _args, ${hasArgs}))`)
+        } else {
+          const retKindInt = d.retKind === "effect" ? 0 : d.retKind === "promise" ? 1 : 2
+          lines.push(`  let _raw : @Effect.Effect[@ffi.Js, @Effect.RawError, @Effect.NoEnv] = @Effect.unsafe_from_js(@ffi.ffi_lazy_fn_call(${modLoaderFn}(), ${JSON.stringify(d.name)}, _args, ${hasArgs}, ${retKindInt}))`)
+          lines.push(`  @Alchemy.decode_alchemy_error(_raw).map(@ffi.ffi_js_to_json)`)
+        }
+        lines.push(`}`)
+        lines.push("")
+        declCount++
+        continue
+      }
+
+      if (d.kind === "class_or_error") {
+        if (!isErrorClassDecl(d)) continue
+        seenRootNames.add(rootKey)
+        const baseFn = prefixDeclName(spec, mod.subpath, `is_${d.name}`, false)
+        const fnName = allocUnique(usedFns, baseFn)
+        const docText = cleanDoc(d.doc) || `Return \`true\` when an \`AlchemyError\` matches upstream error \`${d.name}\`.`
+        lines.push(`///|`)
+        lines.push(`/// ${docText}`)
+        lines.push(`///`)
+        lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
+        lines.push(`pub fn ${fnName}(err : @Alchemy.AlchemyError) -> Bool {`)
+        lines.push(`  err.tag() == ${JSON.stringify(d.name)}`)
+        lines.push(`}`)
+        lines.push("")
+        declCount++
+        continue
+      }
+
+      if (d.kind === "config" || d.kind === "reference" || d.kind === "value") {
+        if (isNamespaceReexportValue(d)) continue
+        seenRootNames.add(rootKey)
+        const baseFn = prefixDeclName(spec, mod.subpath, d.name, false)
+        const fnName = allocUnique(usedFns, baseFn)
+        const docText = cleanDoc(d.doc) || `Read exported value/config \`${d.name}\` from \`${mod.importSpec}\`.`
+        modLoaderUsed = true
+        lines.push(`///|`)
+        lines.push(`/// ${docText}`)
+        lines.push(`///`)
+        lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
+        lines.push(`pub fn ${fnName}() -> @Effect.Effect[Json, @Alchemy.AlchemyError, @Effect.NoEnv] {`)
+        lines.push(`  let _raw : @Effect.Effect[@ffi.Js, @Effect.RawError, @Effect.NoEnv] = @Effect.unsafe_from_js(@ffi.ffi_lazy_const_get(${modLoaderFn}(), ${JSON.stringify(d.name)}))`)
+        lines.push(`  @Alchemy.decode_alchemy_error(_raw).map(@ffi.ffi_js_to_json)`)
+        lines.push(`}`)
+        lines.push("")
+        declCount++
+      }
+    }
+
+    if (lines.length > 2) {
+      let slug = mod.subpath === "." ? "root" : snake(mod.subpath)
+      if (!slug) slug = `mod_${mi}`
+      slug = allocUnique(seenFileSlugs, slug)
+      files[`${slug}.generated.mbt`] = lines.join("\n")
+    }
+    if (modLoaderUsed) {
+      loaderEntries.push({ fnName: modLoaderFn, importSpec: mod.importSpec })
+    }
+  }
+
+  const ffiLines = [`// Lazy ES module loaders generated for ${spec.mbtPkg} (${spec.npmPkg}) — DO NOT EDIT BY HAND.`, ""]
+  for (const l of loaderEntries) {
+    ffiLines.push(`///|`)
+    ffiLines.push(`extern "js" fn ${l.fnName}() -> @ffi.Js =`)
+    ffiLines.push(`  #| () => () => import(${JSON.stringify(l.importSpec)})`)
+    ffiLines.push("")
+  }
+  files["ffi.generated.mbt"] = ffiLines.join("\n")
+
+  return { pkgDir, files, resourceCount, bindingCount, declCount }
+}
+
+const cachedIrPath = "_build/tsrs-ir.json"
+const ir = existsSync(cachedIrPath)
+  ? JSON.parse(readFileSync(cachedIrPath, "utf8"))
+  : await loadAlchemyIR()
+
+const targetSpecs =
+  requestedPkgs.length > 0
+    ? GENERATED_PACKAGE_SPECS.filter((s) => requestedPkgs.includes(s.mbtPkg))
+    : GENERATED_PACKAGE_SPECS
+
+if (targetSpecs.length === 0) {
+  console.error("gen-alchemy: no matching packages")
+  process.exit(1)
+}
+
+const pendingFiles = {}
+const expectedByPkg = {}
+const pkgStats = {}
+
+for (const spec of targetSpecs) {
+  const shardData = ir.packages[spec.mbtPkg]
+  const res = generatePackage(spec, shardData)
+  expectedByPkg[spec.mbtPkg] = new Set()
+  pkgStats[spec.mbtPkg] = res
+  for (const [fName, content] of Object.entries(res.files)) {
+    const outPath = join(spec.mbtPkg, fName)
+    pendingFiles[outPath] = content
+    expectedByPkg[spec.mbtPkg].add(fName)
+  }
+}
+
+const formatted = formatWithMoonfmt(pendingFiles)
+let stale = 0
+let written = 0
+
+const moonPkgTemplate = (mbtPkg) => `// Generated Alchemy binding package ${mbtPkg}.
+
+import {
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/internal/ffi",
+  "opraying/effect/Effect",
+}
+
+import {
+  "opraying/alchemy/Async",
+  "opraying/alchemy/Engine",
+  "opraying/alchemy/State",
+  "moonbitlang/async",
+} for "test"
+
+supported_targets = "js"
+
+warnings = "-unused_value-unused_constructor-unused_field-missing_priv-unused_package"
+`
+
+for (const spec of targetSpecs) {
+  const pkgDir = spec.mbtPkg
+  const moonPkgPath = join(pkgDir, "moon.pkg")
+  const desiredPkg = moonPkgTemplate(pkgDir)
+
+  if (!checkMode && !dryRun) {
+    mkdirSync(pkgDir, { recursive: true })
+    const curPkg = existsSync(moonPkgPath) ? readFileSync(moonPkgPath, "utf8") : undefined
+    if (curPkg !== desiredPkg) {
+      writeFileSync(moonPkgPath, desiredPkg)
+      written++
+    }
+  } else if (checkMode) {
+    if (!existsSync(moonPkgPath) || readFileSync(moonPkgPath, "utf8") !== desiredPkg) {
+      console.error(`gen-alchemy: ${moonPkgPath} is out of date`)
+      stale++
+    }
+  }
+}
+
+for (const [outPath, content] of Object.entries(formatted)) {
+  const cur = existsSync(outPath) ? readFileSync(outPath, "utf8") : undefined
+  if (checkMode) {
+    if (cur !== content) {
+      console.error(`gen-alchemy: ${outPath} is out of date`)
+      stale++
+    }
+  } else if (!dryRun && cur !== content) {
+    writeFileSync(outPath, content)
+    written++
+  }
+}
+
+for (const pkgName of Object.keys(expectedByPkg)) {
+  if (!existsSync(pkgName)) continue
+  const expected = expectedByPkg[pkgName]
+  for (const f of readdirSync(pkgName)) {
+    if (!f.endsWith(".generated.mbt") || EXTERNAL_GENERATED_FILES.has(f)) continue
+    if (!expected.has(f)) {
+      const p = join(pkgName, f)
+      if (checkMode) {
+        console.error(`gen-alchemy: stale generated file ${p}`)
+        stale++
+      } else if (!dryRun) {
+        unlinkSync(p)
+        written++
+      }
+    }
+  }
+}
+
+if (checkMode) {
+  if (stale > 0) {
+    console.error(`gen-alchemy --check: ${stale} file(s) out of date`)
+    process.exit(1)
+  }
+  console.log(`gen-alchemy --check: all ${targetSpecs.length} package(s) up to date`)
+} else {
+  let totRes = 0
+  let totBind = 0
+  let totDecl = 0
+  for (const s of Object.values(pkgStats)) {
+    totRes += s.resourceCount
+    totBind += s.bindingCount
+    totDecl += s.declCount
+  }
+  console.log(`gen-alchemy: ${targetSpecs.length} pkg(s), ${totRes} resources, ${totBind} bindings, ${totDecl} decls (written=${written})`)
+}

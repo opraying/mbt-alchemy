@@ -1,0 +1,16 @@
+// Stack planning, reconciliation apply, deploy, destroy, and drift detection engine.
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/alchemy/internal/ffi",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/State",
+  "opraying/effect/Effect",
+}
+
+import {
+  "opraying/alchemy/Async",
+  "moonbitlang/async",
+} for "test"
+
+supported_targets = "js"

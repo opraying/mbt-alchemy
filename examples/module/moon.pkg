@@ -1,0 +1,20 @@
+import {
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Engine",
+  "opraying/alchemy/State",
+  "opraying/effect/Effect",
+}
+
+supported_targets = "js"
+
+options(
+  link: {
+    "js": {
+      "exports": [
+        "deploy_plan",
+        "describe_stack",
+      ],
+      "format": "esm",
+    },
+  },
+)

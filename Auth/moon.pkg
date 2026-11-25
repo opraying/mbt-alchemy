@@ -1,0 +1,14 @@
+// Authentication providers, profiles, and encrypted credential storage over alchemy/Auth/*.
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/alchemy/internal/ffi",
+  "opraying/effect/Effect",
+}
+
+import {
+  "opraying/alchemy/Async",
+  "moonbitlang/async",
+} for "test"
+
+supported_targets = "js"

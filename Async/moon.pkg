@@ -1,0 +1,13 @@
+// The bridge between Effect fibers and moonbitlang/async tasks. The only
+// package of the module that imports moonbitlang/async in non-test code.
+
+import {
+  "opraying/effect/Effect",
+  "opraying/effect/Async" @effect_async,
+}
+
+import {
+  "moonbitlang/async",
+} for "test"
+
+supported_targets = "js"

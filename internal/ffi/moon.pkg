@@ -1,0 +1,4 @@
+// Shared FFI of the module: the untyped JavaScript value, casts, and the
+// externs more than one package needs. Importable only inside opraying/alchemy.
+
+supported_targets = "js"

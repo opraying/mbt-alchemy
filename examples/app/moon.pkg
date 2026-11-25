@@ -1,0 +1,9 @@
+import {
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/State",
+  "opraying/effect/Effect",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "js"

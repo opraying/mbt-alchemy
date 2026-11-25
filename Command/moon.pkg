@@ -1,0 +1,10 @@
+// Shell command execution, Build, Exec, and Dev resources over alchemy/Command.
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/alchemy/internal/ffi",
+  "opraying/alchemy/Alchemy",
+  "opraying/effect/Effect",
+}
+
+supported_targets = "js"
