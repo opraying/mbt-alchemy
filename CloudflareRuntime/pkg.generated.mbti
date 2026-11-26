@@ -1,0 +1,1450 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/CloudflareRuntime"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/effect/Crypto",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
+  "opraying/effect/Process",
+}
+
+// Values
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_ai_remote(binding~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_ai_search_remote(binding~ : String, instance_name~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_ai_search_remote_namespace(binding~ : String, namespace_~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_analytics_engine() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] core_bindings_analytics_engine_analytics_engine_analytics_engine_live() -> @Effect.Layer[@Effect.Provided[AnalyticsEngineService], @Effect.NoError, RIn]
+
+pub fn[RIn] core_bindings_analytics_engine_analytics_engine_live() -> @Effect.Layer[@Effect.Provided[AnalyticsEngineService], @Effect.NoError, RIn]
+
+pub fn[R : HasAnalyticsEngine + HasPluginContext] core_bindings_analytics_engine_analytics_engine_local(binding~ : String, dataset~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasAnalyticsEngine + HasPluginContext] core_bindings_analytics_engine_local(binding~ : String, dataset~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_artifacts_remote(binding~ : String, namespace_~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasPaths] core_bindings_assets_assets_assets_live() -> @Effect.Layer[@Effect.Provided[AssetsService], @Effect.NoError, RIn]
+
+pub fn[R] core_bindings_assets_assets_build_asset_configs(worker~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasAssets + HasPluginContext] core_bindings_assets_assets_local(binding~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_browser() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_browser_binding_browser_loopback() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_browser_binding_browser_session() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] core_bindings_browser_browser_browser_live() -> @Effect.Layer[@Effect.Provided[BrowserService], @Effect.NoError, RIn]
+
+pub fn[R] core_bindings_browser_browser_close_browser_process(browser_process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_browser_browser_get_global_wrangler_cache_path() -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_browser_browser_launch_browser(p_0? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] core_bindings_browser_browser_live() -> @Effect.Layer[@Effect.Provided[BrowserService], @Effect.NoError, RIn]
+
+pub fn[R : HasBrowser + HasLoopback + HasPluginContext] core_bindings_browser_browser_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_browser_browser_options_binding_browser_loopback() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_browser_browser_options_binding_browser_session() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_browser_browser_options_browser_session_class_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_browser_browser_options_browser_version() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_browser_browser_options_loopback_target_browser() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_browser_browser_options_service_browser() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_browser_browser_remote(binding~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_browser_browser_session_class_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_browser_browser_version() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_browser_close_browser_process(browser_process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_browser_get_global_wrangler_cache_path() -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_browser_launch_browser(p_0? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasBrowser + HasLoopback + HasPluginContext] core_bindings_browser_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_browser_loopback_target_browser() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_browser_remote(binding~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_browser_service_browser() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_binding_cache_blobs() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_binding_cache_enable_control_endpoints() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_binding_cache_object() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_cache_cache_cache_live() -> @Effect.Layer[@Effect.Provided[CacheService], @Effect.NoError, RIn]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_cache_cache_live() -> @Effect.Layer[@Effect.Provided[CacheService], @Effect.NoError, RIn]
+
+pub fn[R] core_bindings_cache_cache_object_class_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_cache_options_binding_cache_blobs() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_cache_options_binding_cache_enable_control_endpoints() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_cache_options_binding_cache_object() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_cache_options_cache_object_class_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_cache_options_header_cache_control_op() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_cache_options_header_cache_namespace() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_cache_options_header_cache_object_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_cache_options_header_cache_status() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_cache_options_service_cache() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_cache_options_service_cache_storage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_header_cache_control_op() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_header_cache_namespace() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_header_cache_object_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_header_cache_status() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_parse_http_parse_http_response(stream~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_parse_http_response(stream~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_service_cache() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_cache_service_cache_storage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_d1() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_d1_binding_d1_object() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_d1_d1_d1_live() -> @Effect.Layer[@Effect.Provided[D1Service], @Effect.NoError, RIn]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_d1_d1_live() -> @Effect.Layer[@Effect.Provided[D1Service], @Effect.NoError, RIn]
+
+pub fn[R : HasD1 + HasPluginContext] core_bindings_d1_d1_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_d1_d1_object_class_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_d1_d1_options_binding_d1_object() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_d1_d1_options_d1_object_class_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_d1_d1_options_service_d1() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_d1_d1_options_service_d1_storage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_d1_d1_remote(binding~ : String, id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasD1 + HasPluginContext] core_bindings_d1_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_d1_remote(binding~ : String, id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_d1_service_d1() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_d1_service_d1_storage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext] core_bindings_data_local(binding~ : String, data~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_dispatch_namespace() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] core_bindings_dispatch_namespace_dispatch_namespace_dispatch_namespace_live() -> @Effect.Layer[@Effect.Provided[DispatchNamespaceService], @Effect.NoError, RIn]
+
+pub fn[RIn] core_bindings_dispatch_namespace_dispatch_namespace_live() -> @Effect.Layer[@Effect.Provided[DispatchNamespaceService], @Effect.NoError, RIn]
+
+pub fn[R : HasDispatchNamespace + HasPluginContext + HasRemoteBindings] core_bindings_dispatch_namespace_dispatch_namespace_remote(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasDispatchNamespace + HasPluginContext + HasRemoteBindings] core_bindings_dispatch_namespace_remote(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRegistryProxy] core_bindings_durable_object_namespace_local(p_0~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_flagship() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_flagship_binding_flagship_disk() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] core_bindings_flagship_delete_app(store~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] core_bindings_flagship_delete_flag(store~ : @json.Json, flag_key~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_flagship_encode_segment(id~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] core_bindings_flagship_evaluate(store~ : @json.Json, input? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_flagship_evaluate_flag(input? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_flagship_flag_file_segments(app_id~ : String, flag_key~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] core_bindings_flagship_flagship_delete_app(store~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] core_bindings_flagship_flagship_delete_flag(store~ : @json.Json, flag_key~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_flagship_flagship_entrypoint() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] core_bindings_flagship_flagship_evaluate(store~ : @json.Json, input? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_flagship_flagship_evaluate_evaluate_flag(input? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_flagship_flagship_flagship_live() -> @Effect.Layer[@Effect.Provided[FlagshipService], @Effect.NoError, RIn]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_flagship_flagship_live() -> @Effect.Layer[@Effect.Provided[FlagshipService], @Effect.NoError, RIn]
+
+pub fn[R : HasFlagship + HasPluginContext] core_bindings_flagship_flagship_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_flagship_flagship_options_binding_flagship_disk() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_flagship_flagship_options_encode_segment(id~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_flagship_flagship_options_flag_file_segments(app_id~ : String, flag_key~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_flagship_flagship_options_flagship_entrypoint() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_flagship_flagship_options_flagship_storage_directory() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_flagship_flagship_options_service_flagship() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_flagship_flagship_options_service_flagship_storage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_flagship_flagship_remote(binding~ : String, app_id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_flagship_flagship_storage_directory() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom] core_bindings_flagship_flagship_write_flag(store~ : @json.Json, flag_key~ : String, definition~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasFlagship + HasPluginContext] core_bindings_flagship_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_flagship_remote(binding~ : String, app_id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_flagship_service_flagship() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_flagship_service_flagship_storage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom] core_bindings_flagship_write_flag(store~ : @json.Json, flag_key~ : String, definition~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_hyperdrive() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] core_bindings_hyperdrive_hyperdrive_hyperdrive_live() -> @Effect.Layer[@Effect.Provided[HyperdriveService], @Effect.NoError, RIn]
+
+pub fn[RIn] core_bindings_hyperdrive_hyperdrive_live() -> @Effect.Layer[@Effect.Provided[HyperdriveService], @Effect.NoError, RIn]
+
+pub fn[R : HasHyperdrive + HasPluginContext] core_bindings_hyperdrive_hyperdrive_local(binding~ : String, hyperdrive_id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasHyperdrive + HasPluginContext] core_bindings_hyperdrive_local(binding~ : String, hyperdrive_id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_binding_images_loopback() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_binding_images_store() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_images_images_images_live() -> @Effect.Layer[@Effect.Provided[ImagesService], @Effect.NoError, RIn]
+
+pub fn[R] core_bindings_images_images_images_local_fetcher(request~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_images_images_live() -> @Effect.Layer[@Effect.Provided[ImagesService], @Effect.NoError, RIn]
+
+pub fn[R : HasImages + HasLoopback + HasPluginContext] core_bindings_images_images_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_images_local_fetcher(request~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_images_options_binding_images_loopback() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_images_options_binding_images_store() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_images_options_images_store_namespace() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_images_options_path_image_delivery() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_images_options_path_image_delivery_legacy() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_images_options_path_images_public_url() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_images_options_service_images() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_images_options_service_images_storage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_images_options_service_images_store() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_images_read_node_request(req~ : @json.Json, url~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_images_images_remote(binding~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_images_store_namespace() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasImages + HasLoopback + HasPluginContext] core_bindings_images_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_path_image_delivery() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_path_image_delivery_legacy() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_path_images_public_url() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_read_node_request(req~ : @json.Json, url~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_images_remote(binding~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_service_images() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_service_images_storage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_images_service_images_store() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext] core_bindings_json_local(binding~ : String, json~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_kv_namespace() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_kv_namespace_binding_kv_blobs() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_kv_namespace_binding_kv_enable_control_endpoints() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_kv_namespace_binding_kv_object() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_kv_namespace_header_kv_control_op() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_kv_namespace_header_kv_mode() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_kv_namespace_header_kv_namespace() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_kv_namespace_kv_namespace_kv_namespace_live() -> @Effect.Layer[@Effect.Provided[KvNamespaceService], @Effect.NoError, RIn]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_kv_namespace_kv_namespace_live() -> @Effect.Layer[@Effect.Provided[KvNamespaceService], @Effect.NoError, RIn]
+
+pub fn[R : HasKvNamespace + HasPluginContext] core_bindings_kv_namespace_kv_namespace_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_kv_namespace_kv_namespace_options_binding_kv_blobs() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_kv_namespace_kv_namespace_options_binding_kv_enable_control_endpoints() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_kv_namespace_kv_namespace_options_binding_kv_object() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_kv_namespace_kv_namespace_options_header_kv_control_op() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_kv_namespace_kv_namespace_options_header_kv_mode() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_kv_namespace_kv_namespace_options_header_kv_namespace() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_kv_namespace_kv_namespace_options_kv_object_class_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_kv_namespace_kv_namespace_options_service_kv() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_kv_namespace_kv_namespace_options_service_kv_storage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_kv_namespace_kv_namespace_remote(binding~ : String, namespace_id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_kv_namespace_kv_object_class_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasKvNamespace + HasPluginContext] core_bindings_kv_namespace_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_kv_namespace_remote(binding~ : String, namespace_id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_kv_namespace_service_kv() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_kv_namespace_service_kv_storage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasLoopback + HasPluginContext] core_bindings_loopback_local(p_0~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_media_remote(binding~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_mtls_certificate_remote(binding~ : String, certificate_id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_pipelines_remote(binding~ : String, pipeline~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_queue() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_queue_binding_queue_broker() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_queue_binding_queue_consumer() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_queue_binding_queue_dlq(queue_name~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_queue_binding_queue_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_queue_binding_queue_producers() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_queue_binding_queue_user_worker() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasQueue + HasRegistryProxy] core_bindings_queue_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] core_bindings_queue_queue_live() -> @Effect.Layer[@Effect.Provided[QueueService], @Effect.NoError, RIn]
+
+pub fn[R : HasPluginContext + HasQueue + HasRegistryProxy] core_bindings_queue_queue_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_queue_queue_options_binding_queue_broker() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_queue_queue_options_binding_queue_consumer() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_queue_queue_options_binding_queue_dlq(queue_name~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_queue_queue_options_binding_queue_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_queue_queue_options_binding_queue_producers() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_queue_queue_options_binding_queue_user_worker() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] core_bindings_queue_queue_queue_live() -> @Effect.Layer[@Effect.Provided[QueueService], @Effect.NoError, RIn]
+
+pub fn[R : HasPluginContext + HasQueue + HasRegistryProxy] core_bindings_queue_queue_remote(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasQueue + HasRegistryProxy] core_bindings_queue_remote(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_binding_r2_blobs() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_binding_r2_enable_control_endpoints() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_binding_r2_object() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_binding_r2_s3_buckets() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_binding_r2_s3_upstream() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_header_r2_bucket() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_header_r2_control_op() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasR2Bucket] core_bindings_r2_bucket_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_path_r2_s3() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_r2_bucket_r2_bucket_live() -> @Effect.Layer[@Effect.Provided[R2BucketService], @Effect.NoError, RIn]
+
+pub fn[R : HasPluginContext + HasR2Bucket] core_bindings_r2_bucket_r2_bucket_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_r2_bucket_options_binding_r2_blobs() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_r2_bucket_options_binding_r2_enable_control_endpoints() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_r2_bucket_options_binding_r2_object() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_r2_bucket_options_binding_r2_s3_buckets() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_r2_bucket_options_binding_r2_s3_upstream() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_r2_bucket_options_header_r2_bucket() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_r2_bucket_options_header_r2_control_op() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_r2_bucket_options_path_r2_s3() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_r2_bucket_options_r2_object_class_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_r2_bucket_options_service_r2() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_r2_bucket_options_service_r2_storage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_r2_bucket_options_test_r2_conditional(cond~ : @json.Json, metadata? : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_r2_bucket_r2_bucket_r2_bucket_live() -> @Effect.Layer[@Effect.Provided[R2BucketService], @Effect.NoError, RIn]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_r2_bucket_r2_bucket_remote(binding~ : String, bucket_name~ : String, jurisdiction? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_r2_object_class_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_r2_bucket_remote(binding~ : String, bucket_name~ : String, jurisdiction? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_service_r2() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_service_r2_storage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_r2_bucket_test_r2_conditional(cond~ : @json.Json, metadata? : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_rate_limit() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRateLimit] core_bindings_rate_limit_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] core_bindings_rate_limit_rate_limit_live() -> @Effect.Layer[@Effect.Provided[RateLimitService], @Effect.NoError, RIn]
+
+pub fn[R : HasPluginContext + HasRateLimit] core_bindings_rate_limit_rate_limit_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] core_bindings_rate_limit_rate_limit_rate_limit_live() -> @Effect.Layer[@Effect.Provided[RateLimitService], @Effect.NoError, RIn]
+
+pub fn[R : HasPluginContext] core_bindings_secret_key_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_secrets_store() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasSecretsStore] core_bindings_secrets_store_admin(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_secrets_store_binding_secrets_store_store() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasSecretsStore] core_bindings_secrets_store_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_secrets_store_remote(binding~ : String, store_id~ : String, secret_name~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasSecretsStore] core_bindings_secrets_store_secrets_store_admin(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_secrets_store_secrets_store_live() -> @Effect.Layer[@Effect.Provided[SecretsStoreService], @Effect.NoError, RIn]
+
+pub fn[R : HasPluginContext + HasSecretsStore] core_bindings_secrets_store_secrets_store_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_secrets_store_secrets_store_object_class_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_secrets_store_secrets_store_options_binding_secrets_store_store() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_secrets_store_secrets_store_options_secrets_store_object_class_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_secrets_store_secrets_store_options_secrets_store_secret_entrypoint() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_secrets_store_secrets_store_options_service_secrets_store() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_secrets_store_secrets_store_options_service_secrets_store_secret() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_secrets_store_secrets_store_options_service_secrets_store_storage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_secrets_store_secrets_store_remote(binding~ : String, store_id~ : String, secret_name~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_secrets_store_secrets_store_secret_entrypoint() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_secrets_store_secrets_store_secrets_store_live() -> @Effect.Layer[@Effect.Provided[SecretsStoreService], @Effect.NoError, RIn]
+
+pub fn[R] core_bindings_secrets_store_service_secrets_store() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_secrets_store_service_secrets_store_secret() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_secrets_store_service_secrets_store_storage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_send_email() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_send_email_binding_send_email_directory() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_send_email_binding_send_email_disk() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasSendEmail] core_bindings_send_email_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_send_email_raw_email() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings + HasSendEmail] core_bindings_send_email_remote(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_send_email_send_email_entrypoint() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_send_email_send_email_live() -> @Effect.Layer[@Effect.Provided[SendEmailService], @Effect.NoError, RIn]
+
+pub fn[R : HasPluginContext + HasSendEmail] core_bindings_send_email_send_email_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_send_email_send_email_options_binding_send_email_directory() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_send_email_send_email_options_binding_send_email_disk() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_send_email_send_email_options_raw_email() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_send_email_send_email_options_send_email_entrypoint() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_send_email_send_email_options_service_send_email() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_send_email_send_email_options_service_send_email_storage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings + HasSendEmail] core_bindings_send_email_send_email_remote(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_send_email_send_email_send_email_live() -> @Effect.Layer[@Effect.Provided[SendEmailService], @Effect.NoError, RIn]
+
+pub fn[R] core_bindings_send_email_service_send_email() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_send_email_service_send_email_storage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRegistryProxy] core_bindings_service_local(p_0~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_service_remote(name~ : String, service~ : String, p_2? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext] core_bindings_service_self(binding~ : String, p_1? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_binding_stream_blobs() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_binding_stream_enable_control_endpoints() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_binding_stream_loopback() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_binding_stream_object() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_header_stream_control_op() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasLoopback + HasPluginContext + HasStream] core_bindings_stream_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_loopback_target_stream() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_path_stream_public_url() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_path_stream_video() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_path_stream_video_legacy() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_stream_remote(binding~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_service_stream() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_service_stream_storage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_stream_binding_entrypoint() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_stream_stream_live() -> @Effect.Layer[@Effect.Provided[StreamService], @Effect.NoError, RIn]
+
+pub fn[R : HasLoopback + HasPluginContext + HasStream] core_bindings_stream_stream_local(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_stream_object_class_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_stream_object_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_stream_options_binding_stream_blobs() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_stream_options_binding_stream_enable_control_endpoints() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_stream_options_binding_stream_loopback() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_stream_options_binding_stream_object() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_stream_options_header_stream_control_op() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_stream_options_loopback_target_stream() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_stream_options_path_stream_public_url() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_stream_options_path_stream_video() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_stream_options_path_stream_video_legacy() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_stream_options_service_stream() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_stream_options_service_stream_storage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_stream_options_stream_binding_entrypoint() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_stream_options_stream_object_class_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_stream_stream_options_stream_object_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_stream_stream_remote(binding~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_stream_stream_stream_live() -> @Effect.Layer[@Effect.Provided[StreamService], @Effect.NoError, RIn]
+
+pub fn[R : HasPluginContext] core_bindings_text_local(binding~ : String, text~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext] core_bindings_unsafe_eval_local(binding~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_vectorize_remote(binding~ : String, index_name~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext] core_bindings_version_metadata_local(binding~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_vpc_network_remote(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_vpc_service_remote(binding~ : String, service_id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext] core_bindings_wasm_module_local(binding~ : String, wasm_module~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext] core_bindings_worker_loader_local(binding~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_bindings_workflows() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRegistryProxy] core_bindings_workflows_local(p_0~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_workflows_remote(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_workflows_workflows_live() -> @Effect.Layer[@Effect.Provided[WorkflowsService], @Effect.NoError, RIn]
+
+pub fn[R : HasPluginContext + HasRegistryProxy] core_bindings_workflows_workflows_local(p_0~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_bindings_workflows_workflows_remote(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasStorage] core_bindings_workflows_workflows_workflows_live() -> @Effect.Layer[@Effect.Provided[WorkflowsService], @Effect.NoError, RIn]
+
+pub fn[R] core_docker_build_failure_hint(stderr~ : String) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_docker_container_loopback_alias() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom] core_docker_docker_live() -> @Effect.Layer[@Effect.Provided[DockerService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] core_docker_fuse_container_privileges() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_docker_image_unavailable_hint(image_uri~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_docker_merge_container_create_env(original_env? : ArrayView[String], image_env? : Map[String, String]) -> @Effect.Effect[Array[String], @Alchemy.AlchemyError, R]
+
+pub fn[R] core_docker_rewrite_loopback_hosts(value~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_docker_runtime_label() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_docker_to_pull_ref(image_uri~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_globals_cf_cf() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_globals_cf_fallback_cf() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_globals_cf_header_cf_blob() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_globals_cf_options_fallback_cf() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_globals_cf_options_header_cf_blob() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_globals_email_options_binding_email_directory() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_globals_email_options_binding_email_disk() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_globals_email_options_path_email() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_globals_email_options_path_email_handler() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_globals_email_options_path_handler_prefix() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_globals_email_options_service_email_storage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_globals_entry_options_binding_access_blob() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_globals_entry_options_binding_user_worker_direct() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_globals_entry_options_header_access_blob() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_globals_entry_options_path_module_runner_init() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Http.HasHttpClient + HasInternet + @Path.HasPath + HasStorage] core_globals_globals_globals_live() -> @Effect.Layer[@Effect.Provided[GlobalsService], @Alchemy.AlchemyError, RIn]
+
+pub fn[RIn] core_globals_internet_internet_live() -> @Effect.Layer[@Effect.Provided[InternetService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasLoopbackServer] core_globals_loopback_loopback_live() -> @Effect.Layer[@Effect.Provided[LoopbackService], @Effect.NoError, RIn]
+
+pub fn[R] core_globals_loopback_server_loopback_server_headers() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Crypto.HasSecureRandom] core_globals_loopback_server_loopback_server_live() -> @Effect.Layer[@Effect.Provided[LoopbackServerService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] core_globals_scheduled_options_path_scheduled() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_globals_scheduled_options_path_scheduled_handler() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_globals_scheduled_options_path_scheduled_legacy() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem] core_globals_storage_layer_disk(file_path~ : String) -> @Effect.Layer[@Effect.Provided[StorageService], @Alchemy.AlchemyError, RIn]
+
+pub fn[RIn : @FileSystem.HasFileSystem] core_globals_storage_layer_temp(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[StorageService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] core_globals_storage_make(file_path~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_internal_constants_default_compatibility_date() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_internal_constants_default_durable_object_unique_key(script_name~ : String, class_name~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_internal_constants_nodejs_compat_default_on() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_internal_constants_service_user_worker() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_internal_constants_socket_user_entry() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_internal_constants_socket_user_entry_unix() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_internal_constants_with_default_flags(flags? : ArrayView[String], p_1? : @json.Json) -> @Effect.Effect[Array[String], @Alchemy.AlchemyError, R]
+
+pub fn[R] core_internal_internal_worker_load_internal_worker(specifier~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_internal_port_is_unsupported_host_error(error~ : @json.Json, host? : String, has_i_pv6_interface? : Bool) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_internal_port_make(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_internal_port_max_port() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_internal_port_max_port_search_attempts() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_internal_port_vite_supports_port_zero(version? : String) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn core_is_api_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn core_is_config_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] core_is_runtime_error(error~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn core_is_runtime_error_2(@Alchemy.AlchemyError) -> Bool
+
+pub fn core_is_system_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasPaths + HasStorage] core_layer_local_bindings() -> @Effect.Layer[CoreLayerLocalBindingsOut, @Effect.NoError, RIn]
+
+pub fn[RIn : @Crypto.HasSecureRandom] core_layer_loopback() -> @Effect.Layer[@Effect.Provided[LoopbackService], @Alchemy.AlchemyError, RIn]
+
+pub fn[RIn] core_layer_proxy() -> @Effect.Layer[@Effect.Provided[WorkerProxyService], @Effect.NoError, RIn]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + HasPaths + @Crypto.HasSecureRandom] core_layer_registry() -> @Effect.Layer[@Effect.Provided[RegistryProxyService], @Alchemy.AlchemyError, RIn]
+
+pub fn[RIn : @Process.HasChildProcessSpawner + HasCredentials + @Http.HasHttpClient + HasLoopback] core_layer_remote_bindings(p_0~ : @json.Json) -> @Effect.Layer[@Effect.Provided[RemoteBindingsService], @Effect.NoError, RIn]
+
+pub fn[RIn : @Process.HasChildProcessSpawner + HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath] core_layer_runtime(config~ : @json.Json) -> @Effect.Layer[CoreLayerRuntimeOut, @Alchemy.AlchemyError, RIn]
+
+pub fn[RIn : @FileSystem.HasFileSystem] core_layer_storage(config? : @json.Json) -> @Effect.Layer[@Effect.Provided[StorageService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] core_make(worker~ : @json.Json, inherited_plugins? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_pick_plugins_from_context() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_connect(info~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_connect_connect(info~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_get_platform_proxy(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_get_platform_proxy_get_platform_proxy(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_open(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_open(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_base64_to_bytes(base64~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_binding_platform_proxy_token() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_bytes_to_base64(bytes~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_decode_value(encoded~ : @json.Json, decode_unknown? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_encode_value(value~ : @json.Json, encode_unknown? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_header_binding() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_header_bytes_kind() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_header_cache_headers() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_header_cache_ignore_method() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_header_cache_method() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_header_cache_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_header_cache_status() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_header_cache_url() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_header_chain() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_header_result() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_header_token() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_header_url() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn core_platform_proxy_platform_proxy_protocol_is_unsupported_value_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_path_cache_delete() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_path_cache_match() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_path_cache_put() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_path_call() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_path_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_path_fetch() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_platform_proxy_platform_proxy_protocol_platform_proxy_prefix() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_plugin_context_make(worker~ : @json.Json, inherited_plugins? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_plugin_context_pick_plugins_from_context() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_plugin_context_use(f? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext] core_plugin_context_use_sync(f? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_plugin_service() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_plugin_unsafe_enable_control_endpoints() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_plugin_use(plugin~ : @json.Json, f? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_plugin_use_sync(plugin~ : @json.Json, f? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] core_proxy_worker_proxy_worker_proxy_live() -> @Effect.Layer[@Effect.Provided[WorkerProxyService], @Effect.NoError, RIn]
+
+pub fn[R : HasRuntime + @Effect.HasScope] core_register_http_server(name~ : String, url~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Http.HasHttpClient + HasRegistry + @Crypto.HasSecureRandom] core_registry_registry_proxy_registry_proxy_live() -> @Effect.Layer[@Effect.Provided[RegistryProxyService], @Effect.NoError, RIn]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasPaths] core_registry_registry_registry_live() -> @Effect.Layer[@Effect.Provided[RegistryService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] core_registry_registry_types_header_registry_update_secret() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_registry_registry_types_resolved_target_key(entry~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Process.HasChildProcessSpawner] core_remote_bindings_access_layer() -> @Effect.Layer[@Effect.Provided[AccessService], @Effect.NoError, RIn]
+
+pub fn[R : HasPluginContext + HasRemoteBindings] core_remote_bindings_remote_bindings_make_remote_binding(binding~ : @json.Json, f~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasLoopback + HasRemoteWorker] core_remote_bindings_remote_bindings_remote_bindings_live() -> @Effect.Layer[@Effect.Provided[RemoteBindingsService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasAccess + HasCredentials + @Http.HasHttpClient] core_remote_bindings_remote_worker_layer(account_id~ : @json.Json) -> @Effect.Layer[@Effect.Provided[RemoteWorkerService], @Effect.NoError, RIn]
+
+pub fn[R : HasAccess + HasCredentials + @Http.HasHttpClient] core_remote_bindings_remote_worker_make(account_id~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn core_runtime_error_is_api_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn core_runtime_error_is_config_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] core_runtime_error_is_runtime_error(error~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn core_runtime_error_is_runtime_error_2(@Alchemy.AlchemyError) -> Bool
+
+pub fn core_runtime_error_is_system_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[RIn : HasDocker + @FileSystem.HasFileSystem + HasGlobals + HasStorage + HasWorkerd] core_runtime_live() -> @Effect.Layer[@Effect.Provided[RuntimeService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasDocker + @FileSystem.HasFileSystem + HasGlobals + HasStorage + HasWorkerd] core_runtime_runtime_live() -> @Effect.Layer[@Effect.Provided[RuntimeService], @Effect.NoError, RIn]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + HasPaths + HasStorage] core_runtime_services_layer_local_bindings() -> @Effect.Layer[CoreRuntimeServicesLayerLocalBindingsOut, @Effect.NoError, RIn]
+
+pub fn[RIn : @Crypto.HasSecureRandom] core_runtime_services_layer_loopback() -> @Effect.Layer[@Effect.Provided[LoopbackService], @Alchemy.AlchemyError, RIn]
+
+pub fn[RIn] core_runtime_services_layer_proxy() -> @Effect.Layer[@Effect.Provided[WorkerProxyService], @Effect.NoError, RIn]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + HasPaths + @Crypto.HasSecureRandom] core_runtime_services_layer_registry() -> @Effect.Layer[@Effect.Provided[RegistryProxyService], @Alchemy.AlchemyError, RIn]
+
+pub fn[RIn : @Process.HasChildProcessSpawner + HasCredentials + @Http.HasHttpClient + HasLoopback] core_runtime_services_layer_remote_bindings(p_0~ : @json.Json) -> @Effect.Layer[@Effect.Provided[RemoteBindingsService], @Effect.NoError, RIn]
+
+pub fn[RIn : @Process.HasChildProcessSpawner + HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath] core_runtime_services_layer_runtime(config~ : @json.Json) -> @Effect.Layer[CoreRuntimeServicesLayerRuntimeOut, @Alchemy.AlchemyError, RIn]
+
+pub fn[RIn : @FileSystem.HasFileSystem] core_runtime_services_layer_storage(config? : @json.Json) -> @Effect.Layer[@Effect.Provided[StorageService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] core_use(f? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPluginContext] core_use_sync(f? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_workerd_config_http_options_style() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_workerd_config_k_void() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_workerd_config_socket_tcp_tls_mode() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_workerd_config_tls_options_version() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_workerd_config_worker_binding_crypto_key_usage() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_workerd_workerd_is_address_in_use_error(error~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_workerd_workerd_parse_address_in_use(text~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_workerd_workerd_parse_v8_flags(value? : String) -> @Effect.Effect[Array[String], @Alchemy.AlchemyError, R]
+
+pub fn[R] core_workerd_workerd_path_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_workerd_workerd_v8_flags_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem] core_workerd_workerd_workerd_live() -> @Effect.Layer[@Effect.Provided[WorkerdService], @Effect.NoError, RIn]
+
+pub fn[R] rolldown_export_types_export_types_module_id() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_export_types_export_types_module_source() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_export_types_have_export_types_changed(previous~ : @json.Json, next~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_export_types_is_export_types(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_export_types_resolved_export_types_module_id() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_export_types_worker_export_types_event() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_options_is_skipped_environment(options~ : @json.Json, name~ : String) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_options_parse_vite_environments(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_plugins_additional_modules_plugin() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_plugins_client_fallback_entry_id() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_plugins_cloudflare_built_in_modules() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_plugins_cloudflare_externals_plugin() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_plugins_get_unenv(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_plugins_module_reference_regex() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_plugins_module_rules() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_plugins_nodejs_als_plugin() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_plugins_nodejs_import_warning_plugin() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_plugins_nodejs_unenv_plugin() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_plugins_options_plugin() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_plugins_virtual_modules_plugin() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_plugins_wasm_init_plugin() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_plugins_worker_entry_id(id~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_plugins_worker_entry_prefix() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_utils_has_nodejs_als(flags? : ArrayView[String]) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_utils_has_nodejs_compat(flags? : ArrayView[String], compatibility_date? : String) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_utils_resolve_plugin_api(plugins~ : @json.Json, name~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_utils_sanitize_path(path~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] rolldown_utils_to_posix_path(path~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] vite_alchemy_cloudflare_vite_plugin_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vite_disable_official_cloudflare_vite_plugins(plugins? : @json.Json) -> @Effect.Effect[Double, @Alchemy.AlchemyError, R]
+
+pub fn[R] vite_official_cloudflare_vite_plugin_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type AccessService
+
+#external
+pub type AnalyticsEngineService
+
+#external
+pub type AssetsService
+
+#external
+pub type BrowserService
+
+#external
+pub type CacheService
+
+#external
+pub type CoreLayerLocalBindingsOut
+pub impl HasAnalyticsEngine for CoreLayerLocalBindingsOut
+pub impl HasAssets for CoreLayerLocalBindingsOut
+pub impl HasBrowser for CoreLayerLocalBindingsOut
+pub impl HasCache for CoreLayerLocalBindingsOut
+pub impl HasD1 for CoreLayerLocalBindingsOut
+pub impl HasDispatchNamespace for CoreLayerLocalBindingsOut
+pub impl HasFlagship for CoreLayerLocalBindingsOut
+pub impl HasHyperdrive for CoreLayerLocalBindingsOut
+pub impl HasImages for CoreLayerLocalBindingsOut
+pub impl HasKvNamespace for CoreLayerLocalBindingsOut
+pub impl HasQueue for CoreLayerLocalBindingsOut
+pub impl HasR2Bucket for CoreLayerLocalBindingsOut
+pub impl HasRateLimit for CoreLayerLocalBindingsOut
+pub impl HasSecretsStore for CoreLayerLocalBindingsOut
+pub impl HasSendEmail for CoreLayerLocalBindingsOut
+pub impl HasStream for CoreLayerLocalBindingsOut
+pub impl HasWorkflows for CoreLayerLocalBindingsOut
+
+#external
+pub type CoreLayerRuntimeOut
+pub impl HasAnalyticsEngine for CoreLayerRuntimeOut
+pub impl HasAssets for CoreLayerRuntimeOut
+pub impl HasBrowser for CoreLayerRuntimeOut
+pub impl HasCache for CoreLayerRuntimeOut
+pub impl HasD1 for CoreLayerRuntimeOut
+pub impl HasDispatchNamespace for CoreLayerRuntimeOut
+pub impl HasFlagship for CoreLayerRuntimeOut
+pub impl HasHyperdrive for CoreLayerRuntimeOut
+pub impl HasImages for CoreLayerRuntimeOut
+pub impl HasKvNamespace for CoreLayerRuntimeOut
+pub impl HasLoopback for CoreLayerRuntimeOut
+pub impl HasQueue for CoreLayerRuntimeOut
+pub impl HasR2Bucket for CoreLayerRuntimeOut
+pub impl HasRateLimit for CoreLayerRuntimeOut
+pub impl HasRegistryProxy for CoreLayerRuntimeOut
+pub impl HasRemoteBindings for CoreLayerRuntimeOut
+pub impl HasRuntime for CoreLayerRuntimeOut
+pub impl HasSecretsStore for CoreLayerRuntimeOut
+pub impl HasSendEmail for CoreLayerRuntimeOut
+pub impl HasStream for CoreLayerRuntimeOut
+pub impl HasWorkerProxy for CoreLayerRuntimeOut
+pub impl HasWorkflows for CoreLayerRuntimeOut
+pub impl @Crypto.HasSecureRandom for CoreLayerRuntimeOut
+
+#external
+pub type CoreRuntimeServicesLayerLocalBindingsOut
+pub impl HasAnalyticsEngine for CoreRuntimeServicesLayerLocalBindingsOut
+pub impl HasAssets for CoreRuntimeServicesLayerLocalBindingsOut
+pub impl HasBrowser for CoreRuntimeServicesLayerLocalBindingsOut
+pub impl HasCache for CoreRuntimeServicesLayerLocalBindingsOut
+pub impl HasD1 for CoreRuntimeServicesLayerLocalBindingsOut
+pub impl HasDispatchNamespace for CoreRuntimeServicesLayerLocalBindingsOut
+pub impl HasFlagship for CoreRuntimeServicesLayerLocalBindingsOut
+pub impl HasHyperdrive for CoreRuntimeServicesLayerLocalBindingsOut
+pub impl HasImages for CoreRuntimeServicesLayerLocalBindingsOut
+pub impl HasKvNamespace for CoreRuntimeServicesLayerLocalBindingsOut
+pub impl HasQueue for CoreRuntimeServicesLayerLocalBindingsOut
+pub impl HasR2Bucket for CoreRuntimeServicesLayerLocalBindingsOut
+pub impl HasRateLimit for CoreRuntimeServicesLayerLocalBindingsOut
+pub impl HasSecretsStore for CoreRuntimeServicesLayerLocalBindingsOut
+pub impl HasSendEmail for CoreRuntimeServicesLayerLocalBindingsOut
+pub impl HasStream for CoreRuntimeServicesLayerLocalBindingsOut
+pub impl HasWorkflows for CoreRuntimeServicesLayerLocalBindingsOut
+
+#external
+pub type CoreRuntimeServicesLayerRuntimeOut
+pub impl HasAnalyticsEngine for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasAssets for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasBrowser for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasCache for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasD1 for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasDispatchNamespace for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasFlagship for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasHyperdrive for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasImages for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasKvNamespace for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasLoopback for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasQueue for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasR2Bucket for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasRateLimit for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasRegistryProxy for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasRemoteBindings for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasRuntime for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasSecretsStore for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasSendEmail for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasStream for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasWorkerProxy for CoreRuntimeServicesLayerRuntimeOut
+pub impl HasWorkflows for CoreRuntimeServicesLayerRuntimeOut
+pub impl @Crypto.HasSecureRandom for CoreRuntimeServicesLayerRuntimeOut
+
+#external
+pub type CredentialsService
+
+#external
+pub type D1Service
+
+#external
+pub type DispatchNamespaceService
+
+#external
+pub type DockerService
+
+#external
+pub type FlagshipService
+
+#external
+pub type GlobalsService
+
+#external
+pub type HyperdriveService
+
+#external
+pub type ImagesService
+
+#external
+pub type InternetService
+
+#external
+pub type KvNamespaceService
+
+#external
+pub type LoopbackServerService
+
+#external
+pub type LoopbackService
+
+#external
+pub type PathsService
+
+#external
+pub type PluginContextService
+
+#external
+pub type QueueService
+
+#external
+pub type R2BucketService
+
+#external
+pub type RateLimitService
+
+#external
+pub type RegistryProxyService
+
+#external
+pub type RegistryService
+
+#external
+pub type RemoteBindingsService
+
+#external
+pub type RemoteWorkerService
+
+#external
+pub type RuntimeService
+
+#external
+pub type SecretsStoreService
+
+#external
+pub type SendEmailService
+
+#external
+pub type StorageService
+
+#external
+pub type StreamService
+
+#external
+pub type WorkerProxyService
+
+#external
+pub type WorkerdService
+
+#external
+pub type WorkflowsService
+
+// Type aliases
+
+// Traits
+pub(open) trait HasAccess {
+  fn access_cap(Self) -> @Effect.Provided[AccessService]
+}
+pub impl[P : HasAccess] HasAccess for @Alchemy.StackEnv[P]
+pub impl[A : HasAccess, R] HasAccess for @Alchemy.With[A, R]
+pub impl HasAccess for @Effect.Provided[AccessService]
+
+pub(open) trait HasAnalyticsEngine {
+  fn analytics_engine_cap(Self) -> @Effect.Provided[AnalyticsEngineService]
+}
+pub impl[P : HasAnalyticsEngine] HasAnalyticsEngine for @Alchemy.StackEnv[P]
+pub impl[A : HasAnalyticsEngine, R] HasAnalyticsEngine for @Alchemy.With[A, R]
+pub impl HasAnalyticsEngine for @Effect.Provided[AnalyticsEngineService]
+
+pub(open) trait HasAssets {
+  fn assets_cap(Self) -> @Effect.Provided[AssetsService]
+}
+pub impl[P : HasAssets] HasAssets for @Alchemy.StackEnv[P]
+pub impl[A : HasAssets, R] HasAssets for @Alchemy.With[A, R]
+pub impl HasAssets for @Effect.Provided[AssetsService]
+
+pub(open) trait HasBrowser {
+  fn browser_cap(Self) -> @Effect.Provided[BrowserService]
+}
+pub impl[P : HasBrowser] HasBrowser for @Alchemy.StackEnv[P]
+pub impl[A : HasBrowser, R] HasBrowser for @Alchemy.With[A, R]
+pub impl HasBrowser for @Effect.Provided[BrowserService]
+
+pub(open) trait HasCache {
+  fn cache_cap(Self) -> @Effect.Provided[CacheService]
+}
+pub impl[P : HasCache] HasCache for @Alchemy.StackEnv[P]
+pub impl[A : HasCache, R] HasCache for @Alchemy.With[A, R]
+pub impl HasCache for @Effect.Provided[CacheService]
+
+pub(open) trait HasCredentials {
+  fn credentials_cap(Self) -> @Effect.Provided[CredentialsService]
+}
+pub impl[P : HasCredentials] HasCredentials for @Alchemy.StackEnv[P]
+pub impl[A : HasCredentials, R] HasCredentials for @Alchemy.With[A, R]
+pub impl HasCredentials for @Effect.Provided[CredentialsService]
+
+pub(open) trait HasD1 {
+  fn d1_cap(Self) -> @Effect.Provided[D1Service]
+}
+pub impl[P : HasD1] HasD1 for @Alchemy.StackEnv[P]
+pub impl[A : HasD1, R] HasD1 for @Alchemy.With[A, R]
+pub impl HasD1 for @Effect.Provided[D1Service]
+
+pub(open) trait HasDispatchNamespace {
+  fn dispatch_namespace_cap(Self) -> @Effect.Provided[DispatchNamespaceService]
+}
+pub impl[P : HasDispatchNamespace] HasDispatchNamespace for @Alchemy.StackEnv[P]
+pub impl[A : HasDispatchNamespace, R] HasDispatchNamespace for @Alchemy.With[A, R]
+pub impl HasDispatchNamespace for @Effect.Provided[DispatchNamespaceService]
+
+pub(open) trait HasDocker {
+  fn docker_cap(Self) -> @Effect.Provided[DockerService]
+}
+pub impl[P : HasDocker] HasDocker for @Alchemy.StackEnv[P]
+pub impl[A : HasDocker, R] HasDocker for @Alchemy.With[A, R]
+pub impl HasDocker for @Effect.Provided[DockerService]
+
+pub(open) trait HasFlagship {
+  fn flagship_cap(Self) -> @Effect.Provided[FlagshipService]
+}
+pub impl[P : HasFlagship] HasFlagship for @Alchemy.StackEnv[P]
+pub impl[A : HasFlagship, R] HasFlagship for @Alchemy.With[A, R]
+pub impl HasFlagship for @Effect.Provided[FlagshipService]
+
+pub(open) trait HasGlobals {
+  fn globals_cap(Self) -> @Effect.Provided[GlobalsService]
+}
+pub impl[P : HasGlobals] HasGlobals for @Alchemy.StackEnv[P]
+pub impl[A : HasGlobals, R] HasGlobals for @Alchemy.With[A, R]
+pub impl HasGlobals for @Effect.Provided[GlobalsService]
+
+pub(open) trait HasHyperdrive {
+  fn hyperdrive_cap(Self) -> @Effect.Provided[HyperdriveService]
+}
+pub impl[P : HasHyperdrive] HasHyperdrive for @Alchemy.StackEnv[P]
+pub impl[A : HasHyperdrive, R] HasHyperdrive for @Alchemy.With[A, R]
+pub impl HasHyperdrive for @Effect.Provided[HyperdriveService]
+
+pub(open) trait HasImages {
+  fn images_cap(Self) -> @Effect.Provided[ImagesService]
+}
+pub impl[P : HasImages] HasImages for @Alchemy.StackEnv[P]
+pub impl[A : HasImages, R] HasImages for @Alchemy.With[A, R]
+pub impl HasImages for @Effect.Provided[ImagesService]
+
+pub(open) trait HasInternet {
+  fn internet_cap(Self) -> @Effect.Provided[InternetService]
+}
+pub impl[P : HasInternet] HasInternet for @Alchemy.StackEnv[P]
+pub impl[A : HasInternet, R] HasInternet for @Alchemy.With[A, R]
+pub impl HasInternet for @Effect.Provided[InternetService]
+
+pub(open) trait HasKvNamespace {
+  fn kv_namespace_cap(Self) -> @Effect.Provided[KvNamespaceService]
+}
+pub impl[P : HasKvNamespace] HasKvNamespace for @Alchemy.StackEnv[P]
+pub impl[A : HasKvNamespace, R] HasKvNamespace for @Alchemy.With[A, R]
+pub impl HasKvNamespace for @Effect.Provided[KvNamespaceService]
+
+pub(open) trait HasLoopback {
+  fn loopback_cap(Self) -> @Effect.Provided[LoopbackService]
+}
+pub impl[P : HasLoopback] HasLoopback for @Alchemy.StackEnv[P]
+pub impl[A : HasLoopback, R] HasLoopback for @Alchemy.With[A, R]
+pub impl HasLoopback for @Effect.Provided[LoopbackService]
+
+pub(open) trait HasLoopbackServer {
+  fn loopback_server_cap(Self) -> @Effect.Provided[LoopbackServerService]
+}
+pub impl[P : HasLoopbackServer] HasLoopbackServer for @Alchemy.StackEnv[P]
+pub impl[A : HasLoopbackServer, R] HasLoopbackServer for @Alchemy.With[A, R]
+pub impl HasLoopbackServer for @Effect.Provided[LoopbackServerService]
+
+pub(open) trait HasPaths {
+  fn paths_cap(Self) -> @Effect.Provided[PathsService]
+}
+pub impl[P : HasPaths] HasPaths for @Alchemy.StackEnv[P]
+pub impl[A : HasPaths, R] HasPaths for @Alchemy.With[A, R]
+pub impl HasPaths for @Effect.Provided[PathsService]
+
+pub(open) trait HasPluginContext {
+  fn plugin_context_cap(Self) -> @Effect.Provided[PluginContextService]
+}
+pub impl[P : HasPluginContext] HasPluginContext for @Alchemy.StackEnv[P]
+pub impl[A : HasPluginContext, R] HasPluginContext for @Alchemy.With[A, R]
+pub impl HasPluginContext for @Effect.Provided[PluginContextService]
+
+pub(open) trait HasQueue {
+  fn queue_cap(Self) -> @Effect.Provided[QueueService]
+}
+pub impl[P : HasQueue] HasQueue for @Alchemy.StackEnv[P]
+pub impl[A : HasQueue, R] HasQueue for @Alchemy.With[A, R]
+pub impl HasQueue for @Effect.Provided[QueueService]
+
+pub(open) trait HasR2Bucket {
+  fn r2_bucket_cap(Self) -> @Effect.Provided[R2BucketService]
+}
+pub impl[P : HasR2Bucket] HasR2Bucket for @Alchemy.StackEnv[P]
+pub impl[A : HasR2Bucket, R] HasR2Bucket for @Alchemy.With[A, R]
+pub impl HasR2Bucket for @Effect.Provided[R2BucketService]
+
+pub(open) trait HasRateLimit {
+  fn rate_limit_cap(Self) -> @Effect.Provided[RateLimitService]
+}
+pub impl[P : HasRateLimit] HasRateLimit for @Alchemy.StackEnv[P]
+pub impl[A : HasRateLimit, R] HasRateLimit for @Alchemy.With[A, R]
+pub impl HasRateLimit for @Effect.Provided[RateLimitService]
+
+pub(open) trait HasRegistry {
+  fn registry_cap(Self) -> @Effect.Provided[RegistryService]
+}
+pub impl[P : HasRegistry] HasRegistry for @Alchemy.StackEnv[P]
+pub impl[A : HasRegistry, R] HasRegistry for @Alchemy.With[A, R]
+pub impl HasRegistry for @Effect.Provided[RegistryService]
+
+pub(open) trait HasRegistryProxy {
+  fn registry_proxy_cap(Self) -> @Effect.Provided[RegistryProxyService]
+}
+pub impl[P : HasRegistryProxy] HasRegistryProxy for @Alchemy.StackEnv[P]
+pub impl[A : HasRegistryProxy, R] HasRegistryProxy for @Alchemy.With[A, R]
+pub impl HasRegistryProxy for @Effect.Provided[RegistryProxyService]
+
+pub(open) trait HasRemoteBindings {
+  fn remote_bindings_cap(Self) -> @Effect.Provided[RemoteBindingsService]
+}
+pub impl[P : HasRemoteBindings] HasRemoteBindings for @Alchemy.StackEnv[P]
+pub impl[A : HasRemoteBindings, R] HasRemoteBindings for @Alchemy.With[A, R]
+pub impl HasRemoteBindings for @Effect.Provided[RemoteBindingsService]
+
+pub(open) trait HasRemoteWorker {
+  fn remote_worker_cap(Self) -> @Effect.Provided[RemoteWorkerService]
+}
+pub impl[P : HasRemoteWorker] HasRemoteWorker for @Alchemy.StackEnv[P]
+pub impl[A : HasRemoteWorker, R] HasRemoteWorker for @Alchemy.With[A, R]
+pub impl HasRemoteWorker for @Effect.Provided[RemoteWorkerService]
+
+pub(open) trait HasRuntime {
+  fn runtime_cap(Self) -> @Effect.Provided[RuntimeService]
+}
+pub impl[P : HasRuntime] HasRuntime for @Alchemy.StackEnv[P]
+pub impl[A : HasRuntime, R] HasRuntime for @Alchemy.With[A, R]
+pub impl HasRuntime for @Effect.Provided[RuntimeService]
+
+pub(open) trait HasSecretsStore {
+  fn secrets_store_cap(Self) -> @Effect.Provided[SecretsStoreService]
+}
+pub impl[P : HasSecretsStore] HasSecretsStore for @Alchemy.StackEnv[P]
+pub impl[A : HasSecretsStore, R] HasSecretsStore for @Alchemy.With[A, R]
+pub impl HasSecretsStore for @Effect.Provided[SecretsStoreService]
+
+pub(open) trait HasSendEmail {
+  fn send_email_cap(Self) -> @Effect.Provided[SendEmailService]
+}
+pub impl[P : HasSendEmail] HasSendEmail for @Alchemy.StackEnv[P]
+pub impl[A : HasSendEmail, R] HasSendEmail for @Alchemy.With[A, R]
+pub impl HasSendEmail for @Effect.Provided[SendEmailService]
+
+pub(open) trait HasStorage {
+  fn storage_cap(Self) -> @Effect.Provided[StorageService]
+}
+pub impl[P : HasStorage] HasStorage for @Alchemy.StackEnv[P]
+pub impl[A : HasStorage, R] HasStorage for @Alchemy.With[A, R]
+pub impl HasStorage for @Effect.Provided[StorageService]
+
+pub(open) trait HasStream {
+  fn stream_cap(Self) -> @Effect.Provided[StreamService]
+}
+pub impl[P : HasStream] HasStream for @Alchemy.StackEnv[P]
+pub impl[A : HasStream, R] HasStream for @Alchemy.With[A, R]
+pub impl HasStream for @Effect.Provided[StreamService]
+
+pub(open) trait HasWorkerProxy {
+  fn worker_proxy_cap(Self) -> @Effect.Provided[WorkerProxyService]
+}
+pub impl[P : HasWorkerProxy] HasWorkerProxy for @Alchemy.StackEnv[P]
+pub impl[A : HasWorkerProxy, R] HasWorkerProxy for @Alchemy.With[A, R]
+pub impl HasWorkerProxy for @Effect.Provided[WorkerProxyService]
+
+pub(open) trait HasWorkerd {
+  fn workerd_cap(Self) -> @Effect.Provided[WorkerdService]
+}
+pub impl[P : HasWorkerd] HasWorkerd for @Alchemy.StackEnv[P]
+pub impl[A : HasWorkerd, R] HasWorkerd for @Alchemy.With[A, R]
+pub impl HasWorkerd for @Effect.Provided[WorkerdService]
+
+pub(open) trait HasWorkflows {
+  fn workflows_cap(Self) -> @Effect.Provided[WorkflowsService]
+}
+pub impl[P : HasWorkflows] HasWorkflows for @Alchemy.StackEnv[P]
+pub impl[A : HasWorkflows, R] HasWorkflows for @Alchemy.With[A, R]
+pub impl HasWorkflows for @Effect.Provided[WorkflowsService]

@@ -1,0 +1,533 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Alchemy"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "opraying/alchemy/Auth",
+  "opraying/effect/Crypto",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
+  "opraying/effect/Process",
+}
+
+// Values
+pub fn[A, E, R] adopt(@Effect.Effect[A, E, R], enabled? : Bool) -> @Effect.Effect[A, E, R]
+
+pub fn[E, R : HasAlchemyContext] alchemy_context() -> @Effect.Effect[AlchemyContext, E, R]
+
+pub fn[P] any_props_are_different(P, P, ArrayView[String]) -> Bool
+
+pub fn[E, R : HasArtifacts] artifacts() -> @Effect.Effect[Artifacts, E, R]
+
+pub fn base32(Bytes) -> String
+
+pub fn[R] binding_host() -> @Effect.Effect[Resource[@json.Json]?, @Effect.NoError, R]
+
+pub fn[S, T] capability(S) -> @Effect.Provided[T]
+
+pub fn[R] create_physical_name(String, prefix? : String, instance_id? : String, suffix_length? : Int32, max_length? : Int32, delimiter? : String, lowercase? : Bool, forbidden_prefixes? : ArrayView[String]) -> @Effect.Effect[String, @Effect.NoError, R]
+
+pub fn[R] current_chain() -> @Effect.Effect[Array[String], @Effect.NoError, R]
+
+pub fn[R] current_namespace() -> @Effect.Effect[NamespaceNode?, @Effect.NoError, R]
+
+pub fn[R] current_stack() -> @Effect.Effect[StackSpec?, @Effect.NoError, R]
+
+pub fn[A, R] decode_alchemy_error(@Effect.Effect[A, @Effect.RawError, R]) -> @Effect.Effect[A, AlchemyError, R]
+
+pub fn[A, B] deep_equal(A, B) -> Bool
+
+pub fn deep_equal_json(@json.Json, @json.Json) -> Bool
+
+pub fn[R] default_provider_mode() -> @Effect.Effect[ProviderMode, @Effect.NoError, R]
+
+pub fn[A, E, R] destroy_policy(@Effect.Effect[A, E, R], enabled? : Bool) -> @Effect.Effect[A, E, R]
+
+pub fn[R] dot_alchemy_directory() -> @Effect.Effect[String, @Effect.NoError, R]
+
+pub fn[R] emit_event(@json.Json) -> @Effect.Effect[Unit, @Effect.NoError, R]
+
+pub fn[A, R] find_provider_by_type(String) -> @Effect.Effect[ProviderService[A], AlchemyError, R]
+
+pub fn[T] has_local_identity(T) -> Bool
+
+pub fn[T] has_unresolved_inputs(T) -> Bool
+
+pub fn[P] have_props_changed(P?, P) -> Bool
+
+pub fn[T] is_expr(T) -> Bool
+
+pub fn is_known_event_type(String) -> Bool
+
+pub fn[T] is_output(T) -> Bool
+
+pub fn[T] is_resolved(T) -> Bool
+
+pub fn[T] is_resource(T) -> Bool
+
+pub fn[T] is_resource_of_type(T, String) -> Bool
+
+pub fn[T] is_unowned(T) -> Bool
+
+pub let local_id_prefix : String
+
+pub fn[T] mark_unowned(T) -> T
+
+pub fn[A, E, R] namespace_push(String, @Effect.Effect[A, E, R]) -> @Effect.Effect[A, E, R]
+
+pub fn[A, E, R] namespace_set(String, @Effect.Effect[A, E, R]) -> @Effect.Effect[A, E, R]
+
+pub fn[A, E, R] omit_rename_policy(@Effect.Effect[A, E, R]) -> @Effect.Effect[A, E, R]
+
+pub fn[A, E, R] protect(@Effect.Effect[A, E, R], enabled? : Bool) -> @Effect.Effect[A, E, R]
+
+pub fn[ROut, A, E, RIn] provide_deps(@Effect.Layer[ROut, @Effect.NoError, With[A, RIn]], @Effect.Layer[A, E, RIn]) -> @Effect.Layer[ROut, E, RIn]
+
+pub fn[A, E, R] remote(@Effect.Effect[A, E, R], enabled? : Bool) -> @Effect.Effect[A, E, R]
+
+pub fn[A, E, R] renamed_from(@Effect.Effect[A, E, R], ArrayView[FormerId]) -> @Effect.Effect[A, E, R]
+
+pub fn[A, E, R] renamed_id(@Effect.Effect[A, E, R], String) -> @Effect.Effect[A, E, R]
+
+pub fn[E, R : HasResourceContext] resource_context() -> @Effect.Effect[ResourceContext, E, R]
+
+pub fn[A, E, R] retain(@Effect.Effect[A, E, R], enabled? : Bool) -> @Effect.Effect[A, E, R]
+
+pub fn[A, E, R] scoped(@Effect.Effect[A, E, R]) -> @Effect.Effect[A, E, R]
+
+pub fn[P] some_props_are_different(P, P, ArrayView[String]) -> Bool
+
+pub fn[E, R : HasStack] stack() -> @Effect.Effect[StackSpec, E, R]
+
+pub fn[R : HasStack] stack_name() -> @Effect.Effect[String, @Effect.NoError, R]
+
+pub fn[A, R] stack_ref(String, stage? : String) -> @Effect.Effect[Output[A, @Effect.NoEnv], @Effect.NoError, R]
+
+pub fn[E, R : HasStage] stage() -> @Effect.Effect[Stage, E, R]
+
+pub fn[T] strip_effects(T) -> T
+
+pub fn[T] strip_unowned(T) -> T
+
+pub fn[T] strip_unresolved(T) -> T
+
+pub fn to_fqn(NamespaceNode?, String) -> String
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror AlchemyError {
+  OwnedBySomeoneElse(message~ : String, resource_type~ : String?, logical_id~ : String?, physical_name~ : String?)
+  UnverifiableReplacement(message~ : String, resource_type~ : String?, logical_id~ : String?)
+  ProtectedResource(message~ : String, resource_type~ : String?, logical_id~ : String?)
+  ConflictingProviderMode(message~ : String, fqn~ : String)
+  MissingProvider(message~ : String, resource_type~ : String, fqn~ : String)
+  MissingImplementation(message~ : String, resource_type~ : String, logical_id~ : String)
+  RefCycle(message~ : String, owner~ : String, target~ : String)
+  DeclarationCycle(message~ : String, cycle~ : Array[String])
+  InvalidSelection(message~ : String)
+  RawAlchemyError(tag~ : String, reason~ : String?, message~ : String)
+}
+pub fn AlchemyError::equal(Self, Self) -> Bool
+pub fn AlchemyError::from_raw(@Effect.RawError) -> Self
+pub fn AlchemyError::message(Self) -> String
+pub fn AlchemyError::not_equal(Self, Self) -> Bool
+pub fn AlchemyError::output(Self, &Logger) -> Unit
+pub fn AlchemyError::tag(Self) -> String
+pub fn AlchemyError::to_repr(Self) -> @debug.Repr
+pub fn AlchemyError::to_string(Self) -> String
+pub impl Show for AlchemyError
+
+// Types and methods
+#external
+pub type ActionClass[In, Out]
+pub fn[In, Out, R] ActionClass::call(Self[In, Out], String, In) -> @Effect.Effect[Output[Out, @Effect.NoEnv], @Effect.NoError, R]
+pub fn[In, Out, R] ActionClass::call_default(Self[In, Out], In) -> @Effect.Effect[Output[Out, @Effect.NoEnv], @Effect.NoError, R]
+pub fn[In, Out] ActionClass::create(String, (In) -> @Effect.Effect[Out, @Effect.NoError, @Effect.NoEnv]) -> Self[In, Out]
+pub fn[In, Out, E] ActionClass::create_fallible(String, (In) -> @Effect.Effect[Out, E, @Effect.NoEnv]) -> Self[In, Out]
+pub fn[In, Out, E, RIn] ActionClass::make_layer(Self[In, Out], (In) -> @Effect.Effect[Out, E, @Effect.NoEnv]) -> @Effect.Layer[@Effect.NoEnv, E, RIn]
+pub fn[In, Out] ActionClass::tagged(String) -> Self[In, Out]
+pub fn[In, Out] ActionClass::type_name(Self[In, Out]) -> String
+
+#external
+pub type AdoptPolicy
+pub fn AdoptPolicy::service_id() -> String
+pub impl @Effect.ServiceTag for AdoptPolicy
+
+#external
+pub type AlchemyContext
+pub fn AlchemyContext::dot_alchemy(Self) -> String
+pub fn AlchemyContext::is_adopt(Self) -> Bool
+pub fn AlchemyContext::is_dev(Self) -> Bool
+pub fn AlchemyContext::layer(dot_alchemy? : String, dev? : Bool, adopt? : Bool, update_state_store? : Bool) -> @Effect.Layer[@Effect.Provided[Self], @Effect.NoError, @Effect.NoEnv]
+pub fn AlchemyContext::make(dot_alchemy? : String, dev? : Bool, adopt? : Bool, update_state_store? : Bool) -> Self
+pub fn AlchemyContext::service_id() -> String
+pub impl @Effect.ServiceTag for AlchemyContext
+
+#external
+pub type Artifacts
+pub fn[R] Artifacts::delete(Self, String) -> @Effect.Effect[Unit, @Effect.NoError, R]
+pub fn[R] Artifacts::get_json(Self, String) -> @Effect.Effect[@json.Json?, @Effect.NoError, R]
+pub fn Artifacts::service_id() -> String
+pub fn[R] Artifacts::set_json(Self, String, @json.Json) -> @Effect.Effect[Unit, @Effect.NoError, R]
+pub impl @Effect.ServiceTag for Artifacts
+
+#external
+pub type BindingService[Shape]
+pub fn[Shape, Out, E, R] BindingService::bind_json(Self[Shape], Resource[Out], data? : @json.Json) -> @Effect.Effect[@json.Json, E, R]
+pub fn[Shape] BindingService::make(String) -> Self[Shape]
+
+#external
+pub type Cli
+pub fn Cli::service_id() -> String
+pub impl @Effect.ServiceTag for Cli
+
+#external
+pub type ConfiguredStack[A]
+pub fn[A, R] ConfiguredStack::as_effect(Self[A]) -> @Effect.Effect[StackSpec, AlchemyError, R]
+pub fn[A, P, PE, S, SE, E] ConfiguredStack::create(String, providers~ : @Effect.Layer[P, PE, StackServices], state~ : @Effect.Layer[S, SE, StackServices], secrets_layer? : @Effect.Layer[@Effect.NoEnv, @Effect.NoError, @Effect.NoEnv], @Effect.Effect[A, E, StackEnv[P]]) -> Self[A]
+pub fn[A, POut, PE, PIn, SOut, SE, SIn, E, R] ConfiguredStack::create_with_env(String, providers~ : @Effect.Layer[POut, PE, PIn], state~ : @Effect.Layer[SOut, SE, SIn], secrets_layer? : @Effect.Layer[@Effect.NoEnv, @Effect.NoError, @Effect.NoEnv], @Effect.Effect[A, E, R]) -> Self[A]
+pub fn[A] ConfiguredStack::stack_name(Self[A]) -> String
+
+#external
+pub type DeleteInput[P, A]
+pub fn[P, A] DeleteInput::force(Self[P, A]) -> Bool
+pub fn[P, A] DeleteInput::fqn(Self[P, A]) -> String
+pub fn[P, A] DeleteInput::id(Self[P, A]) -> String
+pub fn[P, A] DeleteInput::output(Self[P, A]) -> A
+pub fn[P, A] DeleteInput::output_json(Self[P, A]) -> @json.Json
+pub fn[P, A] DeleteInput::session(Self[P, A]) -> ScopedPlanStatusSession
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DiffAction {
+  Noop(stables~ : Array[String])
+  Update(stables~ : Array[String])
+  Replace(delete_first~ : Bool)
+}
+pub fn DiffAction::equal(Self, Self) -> Bool
+pub fn DiffAction::from_json(@json.Json) -> Self?
+pub fn DiffAction::not_equal(Self, Self) -> Bool
+pub fn DiffAction::output(Self, &Logger) -> Unit
+pub fn DiffAction::to_json(Self) -> @json.Json
+pub fn DiffAction::to_repr(Self) -> @debug.Repr
+pub fn DiffAction::to_string(Self) -> String
+pub impl Show for DiffAction
+
+#external
+pub type DiffInput[P, A]
+pub fn[P, A] DiffInput::id(Self[P, A]) -> String
+pub fn[P, A] DiffInput::news(Self[P, A]) -> P
+pub fn[P, A] DiffInput::news_json(Self[P, A]) -> @json.Json
+pub fn[P, A] DiffInput::olds_json(Self[P, A]) -> @json.Json?
+pub fn[P, A] DiffInput::output(Self[P, A]) -> A?
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FormerId {
+  LogicalId(String)
+  Fqn(String)
+}
+pub fn FormerId::equal(Self, Self) -> Bool
+pub fn FormerId::not_equal(Self, Self) -> Bool
+pub fn FormerId::output(Self, &Logger) -> Unit
+pub fn FormerId::to_repr(Self) -> @debug.Repr
+pub fn FormerId::to_string(Self) -> String
+pub impl Show for FormerId
+
+#external
+pub type Input[T]
+
+#external
+pub type Interaction
+
+#external
+pub type NamespaceNode
+pub fn NamespaceNode::id(Self) -> String
+pub fn NamespaceNode::make(String, parent? : Self) -> Self
+pub fn NamespaceNode::parent(Self) -> Self?
+pub fn NamespaceNode::service_id() -> String
+pub impl @Effect.ServiceTag for NamespaceNode
+
+#external
+pub type Output[A, Req]
+pub fn[A, Req] Output::all(ArrayView[Self[A, Req]]) -> Self[Array[A], Req]
+pub fn[A, R] Output::as_output(A) -> Self[A, R]
+pub fn[Req] Output::concat(ArrayView[Self[String, Req]]) -> Self[String, Req]
+pub fn[A, Req, R] Output::evaluate_json(Self[A, Req], @json.Json) -> @Effect.Effect[A, AlchemyError, R]
+pub fn[A, B, Req] Output::flat_map(Self[A, Req], (A) -> Self[B, Req]) -> Self[B, Req]
+pub fn[A, R] Output::from_effect(@Effect.Effect[A, @Effect.NoError, R]) -> Self[A, R]
+pub fn[A, R] Output::literal(A) -> Self[A, R]
+pub fn[A, B, Req] Output::map(Self[A, Req], (A) -> B) -> Self[B, Req]
+pub fn[A, B, Req, Req2] Output::map_effect(Self[A, Req], (A) -> @Effect.Effect[B, @Effect.NoError, Req2]) -> Self[B, Req]
+pub fn[A, Req] Output::named(Self[A, Req], String) -> Self[A, Req]
+pub fn[A, R] Output::of(Resource[A]) -> Self[A, R]
+pub fn[A, B, Req] Output::prop(Self[A, Req], String) -> Self[B, Req]
+pub fn[A, Req] Output::ref_(String, type_name? : String, stack? : String, stage? : String) -> Self[A, Req]
+pub fn[A, Req] Output::upstream_fqns(Self[A, Req]) -> Array[String]
+pub fn[A, B, Req] Output::zip(Self[A, Req], Self[B, Req]) -> Self[(A, B), Req]
+pub fn[A, B, C, Req] Output::zip_with(Self[A, Req], Self[B, Req], (A, B) -> C) -> Self[C, Req]
+pub impl[A : Add, Req] Add for Output[A, Req]
+pub impl[Req] BoolInput for Output[Bool, Req]
+pub impl[Req] JsonInput for Output[@json.Json, Req]
+pub impl[Req] NumberInput for Output[Double, Req]
+pub impl[Req] StringInput for Output[String, Req]
+pub impl[Req] StringListInput for Output[Array[String], Req]
+pub impl[Req] StringMapInput for Output[Map[String, String], Req]
+
+#external
+pub type ProviderCollection
+pub fn[A] ProviderCollection::get_provider(Self, String) -> ProviderService[A]?
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ProviderMode {
+  Live
+  Local
+}
+pub fn ProviderMode::equal(Self, Self) -> Bool
+pub fn ProviderMode::not_equal(Self, Self) -> Bool
+pub fn ProviderMode::output(Self, &Logger) -> Unit
+pub fn ProviderMode::to_repr(Self) -> @debug.Repr
+pub fn ProviderMode::to_string(Self) -> String
+pub fn ProviderMode::to_wire(Self) -> String
+pub impl Show for ProviderMode
+
+#external
+pub type ProviderModePreference
+pub fn ProviderModePreference::reference_id() -> String
+pub impl @Effect.UpstreamReference for ProviderModePreference
+
+#external
+pub type ProviderOf[T]
+
+#external
+pub type ProviderService[A]
+
+#external
+pub type ProviderTag[A]
+pub fn[P, A, E, RBuild, RIn] ProviderTag::effect(ResourceClass[A], @Effect.Effect[((ReconcileInput[P, A]) -> @Effect.Effect[A, E, @Effect.NoEnv], (DeleteInput[P, A]) -> @Effect.Effect[Unit, E, @Effect.NoEnv]), E, RBuild]) -> @Effect.Layer[@Effect.Provided[ProviderOf[A]], E, RIn]
+pub fn[P, A, RIn] ProviderTag::succeed(ResourceClass[A], reconcile~ : (ReconcileInput[P, A]) -> @Effect.Effect[A, @Effect.NoError, @Effect.NoEnv], delete~ : (DeleteInput[P, A]) -> @Effect.Effect[Unit, @Effect.NoError, @Effect.NoEnv], diff? : (DiffInput[P, A]) -> @Effect.Effect[DiffAction?, @Effect.NoError, @Effect.NoEnv], read? : (ReadInput[P, A]) -> @Effect.Effect[A?, @Effect.NoError, @Effect.NoEnv]) -> @Effect.Layer[@Effect.Provided[ProviderOf[A]], @Effect.NoError, RIn]
+pub fn[RIn] ProviderTag::succeed_json(ResourceClass[@json.Json], reconcile~ : (ReconcileInput[@json.Json, @json.Json]) -> @Effect.Effect[@json.Json, @Effect.NoError, @Effect.NoEnv], delete~ : (DeleteInput[@json.Json, @json.Json]) -> @Effect.Effect[Unit, @Effect.NoError, @Effect.NoEnv], diff? : (DiffInput[@json.Json, @json.Json]) -> @Effect.Effect[DiffAction?, @Effect.NoError, @Effect.NoEnv], read? : (ReadInput[@json.Json, @json.Json]) -> @Effect.Effect[@json.Json?, @Effect.NoError, @Effect.NoEnv]) -> @Effect.Layer[@Effect.Provided[ProviderOf[@json.Json]], @Effect.NoError, RIn]
+
+#external
+pub type ReadInput[P, A]
+pub fn[P, A] ReadInput::fqn(Self[P, A]) -> String
+pub fn[P, A] ReadInput::id(Self[P, A]) -> String
+pub fn[P, A] ReadInput::instance_id(Self[P, A]) -> String
+pub fn[P, A] ReadInput::output(Self[P, A]) -> A?
+
+#external
+pub type ReconcileInput[P, A]
+pub fn[P, A] ReconcileInput::bindings_json(Self[P, A]) -> @json.Json
+pub fn[P, A] ReconcileInput::fqn(Self[P, A]) -> String
+pub fn[P, A] ReconcileInput::id(Self[P, A]) -> String
+pub fn[P, A] ReconcileInput::instance_id(Self[P, A]) -> String
+pub fn[P, A] ReconcileInput::news(Self[P, A]) -> P
+pub fn[P, A] ReconcileInput::news_json(Self[P, A]) -> @json.Json
+pub fn[P, A] ReconcileInput::olds_json(Self[P, A]) -> @json.Json?
+pub fn[P, A] ReconcileInput::output(Self[P, A]) -> A?
+pub fn[P, A] ReconcileInput::session(Self[P, A]) -> ScopedPlanStatusSession
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RemovalMode {
+  Retain
+  Destroy
+  Protect
+}
+pub fn RemovalMode::equal(Self, Self) -> Bool
+pub fn RemovalMode::not_equal(Self, Self) -> Bool
+pub fn RemovalMode::output(Self, &Logger) -> Unit
+pub fn RemovalMode::to_repr(Self) -> @debug.Repr
+pub fn RemovalMode::to_string(Self) -> String
+pub fn RemovalMode::to_wire(Self) -> String
+pub impl Show for RemovalMode
+
+#external
+pub type RemovalPolicy
+pub fn RemovalPolicy::from_mode(RemovalMode) -> Self
+pub fn RemovalPolicy::service_id() -> String
+pub impl @Effect.ServiceTag for RemovalPolicy
+
+#external
+pub type Resource[A]
+pub fn[A, T] Resource::attr(Self[A], String) -> Output[T, @Effect.NoEnv]
+pub fn[A] Resource::attr_json(Self[A], String) -> Output[@json.Json, @Effect.NoEnv]
+pub fn[A] Resource::attr_opt_bool(Self[A], String) -> Output[Bool?, @Effect.NoEnv]
+pub fn[A] Resource::attr_opt_double(Self[A], String) -> Output[Double?, @Effect.NoEnv]
+pub fn[A] Resource::attr_opt_string(Self[A], String) -> Output[String?, @Effect.NoEnv]
+pub fn[A] Resource::attr_string_list(Self[A], String) -> Output[Array[String], @Effect.NoEnv]
+pub fn[A] Resource::attr_string_map(Self[A], String) -> Output[Map[String, String], @Effect.NoEnv]
+pub fn[A, R] Resource::bind_json(Self[A], String, @json.Json) -> @Effect.Effect[Unit, @Effect.NoError, R]
+pub fn[A] Resource::fqn(Self[A]) -> String
+pub fn[A] Resource::logical_id(Self[A]) -> String
+pub fn[A] Resource::output(Self[A]) -> Output[A, @Effect.NoEnv]
+pub fn[A] Resource::props_json(Self[A]) -> @json.Json
+pub fn[A] Resource::type_name(Self[A]) -> String
+
+#external
+pub type ResourceClass[A]
+pub fn[A, P, R] ResourceClass::create(Self[A], String, P) -> @Effect.Effect[Resource[A], @Effect.NoError, R]
+pub fn[A, R] ResourceClass::create_empty(Self[A], String) -> @Effect.Effect[Resource[A], @Effect.NoError, R]
+pub fn[A, R] ResourceClass::create_json(Self[A], String, @json.Json) -> @Effect.Effect[Resource[A], @Effect.NoError, R]
+pub fn[A, K] ResourceClass::lookup(Self[A], K) -> Resource[A]
+pub fn[A] ResourceClass::make(String, aliases? : ArrayView[String]) -> Self[A]
+pub fn[A, R] ResourceClass::ref_(Self[A], String, stack? : String, stage? : String) -> @Effect.Effect[Resource[A], @Effect.NoError, R]
+pub fn[A] ResourceClass::type_name(Self[A]) -> String
+
+#external
+pub type ResourceContext
+pub fn ResourceContext::fqn(Self) -> String
+pub fn ResourceContext::instance_id(Self) -> String
+pub fn ResourceContext::logical_id(Self) -> String
+pub fn ResourceContext::resource_type(Self) -> String
+pub fn ResourceContext::service_id() -> String
+pub impl @Effect.ServiceTag for ResourceContext
+
+#external
+pub type ScopedPlanStatusSession
+pub fn ScopedPlanStatusSession::noop() -> Self
+pub fn[R] ScopedPlanStatusSession::note(Self, String, kind? : String) -> @Effect.Effect[Unit, @Effect.NoError, R]
+
+#external
+pub type StackEnv[P]
+pub fn[P] StackEnv::providers(Self[P]) -> P
+pub impl[P] HasAlchemyContext for StackEnv[P]
+pub impl[P] HasArtifacts for StackEnv[P]
+pub impl[P] HasInteraction for StackEnv[P]
+pub impl[P] HasStack for StackEnv[P]
+pub impl[P] HasStage for StackEnv[P]
+pub impl[P] @Auth.HasAuthProviders for StackEnv[P]
+pub impl[P] @Auth.HasCredentialsStore for StackEnv[P]
+pub impl[P] @Auth.HasProfileStore for StackEnv[P]
+pub impl[P] @Crypto.HasDigest for StackEnv[P]
+pub impl[P] @Crypto.HasSecureRandom for StackEnv[P]
+pub impl[P] @Effect.HasScope for StackEnv[P]
+pub impl[P] @FileSystem.HasFileSystem for StackEnv[P]
+pub impl[P] @Http.HasHttpClient for StackEnv[P]
+pub impl[P] @Path.HasPath for StackEnv[P]
+pub impl[P] @Process.HasChildProcessSpawner for StackEnv[P]
+
+#external
+pub type StackServices
+pub impl HasAlchemyContext for StackServices
+pub impl HasArtifacts for StackServices
+pub impl HasInteraction for StackServices
+pub impl HasStack for StackServices
+pub impl HasStage for StackServices
+pub impl @Auth.HasAuthProviders for StackServices
+pub impl @Auth.HasCredentialsStore for StackServices
+pub impl @Auth.HasProfileStore for StackServices
+pub impl @Crypto.HasDigest for StackServices
+pub impl @Crypto.HasSecureRandom for StackServices
+pub impl @Effect.HasScope for StackServices
+pub impl @FileSystem.HasFileSystem for StackServices
+pub impl @Http.HasHttpClient for StackServices
+pub impl @Path.HasPath for StackServices
+pub impl @Process.HasChildProcessSpawner for StackServices
+
+#external
+pub type StackSpec
+pub fn StackSpec::action_fqns(Self) -> Array[String]
+pub fn StackSpec::name(Self) -> String
+pub fn StackSpec::output_json(Self) -> @json.Json
+pub fn StackSpec::resource_fqns(Self) -> Array[String]
+pub fn StackSpec::service_id() -> String
+pub fn StackSpec::stage(Self) -> String
+pub impl @Effect.ServiceTag for StackSpec
+
+#external
+pub type Stage
+pub fn Stage::layer(String) -> @Effect.Layer[@Effect.Provided[Self], @Effect.NoError, @Effect.NoEnv]
+pub fn Stage::make(String) -> Self
+pub fn Stage::output(Self, &Logger) -> Unit
+pub fn Stage::service_id() -> String
+pub fn Stage::to_string(Self) -> String
+pub fn Stage::value(Self) -> String
+pub impl Show for Stage
+pub impl @Effect.ServiceTag for Stage
+
+#external
+pub type With[A, R]
+pub fn[A, R] With::deps(Self[A, R]) -> A
+pub fn[A, R] With::outer(Self[A, R]) -> R
+pub impl[A, R : HasAlchemyContext] HasAlchemyContext for With[A, R]
+pub impl[A, R : HasArtifacts] HasArtifacts for With[A, R]
+pub impl[A, R : HasInteraction] HasInteraction for With[A, R]
+pub impl[A, R : HasStack] HasStack for With[A, R]
+pub impl[A, R : HasStage] HasStage for With[A, R]
+pub impl[A, R : @Auth.HasAuthProviders] @Auth.HasAuthProviders for With[A, R]
+pub impl[A, R : @Auth.HasCredentialsStore] @Auth.HasCredentialsStore for With[A, R]
+pub impl[A, R : @Auth.HasProfileStore] @Auth.HasProfileStore for With[A, R]
+pub impl[A, R : @Crypto.HasDigest] @Crypto.HasDigest for With[A, R]
+pub impl[A, R : @Crypto.HasSecureRandom] @Crypto.HasSecureRandom for With[A, R]
+pub impl[A, R : @Effect.HasScope] @Effect.HasScope for With[A, R]
+pub impl[A, R : @FileSystem.HasFileSystem] @FileSystem.HasFileSystem for With[A, R]
+pub impl[A, R : @Http.HasHttpClient] @Http.HasHttpClient for With[A, R]
+pub impl[A, R : @Path.HasPath] @Path.HasPath for With[A, R]
+pub impl[A, R : @Process.HasChildProcessSpawner] @Process.HasChildProcessSpawner for With[A, R]
+
+// Type aliases
+pub type StackProgram[A, P] = @Effect.Effect[A, @Effect.NoError, StackEnv[P]]
+
+// Traits
+pub(open) trait BoolInput {
+  fn bool_input(Self) -> Input[Bool]
+}
+pub impl BoolInput for Bool
+
+pub(open) trait HasAlchemyContext {
+  fn alchemy_context_cap(Self) -> @Effect.Provided[AlchemyContext]
+}
+pub impl HasAlchemyContext for @Effect.Provided[AlchemyContext]
+
+pub(open) trait HasArtifacts {
+  fn artifacts_cap(Self) -> @Effect.Provided[Artifacts]
+}
+pub impl HasArtifacts for @Effect.Provided[Artifacts]
+
+pub(open) trait HasInteraction {
+  fn interaction_cap(Self) -> @Effect.Provided[Interaction]
+}
+pub impl HasInteraction for @Effect.Provided[Interaction]
+
+pub(open) trait HasResourceContext {
+  fn resource_context_cap(Self) -> @Effect.Provided[ResourceContext]
+}
+pub impl HasResourceContext for @Effect.Provided[ResourceContext]
+
+pub(open) trait HasStack {
+  fn stack_cap(Self) -> @Effect.Provided[StackSpec]
+}
+pub impl HasStack for @Effect.Provided[StackSpec]
+
+pub(open) trait HasStage {
+  fn stage_cap(Self) -> @Effect.Provided[Stage]
+}
+pub impl HasStage for @Effect.Provided[Stage]
+
+pub(open) trait JsonInput {
+  fn json_input(Self) -> Input[@json.Json]
+}
+pub impl JsonInput for @json.Json
+
+pub(open) trait NumberInput {
+  fn number_input(Self) -> Input[Double]
+}
+pub impl NumberInput for Int32
+pub impl NumberInput for Double
+
+pub(open) trait StringInput {
+  fn string_input(Self) -> Input[String]
+}
+pub impl StringInput for String
+
+pub(open) trait StringListInput {
+  fn string_list_input(Self) -> Input[Array[String]]
+}
+pub impl StringListInput for Array[String]
+pub impl StringListInput for ArrayView[String]
+
+pub(open) trait StringMapInput {
+  fn string_map_input(Self) -> Input[Map[String, String]]
+}
+pub impl StringMapInput for Map[String, String]

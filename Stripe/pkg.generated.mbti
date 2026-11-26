@@ -1,0 +1,1938 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Stripe"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Auth",
+  "opraying/effect/Crypto",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
+}
+
+// Values
+pub fn[R : HasProviders] account(String, type_? : &@Alchemy.StringInput, country? : &@Alchemy.StringInput, email? : &@Alchemy.StringInput, business_type? : &@Alchemy.StringInput, business_profile? : &@Alchemy.JsonInput, capabilities? : &@Alchemy.JsonInput, settings? : &@Alchemy.JsonInput, default_currency? : &@Alchemy.StringInput, company? : &@Alchemy.JsonInput, individual? : &@Alchemy.JsonInput, tos_acceptance? : &@Alchemy.JsonInput, controller? : &@Alchemy.JsonInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[Account, @Effect.NoError, R]
+
+pub fn[R : HasProviders] account_external_account(String, account~ : &@Alchemy.StringInput, external_account~ : &@Alchemy.StringInput, default_for_currency? : &@Alchemy.BoolInput, account_holder_name? : &@Alchemy.StringInput, account_holder_type? : &@Alchemy.StringInput, account_type? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[AccountExternalAccount, @Effect.NoError, R]
+
+pub fn[R : HasProviders] account_external_account_json(String, @json.Json) -> @Effect.Effect[AccountExternalAccount, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] account_external_account_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AccountExternalAccount]], @Effect.NoError, RIn]
+
+pub fn[R] account_external_account_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AccountExternalAccount, @Effect.NoError, R]
+
+pub fn[R : HasProviders] account_json(String, @json.Json) -> @Effect.Effect[Account, @Effect.NoError, R]
+
+pub fn[R : HasProviders] account_person(String, account~ : &@Alchemy.StringInput, first_name? : &@Alchemy.StringInput, last_name? : &@Alchemy.StringInput, email? : &@Alchemy.StringInput, phone? : &@Alchemy.StringInput, relationship? : &@Alchemy.JsonInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[AccountPerson, @Effect.NoError, R]
+
+pub fn[R : HasProviders] account_person_json(String, @json.Json) -> @Effect.Effect[AccountPerson, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] account_person_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AccountPerson]], @Effect.NoError, RIn]
+
+pub fn[R] account_person_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AccountPerson, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] account_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Account]], @Effect.NoError, RIn]
+
+pub fn[R] account_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Account, @Effect.NoError, R]
+
+pub fn[R] alchemy_metadata_keys() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] alchemy_metadata_prefix() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Alchemy.HasStack] alchemy_stack_search_query() -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] alert(String, usage_threshold~ : &@Alchemy.JsonInput, title? : &@Alchemy.StringInput, alert_type? : &@Alchemy.StringInput, status? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Alert, @Effect.NoError, R]
+
+pub fn[R : HasProviders] alert_json(String, @json.Json) -> @Effect.Effect[Alert, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] alert_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Alert]], @Effect.NoError, RIn]
+
+pub fn[R] alert_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Alert, @Effect.NoError, R]
+
+pub fn[R : HasProviders] apple_pay_domain(String, domain_name~ : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[ApplePayDomain, @Effect.NoError, R]
+
+pub fn[R : HasProviders] apple_pay_domain_json(String, @json.Json) -> @Effect.Effect[ApplePayDomain, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] apple_pay_domain_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ApplePayDomain]], @Effect.NoError, RIn]
+
+pub fn[R] apple_pay_domain_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ApplePayDomain, @Effect.NoError, R]
+
+pub fn[R : HasProviders] apps_secret(String, payload~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, scope? : &@Alchemy.JsonInput, expires_at? : &@Alchemy.NumberInput, extra? : @json.Json) -> @Effect.Effect[AppsSecret, @Effect.NoError, R]
+
+pub fn[R : HasProviders] apps_secret_json(String, @json.Json) -> @Effect.Effect[AppsSecret, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] apps_secret_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AppsSecret]], @Effect.NoError, RIn]
+
+pub fn[R] apps_secret_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AppsSecret, @Effect.NoError, R]
+
+pub fn[R] as_optional_string_effect(value~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] as_string_effect(value~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] attach_stripe_token(resource? : @json.Json, permissions~ : @json.Json, bind_id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] authorize_with(token~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] billing_meter(String, default_aggregation~ : &@Alchemy.JsonInput, display_name? : &@Alchemy.StringInput, event_name? : &@Alchemy.StringInput, customer_mapping? : &@Alchemy.JsonInput, event_time_window? : &@Alchemy.StringInput, value_settings? : &@Alchemy.JsonInput, status? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[BillingMeter, @Effect.NoError, R]
+
+pub fn[R : HasProviders] billing_meter_json(String, @json.Json) -> @Effect.Effect[BillingMeter, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] billing_meter_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BillingMeter]], @Effect.NoError, RIn]
+
+pub fn[R] billing_meter_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BillingMeter, @Effect.NoError, R]
+
+pub fn[R : HasProviders] billing_portal_configuration(String, features~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, active? : &@Alchemy.BoolInput, default_return_url? : &@Alchemy.StringInput, business_profile? : &@Alchemy.JsonInput, login_page? : &@Alchemy.JsonInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[BillingPortalConfiguration, @Effect.NoError, R]
+
+pub fn[R : HasProviders] billing_portal_configuration_json(String, @json.Json) -> @Effect.Effect[BillingPortalConfiguration, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] billing_portal_configuration_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BillingPortalConfiguration]], @Effect.NoError, RIn]
+
+pub fn[R] billing_portal_configuration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BillingPortalConfiguration, @Effect.NoError, R]
+
+pub fn[R] bind_webhook_secret(host~ : @json.Json, secret? : @json.Json, path? : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] collect_permissions(props? : @json.Json, bindings~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasEventSource] consume_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] consume_events_live() -> @Effect.Layer[@Effect.Provided[EventSourceService], @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] coupon(String, coupon_id? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, percent_off? : &@Alchemy.NumberInput, amount_off? : &@Alchemy.NumberInput, currency? : &@Alchemy.StringInput, currency_options? : &@Alchemy.JsonInput, duration? : &@Alchemy.StringInput, duration_in_months? : &@Alchemy.NumberInput, max_redemptions? : &@Alchemy.NumberInput, redeem_by? : &@Alchemy.NumberInput, applies_to? : &@Alchemy.JsonInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[Coupon, @Effect.NoError, R]
+
+pub fn[R : HasProviders] coupon_json(String, @json.Json) -> @Effect.Effect[Coupon, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] coupon_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Coupon]], @Effect.NoError, RIn]
+
+pub fn[R] coupon_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Coupon, @Effect.NoError, R]
+
+pub fn[A, R] create_account(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] create_account_http() -> @Effect.Layer[@Effect.Provided[CreateAccountService], @Effect.NoError, RIn]
+
+pub fn[A, R] create_account_link(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] create_account_link_http() -> @Effect.Layer[@Effect.Provided[CreateAccountLinkService], @Effect.NoError, RIn]
+
+pub fn[A, R] create_apps_secret(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] create_apps_secret_http() -> @Effect.Layer[@Effect.Provided[CreateAppsSecretService], @Effect.NoError, RIn]
+
+pub fn[A, R] create_billing_portal_session(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] create_billing_portal_session_http() -> @Effect.Layer[@Effect.Provided[CreateBillingPortalSessionService], @Effect.NoError, RIn]
+
+pub fn[A, R] create_checkout_session(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] create_checkout_session_http() -> @Effect.Layer[@Effect.Provided[CreateCheckoutSessionService], @Effect.NoError, RIn]
+
+pub fn[A, R] create_credit_grant(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] create_credit_grant_http() -> @Effect.Layer[@Effect.Provided[CreateCreditGrantService], @Effect.NoError, RIn]
+
+pub fn[A, R] create_customer(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] create_customer_http() -> @Effect.Layer[@Effect.Provided[CreateCustomerService], @Effect.NoError, RIn]
+
+pub fn[A, R] create_file_link(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] create_file_link_http() -> @Effect.Layer[@Effect.Provided[CreateFileLinkService], @Effect.NoError, RIn]
+
+pub fn[R : @Alchemy.HasStack + @Alchemy.HasStage] create_internal_metadata(id~ : String) -> @Effect.Effect[Map[String, String], @Alchemy.AlchemyError, R]
+
+pub fn[A, R] create_issuing_card(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] create_issuing_card_http() -> @Effect.Layer[@Effect.Provided[CreateIssuingCardService], @Effect.NoError, RIn]
+
+pub fn[A, R] create_issuing_cardholder(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] create_issuing_cardholder_http() -> @Effect.Layer[@Effect.Provided[CreateIssuingCardholderService], @Effect.NoError, RIn]
+
+pub fn[A, R] create_terminal_reader(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] create_terminal_reader_http() -> @Effect.Layer[@Effect.Provided[CreateTerminalReaderService], @Effect.NoError, RIn]
+
+pub fn[RIn] credentials(config? : @json.Json) -> @Effect.Layer[@Effect.Provided[CredentialsService], @Effect.NoError, RIn]
+
+pub fn[RIn] credentials_from_env() -> @Effect.Layer[@Effect.Provided[CredentialsService], @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] credit_grant(String, amount~ : &@Alchemy.JsonInput, customer? : &@Alchemy.StringInput, customer_account? : &@Alchemy.StringInput, applicability_config? : &@Alchemy.JsonInput, category? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, effective_at? : &@Alchemy.NumberInput, expires_at? : &@Alchemy.NumberInput, priority? : &@Alchemy.NumberInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[CreditGrant, @Effect.NoError, R]
+
+pub fn[R : HasProviders] credit_grant_json(String, @json.Json) -> @Effect.Effect[CreditGrant, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] credit_grant_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CreditGrant]], @Effect.NoError, RIn]
+
+pub fn[R] credit_grant_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CreditGrant, @Effect.NoError, R]
+
+pub fn[R : HasProviders] customer(String, email? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, phone? : &@Alchemy.StringInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[Customer, @Effect.NoError, R]
+
+pub fn[R : HasProviders] customer_json(String, @json.Json) -> @Effect.Effect[Customer, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] customer_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Customer]], @Effect.NoError, RIn]
+
+pub fn[R] customer_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Customer, @Effect.NoError, R]
+
+pub fn[R : HasProviders] customer_tax_id(String, customer~ : &@Alchemy.StringInput, type_~ : &@Alchemy.StringInput, value~ : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[CustomerTaxId, @Effect.NoError, R]
+
+pub fn[R : HasProviders] customer_tax_id_json(String, @json.Json) -> @Effect.Effect[CustomerTaxId, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] customer_tax_id_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CustomerTaxId]], @Effect.NoError, RIn]
+
+pub fn[R] customer_tax_id_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CustomerTaxId, @Effect.NoError, R]
+
+pub fn[R] default_api_base_url() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] diff_metadata(old_tags~ : Map[String, String], new_tags~ : Map[String, String]) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] entitlements_feature(String, lookup_key? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, active? : &@Alchemy.BoolInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[EntitlementsFeature, @Effect.NoError, R]
+
+pub fn[R : HasProviders] entitlements_feature_json(String, @json.Json) -> @Effect.Effect[EntitlementsFeature, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] entitlements_feature_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[EntitlementsFeature]], @Effect.NoError, RIn]
+
+pub fn[R] entitlements_feature_ref(String, stack? : String, stage? : String) -> @Effect.Effect[EntitlementsFeature, @Effect.NoError, R]
+
+pub fn[R : HasProviders] file_link(String, file~ : &@Alchemy.StringInput, expires_at? : &@Alchemy.NumberInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[FileLink, @Effect.NoError, R]
+
+pub fn[R : HasProviders] file_link_json(String, @json.Json) -> @Effect.Effect[FileLink, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] file_link_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[FileLink]], @Effect.NoError, RIn]
+
+pub fn[R] file_link_ref(String, stack? : String, stage? : String) -> @Effect.Effect[FileLink, @Effect.NoError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @Auth.HasProfileStore] from_auth_provider() -> @Effect.Layer[@Effect.Provided[CredentialsService], @Effect.NoError, RIn]
+
+pub fn[R] from_metadata(metadata? : @json.Json) -> @Effect.Effect[Map[String, String], @Alchemy.AlchemyError, R]
+
+pub fn[R : @Alchemy.HasStack + @Alchemy.HasStage] has_alchemy_metadata(id~ : String, metadata? : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn is_invoice_payment_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] is_missing_stripe_resource(error~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn is_payment_intent_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] issuing_card(String, cardholder~ : &@Alchemy.StringInput, currency~ : &@Alchemy.StringInput, type_? : &@Alchemy.StringInput, status? : &@Alchemy.StringInput, second_line? : &@Alchemy.StringInput, exp_month? : &@Alchemy.NumberInput, exp_year? : &@Alchemy.NumberInput, financial_account? : &@Alchemy.StringInput, personalization_design? : &@Alchemy.StringInput, replacement_for? : &@Alchemy.StringInput, replacement_reason? : &@Alchemy.StringInput, spending_controls? : &@Alchemy.JsonInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[IssuingCard, @Effect.NoError, R]
+
+pub fn[R : HasProviders] issuing_card_json(String, @json.Json) -> @Effect.Effect[IssuingCard, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] issuing_card_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[IssuingCard]], @Effect.NoError, RIn]
+
+pub fn[R] issuing_card_ref(String, stack? : String, stage? : String) -> @Effect.Effect[IssuingCard, @Effect.NoError, R]
+
+pub fn[R : HasProviders] issuing_cardholder(String, name~ : &@Alchemy.StringInput, billing~ : &@Alchemy.JsonInput, type_? : &@Alchemy.StringInput, email? : &@Alchemy.StringInput, phone_number? : &@Alchemy.StringInput, preferred_locales? : &@Alchemy.JsonInput, status? : &@Alchemy.StringInput, company? : &@Alchemy.JsonInput, individual? : &@Alchemy.JsonInput, spending_controls? : &@Alchemy.JsonInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[IssuingCardholder, @Effect.NoError, R]
+
+pub fn[R : HasProviders] issuing_cardholder_json(String, @json.Json) -> @Effect.Effect[IssuingCardholder, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] issuing_cardholder_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[IssuingCardholder]], @Effect.NoError, RIn]
+
+pub fn[R] issuing_cardholder_ref(String, stack? : String, stage? : String) -> @Effect.Effect[IssuingCardholder, @Effect.NoError, R]
+
+pub fn[R : HasProviders] issuing_personalization_design(String, physical_bundle~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, lookup_key? : &@Alchemy.StringInput, card_logo? : &@Alchemy.StringInput, carrier_text? : &@Alchemy.JsonInput, preferences? : &@Alchemy.JsonInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[IssuingPersonalizationDesign, @Effect.NoError, R]
+
+pub fn[R : HasProviders] issuing_personalization_design_json(String, @json.Json) -> @Effect.Effect[IssuingPersonalizationDesign, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] issuing_personalization_design_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[IssuingPersonalizationDesign]], @Effect.NoError, RIn]
+
+pub fn[R] issuing_personalization_design_ref(String, stack? : String, stage? : String) -> @Effect.Effect[IssuingPersonalizationDesign, @Effect.NoError, R]
+
+pub fn[R] make_http_stripe_account_binding(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] make_http_stripe_id_binding(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] make_stripe_auth(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] payment_link(String, line_items~ : &@Alchemy.JsonInput, active? : &@Alchemy.BoolInput, allow_promotion_codes? : &@Alchemy.BoolInput, billing_address_collection? : &@Alchemy.StringInput, after_completion? : &@Alchemy.JsonInput, inactive_message? : &@Alchemy.StringInput, submit_type? : &@Alchemy.StringInput, customer_creation? : &@Alchemy.StringInput, payment_method_collection? : &@Alchemy.StringInput, phone_number_collection? : &@Alchemy.BoolInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[PaymentLink, @Effect.NoError, R]
+
+pub fn[R : HasProviders] payment_link_json(String, @json.Json) -> @Effect.Effect[PaymentLink, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] payment_link_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[PaymentLink]], @Effect.NoError, RIn]
+
+pub fn[R] payment_link_ref(String, stack? : String, stage? : String) -> @Effect.Effect[PaymentLink, @Effect.NoError, R]
+
+pub fn[R : HasProviders] payment_method_configuration(String, name? : &@Alchemy.StringInput, active? : &@Alchemy.BoolInput, parent? : &@Alchemy.StringInput, acss_debit? : &@Alchemy.JsonInput, affirm? : &@Alchemy.JsonInput, afterpay_clearpay? : &@Alchemy.JsonInput, alipay? : &@Alchemy.JsonInput, alma? : &@Alchemy.JsonInput, amazon_pay? : &@Alchemy.JsonInput, apple_pay? : &@Alchemy.JsonInput, au_becs_debit? : &@Alchemy.JsonInput, bacs_debit? : &@Alchemy.JsonInput, bancontact? : &@Alchemy.JsonInput, billie? : &@Alchemy.JsonInput, bizum? : &@Alchemy.JsonInput, blik? : &@Alchemy.JsonInput, boleto? : &@Alchemy.JsonInput, card? : &@Alchemy.JsonInput, cartes_bancaires? : &@Alchemy.JsonInput, cashapp? : &@Alchemy.JsonInput, crypto? : &@Alchemy.JsonInput, customer_balance? : &@Alchemy.JsonInput, eps? : &@Alchemy.JsonInput, fpx? : &@Alchemy.JsonInput, giropay? : &@Alchemy.JsonInput, google_pay? : &@Alchemy.JsonInput, grabpay? : &@Alchemy.JsonInput, ideal? : &@Alchemy.JsonInput, jcb? : &@Alchemy.JsonInput, kakao_pay? : &@Alchemy.JsonInput, klarna? : &@Alchemy.JsonInput, konbini? : &@Alchemy.JsonInput, kr_card? : &@Alchemy.JsonInput, link? : &@Alchemy.JsonInput, mb_way? : &@Alchemy.JsonInput, mobilepay? : &@Alchemy.JsonInput, multibanco? : &@Alchemy.JsonInput, naver_pay? : &@Alchemy.JsonInput, nz_bank_account? : &@Alchemy.JsonInput, oxxo? : &@Alchemy.JsonInput, p24? : &@Alchemy.JsonInput, pay_by_bank? : &@Alchemy.JsonInput, payco? : &@Alchemy.JsonInput, paynow? : &@Alchemy.JsonInput, paypal? : &@Alchemy.JsonInput, payto? : &@Alchemy.JsonInput, pix? : &@Alchemy.JsonInput, promptpay? : &@Alchemy.JsonInput, revolut_pay? : &@Alchemy.JsonInput, samsung_pay? : &@Alchemy.JsonInput, satispay? : &@Alchemy.JsonInput, scalapay? : &@Alchemy.JsonInput, sepa_debit? : &@Alchemy.JsonInput, sofort? : &@Alchemy.JsonInput, sunbit? : &@Alchemy.JsonInput, swish? : &@Alchemy.JsonInput, twint? : &@Alchemy.JsonInput, upi? : &@Alchemy.JsonInput, us_bank_account? : &@Alchemy.JsonInput, wechat_pay? : &@Alchemy.JsonInput, zip? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[PaymentMethodConfiguration, @Effect.NoError, R]
+
+pub fn[R : HasProviders] payment_method_configuration_json(String, @json.Json) -> @Effect.Effect[PaymentMethodConfiguration, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] payment_method_configuration_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[PaymentMethodConfiguration]], @Effect.NoError, RIn]
+
+pub fn[R] payment_method_configuration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[PaymentMethodConfiguration, @Effect.NoError, R]
+
+pub fn[R : HasProviders] payment_method_domain(String, domain_name? : &@Alchemy.StringInput, enabled? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[PaymentMethodDomain, @Effect.NoError, R]
+
+pub fn[R : HasProviders] payment_method_domain_json(String, @json.Json) -> @Effect.Effect[PaymentMethodDomain, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] payment_method_domain_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[PaymentMethodDomain]], @Effect.NoError, RIn]
+
+pub fn[R] payment_method_domain_ref(String, stack? : String, stage? : String) -> @Effect.Effect[PaymentMethodDomain, @Effect.NoError, R]
+
+pub fn[R : HasProviders] plan(String, product~ : &@Alchemy.StringInput, currency~ : &@Alchemy.StringInput, interval~ : &@Alchemy.StringInput, interval_count? : &@Alchemy.NumberInput, amount? : &@Alchemy.NumberInput, amount_decimal? : &@Alchemy.StringInput, nickname? : &@Alchemy.StringInput, active? : &@Alchemy.BoolInput, trial_period_days? : &@Alchemy.NumberInput, usage_type? : &@Alchemy.StringInput, billing_scheme? : &@Alchemy.StringInput, meter? : &@Alchemy.StringInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[Plan, @Effect.NoError, R]
+
+pub fn[R : HasProviders] plan_json(String, @json.Json) -> @Effect.Effect[Plan, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] plan_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Plan]], @Effect.NoError, RIn]
+
+pub fn[R] plan_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Plan, @Effect.NoError, R]
+
+pub fn[R : HasProviders] price(String, product~ : &@Alchemy.JsonInput, currency~ : &@Alchemy.StringInput, unit_amount? : &@Alchemy.NumberInput, unit_amount_decimal? : &@Alchemy.StringInput, recurring? : &@Alchemy.JsonInput, tiers? : &@Alchemy.JsonInput, tiers_mode? : &@Alchemy.StringInput, tax_behavior? : &@Alchemy.StringInput, nickname? : &@Alchemy.StringInput, active? : &@Alchemy.BoolInput, lookup_key? : &@Alchemy.StringInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[Price, @Effect.NoError, R]
+
+pub fn[R : HasProviders] price_json(String, @json.Json) -> @Effect.Effect[Price, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] price_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Price]], @Effect.NoError, RIn]
+
+pub fn[R] price_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Price, @Effect.NoError, R]
+
+pub fn[R : HasProviders] product(String, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, active? : &@Alchemy.BoolInput, images? : &@Alchemy.StringListInput, tax_code? : &@Alchemy.StringInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[Product, @Effect.NoError, R]
+
+pub fn[R : HasProviders] product_feature(String, product~ : &@Alchemy.StringInput, entitlement_feature~ : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[ProductFeature, @Effect.NoError, R]
+
+pub fn[R : HasProviders] product_feature_json(String, @json.Json) -> @Effect.Effect[ProductFeature, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] product_feature_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ProductFeature]], @Effect.NoError, RIn]
+
+pub fn[R] product_feature_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ProductFeature, @Effect.NoError, R]
+
+pub fn[R : HasProviders] product_json(String, @json.Json) -> @Effect.Effect[Product, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] product_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Product]], @Effect.NoError, RIn]
+
+pub fn[R] product_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Product, @Effect.NoError, R]
+
+pub fn[R : HasProviders] promotion_code(String, coupon~ : &@Alchemy.StringInput, code? : &@Alchemy.StringInput, active? : &@Alchemy.BoolInput, customer? : &@Alchemy.StringInput, customer_account? : &@Alchemy.StringInput, expires_at? : &@Alchemy.NumberInput, max_redemptions? : &@Alchemy.NumberInput, metadata? : &@Alchemy.StringMapInput, restrictions? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[PromotionCode, @Effect.NoError, R]
+
+pub fn[R : HasProviders] promotion_code_json(String, @json.Json) -> @Effect.Effect[PromotionCode, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] promotion_code_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[PromotionCode]], @Effect.NoError, RIn]
+
+pub fn[R] promotion_code_ref(String, stack? : String, stage? : String) -> @Effect.Effect[PromotionCode, @Effect.NoError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom + @Alchemy.HasStack + @Alchemy.HasStage] providers() -> @Effect.Layer[Providers, @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] radar_value_list(String, alias_? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, item_type? : &@Alchemy.StringInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[RadarValueList, @Effect.NoError, R]
+
+pub fn[R : HasProviders] radar_value_list_item(String, value_list~ : &@Alchemy.StringInput, value~ : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[RadarValueListItem, @Effect.NoError, R]
+
+pub fn[R : HasProviders] radar_value_list_item_json(String, @json.Json) -> @Effect.Effect[RadarValueListItem, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] radar_value_list_item_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RadarValueListItem]], @Effect.NoError, RIn]
+
+pub fn[R] radar_value_list_item_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RadarValueListItem, @Effect.NoError, R]
+
+pub fn[R : HasProviders] radar_value_list_json(String, @json.Json) -> @Effect.Effect[RadarValueList, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] radar_value_list_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RadarValueList]], @Effect.NoError, RIn]
+
+pub fn[R] radar_value_list_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RadarValueList, @Effect.NoError, R]
+
+pub fn[R] resolve_stripe_auth() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] restricted_api_key(String, name? : &@Alchemy.StringInput, value? : &@Alchemy.StringInput, permissions? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[RestrictedApiKey, @Effect.NoError, R]
+
+pub fn[R : HasProviders] restricted_api_key_json(String, @json.Json) -> @Effect.Effect[RestrictedApiKey, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Alchemy.HasStack + @Alchemy.HasStage] restricted_api_key_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RestrictedApiKey]], @Effect.NoError, RIn]
+
+pub fn[R] restricted_api_key_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RestrictedApiKey, @Effect.NoError, R]
+
+pub fn[A, R] retrieve_account(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] retrieve_account_external_account(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_account_external_account_http() -> @Effect.Layer[@Effect.Provided[RetrieveAccountExternalAccountService], @Effect.NoError, RIn]
+
+pub fn[RIn] retrieve_account_http() -> @Effect.Layer[@Effect.Provided[RetrieveAccountService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_account_person(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_account_person_http() -> @Effect.Layer[@Effect.Provided[RetrieveAccountPersonService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_alert(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_alert_http() -> @Effect.Layer[@Effect.Provided[RetrieveAlertService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_apple_pay_domain(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_apple_pay_domain_http() -> @Effect.Layer[@Effect.Provided[RetrieveApplePayDomainService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_apps_secret(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_apps_secret_http() -> @Effect.Layer[@Effect.Provided[RetrieveAppsSecretService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_billing_meter(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_billing_meter_http() -> @Effect.Layer[@Effect.Provided[RetrieveBillingMeterService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_billing_portal_configuration(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_billing_portal_configuration_http() -> @Effect.Layer[@Effect.Provided[RetrieveBillingPortalConfigurationService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_coupon(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_coupon_http() -> @Effect.Layer[@Effect.Provided[RetrieveCouponService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_credit_grant(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_credit_grant_http() -> @Effect.Layer[@Effect.Provided[RetrieveCreditGrantService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_customer(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_customer_http() -> @Effect.Layer[@Effect.Provided[RetrieveCustomerService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_customer_tax_id(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_customer_tax_id_http() -> @Effect.Layer[@Effect.Provided[RetrieveCustomerTaxIdService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_entitlements_feature(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_entitlements_feature_http() -> @Effect.Layer[@Effect.Provided[RetrieveEntitlementsFeatureService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_file_link(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_file_link_http() -> @Effect.Layer[@Effect.Provided[RetrieveFileLinkService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_issuing_card(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_issuing_card_http() -> @Effect.Layer[@Effect.Provided[RetrieveIssuingCardService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_issuing_cardholder(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_issuing_cardholder_http() -> @Effect.Layer[@Effect.Provided[RetrieveIssuingCardholderService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_issuing_personalization_design(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_issuing_personalization_design_http() -> @Effect.Layer[@Effect.Provided[RetrieveIssuingPersonalizationDesignService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_payment_link(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_payment_link_http() -> @Effect.Layer[@Effect.Provided[RetrievePaymentLinkService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_payment_method_configuration(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_payment_method_configuration_http() -> @Effect.Layer[@Effect.Provided[RetrievePaymentMethodConfigurationService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_payment_method_domain(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_payment_method_domain_http() -> @Effect.Layer[@Effect.Provided[RetrievePaymentMethodDomainService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_plan(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_plan_http() -> @Effect.Layer[@Effect.Provided[RetrievePlanService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_price(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_price_http() -> @Effect.Layer[@Effect.Provided[RetrievePriceService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_product(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] retrieve_product_feature(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_product_feature_http() -> @Effect.Layer[@Effect.Provided[RetrieveProductFeatureService], @Effect.NoError, RIn]
+
+pub fn[RIn] retrieve_product_http() -> @Effect.Layer[@Effect.Provided[RetrieveProductService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_promotion_code(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_promotion_code_http() -> @Effect.Layer[@Effect.Provided[RetrievePromotionCodeService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_radar_value_list(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_radar_value_list_http() -> @Effect.Layer[@Effect.Provided[RetrieveRadarValueListService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_radar_value_list_item(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_radar_value_list_item_http() -> @Effect.Layer[@Effect.Provided[RetrieveRadarValueListItemService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_shipping_rate(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_shipping_rate_http() -> @Effect.Layer[@Effect.Provided[RetrieveShippingRateService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_tax_rate(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_tax_rate_http() -> @Effect.Layer[@Effect.Provided[RetrieveTaxRateService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_tax_registration(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_tax_registration_http() -> @Effect.Layer[@Effect.Provided[RetrieveTaxRegistrationService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_tax_settings(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_tax_settings_http() -> @Effect.Layer[@Effect.Provided[RetrieveTaxSettingsService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_terminal_configuration(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_terminal_configuration_http() -> @Effect.Layer[@Effect.Provided[RetrieveTerminalConfigurationService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_terminal_location(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_terminal_location_http() -> @Effect.Layer[@Effect.Provided[RetrieveTerminalLocationService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_terminal_reader(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_terminal_reader_http() -> @Effect.Layer[@Effect.Provided[RetrieveTerminalReaderService], @Effect.NoError, RIn]
+
+pub fn[A, R] retrieve_webhook_endpoint(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] retrieve_webhook_endpoint_http() -> @Effect.Layer[@Effect.Provided[RetrieveWebhookEndpointService], @Effect.NoError, RIn]
+
+pub fn[R] sanitize_metadata_value(value~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] shipping_rate(String, amount~ : &@Alchemy.NumberInput, currency~ : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, type_? : &@Alchemy.StringInput, currency_options? : &@Alchemy.JsonInput, delivery_estimate? : &@Alchemy.JsonInput, tax_behavior? : &@Alchemy.StringInput, tax_code? : &@Alchemy.StringInput, active? : &@Alchemy.BoolInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ShippingRate, @Effect.NoError, R]
+
+pub fn[R : HasProviders] shipping_rate_json(String, @json.Json) -> @Effect.Effect[ShippingRate, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] shipping_rate_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ShippingRate]], @Effect.NoError, RIn]
+
+pub fn[R] shipping_rate_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ShippingRate, @Effect.NoError, R]
+
+pub fn[R] strip_internal_metadata(metadata? : @json.Json) -> @Effect.Effect[Map[String, String], @Alchemy.AlchemyError, R]
+
+pub fn[R] stripe_api_base_url_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] stripe_api_key_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom] stripe_auth() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] stripe_auth_provider_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] tax_rate(String, percentage~ : &@Alchemy.NumberInput, inclusive~ : &@Alchemy.BoolInput, display_name? : &@Alchemy.StringInput, active? : &@Alchemy.BoolInput, description? : &@Alchemy.StringInput, country? : &@Alchemy.StringInput, jurisdiction? : &@Alchemy.StringInput, state? : &@Alchemy.StringInput, tax_type? : &@Alchemy.StringInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[TaxRate, @Effect.NoError, R]
+
+pub fn[R : HasProviders] tax_rate_json(String, @json.Json) -> @Effect.Effect[TaxRate, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] tax_rate_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[TaxRate]], @Effect.NoError, RIn]
+
+pub fn[R] tax_rate_ref(String, stack? : String, stage? : String) -> @Effect.Effect[TaxRate, @Effect.NoError, R]
+
+pub fn[R : HasProviders] tax_registration(String, country~ : &@Alchemy.StringInput, country_options~ : &@Alchemy.JsonInput, active_from? : &@Alchemy.JsonInput, expires_at? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[TaxRegistration, @Effect.NoError, R]
+
+pub fn[R : HasProviders] tax_registration_json(String, @json.Json) -> @Effect.Effect[TaxRegistration, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] tax_registration_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[TaxRegistration]], @Effect.NoError, RIn]
+
+pub fn[R] tax_registration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[TaxRegistration, @Effect.NoError, R]
+
+pub fn[R : HasProviders] tax_settings(String, defaults? : &@Alchemy.JsonInput, head_office? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[TaxSettings, @Effect.NoError, R]
+
+pub fn[R : HasProviders] tax_settings_json(String, @json.Json) -> @Effect.Effect[TaxSettings, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] tax_settings_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[TaxSettings]], @Effect.NoError, RIn]
+
+pub fn[R] tax_settings_ref(String, stack? : String, stage? : String) -> @Effect.Effect[TaxSettings, @Effect.NoError, R]
+
+pub fn[R : HasProviders] terminal_configuration(String, name? : &@Alchemy.StringInput, offline? : &@Alchemy.JsonInput, tipping? : &@Alchemy.JsonInput, reboot_window? : &@Alchemy.JsonInput, cellular? : &@Alchemy.JsonInput, wifi? : &@Alchemy.JsonInput, bbpos_wisepad3? : &@Alchemy.JsonInput, bbpos_wisepos_e? : &@Alchemy.JsonInput, stripe_s700? : &@Alchemy.JsonInput, stripe_s710? : &@Alchemy.JsonInput, verifone_m425? : &@Alchemy.JsonInput, verifone_p400? : &@Alchemy.JsonInput, verifone_p630? : &@Alchemy.JsonInput, verifone_ux700? : &@Alchemy.JsonInput, verifone_v660p? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[TerminalConfiguration, @Effect.NoError, R]
+
+pub fn[R : HasProviders] terminal_configuration_json(String, @json.Json) -> @Effect.Effect[TerminalConfiguration, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] terminal_configuration_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[TerminalConfiguration]], @Effect.NoError, RIn]
+
+pub fn[R] terminal_configuration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[TerminalConfiguration, @Effect.NoError, R]
+
+pub fn[R : HasProviders] terminal_location(String, address~ : &@Alchemy.JsonInput, display_name? : &@Alchemy.StringInput, address_kana? : &@Alchemy.JsonInput, address_kanji? : &@Alchemy.JsonInput, configuration_overrides? : &@Alchemy.StringInput, display_name_kana? : &@Alchemy.StringInput, display_name_kanji? : &@Alchemy.StringInput, phone? : &@Alchemy.StringInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[TerminalLocation, @Effect.NoError, R]
+
+pub fn[R : HasProviders] terminal_location_json(String, @json.Json) -> @Effect.Effect[TerminalLocation, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] terminal_location_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[TerminalLocation]], @Effect.NoError, RIn]
+
+pub fn[R] terminal_location_ref(String, stack? : String, stage? : String) -> @Effect.Effect[TerminalLocation, @Effect.NoError, R]
+
+pub fn[R : HasProviders] terminal_reader(String, registration_code~ : &@Alchemy.StringInput, label? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[TerminalReader, @Effect.NoError, R]
+
+pub fn[R : HasProviders] terminal_reader_json(String, @json.Json) -> @Effect.Effect[TerminalReader, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] terminal_reader_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[TerminalReader]], @Effect.NoError, RIn]
+
+pub fn[R] terminal_reader_ref(String, stack? : String, stage? : String) -> @Effect.Effect[TerminalReader, @Effect.NoError, R]
+
+pub fn[R] to_metadata(tags? : @json.Json) -> @Effect.Effect[Map[String, String], @Alchemy.AlchemyError, R]
+
+pub fn[R] to_metadata_key(tag_key~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] to_tag_key(metadata_key~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] update_account(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] update_account_http() -> @Effect.Layer[@Effect.Provided[UpdateAccountService], @Effect.NoError, RIn]
+
+pub fn[A, R] update_credit_grant(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] update_credit_grant_http() -> @Effect.Layer[@Effect.Provided[UpdateCreditGrantService], @Effect.NoError, RIn]
+
+pub fn[A, R] update_customer(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] update_customer_http() -> @Effect.Layer[@Effect.Provided[UpdateCustomerService], @Effect.NoError, RIn]
+
+pub fn[A, R] update_file_link(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] update_file_link_http() -> @Effect.Layer[@Effect.Provided[UpdateFileLinkService], @Effect.NoError, RIn]
+
+pub fn[A, R] update_issuing_card(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] update_issuing_card_http() -> @Effect.Layer[@Effect.Provided[UpdateIssuingCardService], @Effect.NoError, RIn]
+
+pub fn[A, R] update_issuing_cardholder(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] update_issuing_cardholder_http() -> @Effect.Layer[@Effect.Provided[UpdateIssuingCardholderService], @Effect.NoError, RIn]
+
+pub fn[A, R] update_tax_settings(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] update_tax_settings_http() -> @Effect.Layer[@Effect.Provided[UpdateTaxSettingsService], @Effect.NoError, RIn]
+
+pub fn[A, R] update_terminal_reader(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] update_terminal_reader_http() -> @Effect.Layer[@Effect.Provided[UpdateTerminalReaderService], @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] webhook_endpoint(String, url~ : &@Alchemy.StringInput, enabled_events~ : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, api_version? : &@Alchemy.StringInput, connect? : &@Alchemy.BoolInput, disabled? : &@Alchemy.BoolInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[WebhookEndpoint, @Effect.NoError, R]
+
+pub fn[R : HasProviders] webhook_endpoint_json(String, @json.Json) -> @Effect.Effect[WebhookEndpoint, @Effect.NoError, R]
+
+pub fn[R] webhook_endpoint_logical_id(path? : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] webhook_endpoint_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[WebhookEndpoint]], @Effect.NoError, RIn]
+
+pub fn[R] webhook_endpoint_ref(String, stack? : String, stage? : String) -> @Effect.Effect[WebhookEndpoint, @Effect.NoError, R]
+
+pub fn[R] webhook_path(path? : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] webhook_secret_env_name(path? : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type Account
+pub fn Account::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Account::business_profile_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Account::business_profile_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Account::business_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Account::capabilities(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn Account::charges_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Account::country(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Account::created(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Account::default_currency(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Account::details_submitted(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Account::email(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Account::fqn(Self) -> String
+pub fn Account::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Account::logical_id(Self) -> String
+pub fn Account::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn Account::payouts_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Account::props_json(Self) -> @json.Json
+pub fn Account::requirements_currently_due(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn Account::requirements_disabled_reason(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Account::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type AccountExternalAccount
+pub fn AccountExternalAccount::account(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccountExternalAccount::account_holder_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccountExternalAccount::account_holder_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccountExternalAccount::account_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccountExternalAccount::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AccountExternalAccount::bank_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccountExternalAccount::brand(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccountExternalAccount::country(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccountExternalAccount::currency(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccountExternalAccount::default_for_currency(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AccountExternalAccount::fingerprint(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccountExternalAccount::fqn(Self) -> String
+pub fn AccountExternalAccount::funding(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccountExternalAccount::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccountExternalAccount::last4(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccountExternalAccount::logical_id(Self) -> String
+pub fn AccountExternalAccount::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn AccountExternalAccount::name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccountExternalAccount::object(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccountExternalAccount::props_json(Self) -> @json.Json
+pub fn AccountExternalAccount::routing_number(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccountExternalAccount::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type AccountPerson
+pub fn AccountPerson::account(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccountPerson::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AccountPerson::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn AccountPerson::email(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccountPerson::first_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccountPerson::fqn(Self) -> String
+pub fn AccountPerson::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccountPerson::last_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccountPerson::logical_id(Self) -> String
+pub fn AccountPerson::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn AccountPerson::phone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccountPerson::props_json(Self) -> @json.Json
+pub fn AccountPerson::relationship(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type Alert
+pub fn Alert::alert_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Alert::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Alert::fqn(Self) -> String
+pub fn Alert::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Alert::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Alert::logical_id(Self) -> String
+pub fn Alert::props_json(Self) -> @json.Json
+pub fn Alert::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Alert::title(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Alert::usage_threshold(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type ApplePayDomain
+pub fn ApplePayDomain::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ApplePayDomain::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn ApplePayDomain::domain_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApplePayDomain::fqn(Self) -> String
+pub fn ApplePayDomain::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApplePayDomain::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn ApplePayDomain::logical_id(Self) -> String
+pub fn ApplePayDomain::props_json(Self) -> @json.Json
+
+#external
+pub type AppsSecret
+pub fn AppsSecret::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AppsSecret::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn AppsSecret::deleted(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn AppsSecret::expires_at(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn AppsSecret::fqn(Self) -> String
+pub fn AppsSecret::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppsSecret::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AppsSecret::logical_id(Self) -> String
+pub fn AppsSecret::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppsSecret::props_json(Self) -> @json.Json
+pub fn AppsSecret::scope(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type BillingMeter
+pub fn BillingMeter::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BillingMeter::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn BillingMeter::customer_mapping(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BillingMeter::default_aggregation(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BillingMeter::display_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BillingMeter::event_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BillingMeter::event_time_window(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BillingMeter::fqn(Self) -> String
+pub fn BillingMeter::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BillingMeter::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn BillingMeter::logical_id(Self) -> String
+pub fn BillingMeter::props_json(Self) -> @json.Json
+pub fn BillingMeter::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BillingMeter::updated(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn BillingMeter::value_settings(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type BillingPortalConfiguration
+pub fn BillingPortalConfiguration::active(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn BillingPortalConfiguration::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BillingPortalConfiguration::business_profile(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BillingPortalConfiguration::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn BillingPortalConfiguration::default_return_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BillingPortalConfiguration::features(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BillingPortalConfiguration::fqn(Self) -> String
+pub fn BillingPortalConfiguration::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BillingPortalConfiguration::is_default(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn BillingPortalConfiguration::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn BillingPortalConfiguration::logical_id(Self) -> String
+pub fn BillingPortalConfiguration::login_page(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BillingPortalConfiguration::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn BillingPortalConfiguration::name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BillingPortalConfiguration::props_json(Self) -> @json.Json
+pub fn BillingPortalConfiguration::updated(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+
+#external
+pub type Coupon
+pub fn Coupon::amount_off(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Coupon::applies_to(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Coupon::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Coupon::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Coupon::currency(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Coupon::currency_options(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Coupon::duration(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Coupon::duration_in_months(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Coupon::fqn(Self) -> String
+pub fn Coupon::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Coupon::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Coupon::logical_id(Self) -> String
+pub fn Coupon::max_redemptions(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Coupon::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn Coupon::name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Coupon::percent_off(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Coupon::props_json(Self) -> @json.Json
+pub fn Coupon::redeem_by(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Coupon::times_redeemed(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Coupon::valid(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+
+#external
+pub type CreateAccountLinkService
+
+#external
+pub type CreateAccountService
+
+#external
+pub type CreateAppsSecretService
+
+#external
+pub type CreateBillingPortalSessionService
+
+#external
+pub type CreateCheckoutSessionService
+
+#external
+pub type CreateCreditGrantService
+
+#external
+pub type CreateCustomerService
+
+#external
+pub type CreateFileLinkService
+
+#external
+pub type CreateIssuingCardService
+
+#external
+pub type CreateIssuingCardholderService
+
+#external
+pub type CreateTerminalReaderService
+
+#external
+pub type CredentialsService
+
+#external
+pub type CreditGrant
+pub fn CreditGrant::amount(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CreditGrant::applicability_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CreditGrant::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CreditGrant::category(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CreditGrant::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn CreditGrant::customer(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CreditGrant::customer_account(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CreditGrant::effective_at(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn CreditGrant::expires_at(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn CreditGrant::fqn(Self) -> String
+pub fn CreditGrant::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CreditGrant::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn CreditGrant::logical_id(Self) -> String
+pub fn CreditGrant::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn CreditGrant::name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CreditGrant::priority(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn CreditGrant::props_json(Self) -> @json.Json
+pub fn CreditGrant::updated(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn CreditGrant::voided_at(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+
+#external
+pub type Customer
+pub fn Customer::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Customer::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Customer::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Customer::email(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Customer::fqn(Self) -> String
+pub fn Customer::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Customer::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Customer::logical_id(Self) -> String
+pub fn Customer::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn Customer::name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Customer::phone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Customer::props_json(Self) -> @json.Json
+
+#external
+pub type CustomerTaxId
+pub fn CustomerTaxId::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CustomerTaxId::country(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CustomerTaxId::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn CustomerTaxId::customer(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CustomerTaxId::fqn(Self) -> String
+pub fn CustomerTaxId::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CustomerTaxId::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn CustomerTaxId::logical_id(Self) -> String
+pub fn CustomerTaxId::props_json(Self) -> @json.Json
+pub fn CustomerTaxId::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CustomerTaxId::value(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CustomerTaxId::verification_status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type EntitlementsFeature
+pub fn EntitlementsFeature::active(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn EntitlementsFeature::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn EntitlementsFeature::fqn(Self) -> String
+pub fn EntitlementsFeature::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn EntitlementsFeature::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn EntitlementsFeature::logical_id(Self) -> String
+pub fn EntitlementsFeature::lookup_key(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn EntitlementsFeature::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn EntitlementsFeature::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn EntitlementsFeature::props_json(Self) -> @json.Json
+
+#external
+pub type EventSourceService
+
+#external
+pub type FileLink
+pub fn FileLink::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn FileLink::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn FileLink::expired(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn FileLink::expires_at(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn FileLink::file(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FileLink::fqn(Self) -> String
+pub fn FileLink::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FileLink::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn FileLink::logical_id(Self) -> String
+pub fn FileLink::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn FileLink::props_json(Self) -> @json.Json
+pub fn FileLink::url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type IssuingCard
+pub fn IssuingCard::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn IssuingCard::brand(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IssuingCard::cancellation_reason(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IssuingCard::cardholder(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IssuingCard::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn IssuingCard::currency(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IssuingCard::exp_month(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn IssuingCard::exp_year(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn IssuingCard::financial_account(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IssuingCard::fqn(Self) -> String
+pub fn IssuingCard::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IssuingCard::last4(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IssuingCard::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn IssuingCard::logical_id(Self) -> String
+pub fn IssuingCard::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn IssuingCard::personalization_design(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IssuingCard::props_json(Self) -> @json.Json
+pub fn IssuingCard::replacement_for(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IssuingCard::replacement_reason(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IssuingCard::second_line(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IssuingCard::spending_controls(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn IssuingCard::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IssuingCard::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type IssuingCardholder
+pub fn IssuingCardholder::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn IssuingCardholder::billing(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn IssuingCardholder::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn IssuingCardholder::dob(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn IssuingCardholder::email(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IssuingCardholder::first_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IssuingCardholder::fqn(Self) -> String
+pub fn IssuingCardholder::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IssuingCardholder::last_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IssuingCardholder::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn IssuingCardholder::logical_id(Self) -> String
+pub fn IssuingCardholder::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn IssuingCardholder::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IssuingCardholder::phone_number(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IssuingCardholder::preferred_locales(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn IssuingCardholder::props_json(Self) -> @json.Json
+pub fn IssuingCardholder::requirements(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn IssuingCardholder::spending_controls(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn IssuingCardholder::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IssuingCardholder::tax_id_provided(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn IssuingCardholder::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type IssuingPersonalizationDesign
+pub fn IssuingPersonalizationDesign::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn IssuingPersonalizationDesign::card_logo(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IssuingPersonalizationDesign::card_logo_rejection_reasons(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn IssuingPersonalizationDesign::carrier_text(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn IssuingPersonalizationDesign::carrier_text_rejection_reasons(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn IssuingPersonalizationDesign::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn IssuingPersonalizationDesign::fqn(Self) -> String
+pub fn IssuingPersonalizationDesign::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IssuingPersonalizationDesign::is_default(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn IssuingPersonalizationDesign::is_platform_default(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn IssuingPersonalizationDesign::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn IssuingPersonalizationDesign::logical_id(Self) -> String
+pub fn IssuingPersonalizationDesign::lookup_key(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IssuingPersonalizationDesign::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn IssuingPersonalizationDesign::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IssuingPersonalizationDesign::physical_bundle(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IssuingPersonalizationDesign::props_json(Self) -> @json.Json
+pub fn IssuingPersonalizationDesign::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type PaymentLink
+pub fn PaymentLink::active(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PaymentLink::after_completion(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentLink::allow_promotion_codes(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PaymentLink::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn PaymentLink::billing_address_collection(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PaymentLink::currency(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PaymentLink::customer_creation(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PaymentLink::fqn(Self) -> String
+pub fn PaymentLink::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PaymentLink::inactive_message(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn PaymentLink::line_items(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentLink::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PaymentLink::logical_id(Self) -> String
+pub fn PaymentLink::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn PaymentLink::payment_method_collection(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PaymentLink::phone_number_collection(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PaymentLink::props_json(Self) -> @json.Json
+pub fn PaymentLink::submit_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PaymentLink::url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type PaymentMethodConfiguration
+pub fn PaymentMethodConfiguration::acss_debit(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::active(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::affirm(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::afterpay_clearpay(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::alipay(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::alma(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::amazon_pay(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::apple_pay(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::application(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn PaymentMethodConfiguration::au_becs_debit(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::bacs_debit(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::bancontact(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::billie(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::bizum(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::blik(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::boleto(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::card(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::cartes_bancaires(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::cashapp(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::crypto(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::customer_balance(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::eps(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::fpx(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::fqn(Self) -> String
+pub fn PaymentMethodConfiguration::giropay(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::google_pay(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::grabpay(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::ideal(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::is_default(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::jcb(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::kakao_pay(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::klarna(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::konbini(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::kr_card(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::link(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::logical_id(Self) -> String
+pub fn PaymentMethodConfiguration::mb_way(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::mobilepay(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::multibanco(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::naver_pay(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::nz_bank_account(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::oxxo(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::p24(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::parent(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::pay_by_bank(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::payco(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::paynow(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::paypal(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::payto(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::pix(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::promptpay(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::props_json(Self) -> @json.Json
+pub fn PaymentMethodConfiguration::revolut_pay(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::samsung_pay(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::satispay(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::scalapay(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::sepa_debit(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::sofort(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::sunbit(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::swish(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::twint(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::upi(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::us_bank_account(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::wechat_pay(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodConfiguration::zip(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type PaymentMethodDomain
+pub fn PaymentMethodDomain::amazon_pay(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodDomain::apple_pay(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodDomain::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn PaymentMethodDomain::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn PaymentMethodDomain::domain_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PaymentMethodDomain::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PaymentMethodDomain::fqn(Self) -> String
+pub fn PaymentMethodDomain::google_pay(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodDomain::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PaymentMethodDomain::klarna(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodDomain::link(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodDomain::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PaymentMethodDomain::logical_id(Self) -> String
+pub fn PaymentMethodDomain::paypal(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PaymentMethodDomain::props_json(Self) -> @json.Json
+
+#external
+pub type Plan
+pub fn Plan::active(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Plan::amount(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Plan::amount_decimal(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Plan::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Plan::billing_scheme(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Plan::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Plan::currency(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Plan::fqn(Self) -> String
+pub fn Plan::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Plan::interval(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Plan::interval_count(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Plan::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Plan::logical_id(Self) -> String
+pub fn Plan::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn Plan::meter(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Plan::nickname(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Plan::product(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Plan::props_json(Self) -> @json.Json
+pub fn Plan::trial_period_days(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Plan::usage_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Price
+pub fn Price::active(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Price::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Price::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Price::currency(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Price::fqn(Self) -> String
+pub fn Price::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Price::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Price::logical_id(Self) -> String
+pub fn Price::lookup_key(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Price::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn Price::nickname(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Price::product(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Price::props_json(Self) -> @json.Json
+pub fn Price::recurring(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Price::tax_behavior(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Price::tiers(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Price::tiers_mode(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Price::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Price::unit_amount(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Price::unit_amount_decimal(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type Product
+pub fn Product::active(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Product::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Product::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Product::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Product::fqn(Self) -> String
+pub fn Product::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Product::images(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn Product::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Product::logical_id(Self) -> String
+pub fn Product::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn Product::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Product::props_json(Self) -> @json.Json
+pub fn Product::tax_code(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type ProductFeature
+pub fn ProductFeature::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ProductFeature::entitlement_feature(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ProductFeature::fqn(Self) -> String
+pub fn ProductFeature::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ProductFeature::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn ProductFeature::logical_id(Self) -> String
+pub fn ProductFeature::product(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ProductFeature::props_json(Self) -> @json.Json
+
+#external
+pub type PromotionCode
+pub fn PromotionCode::active(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PromotionCode::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn PromotionCode::code(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PromotionCode::coupon_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PromotionCode::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn PromotionCode::customer(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn PromotionCode::customer_account(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn PromotionCode::expires_at(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn PromotionCode::fqn(Self) -> String
+pub fn PromotionCode::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PromotionCode::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PromotionCode::logical_id(Self) -> String
+pub fn PromotionCode::max_redemptions(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn PromotionCode::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn PromotionCode::props_json(Self) -> @json.Json
+pub fn PromotionCode::restrictions(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PromotionCode::times_redeemed(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+
+#external
+pub type Providers
+pub fn[ROut, E, RIn] Providers::unsafe_from_layer(@Effect.Layer[ROut, E, RIn]) -> @Effect.Layer[Self, E, RIn]
+pub impl @Auth.HasCredentialsStore for Providers
+pub impl @Auth.HasProfileStore for Providers
+pub impl HasCreateAccount for Providers
+pub impl HasCreateAccountLink for Providers
+pub impl HasCreateAppsSecret for Providers
+pub impl HasCreateCreditGrant for Providers
+pub impl HasCreateCustomer for Providers
+pub impl HasCreateFileLink for Providers
+pub impl HasCreateIssuingCard for Providers
+pub impl HasCreateIssuingCardholder for Providers
+pub impl HasCreateTerminalReader for Providers
+pub impl HasCredentials for Providers
+pub impl HasProviders for Providers
+pub impl HasRetrieveAccount for Providers
+pub impl HasRetrieveAccountExternalAccount for Providers
+pub impl HasRetrieveAccountPerson for Providers
+pub impl HasRetrieveAlert for Providers
+pub impl HasRetrieveApplePayDomain for Providers
+pub impl HasRetrieveAppsSecret for Providers
+pub impl HasRetrieveBillingMeter for Providers
+pub impl HasRetrieveBillingPortalConfiguration for Providers
+pub impl HasRetrieveCoupon for Providers
+pub impl HasRetrieveCreditGrant for Providers
+pub impl HasRetrieveCustomer for Providers
+pub impl HasRetrieveCustomerTaxId for Providers
+pub impl HasRetrieveEntitlementsFeature for Providers
+pub impl HasRetrieveFileLink for Providers
+pub impl HasRetrieveIssuingCard for Providers
+pub impl HasRetrieveIssuingCardholder for Providers
+pub impl HasRetrieveIssuingPersonalizationDesign for Providers
+pub impl HasRetrievePaymentLink for Providers
+pub impl HasRetrievePaymentMethodConfiguration for Providers
+pub impl HasRetrievePaymentMethodDomain for Providers
+pub impl HasRetrievePlan for Providers
+pub impl HasRetrievePrice for Providers
+pub impl HasRetrieveProduct for Providers
+pub impl HasRetrieveProductFeature for Providers
+pub impl HasRetrievePromotionCode for Providers
+pub impl HasRetrieveRadarValueList for Providers
+pub impl HasRetrieveRadarValueListItem for Providers
+pub impl HasRetrieveShippingRate for Providers
+pub impl HasRetrieveTaxRate for Providers
+pub impl HasRetrieveTaxRegistration for Providers
+pub impl HasRetrieveTaxSettings for Providers
+pub impl HasRetrieveTerminalConfiguration for Providers
+pub impl HasRetrieveTerminalLocation for Providers
+pub impl HasRetrieveTerminalReader for Providers
+pub impl HasRetrieveWebhookEndpoint for Providers
+pub impl HasUpdateAccount for Providers
+pub impl HasUpdateCreditGrant for Providers
+pub impl HasUpdateCustomer for Providers
+pub impl HasUpdateFileLink for Providers
+pub impl HasUpdateIssuingCard for Providers
+pub impl HasUpdateIssuingCardholder for Providers
+pub impl HasUpdateTaxSettings for Providers
+pub impl HasUpdateTerminalReader for Providers
+pub impl @Http.HasHttpClient for Providers
+
+#external
+pub type RadarValueList
+pub fn RadarValueList::alias_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RadarValueList::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RadarValueList::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn RadarValueList::created_by(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RadarValueList::fqn(Self) -> String
+pub fn RadarValueList::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RadarValueList::item_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RadarValueList::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn RadarValueList::logical_id(Self) -> String
+pub fn RadarValueList::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn RadarValueList::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RadarValueList::props_json(Self) -> @json.Json
+
+#external
+pub type RadarValueListItem
+pub fn RadarValueListItem::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RadarValueListItem::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn RadarValueListItem::created_by(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RadarValueListItem::fqn(Self) -> String
+pub fn RadarValueListItem::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RadarValueListItem::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn RadarValueListItem::logical_id(Self) -> String
+pub fn RadarValueListItem::props_json(Self) -> @json.Json
+pub fn RadarValueListItem::value(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RadarValueListItem::value_list(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type RestrictedApiKey
+pub fn RestrictedApiKey::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RestrictedApiKey::fqn(Self) -> String
+pub fn RestrictedApiKey::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RestrictedApiKey::logical_id(Self) -> String
+pub fn RestrictedApiKey::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RestrictedApiKey::permissions(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn RestrictedApiKey::props_json(Self) -> @json.Json
+pub fn RestrictedApiKey::value(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type RetrieveAccountExternalAccountService
+
+#external
+pub type RetrieveAccountPersonService
+
+#external
+pub type RetrieveAccountService
+
+#external
+pub type RetrieveAlertService
+
+#external
+pub type RetrieveApplePayDomainService
+
+#external
+pub type RetrieveAppsSecretService
+
+#external
+pub type RetrieveBillingMeterService
+
+#external
+pub type RetrieveBillingPortalConfigurationService
+
+#external
+pub type RetrieveCouponService
+
+#external
+pub type RetrieveCreditGrantService
+
+#external
+pub type RetrieveCustomerService
+
+#external
+pub type RetrieveCustomerTaxIdService
+
+#external
+pub type RetrieveEntitlementsFeatureService
+
+#external
+pub type RetrieveFileLinkService
+
+#external
+pub type RetrieveIssuingCardService
+
+#external
+pub type RetrieveIssuingCardholderService
+
+#external
+pub type RetrieveIssuingPersonalizationDesignService
+
+#external
+pub type RetrievePaymentLinkService
+
+#external
+pub type RetrievePaymentMethodConfigurationService
+
+#external
+pub type RetrievePaymentMethodDomainService
+
+#external
+pub type RetrievePlanService
+
+#external
+pub type RetrievePriceService
+
+#external
+pub type RetrieveProductFeatureService
+
+#external
+pub type RetrieveProductService
+
+#external
+pub type RetrievePromotionCodeService
+
+#external
+pub type RetrieveRadarValueListItemService
+
+#external
+pub type RetrieveRadarValueListService
+
+#external
+pub type RetrieveShippingRateService
+
+#external
+pub type RetrieveTaxRateService
+
+#external
+pub type RetrieveTaxRegistrationService
+
+#external
+pub type RetrieveTaxSettingsService
+
+#external
+pub type RetrieveTerminalConfigurationService
+
+#external
+pub type RetrieveTerminalLocationService
+
+#external
+pub type RetrieveTerminalReaderService
+
+#external
+pub type RetrieveWebhookEndpointService
+
+#external
+pub type ShippingRate
+pub fn ShippingRate::active(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn ShippingRate::amount(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn ShippingRate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ShippingRate::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn ShippingRate::currency(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ShippingRate::currency_options(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ShippingRate::delivery_estimate(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ShippingRate::display_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ShippingRate::fqn(Self) -> String
+pub fn ShippingRate::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ShippingRate::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn ShippingRate::logical_id(Self) -> String
+pub fn ShippingRate::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ShippingRate::props_json(Self) -> @json.Json
+pub fn ShippingRate::tax_behavior(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ShippingRate::tax_code(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ShippingRate::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type TaxRate
+pub fn TaxRate::active(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn TaxRate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn TaxRate::country(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn TaxRate::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn TaxRate::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn TaxRate::display_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TaxRate::fqn(Self) -> String
+pub fn TaxRate::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TaxRate::inclusive(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn TaxRate::jurisdiction(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn TaxRate::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn TaxRate::logical_id(Self) -> String
+pub fn TaxRate::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn TaxRate::percentage(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn TaxRate::props_json(Self) -> @json.Json
+pub fn TaxRate::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn TaxRate::tax_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type TaxRegistration
+pub fn TaxRegistration::active_from(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn TaxRegistration::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn TaxRegistration::country(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TaxRegistration::country_options(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TaxRegistration::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn TaxRegistration::expires_at(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn TaxRegistration::fqn(Self) -> String
+pub fn TaxRegistration::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TaxRegistration::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn TaxRegistration::logical_id(Self) -> String
+pub fn TaxRegistration::props_json(Self) -> @json.Json
+pub fn TaxRegistration::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type TaxSettings
+pub fn TaxSettings::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn TaxSettings::fqn(Self) -> String
+pub fn TaxSettings::head_office(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TaxSettings::initial_settings(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TaxSettings::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn TaxSettings::logical_id(Self) -> String
+pub fn TaxSettings::missing_fields(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn TaxSettings::object(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TaxSettings::props_json(Self) -> @json.Json
+pub fn TaxSettings::provider(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TaxSettings::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TaxSettings::tax_behavior(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn TaxSettings::tax_code(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type TerminalConfiguration
+pub fn TerminalConfiguration::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn TerminalConfiguration::bbpos_wisepad3(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TerminalConfiguration::bbpos_wisepos_e(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TerminalConfiguration::cellular(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TerminalConfiguration::fqn(Self) -> String
+pub fn TerminalConfiguration::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TerminalConfiguration::is_account_default(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn TerminalConfiguration::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn TerminalConfiguration::logical_id(Self) -> String
+pub fn TerminalConfiguration::name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn TerminalConfiguration::offline(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TerminalConfiguration::props_json(Self) -> @json.Json
+pub fn TerminalConfiguration::reboot_window(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TerminalConfiguration::stripe_s700(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TerminalConfiguration::stripe_s710(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TerminalConfiguration::tipping(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TerminalConfiguration::verifone_m425(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TerminalConfiguration::verifone_p400(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TerminalConfiguration::verifone_p630(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TerminalConfiguration::verifone_ux700(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TerminalConfiguration::verifone_v660p(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TerminalConfiguration::wifi(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type TerminalLocation
+pub fn TerminalLocation::address(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TerminalLocation::address_kana(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TerminalLocation::address_kanji(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TerminalLocation::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn TerminalLocation::configuration_overrides(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn TerminalLocation::display_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TerminalLocation::display_name_kana(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn TerminalLocation::display_name_kanji(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn TerminalLocation::fqn(Self) -> String
+pub fn TerminalLocation::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TerminalLocation::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn TerminalLocation::logical_id(Self) -> String
+pub fn TerminalLocation::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn TerminalLocation::phone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn TerminalLocation::props_json(Self) -> @json.Json
+
+#external
+pub type TerminalReader
+pub fn TerminalReader::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn TerminalReader::device_sw_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn TerminalReader::device_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TerminalReader::fqn(Self) -> String
+pub fn TerminalReader::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TerminalReader::ip_address(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn TerminalReader::label(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TerminalReader::last_seen_at(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn TerminalReader::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn TerminalReader::location(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn TerminalReader::logical_id(Self) -> String
+pub fn TerminalReader::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn TerminalReader::props_json(Self) -> @json.Json
+pub fn TerminalReader::serial_number(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TerminalReader::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type UpdateAccountService
+
+#external
+pub type UpdateCreditGrantService
+
+#external
+pub type UpdateCustomerService
+
+#external
+pub type UpdateFileLinkService
+
+#external
+pub type UpdateIssuingCardService
+
+#external
+pub type UpdateIssuingCardholderService
+
+#external
+pub type UpdateTaxSettingsService
+
+#external
+pub type UpdateTerminalReaderService
+
+#external
+pub type WebhookEndpoint
+pub fn WebhookEndpoint::api_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WebhookEndpoint::application(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WebhookEndpoint::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn WebhookEndpoint::connect(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn WebhookEndpoint::created(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn WebhookEndpoint::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WebhookEndpoint::enabled_events(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn WebhookEndpoint::fqn(Self) -> String
+pub fn WebhookEndpoint::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WebhookEndpoint::livemode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn WebhookEndpoint::logical_id(Self) -> String
+pub fn WebhookEndpoint::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn WebhookEndpoint::props_json(Self) -> @json.Json
+pub fn WebhookEndpoint::secret(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn WebhookEndpoint::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WebhookEndpoint::url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+// Type aliases
+
+// Traits
+pub(open) trait HasCreateAccount {
+  fn create_account_cap(Self) -> @Effect.Provided[CreateAccountService]
+}
+pub impl[P : HasCreateAccount] HasCreateAccount for @Alchemy.StackEnv[P]
+pub impl[A : HasCreateAccount, R] HasCreateAccount for @Alchemy.With[A, R]
+pub impl HasCreateAccount for @Effect.Provided[CreateAccountService]
+
+pub(open) trait HasCreateAccountLink {
+  fn create_account_link_cap(Self) -> @Effect.Provided[CreateAccountLinkService]
+}
+pub impl[P : HasCreateAccountLink] HasCreateAccountLink for @Alchemy.StackEnv[P]
+pub impl[A : HasCreateAccountLink, R] HasCreateAccountLink for @Alchemy.With[A, R]
+pub impl HasCreateAccountLink for @Effect.Provided[CreateAccountLinkService]
+
+pub(open) trait HasCreateAppsSecret {
+  fn create_apps_secret_cap(Self) -> @Effect.Provided[CreateAppsSecretService]
+}
+pub impl[P : HasCreateAppsSecret] HasCreateAppsSecret for @Alchemy.StackEnv[P]
+pub impl[A : HasCreateAppsSecret, R] HasCreateAppsSecret for @Alchemy.With[A, R]
+pub impl HasCreateAppsSecret for @Effect.Provided[CreateAppsSecretService]
+
+pub(open) trait HasCreateBillingPortalSession {
+  fn create_billing_portal_session_cap(Self) -> @Effect.Provided[CreateBillingPortalSessionService]
+}
+pub impl[P : HasCreateBillingPortalSession] HasCreateBillingPortalSession for @Alchemy.StackEnv[P]
+pub impl[A : HasCreateBillingPortalSession, R] HasCreateBillingPortalSession for @Alchemy.With[A, R]
+pub impl HasCreateBillingPortalSession for @Effect.Provided[CreateBillingPortalSessionService]
+
+pub(open) trait HasCreateCheckoutSession {
+  fn create_checkout_session_cap(Self) -> @Effect.Provided[CreateCheckoutSessionService]
+}
+pub impl[P : HasCreateCheckoutSession] HasCreateCheckoutSession for @Alchemy.StackEnv[P]
+pub impl[A : HasCreateCheckoutSession, R] HasCreateCheckoutSession for @Alchemy.With[A, R]
+pub impl HasCreateCheckoutSession for @Effect.Provided[CreateCheckoutSessionService]
+
+pub(open) trait HasCreateCreditGrant {
+  fn create_credit_grant_cap(Self) -> @Effect.Provided[CreateCreditGrantService]
+}
+pub impl[P : HasCreateCreditGrant] HasCreateCreditGrant for @Alchemy.StackEnv[P]
+pub impl[A : HasCreateCreditGrant, R] HasCreateCreditGrant for @Alchemy.With[A, R]
+pub impl HasCreateCreditGrant for @Effect.Provided[CreateCreditGrantService]
+
+pub(open) trait HasCreateCustomer {
+  fn create_customer_cap(Self) -> @Effect.Provided[CreateCustomerService]
+}
+pub impl[P : HasCreateCustomer] HasCreateCustomer for @Alchemy.StackEnv[P]
+pub impl[A : HasCreateCustomer, R] HasCreateCustomer for @Alchemy.With[A, R]
+pub impl HasCreateCustomer for @Effect.Provided[CreateCustomerService]
+
+pub(open) trait HasCreateFileLink {
+  fn create_file_link_cap(Self) -> @Effect.Provided[CreateFileLinkService]
+}
+pub impl[P : HasCreateFileLink] HasCreateFileLink for @Alchemy.StackEnv[P]
+pub impl[A : HasCreateFileLink, R] HasCreateFileLink for @Alchemy.With[A, R]
+pub impl HasCreateFileLink for @Effect.Provided[CreateFileLinkService]
+
+pub(open) trait HasCreateIssuingCard {
+  fn create_issuing_card_cap(Self) -> @Effect.Provided[CreateIssuingCardService]
+}
+pub impl[P : HasCreateIssuingCard] HasCreateIssuingCard for @Alchemy.StackEnv[P]
+pub impl[A : HasCreateIssuingCard, R] HasCreateIssuingCard for @Alchemy.With[A, R]
+pub impl HasCreateIssuingCard for @Effect.Provided[CreateIssuingCardService]
+
+pub(open) trait HasCreateIssuingCardholder {
+  fn create_issuing_cardholder_cap(Self) -> @Effect.Provided[CreateIssuingCardholderService]
+}
+pub impl[P : HasCreateIssuingCardholder] HasCreateIssuingCardholder for @Alchemy.StackEnv[P]
+pub impl[A : HasCreateIssuingCardholder, R] HasCreateIssuingCardholder for @Alchemy.With[A, R]
+pub impl HasCreateIssuingCardholder for @Effect.Provided[CreateIssuingCardholderService]
+
+pub(open) trait HasCreateTerminalReader {
+  fn create_terminal_reader_cap(Self) -> @Effect.Provided[CreateTerminalReaderService]
+}
+pub impl[P : HasCreateTerminalReader] HasCreateTerminalReader for @Alchemy.StackEnv[P]
+pub impl[A : HasCreateTerminalReader, R] HasCreateTerminalReader for @Alchemy.With[A, R]
+pub impl HasCreateTerminalReader for @Effect.Provided[CreateTerminalReaderService]
+
+pub(open) trait HasCredentials {
+  fn credentials_cap(Self) -> @Effect.Provided[CredentialsService]
+}
+pub impl[P : HasCredentials] HasCredentials for @Alchemy.StackEnv[P]
+pub impl[A : HasCredentials, R] HasCredentials for @Alchemy.With[A, R]
+pub impl HasCredentials for @Effect.Provided[CredentialsService]
+
+pub(open) trait HasEventSource {
+  fn event_source_cap(Self) -> @Effect.Provided[EventSourceService]
+}
+pub impl[P : HasEventSource] HasEventSource for @Alchemy.StackEnv[P]
+pub impl[A : HasEventSource, R] HasEventSource for @Alchemy.With[A, R]
+pub impl HasEventSource for @Effect.Provided[EventSourceService]
+
+pub(open) trait HasProviders {
+  fn stripe_providers_cap(Self) -> @Effect.Provided[Providers]
+}
+pub impl[P : HasProviders] HasProviders for @Alchemy.StackEnv[P]
+pub impl[A : HasProviders, R] HasProviders for @Alchemy.With[A, R]
+pub impl HasProviders for @Effect.Provided[Providers]
+
+pub(open) trait HasRetrieveAccount {
+  fn retrieve_account_cap(Self) -> @Effect.Provided[RetrieveAccountService]
+}
+pub impl[P : HasRetrieveAccount] HasRetrieveAccount for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveAccount, R] HasRetrieveAccount for @Alchemy.With[A, R]
+pub impl HasRetrieveAccount for @Effect.Provided[RetrieveAccountService]
+
+pub(open) trait HasRetrieveAccountExternalAccount {
+  fn retrieve_account_external_account_cap(Self) -> @Effect.Provided[RetrieveAccountExternalAccountService]
+}
+pub impl[P : HasRetrieveAccountExternalAccount] HasRetrieveAccountExternalAccount for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveAccountExternalAccount, R] HasRetrieveAccountExternalAccount for @Alchemy.With[A, R]
+pub impl HasRetrieveAccountExternalAccount for @Effect.Provided[RetrieveAccountExternalAccountService]
+
+pub(open) trait HasRetrieveAccountPerson {
+  fn retrieve_account_person_cap(Self) -> @Effect.Provided[RetrieveAccountPersonService]
+}
+pub impl[P : HasRetrieveAccountPerson] HasRetrieveAccountPerson for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveAccountPerson, R] HasRetrieveAccountPerson for @Alchemy.With[A, R]
+pub impl HasRetrieveAccountPerson for @Effect.Provided[RetrieveAccountPersonService]
+
+pub(open) trait HasRetrieveAlert {
+  fn retrieve_alert_cap(Self) -> @Effect.Provided[RetrieveAlertService]
+}
+pub impl[P : HasRetrieveAlert] HasRetrieveAlert for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveAlert, R] HasRetrieveAlert for @Alchemy.With[A, R]
+pub impl HasRetrieveAlert for @Effect.Provided[RetrieveAlertService]
+
+pub(open) trait HasRetrieveApplePayDomain {
+  fn retrieve_apple_pay_domain_cap(Self) -> @Effect.Provided[RetrieveApplePayDomainService]
+}
+pub impl[P : HasRetrieveApplePayDomain] HasRetrieveApplePayDomain for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveApplePayDomain, R] HasRetrieveApplePayDomain for @Alchemy.With[A, R]
+pub impl HasRetrieveApplePayDomain for @Effect.Provided[RetrieveApplePayDomainService]
+
+pub(open) trait HasRetrieveAppsSecret {
+  fn retrieve_apps_secret_cap(Self) -> @Effect.Provided[RetrieveAppsSecretService]
+}
+pub impl[P : HasRetrieveAppsSecret] HasRetrieveAppsSecret for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveAppsSecret, R] HasRetrieveAppsSecret for @Alchemy.With[A, R]
+pub impl HasRetrieveAppsSecret for @Effect.Provided[RetrieveAppsSecretService]
+
+pub(open) trait HasRetrieveBillingMeter {
+  fn retrieve_billing_meter_cap(Self) -> @Effect.Provided[RetrieveBillingMeterService]
+}
+pub impl[P : HasRetrieveBillingMeter] HasRetrieveBillingMeter for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveBillingMeter, R] HasRetrieveBillingMeter for @Alchemy.With[A, R]
+pub impl HasRetrieveBillingMeter for @Effect.Provided[RetrieveBillingMeterService]
+
+pub(open) trait HasRetrieveBillingPortalConfiguration {
+  fn retrieve_billing_portal_configuration_cap(Self) -> @Effect.Provided[RetrieveBillingPortalConfigurationService]
+}
+pub impl[P : HasRetrieveBillingPortalConfiguration] HasRetrieveBillingPortalConfiguration for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveBillingPortalConfiguration, R] HasRetrieveBillingPortalConfiguration for @Alchemy.With[A, R]
+pub impl HasRetrieveBillingPortalConfiguration for @Effect.Provided[RetrieveBillingPortalConfigurationService]
+
+pub(open) trait HasRetrieveCoupon {
+  fn retrieve_coupon_cap(Self) -> @Effect.Provided[RetrieveCouponService]
+}
+pub impl[P : HasRetrieveCoupon] HasRetrieveCoupon for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveCoupon, R] HasRetrieveCoupon for @Alchemy.With[A, R]
+pub impl HasRetrieveCoupon for @Effect.Provided[RetrieveCouponService]
+
+pub(open) trait HasRetrieveCreditGrant {
+  fn retrieve_credit_grant_cap(Self) -> @Effect.Provided[RetrieveCreditGrantService]
+}
+pub impl[P : HasRetrieveCreditGrant] HasRetrieveCreditGrant for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveCreditGrant, R] HasRetrieveCreditGrant for @Alchemy.With[A, R]
+pub impl HasRetrieveCreditGrant for @Effect.Provided[RetrieveCreditGrantService]
+
+pub(open) trait HasRetrieveCustomer {
+  fn retrieve_customer_cap(Self) -> @Effect.Provided[RetrieveCustomerService]
+}
+pub impl[P : HasRetrieveCustomer] HasRetrieveCustomer for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveCustomer, R] HasRetrieveCustomer for @Alchemy.With[A, R]
+pub impl HasRetrieveCustomer for @Effect.Provided[RetrieveCustomerService]
+
+pub(open) trait HasRetrieveCustomerTaxId {
+  fn retrieve_customer_tax_id_cap(Self) -> @Effect.Provided[RetrieveCustomerTaxIdService]
+}
+pub impl[P : HasRetrieveCustomerTaxId] HasRetrieveCustomerTaxId for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveCustomerTaxId, R] HasRetrieveCustomerTaxId for @Alchemy.With[A, R]
+pub impl HasRetrieveCustomerTaxId for @Effect.Provided[RetrieveCustomerTaxIdService]
+
+pub(open) trait HasRetrieveEntitlementsFeature {
+  fn retrieve_entitlements_feature_cap(Self) -> @Effect.Provided[RetrieveEntitlementsFeatureService]
+}
+pub impl[P : HasRetrieveEntitlementsFeature] HasRetrieveEntitlementsFeature for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveEntitlementsFeature, R] HasRetrieveEntitlementsFeature for @Alchemy.With[A, R]
+pub impl HasRetrieveEntitlementsFeature for @Effect.Provided[RetrieveEntitlementsFeatureService]
+
+pub(open) trait HasRetrieveFileLink {
+  fn retrieve_file_link_cap(Self) -> @Effect.Provided[RetrieveFileLinkService]
+}
+pub impl[P : HasRetrieveFileLink] HasRetrieveFileLink for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveFileLink, R] HasRetrieveFileLink for @Alchemy.With[A, R]
+pub impl HasRetrieveFileLink for @Effect.Provided[RetrieveFileLinkService]
+
+pub(open) trait HasRetrieveIssuingCard {
+  fn retrieve_issuing_card_cap(Self) -> @Effect.Provided[RetrieveIssuingCardService]
+}
+pub impl[P : HasRetrieveIssuingCard] HasRetrieveIssuingCard for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveIssuingCard, R] HasRetrieveIssuingCard for @Alchemy.With[A, R]
+pub impl HasRetrieveIssuingCard for @Effect.Provided[RetrieveIssuingCardService]
+
+pub(open) trait HasRetrieveIssuingCardholder {
+  fn retrieve_issuing_cardholder_cap(Self) -> @Effect.Provided[RetrieveIssuingCardholderService]
+}
+pub impl[P : HasRetrieveIssuingCardholder] HasRetrieveIssuingCardholder for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveIssuingCardholder, R] HasRetrieveIssuingCardholder for @Alchemy.With[A, R]
+pub impl HasRetrieveIssuingCardholder for @Effect.Provided[RetrieveIssuingCardholderService]
+
+pub(open) trait HasRetrieveIssuingPersonalizationDesign {
+  fn retrieve_issuing_personalization_design_cap(Self) -> @Effect.Provided[RetrieveIssuingPersonalizationDesignService]
+}
+pub impl[P : HasRetrieveIssuingPersonalizationDesign] HasRetrieveIssuingPersonalizationDesign for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveIssuingPersonalizationDesign, R] HasRetrieveIssuingPersonalizationDesign for @Alchemy.With[A, R]
+pub impl HasRetrieveIssuingPersonalizationDesign for @Effect.Provided[RetrieveIssuingPersonalizationDesignService]
+
+pub(open) trait HasRetrievePaymentLink {
+  fn retrieve_payment_link_cap(Self) -> @Effect.Provided[RetrievePaymentLinkService]
+}
+pub impl[P : HasRetrievePaymentLink] HasRetrievePaymentLink for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrievePaymentLink, R] HasRetrievePaymentLink for @Alchemy.With[A, R]
+pub impl HasRetrievePaymentLink for @Effect.Provided[RetrievePaymentLinkService]
+
+pub(open) trait HasRetrievePaymentMethodConfiguration {
+  fn retrieve_payment_method_configuration_cap(Self) -> @Effect.Provided[RetrievePaymentMethodConfigurationService]
+}
+pub impl[P : HasRetrievePaymentMethodConfiguration] HasRetrievePaymentMethodConfiguration for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrievePaymentMethodConfiguration, R] HasRetrievePaymentMethodConfiguration for @Alchemy.With[A, R]
+pub impl HasRetrievePaymentMethodConfiguration for @Effect.Provided[RetrievePaymentMethodConfigurationService]
+
+pub(open) trait HasRetrievePaymentMethodDomain {
+  fn retrieve_payment_method_domain_cap(Self) -> @Effect.Provided[RetrievePaymentMethodDomainService]
+}
+pub impl[P : HasRetrievePaymentMethodDomain] HasRetrievePaymentMethodDomain for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrievePaymentMethodDomain, R] HasRetrievePaymentMethodDomain for @Alchemy.With[A, R]
+pub impl HasRetrievePaymentMethodDomain for @Effect.Provided[RetrievePaymentMethodDomainService]
+
+pub(open) trait HasRetrievePlan {
+  fn retrieve_plan_cap(Self) -> @Effect.Provided[RetrievePlanService]
+}
+pub impl[P : HasRetrievePlan] HasRetrievePlan for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrievePlan, R] HasRetrievePlan for @Alchemy.With[A, R]
+pub impl HasRetrievePlan for @Effect.Provided[RetrievePlanService]
+
+pub(open) trait HasRetrievePrice {
+  fn retrieve_price_cap(Self) -> @Effect.Provided[RetrievePriceService]
+}
+pub impl[P : HasRetrievePrice] HasRetrievePrice for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrievePrice, R] HasRetrievePrice for @Alchemy.With[A, R]
+pub impl HasRetrievePrice for @Effect.Provided[RetrievePriceService]
+
+pub(open) trait HasRetrieveProduct {
+  fn retrieve_product_cap(Self) -> @Effect.Provided[RetrieveProductService]
+}
+pub impl[P : HasRetrieveProduct] HasRetrieveProduct for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveProduct, R] HasRetrieveProduct for @Alchemy.With[A, R]
+pub impl HasRetrieveProduct for @Effect.Provided[RetrieveProductService]
+
+pub(open) trait HasRetrieveProductFeature {
+  fn retrieve_product_feature_cap(Self) -> @Effect.Provided[RetrieveProductFeatureService]
+}
+pub impl[P : HasRetrieveProductFeature] HasRetrieveProductFeature for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveProductFeature, R] HasRetrieveProductFeature for @Alchemy.With[A, R]
+pub impl HasRetrieveProductFeature for @Effect.Provided[RetrieveProductFeatureService]
+
+pub(open) trait HasRetrievePromotionCode {
+  fn retrieve_promotion_code_cap(Self) -> @Effect.Provided[RetrievePromotionCodeService]
+}
+pub impl[P : HasRetrievePromotionCode] HasRetrievePromotionCode for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrievePromotionCode, R] HasRetrievePromotionCode for @Alchemy.With[A, R]
+pub impl HasRetrievePromotionCode for @Effect.Provided[RetrievePromotionCodeService]
+
+pub(open) trait HasRetrieveRadarValueList {
+  fn retrieve_radar_value_list_cap(Self) -> @Effect.Provided[RetrieveRadarValueListService]
+}
+pub impl[P : HasRetrieveRadarValueList] HasRetrieveRadarValueList for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveRadarValueList, R] HasRetrieveRadarValueList for @Alchemy.With[A, R]
+pub impl HasRetrieveRadarValueList for @Effect.Provided[RetrieveRadarValueListService]
+
+pub(open) trait HasRetrieveRadarValueListItem {
+  fn retrieve_radar_value_list_item_cap(Self) -> @Effect.Provided[RetrieveRadarValueListItemService]
+}
+pub impl[P : HasRetrieveRadarValueListItem] HasRetrieveRadarValueListItem for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveRadarValueListItem, R] HasRetrieveRadarValueListItem for @Alchemy.With[A, R]
+pub impl HasRetrieveRadarValueListItem for @Effect.Provided[RetrieveRadarValueListItemService]
+
+pub(open) trait HasRetrieveShippingRate {
+  fn retrieve_shipping_rate_cap(Self) -> @Effect.Provided[RetrieveShippingRateService]
+}
+pub impl[P : HasRetrieveShippingRate] HasRetrieveShippingRate for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveShippingRate, R] HasRetrieveShippingRate for @Alchemy.With[A, R]
+pub impl HasRetrieveShippingRate for @Effect.Provided[RetrieveShippingRateService]
+
+pub(open) trait HasRetrieveTaxRate {
+  fn retrieve_tax_rate_cap(Self) -> @Effect.Provided[RetrieveTaxRateService]
+}
+pub impl[P : HasRetrieveTaxRate] HasRetrieveTaxRate for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveTaxRate, R] HasRetrieveTaxRate for @Alchemy.With[A, R]
+pub impl HasRetrieveTaxRate for @Effect.Provided[RetrieveTaxRateService]
+
+pub(open) trait HasRetrieveTaxRegistration {
+  fn retrieve_tax_registration_cap(Self) -> @Effect.Provided[RetrieveTaxRegistrationService]
+}
+pub impl[P : HasRetrieveTaxRegistration] HasRetrieveTaxRegistration for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveTaxRegistration, R] HasRetrieveTaxRegistration for @Alchemy.With[A, R]
+pub impl HasRetrieveTaxRegistration for @Effect.Provided[RetrieveTaxRegistrationService]
+
+pub(open) trait HasRetrieveTaxSettings {
+  fn retrieve_tax_settings_cap(Self) -> @Effect.Provided[RetrieveTaxSettingsService]
+}
+pub impl[P : HasRetrieveTaxSettings] HasRetrieveTaxSettings for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveTaxSettings, R] HasRetrieveTaxSettings for @Alchemy.With[A, R]
+pub impl HasRetrieveTaxSettings for @Effect.Provided[RetrieveTaxSettingsService]
+
+pub(open) trait HasRetrieveTerminalConfiguration {
+  fn retrieve_terminal_configuration_cap(Self) -> @Effect.Provided[RetrieveTerminalConfigurationService]
+}
+pub impl[P : HasRetrieveTerminalConfiguration] HasRetrieveTerminalConfiguration for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveTerminalConfiguration, R] HasRetrieveTerminalConfiguration for @Alchemy.With[A, R]
+pub impl HasRetrieveTerminalConfiguration for @Effect.Provided[RetrieveTerminalConfigurationService]
+
+pub(open) trait HasRetrieveTerminalLocation {
+  fn retrieve_terminal_location_cap(Self) -> @Effect.Provided[RetrieveTerminalLocationService]
+}
+pub impl[P : HasRetrieveTerminalLocation] HasRetrieveTerminalLocation for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveTerminalLocation, R] HasRetrieveTerminalLocation for @Alchemy.With[A, R]
+pub impl HasRetrieveTerminalLocation for @Effect.Provided[RetrieveTerminalLocationService]
+
+pub(open) trait HasRetrieveTerminalReader {
+  fn retrieve_terminal_reader_cap(Self) -> @Effect.Provided[RetrieveTerminalReaderService]
+}
+pub impl[P : HasRetrieveTerminalReader] HasRetrieveTerminalReader for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveTerminalReader, R] HasRetrieveTerminalReader for @Alchemy.With[A, R]
+pub impl HasRetrieveTerminalReader for @Effect.Provided[RetrieveTerminalReaderService]
+
+pub(open) trait HasRetrieveWebhookEndpoint {
+  fn retrieve_webhook_endpoint_cap(Self) -> @Effect.Provided[RetrieveWebhookEndpointService]
+}
+pub impl[P : HasRetrieveWebhookEndpoint] HasRetrieveWebhookEndpoint for @Alchemy.StackEnv[P]
+pub impl[A : HasRetrieveWebhookEndpoint, R] HasRetrieveWebhookEndpoint for @Alchemy.With[A, R]
+pub impl HasRetrieveWebhookEndpoint for @Effect.Provided[RetrieveWebhookEndpointService]
+
+pub(open) trait HasUpdateAccount {
+  fn update_account_cap(Self) -> @Effect.Provided[UpdateAccountService]
+}
+pub impl[P : HasUpdateAccount] HasUpdateAccount for @Alchemy.StackEnv[P]
+pub impl[A : HasUpdateAccount, R] HasUpdateAccount for @Alchemy.With[A, R]
+pub impl HasUpdateAccount for @Effect.Provided[UpdateAccountService]
+
+pub(open) trait HasUpdateCreditGrant {
+  fn update_credit_grant_cap(Self) -> @Effect.Provided[UpdateCreditGrantService]
+}
+pub impl[P : HasUpdateCreditGrant] HasUpdateCreditGrant for @Alchemy.StackEnv[P]
+pub impl[A : HasUpdateCreditGrant, R] HasUpdateCreditGrant for @Alchemy.With[A, R]
+pub impl HasUpdateCreditGrant for @Effect.Provided[UpdateCreditGrantService]
+
+pub(open) trait HasUpdateCustomer {
+  fn update_customer_cap(Self) -> @Effect.Provided[UpdateCustomerService]
+}
+pub impl[P : HasUpdateCustomer] HasUpdateCustomer for @Alchemy.StackEnv[P]
+pub impl[A : HasUpdateCustomer, R] HasUpdateCustomer for @Alchemy.With[A, R]
+pub impl HasUpdateCustomer for @Effect.Provided[UpdateCustomerService]
+
+pub(open) trait HasUpdateFileLink {
+  fn update_file_link_cap(Self) -> @Effect.Provided[UpdateFileLinkService]
+}
+pub impl[P : HasUpdateFileLink] HasUpdateFileLink for @Alchemy.StackEnv[P]
+pub impl[A : HasUpdateFileLink, R] HasUpdateFileLink for @Alchemy.With[A, R]
+pub impl HasUpdateFileLink for @Effect.Provided[UpdateFileLinkService]
+
+pub(open) trait HasUpdateIssuingCard {
+  fn update_issuing_card_cap(Self) -> @Effect.Provided[UpdateIssuingCardService]
+}
+pub impl[P : HasUpdateIssuingCard] HasUpdateIssuingCard for @Alchemy.StackEnv[P]
+pub impl[A : HasUpdateIssuingCard, R] HasUpdateIssuingCard for @Alchemy.With[A, R]
+pub impl HasUpdateIssuingCard for @Effect.Provided[UpdateIssuingCardService]
+
+pub(open) trait HasUpdateIssuingCardholder {
+  fn update_issuing_cardholder_cap(Self) -> @Effect.Provided[UpdateIssuingCardholderService]
+}
+pub impl[P : HasUpdateIssuingCardholder] HasUpdateIssuingCardholder for @Alchemy.StackEnv[P]
+pub impl[A : HasUpdateIssuingCardholder, R] HasUpdateIssuingCardholder for @Alchemy.With[A, R]
+pub impl HasUpdateIssuingCardholder for @Effect.Provided[UpdateIssuingCardholderService]
+
+pub(open) trait HasUpdateTaxSettings {
+  fn update_tax_settings_cap(Self) -> @Effect.Provided[UpdateTaxSettingsService]
+}
+pub impl[P : HasUpdateTaxSettings] HasUpdateTaxSettings for @Alchemy.StackEnv[P]
+pub impl[A : HasUpdateTaxSettings, R] HasUpdateTaxSettings for @Alchemy.With[A, R]
+pub impl HasUpdateTaxSettings for @Effect.Provided[UpdateTaxSettingsService]
+
+pub(open) trait HasUpdateTerminalReader {
+  fn update_terminal_reader_cap(Self) -> @Effect.Provided[UpdateTerminalReaderService]
+}
+pub impl[P : HasUpdateTerminalReader] HasUpdateTerminalReader for @Alchemy.StackEnv[P]
+pub impl[A : HasUpdateTerminalReader, R] HasUpdateTerminalReader for @Alchemy.With[A, R]
+pub impl HasUpdateTerminalReader for @Effect.Provided[UpdateTerminalReaderService]

@@ -1,0 +1,781 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/AwsNetwork"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Aws",
+  "opraying/effect/Effect",
+  "opraying/effect/Http",
+}
+
+// Values
+pub fn[R : @Aws.HasCredentials + @Http.HasHttpClient] cloud_map_await_operation(operation_id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] cloud_map_deregister_instance(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] cloud_map_deregister_instance_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeregisterInstanceService], @Effect.NoError, RIn]
+
+pub fn[A, R] cloud_map_discover_instances(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] cloud_map_discover_instances_http() -> @Effect.Layer[@Effect.Provided[@Aws.DiscoverInstancesService], @Effect.NoError, RIn]
+
+pub fn[A, R] cloud_map_discover_instances_revision(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] cloud_map_discover_instances_revision_http() -> @Effect.Layer[@Effect.Provided[@Aws.DiscoverInstancesRevisionService], @Effect.NoError, RIn]
+
+pub fn[A, R] cloud_map_get_instance(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] cloud_map_get_instance_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetInstanceService], @Effect.NoError, RIn]
+
+pub fn[A, R] cloud_map_get_instances_health_status(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] cloud_map_get_instances_health_status_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetInstancesHealthStatusService], @Effect.NoError, RIn]
+
+pub fn[A, R] cloud_map_get_operation(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] cloud_map_get_operation_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetOperationService], @Effect.NoError, RIn]
+
+pub fn[A, R] cloud_map_get_service_attributes(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] cloud_map_get_service_attributes_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetServiceAttributesService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] cloud_map_http_namespace(String, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[CloudMapHttpNamespace, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] cloud_map_http_namespace_json(String, @json.Json) -> @Effect.Effect[CloudMapHttpNamespace, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] cloud_map_http_namespace_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudMapHttpNamespace]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_map_http_namespace_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudMapHttpNamespace, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] cloud_map_instance_registration(String, service_id~ : &@Alchemy.StringInput, instance_id~ : &@Alchemy.StringInput, attributes~ : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[CloudMapInstanceRegistration, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] cloud_map_instance_registration_json(String, @json.Json) -> @Effect.Effect[CloudMapInstanceRegistration, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] cloud_map_instance_registration_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudMapInstanceRegistration]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_map_instance_registration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudMapInstanceRegistration, @Effect.NoError, R]
+
+pub fn cloud_map_is_cloud_map_operation_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[A, R] cloud_map_list_instances(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] cloud_map_list_instances_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListInstancesService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] cloud_map_private_dns_namespace(String, vpc~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, ttl? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[CloudMapPrivateDnsNamespace, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] cloud_map_private_dns_namespace_json(String, @json.Json) -> @Effect.Effect[CloudMapPrivateDnsNamespace, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] cloud_map_private_dns_namespace_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudMapPrivateDnsNamespace]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_map_private_dns_namespace_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudMapPrivateDnsNamespace, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] cloud_map_public_dns_namespace(String, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, ttl? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[CloudMapPublicDnsNamespace, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] cloud_map_public_dns_namespace_json(String, @json.Json) -> @Effect.Effect[CloudMapPublicDnsNamespace, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] cloud_map_public_dns_namespace_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudMapPublicDnsNamespace]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_map_public_dns_namespace_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudMapPublicDnsNamespace, @Effect.NoError, R]
+
+pub fn[A, R] cloud_map_register_instance(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] cloud_map_register_instance_http() -> @Effect.Layer[@Effect.Provided[@Aws.RegisterInstanceService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] cloud_map_service(String, namespace_id~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, dns_records? : &@Alchemy.JsonInput, routing_policy? : &@Alchemy.StringInput, health_check_config? : &@Alchemy.JsonInput, health_check_custom_config? : &@Alchemy.JsonInput, type_? : &@Alchemy.StringInput, attributes? : &@Alchemy.StringMapInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[CloudMapService, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] cloud_map_service_json(String, @json.Json) -> @Effect.Effect[CloudMapService, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] cloud_map_service_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudMapService]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_map_service_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudMapService, @Effect.NoError, R]
+
+pub fn[A, R] cloud_map_update_instance_custom_health_status(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] cloud_map_update_instance_custom_health_status_http() -> @Effect.Layer[@Effect.Provided[@Aws.UpdateInstanceCustomHealthStatusService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] global_accelerator_accelerator(String, name? : &@Alchemy.StringInput, ip_address_type? : &@Alchemy.StringInput, ip_addresses? : &@Alchemy.StringListInput, enabled? : &@Alchemy.BoolInput, flow_logs? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[GlobalAcceleratorAccelerator, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] global_accelerator_accelerator_json(String, @json.Json) -> @Effect.Effect[GlobalAcceleratorAccelerator, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] global_accelerator_accelerator_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[GlobalAcceleratorAccelerator]], @Effect.NoError, RIn]
+
+pub fn[R] global_accelerator_accelerator_ref(String, stack? : String, stage? : String) -> @Effect.Effect[GlobalAcceleratorAccelerator, @Effect.NoError, R]
+
+pub fn[A, R] global_accelerator_add_endpoints(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] global_accelerator_add_endpoints_http() -> @Effect.Layer[@Effect.Provided[@Aws.AddEndpointsService], @Effect.NoError, RIn]
+
+pub fn[A, R] global_accelerator_describe_accelerator(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] global_accelerator_describe_accelerator_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeAcceleratorService], @Effect.NoError, RIn]
+
+pub fn[A, R] global_accelerator_describe_endpoint_group(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] global_accelerator_describe_endpoint_group_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeEndpointGroupService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] global_accelerator_endpoint_group(String, listener_arn~ : &@Alchemy.StringInput, endpoint_group_region~ : &@Alchemy.StringInput, endpoints? : &@Alchemy.JsonInput, traffic_dial_percentage? : &@Alchemy.NumberInput, health_check_port? : &@Alchemy.NumberInput, health_check_protocol? : &@Alchemy.StringInput, health_check_path? : &@Alchemy.StringInput, health_check_interval? : &@Alchemy.JsonInput, threshold_count? : &@Alchemy.NumberInput, port_overrides? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[GlobalAcceleratorEndpointGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] global_accelerator_endpoint_group_json(String, @json.Json) -> @Effect.Effect[GlobalAcceleratorEndpointGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] global_accelerator_endpoint_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[GlobalAcceleratorEndpointGroup]], @Effect.NoError, RIn]
+
+pub fn[R] global_accelerator_endpoint_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[GlobalAcceleratorEndpointGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] global_accelerator_listener(String, accelerator_arn~ : &@Alchemy.StringInput, port_ranges~ : &@Alchemy.JsonInput, protocol~ : &@Alchemy.StringInput, client_affinity? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[GlobalAcceleratorListener, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] global_accelerator_listener_json(String, @json.Json) -> @Effect.Effect[GlobalAcceleratorListener, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] global_accelerator_listener_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[GlobalAcceleratorListener]], @Effect.NoError, RIn]
+
+pub fn[R] global_accelerator_listener_ref(String, stack? : String, stage? : String) -> @Effect.Effect[GlobalAcceleratorListener, @Effect.NoError, R]
+
+pub fn[A, R] global_accelerator_remove_endpoints(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] global_accelerator_remove_endpoints_http() -> @Effect.Layer[@Effect.Provided[@Aws.RemoveEndpointsService], @Effect.NoError, RIn]
+
+pub fn[A, R] network_firewall_describe_firewall(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] network_firewall_describe_firewall_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeFirewallService], @Effect.NoError, RIn]
+
+pub fn[A, R] network_firewall_describe_firewall_policy(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] network_firewall_describe_firewall_policy_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeFirewallPolicyService], @Effect.NoError, RIn]
+
+pub fn[A, R] network_firewall_describe_flow_operation(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] network_firewall_describe_flow_operation_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeFlowOperationService], @Effect.NoError, RIn]
+
+pub fn[A, R] network_firewall_describe_rule_group(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] network_firewall_describe_rule_group_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeRuleGroupService], @Effect.NoError, RIn]
+
+pub fn[A, R] network_firewall_describe_rule_group_metadata(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] network_firewall_describe_rule_group_metadata_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeRuleGroupMetadataService], @Effect.NoError, RIn]
+
+pub fn[A, R] network_firewall_describe_rule_group_summary(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] network_firewall_describe_rule_group_summary_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeRuleGroupSummaryService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] network_firewall_firewall(String, firewall_policy_arn~ : &@Alchemy.StringInput, vpc_id~ : &@Alchemy.StringInput, subnet_mappings~ : &@Alchemy.JsonInput, firewall_name? : &@Alchemy.StringInput, delete_protection? : &@Alchemy.BoolInput, subnet_change_protection? : &@Alchemy.BoolInput, firewall_policy_change_protection? : &@Alchemy.BoolInput, description? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[NetworkFirewallFirewall, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] network_firewall_firewall_json(String, @json.Json) -> @Effect.Effect[NetworkFirewallFirewall, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] network_firewall_firewall_policy(String, firewall_policy~ : &@Alchemy.JsonInput, firewall_policy_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[NetworkFirewallFirewallPolicy, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] network_firewall_firewall_policy_json(String, @json.Json) -> @Effect.Effect[NetworkFirewallFirewallPolicy, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] network_firewall_firewall_policy_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NetworkFirewallFirewallPolicy]], @Effect.NoError, RIn]
+
+pub fn[R] network_firewall_firewall_policy_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NetworkFirewallFirewallPolicy, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] network_firewall_firewall_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NetworkFirewallFirewall]], @Effect.NoError, RIn]
+
+pub fn[R] network_firewall_firewall_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NetworkFirewallFirewall, @Effect.NoError, R]
+
+pub fn[A, R] network_firewall_get_analysis_report_results(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] network_firewall_get_analysis_report_results_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetAnalysisReportResultsService], @Effect.NoError, RIn]
+
+pub fn[A, R] network_firewall_list_analysis_reports(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] network_firewall_list_analysis_reports_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListAnalysisReportsService], @Effect.NoError, RIn]
+
+pub fn[A, R] network_firewall_list_flow_operation_results(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] network_firewall_list_flow_operation_results_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListFlowOperationResultsService], @Effect.NoError, RIn]
+
+pub fn[A, R] network_firewall_list_flow_operations(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] network_firewall_list_flow_operations_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListFlowOperationsService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] network_firewall_logging_configuration(String, firewall_arn~ : &@Alchemy.StringInput, log_destination_configs~ : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[NetworkFirewallLoggingConfiguration, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] network_firewall_logging_configuration_json(String, @json.Json) -> @Effect.Effect[NetworkFirewallLoggingConfiguration, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] network_firewall_logging_configuration_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NetworkFirewallLoggingConfiguration]], @Effect.NoError, RIn]
+
+pub fn[R] network_firewall_logging_configuration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NetworkFirewallLoggingConfiguration, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] network_firewall_rule_group(String, type_~ : &@Alchemy.StringInput, capacity~ : &@Alchemy.NumberInput, rule_group_name? : &@Alchemy.StringInput, rule_group? : &@Alchemy.JsonInput, rules? : &@Alchemy.StringInput, summary_configuration? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[NetworkFirewallRuleGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] network_firewall_rule_group_json(String, @json.Json) -> @Effect.Effect[NetworkFirewallRuleGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] network_firewall_rule_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NetworkFirewallRuleGroup]], @Effect.NoError, RIn]
+
+pub fn[R] network_firewall_rule_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NetworkFirewallRuleGroup, @Effect.NoError, R]
+
+pub fn[A, R] network_firewall_start_analysis_report(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] network_firewall_start_analysis_report_http() -> @Effect.Layer[@Effect.Provided[@Aws.StartAnalysisReportService], @Effect.NoError, RIn]
+
+pub fn[A, R] network_firewall_start_flow_capture(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] network_firewall_start_flow_capture_http() -> @Effect.Layer[@Effect.Provided[@Aws.StartFlowCaptureService], @Effect.NoError, RIn]
+
+pub fn[A, R] network_firewall_start_flow_flush(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] network_firewall_start_flow_flush_http() -> @Effect.Layer[@Effect.Provided[@Aws.StartFlowFlushService], @Effect.NoError, RIn]
+
+pub fn[A, R] route53_domains_check_domain_availability(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] route53_domains_check_domain_availability_http() -> @Effect.Layer[@Effect.Provided[@Aws.CheckDomainAvailabilityService], @Effect.NoError, RIn]
+
+pub fn[A, R] route53_domains_check_domain_transferability(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] route53_domains_check_domain_transferability_http() -> @Effect.Layer[@Effect.Provided[@Aws.CheckDomainTransferabilityService], @Effect.NoError, RIn]
+
+pub fn[A, R] route53_domains_get_domain_detail(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] route53_domains_get_domain_detail_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetDomainDetailService], @Effect.NoError, RIn]
+
+pub fn[A, R] route53_domains_get_domain_suggestions(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] route53_domains_get_domain_suggestions_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetDomainSuggestionsService], @Effect.NoError, RIn]
+
+pub fn[A, R] route53_domains_get_operation_detail(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] route53_domains_get_operation_detail_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetOperationDetailService], @Effect.NoError, RIn]
+
+pub fn[A, R] route53_domains_list_domains(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] route53_domains_list_domains_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListDomainsService], @Effect.NoError, RIn]
+
+pub fn[A, R] route53_domains_list_operations(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] route53_domains_list_operations_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListOperationsService], @Effect.NoError, RIn]
+
+pub fn[A, R] route53_domains_list_prices(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] route53_domains_list_prices_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListPricesService], @Effect.NoError, RIn]
+
+pub fn[A, R] route53_domains_register_domain(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] route53_domains_register_domain_http() -> @Effect.Layer[@Effect.Provided[@Aws.RegisterDomainService], @Effect.NoError, RIn]
+
+pub fn[A, R] route53_domains_renew_domain(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] route53_domains_renew_domain_http() -> @Effect.Layer[@Effect.Provided[@Aws.RenewDomainService], @Effect.NoError, RIn]
+
+pub fn[A, R] route53_domains_retrieve_domain_auth_code(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] route53_domains_retrieve_domain_auth_code_http() -> @Effect.Layer[@Effect.Provided[@Aws.RetrieveDomainAuthCodeService], @Effect.NoError, RIn]
+
+pub fn[A, R] route53_domains_update_domain_nameservers(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] route53_domains_update_domain_nameservers_http() -> @Effect.Layer[@Effect.Provided[@Aws.UpdateDomainNameserversService], @Effect.NoError, RIn]
+
+pub fn[A, R] route53_profiles_list_profile_associations(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] route53_profiles_list_profile_associations_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListProfileAssociationsService], @Effect.NoError, RIn]
+
+pub fn[A, R] route53_profiles_list_profile_resource_associations(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] route53_profiles_list_profile_resource_associations_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListProfileResourceAssociationsService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] route53_profiles_profile(String, name? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[Route53ProfilesProfile, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] route53_profiles_profile_association(String, profile_id~ : &@Alchemy.StringInput, resource_id~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Route53ProfilesProfileAssociation, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] route53_profiles_profile_association_json(String, @json.Json) -> @Effect.Effect[Route53ProfilesProfileAssociation, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] route53_profiles_profile_association_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Route53ProfilesProfileAssociation]], @Effect.NoError, RIn]
+
+pub fn[R] route53_profiles_profile_association_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Route53ProfilesProfileAssociation, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] route53_profiles_profile_json(String, @json.Json) -> @Effect.Effect[Route53ProfilesProfile, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] route53_profiles_profile_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Route53ProfilesProfile]], @Effect.NoError, RIn]
+
+pub fn[R] route53_profiles_profile_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Route53ProfilesProfile, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] route53_profiles_profile_resource_association(String, profile_id~ : &@Alchemy.StringInput, resource_arn~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, resource_properties? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Route53ProfilesProfileResourceAssociation, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] route53_profiles_profile_resource_association_json(String, @json.Json) -> @Effect.Effect[Route53ProfilesProfileResourceAssociation, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] route53_profiles_profile_resource_association_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Route53ProfilesProfileResourceAssociation]], @Effect.NoError, RIn]
+
+pub fn[R] route53_profiles_profile_resource_association_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Route53ProfilesProfileResourceAssociation, @Effect.NoError, R]
+
+pub fn[A, R] route53_resolver_get_resolver_endpoint(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] route53_resolver_get_resolver_endpoint_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetResolverEndpointService], @Effect.NoError, RIn]
+
+pub fn[A, R] route53_resolver_get_resolver_rule(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] route53_resolver_get_resolver_rule_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetResolverRuleService], @Effect.NoError, RIn]
+
+pub fn[A, R] route53_resolver_list_resolver_endpoint_ip_addresses(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] route53_resolver_list_resolver_endpoint_ip_addresses_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListResolverEndpointIpAddressesService], @Effect.NoError, RIn]
+
+pub fn[A, R] route53_resolver_list_resolver_rule_associations(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] route53_resolver_list_resolver_rule_associations_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListResolverRuleAssociationsService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] route53_resolver_resolver_endpoint(String, direction~ : &@Alchemy.StringInput, ip_addresses~ : &@Alchemy.JsonInput, security_group_ids~ : &@Alchemy.StringListInput, name? : &@Alchemy.StringInput, resolver_endpoint_type? : &@Alchemy.StringInput, protocols? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[Route53ResolverResolverEndpoint, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] route53_resolver_resolver_endpoint_json(String, @json.Json) -> @Effect.Effect[Route53ResolverResolverEndpoint, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] route53_resolver_resolver_endpoint_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Route53ResolverResolverEndpoint]], @Effect.NoError, RIn]
+
+pub fn[R] route53_resolver_resolver_endpoint_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Route53ResolverResolverEndpoint, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] route53_resolver_resolver_rule(String, domain_name~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, rule_type? : &@Alchemy.StringInput, target_ips? : &@Alchemy.JsonInput, resolver_endpoint_id? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[Route53ResolverResolverRule, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] route53_resolver_resolver_rule_association(String, resolver_rule_id~ : &@Alchemy.StringInput, vpc_id~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Route53ResolverResolverRuleAssociation, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] route53_resolver_resolver_rule_association_json(String, @json.Json) -> @Effect.Effect[Route53ResolverResolverRuleAssociation, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] route53_resolver_resolver_rule_association_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Route53ResolverResolverRuleAssociation]], @Effect.NoError, RIn]
+
+pub fn[R] route53_resolver_resolver_rule_association_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Route53ResolverResolverRuleAssociation, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] route53_resolver_resolver_rule_json(String, @json.Json) -> @Effect.Effect[Route53ResolverResolverRule, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] route53_resolver_resolver_rule_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Route53ResolverResolverRule]], @Effect.NoError, RIn]
+
+pub fn[R] route53_resolver_resolver_rule_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Route53ResolverResolverRule, @Effect.NoError, R]
+
+pub fn[A, R] route53_resolver_update_resolver_rule(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] route53_resolver_update_resolver_rule_http() -> @Effect.Layer[@Effect.Provided[@Aws.UpdateResolverRuleService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_access_log_subscription(String, resource_identifier~ : &@Alchemy.StringInput, destination_arn~ : &@Alchemy.StringInput, service_network_log_type? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[VpcLatticeAccessLogSubscription, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_access_log_subscription_json(String, @json.Json) -> @Effect.Effect[VpcLatticeAccessLogSubscription, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] vpc_lattice_access_log_subscription_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VpcLatticeAccessLogSubscription]], @Effect.NoError, RIn]
+
+pub fn[R] vpc_lattice_access_log_subscription_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VpcLatticeAccessLogSubscription, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_auth_policy(String, resource_identifier~ : &@Alchemy.StringInput, policy~ : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[VpcLatticeAuthPolicy, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_auth_policy_json(String, @json.Json) -> @Effect.Effect[VpcLatticeAuthPolicy, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] vpc_lattice_auth_policy_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VpcLatticeAuthPolicy]], @Effect.NoError, RIn]
+
+pub fn[R] vpc_lattice_auth_policy_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VpcLatticeAuthPolicy, @Effect.NoError, R]
+
+pub fn[A, R] vpc_lattice_deregister_targets(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] vpc_lattice_deregister_targets_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeregisterTargetsService], @Effect.NoError, RIn]
+
+pub fn[A, R] vpc_lattice_list_targets(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] vpc_lattice_list_targets_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListTargetsService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_listener(String, service_identifier~ : &@Alchemy.StringInput, protocol~ : &@Alchemy.StringInput, default_action~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[VpcLatticeListener, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_listener_json(String, @json.Json) -> @Effect.Effect[VpcLatticeListener, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] vpc_lattice_listener_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VpcLatticeListener]], @Effect.NoError, RIn]
+
+pub fn[R] vpc_lattice_listener_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VpcLatticeListener, @Effect.NoError, R]
+
+pub fn[A, R] vpc_lattice_register_targets(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] vpc_lattice_register_targets_http() -> @Effect.Layer[@Effect.Provided[@Aws.RegisterTargetsService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_resource_policy(String, resource_arn~ : &@Alchemy.StringInput, policy~ : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[VpcLatticeResourcePolicy, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_resource_policy_json(String, @json.Json) -> @Effect.Effect[VpcLatticeResourcePolicy, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] vpc_lattice_resource_policy_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VpcLatticeResourcePolicy]], @Effect.NoError, RIn]
+
+pub fn[R] vpc_lattice_resource_policy_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VpcLatticeResourcePolicy, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_rule(String, service_identifier~ : &@Alchemy.StringInput, listener_identifier~ : &@Alchemy.StringInput, match_~ : &@Alchemy.JsonInput, priority~ : &@Alchemy.NumberInput, action~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[VpcLatticeRule, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_rule_json(String, @json.Json) -> @Effect.Effect[VpcLatticeRule, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] vpc_lattice_rule_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VpcLatticeRule]], @Effect.NoError, RIn]
+
+pub fn[R] vpc_lattice_rule_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VpcLatticeRule, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_service(String, name? : &@Alchemy.StringInput, auth_type? : &@Alchemy.StringInput, custom_domain_name? : &@Alchemy.StringInput, certificate_arn? : &@Alchemy.StringInput, idle_timeout? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[VpcLatticeService, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_service_json(String, @json.Json) -> @Effect.Effect[VpcLatticeService, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_service_network(String, name? : &@Alchemy.StringInput, auth_type? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[VpcLatticeServiceNetwork, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_service_network_json(String, @json.Json) -> @Effect.Effect[VpcLatticeServiceNetwork, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] vpc_lattice_service_network_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VpcLatticeServiceNetwork]], @Effect.NoError, RIn]
+
+pub fn[R] vpc_lattice_service_network_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VpcLatticeServiceNetwork, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_service_network_service_association(String, service_network_identifier~ : &@Alchemy.StringInput, service_identifier~ : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[VpcLatticeServiceNetworkServiceAssociation, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_service_network_service_association_json(String, @json.Json) -> @Effect.Effect[VpcLatticeServiceNetworkServiceAssociation, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] vpc_lattice_service_network_service_association_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VpcLatticeServiceNetworkServiceAssociation]], @Effect.NoError, RIn]
+
+pub fn[R] vpc_lattice_service_network_service_association_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VpcLatticeServiceNetworkServiceAssociation, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_service_network_vpc_association(String, service_network_identifier~ : &@Alchemy.StringInput, vpc_identifier~ : &@Alchemy.StringInput, security_group_ids? : &@Alchemy.StringListInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[VpcLatticeServiceNetworkVpcAssociation, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_service_network_vpc_association_json(String, @json.Json) -> @Effect.Effect[VpcLatticeServiceNetworkVpcAssociation, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] vpc_lattice_service_network_vpc_association_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VpcLatticeServiceNetworkVpcAssociation]], @Effect.NoError, RIn]
+
+pub fn[R] vpc_lattice_service_network_vpc_association_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VpcLatticeServiceNetworkVpcAssociation, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] vpc_lattice_service_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VpcLatticeService]], @Effect.NoError, RIn]
+
+pub fn[R] vpc_lattice_service_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VpcLatticeService, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_target_group(String, type_~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, protocol? : &@Alchemy.StringInput, protocol_version? : &@Alchemy.StringInput, ip_address_type? : &@Alchemy.StringInput, vpc_identifier? : &@Alchemy.StringInput, lambda_event_structure_version? : &@Alchemy.StringInput, health_check? : &@Alchemy.JsonInput, targets? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[VpcLatticeTargetGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] vpc_lattice_target_group_json(String, @json.Json) -> @Effect.Effect[VpcLatticeTargetGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] vpc_lattice_target_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VpcLatticeTargetGroup]], @Effect.NoError, RIn]
+
+pub fn[R] vpc_lattice_target_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VpcLatticeTargetGroup, @Effect.NoError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type CloudMapHttpNamespace
+pub fn CloudMapHttpNamespace::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudMapHttpNamespace::fqn(Self) -> String
+pub fn CloudMapHttpNamespace::http_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudMapHttpNamespace::logical_id(Self) -> String
+pub fn CloudMapHttpNamespace::namespace_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudMapHttpNamespace::namespace_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudMapHttpNamespace::namespace_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudMapHttpNamespace::props_json(Self) -> @json.Json
+
+#external
+pub type CloudMapInstanceRegistration
+pub fn CloudMapInstanceRegistration::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudMapInstanceRegistration::fqn(Self) -> String
+pub fn CloudMapInstanceRegistration::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudMapInstanceRegistration::logical_id(Self) -> String
+pub fn CloudMapInstanceRegistration::props_json(Self) -> @json.Json
+pub fn CloudMapInstanceRegistration::service_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type CloudMapPrivateDnsNamespace
+pub fn CloudMapPrivateDnsNamespace::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudMapPrivateDnsNamespace::fqn(Self) -> String
+pub fn CloudMapPrivateDnsNamespace::hosted_zone_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudMapPrivateDnsNamespace::logical_id(Self) -> String
+pub fn CloudMapPrivateDnsNamespace::namespace_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudMapPrivateDnsNamespace::namespace_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudMapPrivateDnsNamespace::namespace_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudMapPrivateDnsNamespace::props_json(Self) -> @json.Json
+
+#external
+pub type CloudMapPublicDnsNamespace
+pub fn CloudMapPublicDnsNamespace::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudMapPublicDnsNamespace::fqn(Self) -> String
+pub fn CloudMapPublicDnsNamespace::hosted_zone_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudMapPublicDnsNamespace::logical_id(Self) -> String
+pub fn CloudMapPublicDnsNamespace::namespace_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudMapPublicDnsNamespace::namespace_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudMapPublicDnsNamespace::namespace_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudMapPublicDnsNamespace::props_json(Self) -> @json.Json
+
+#external
+pub type CloudMapService
+pub fn CloudMapService::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudMapService::fqn(Self) -> String
+pub fn CloudMapService::logical_id(Self) -> String
+pub fn CloudMapService::namespace_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudMapService::namespace_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudMapService::props_json(Self) -> @json.Json
+pub fn CloudMapService::service_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudMapService::service_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudMapService::service_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type GlobalAcceleratorAccelerator
+pub fn GlobalAcceleratorAccelerator::accelerator_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn GlobalAcceleratorAccelerator::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn GlobalAcceleratorAccelerator::dns_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn GlobalAcceleratorAccelerator::dual_stack_dns_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn GlobalAcceleratorAccelerator::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn GlobalAcceleratorAccelerator::flow_logs_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn GlobalAcceleratorAccelerator::flow_logs_s3_bucket(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn GlobalAcceleratorAccelerator::flow_logs_s3_prefix(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn GlobalAcceleratorAccelerator::fqn(Self) -> String
+pub fn GlobalAcceleratorAccelerator::ip_address_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn GlobalAcceleratorAccelerator::ip_addresses(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn GlobalAcceleratorAccelerator::logical_id(Self) -> String
+pub fn GlobalAcceleratorAccelerator::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn GlobalAcceleratorAccelerator::props_json(Self) -> @json.Json
+pub fn GlobalAcceleratorAccelerator::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type GlobalAcceleratorEndpointGroup
+pub fn GlobalAcceleratorEndpointGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn GlobalAcceleratorEndpointGroup::endpoint_group_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn GlobalAcceleratorEndpointGroup::endpoint_group_region(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn GlobalAcceleratorEndpointGroup::endpoints(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn GlobalAcceleratorEndpointGroup::fqn(Self) -> String
+pub fn GlobalAcceleratorEndpointGroup::health_check_interval(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn GlobalAcceleratorEndpointGroup::health_check_path(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn GlobalAcceleratorEndpointGroup::health_check_port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn GlobalAcceleratorEndpointGroup::health_check_protocol(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn GlobalAcceleratorEndpointGroup::listener_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn GlobalAcceleratorEndpointGroup::logical_id(Self) -> String
+pub fn GlobalAcceleratorEndpointGroup::props_json(Self) -> @json.Json
+pub fn GlobalAcceleratorEndpointGroup::threshold_count(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn GlobalAcceleratorEndpointGroup::traffic_dial_percentage(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+
+#external
+pub type GlobalAcceleratorListener
+pub fn GlobalAcceleratorListener::accelerator_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn GlobalAcceleratorListener::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn GlobalAcceleratorListener::client_affinity(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn GlobalAcceleratorListener::fqn(Self) -> String
+pub fn GlobalAcceleratorListener::listener_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn GlobalAcceleratorListener::logical_id(Self) -> String
+pub fn GlobalAcceleratorListener::port_ranges(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn GlobalAcceleratorListener::props_json(Self) -> @json.Json
+pub fn GlobalAcceleratorListener::protocol(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type NetworkFirewallFirewall
+pub fn NetworkFirewallFirewall::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NetworkFirewallFirewall::endpoint_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn NetworkFirewallFirewall::firewall_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetworkFirewallFirewall::firewall_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetworkFirewallFirewall::firewall_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetworkFirewallFirewall::fqn(Self) -> String
+pub fn NetworkFirewallFirewall::logical_id(Self) -> String
+pub fn NetworkFirewallFirewall::props_json(Self) -> @json.Json
+pub fn NetworkFirewallFirewall::vpc_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type NetworkFirewallFirewallPolicy
+pub fn NetworkFirewallFirewallPolicy::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NetworkFirewallFirewallPolicy::firewall_policy_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetworkFirewallFirewallPolicy::firewall_policy_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetworkFirewallFirewallPolicy::firewall_policy_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetworkFirewallFirewallPolicy::fqn(Self) -> String
+pub fn NetworkFirewallFirewallPolicy::logical_id(Self) -> String
+pub fn NetworkFirewallFirewallPolicy::props_json(Self) -> @json.Json
+
+#external
+pub type NetworkFirewallLoggingConfiguration
+pub fn NetworkFirewallLoggingConfiguration::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NetworkFirewallLoggingConfiguration::firewall_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetworkFirewallLoggingConfiguration::fqn(Self) -> String
+pub fn NetworkFirewallLoggingConfiguration::logical_id(Self) -> String
+pub fn NetworkFirewallLoggingConfiguration::props_json(Self) -> @json.Json
+
+#external
+pub type NetworkFirewallRuleGroup
+pub fn NetworkFirewallRuleGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NetworkFirewallRuleGroup::capacity(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn NetworkFirewallRuleGroup::fqn(Self) -> String
+pub fn NetworkFirewallRuleGroup::logical_id(Self) -> String
+pub fn NetworkFirewallRuleGroup::props_json(Self) -> @json.Json
+pub fn NetworkFirewallRuleGroup::rule_group_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetworkFirewallRuleGroup::rule_group_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetworkFirewallRuleGroup::rule_group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetworkFirewallRuleGroup::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Route53ProfilesProfile
+pub fn Route53ProfilesProfile::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Route53ProfilesProfile::fqn(Self) -> String
+pub fn Route53ProfilesProfile::logical_id(Self) -> String
+pub fn Route53ProfilesProfile::profile_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ProfilesProfile::profile_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ProfilesProfile::profile_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ProfilesProfile::props_json(Self) -> @json.Json
+
+#external
+pub type Route53ProfilesProfileAssociation
+pub fn Route53ProfilesProfileAssociation::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Route53ProfilesProfileAssociation::fqn(Self) -> String
+pub fn Route53ProfilesProfileAssociation::logical_id(Self) -> String
+pub fn Route53ProfilesProfileAssociation::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ProfilesProfileAssociation::profile_association_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ProfilesProfileAssociation::profile_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ProfilesProfileAssociation::props_json(Self) -> @json.Json
+pub fn Route53ProfilesProfileAssociation::resource_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ProfilesProfileAssociation::status(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type Route53ProfilesProfileResourceAssociation
+pub fn Route53ProfilesProfileResourceAssociation::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Route53ProfilesProfileResourceAssociation::fqn(Self) -> String
+pub fn Route53ProfilesProfileResourceAssociation::logical_id(Self) -> String
+pub fn Route53ProfilesProfileResourceAssociation::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ProfilesProfileResourceAssociation::profile_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ProfilesProfileResourceAssociation::profile_resource_association_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ProfilesProfileResourceAssociation::props_json(Self) -> @json.Json
+pub fn Route53ProfilesProfileResourceAssociation::resource_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ProfilesProfileResourceAssociation::resource_properties(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Route53ProfilesProfileResourceAssociation::resource_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ProfilesProfileResourceAssociation::status(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type Route53ResolverResolverEndpoint
+pub fn Route53ResolverResolverEndpoint::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Route53ResolverResolverEndpoint::direction(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ResolverResolverEndpoint::fqn(Self) -> String
+pub fn Route53ResolverResolverEndpoint::host_vpc_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ResolverResolverEndpoint::logical_id(Self) -> String
+pub fn Route53ResolverResolverEndpoint::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ResolverResolverEndpoint::props_json(Self) -> @json.Json
+pub fn Route53ResolverResolverEndpoint::resolver_endpoint_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ResolverResolverEndpoint::resolver_endpoint_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Route53ResolverResolverRule
+pub fn Route53ResolverResolverRule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Route53ResolverResolverRule::domain_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ResolverResolverRule::fqn(Self) -> String
+pub fn Route53ResolverResolverRule::logical_id(Self) -> String
+pub fn Route53ResolverResolverRule::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ResolverResolverRule::props_json(Self) -> @json.Json
+pub fn Route53ResolverResolverRule::resolver_rule_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ResolverResolverRule::resolver_rule_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Route53ResolverResolverRuleAssociation
+pub fn Route53ResolverResolverRuleAssociation::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Route53ResolverResolverRuleAssociation::fqn(Self) -> String
+pub fn Route53ResolverResolverRuleAssociation::logical_id(Self) -> String
+pub fn Route53ResolverResolverRuleAssociation::props_json(Self) -> @json.Json
+pub fn Route53ResolverResolverRuleAssociation::resolver_rule_association_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ResolverResolverRuleAssociation::resolver_rule_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Route53ResolverResolverRuleAssociation::vpc_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type VpcLatticeAccessLogSubscription
+pub fn VpcLatticeAccessLogSubscription::access_log_subscription_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeAccessLogSubscription::access_log_subscription_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeAccessLogSubscription::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VpcLatticeAccessLogSubscription::destination_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeAccessLogSubscription::fqn(Self) -> String
+pub fn VpcLatticeAccessLogSubscription::logical_id(Self) -> String
+pub fn VpcLatticeAccessLogSubscription::props_json(Self) -> @json.Json
+pub fn VpcLatticeAccessLogSubscription::resource_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeAccessLogSubscription::resource_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeAccessLogSubscription::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type VpcLatticeAuthPolicy
+pub fn VpcLatticeAuthPolicy::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VpcLatticeAuthPolicy::fqn(Self) -> String
+pub fn VpcLatticeAuthPolicy::logical_id(Self) -> String
+pub fn VpcLatticeAuthPolicy::policy(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeAuthPolicy::props_json(Self) -> @json.Json
+pub fn VpcLatticeAuthPolicy::resource_identifier(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeAuthPolicy::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type VpcLatticeListener
+pub fn VpcLatticeListener::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VpcLatticeListener::fqn(Self) -> String
+pub fn VpcLatticeListener::listener_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeListener::listener_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeListener::logical_id(Self) -> String
+pub fn VpcLatticeListener::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeListener::port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn VpcLatticeListener::props_json(Self) -> @json.Json
+pub fn VpcLatticeListener::protocol(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeListener::service_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VpcLatticeListener::service_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeListener::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type VpcLatticeResourcePolicy
+pub fn VpcLatticeResourcePolicy::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VpcLatticeResourcePolicy::fqn(Self) -> String
+pub fn VpcLatticeResourcePolicy::logical_id(Self) -> String
+pub fn VpcLatticeResourcePolicy::policy(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeResourcePolicy::props_json(Self) -> @json.Json
+pub fn VpcLatticeResourcePolicy::resource_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type VpcLatticeRule
+pub fn VpcLatticeRule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VpcLatticeRule::fqn(Self) -> String
+pub fn VpcLatticeRule::listener_identifier(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeRule::logical_id(Self) -> String
+pub fn VpcLatticeRule::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeRule::priority(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn VpcLatticeRule::props_json(Self) -> @json.Json
+pub fn VpcLatticeRule::rule_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeRule::rule_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeRule::service_identifier(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeRule::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type VpcLatticeService
+pub fn VpcLatticeService::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VpcLatticeService::auth_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeService::dns_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VpcLatticeService::fqn(Self) -> String
+pub fn VpcLatticeService::logical_id(Self) -> String
+pub fn VpcLatticeService::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeService::props_json(Self) -> @json.Json
+pub fn VpcLatticeService::service_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeService::service_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeService::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeService::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type VpcLatticeServiceNetwork
+pub fn VpcLatticeServiceNetwork::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VpcLatticeServiceNetwork::auth_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeServiceNetwork::fqn(Self) -> String
+pub fn VpcLatticeServiceNetwork::logical_id(Self) -> String
+pub fn VpcLatticeServiceNetwork::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeServiceNetwork::props_json(Self) -> @json.Json
+pub fn VpcLatticeServiceNetwork::service_network_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeServiceNetwork::service_network_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeServiceNetwork::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type VpcLatticeServiceNetworkServiceAssociation
+pub fn VpcLatticeServiceNetworkServiceAssociation::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VpcLatticeServiceNetworkServiceAssociation::association_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeServiceNetworkServiceAssociation::association_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeServiceNetworkServiceAssociation::dns_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VpcLatticeServiceNetworkServiceAssociation::fqn(Self) -> String
+pub fn VpcLatticeServiceNetworkServiceAssociation::logical_id(Self) -> String
+pub fn VpcLatticeServiceNetworkServiceAssociation::props_json(Self) -> @json.Json
+pub fn VpcLatticeServiceNetworkServiceAssociation::service_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VpcLatticeServiceNetworkServiceAssociation::service_network_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VpcLatticeServiceNetworkServiceAssociation::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeServiceNetworkServiceAssociation::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type VpcLatticeServiceNetworkVpcAssociation
+pub fn VpcLatticeServiceNetworkVpcAssociation::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VpcLatticeServiceNetworkVpcAssociation::association_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeServiceNetworkVpcAssociation::association_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeServiceNetworkVpcAssociation::fqn(Self) -> String
+pub fn VpcLatticeServiceNetworkVpcAssociation::logical_id(Self) -> String
+pub fn VpcLatticeServiceNetworkVpcAssociation::props_json(Self) -> @json.Json
+pub fn VpcLatticeServiceNetworkVpcAssociation::service_network_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VpcLatticeServiceNetworkVpcAssociation::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeServiceNetworkVpcAssociation::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn VpcLatticeServiceNetworkVpcAssociation::vpc_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type VpcLatticeTargetGroup
+pub fn VpcLatticeTargetGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VpcLatticeTargetGroup::fqn(Self) -> String
+pub fn VpcLatticeTargetGroup::logical_id(Self) -> String
+pub fn VpcLatticeTargetGroup::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeTargetGroup::props_json(Self) -> @json.Json
+pub fn VpcLatticeTargetGroup::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeTargetGroup::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn VpcLatticeTargetGroup::target_group_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeTargetGroup::target_group_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VpcLatticeTargetGroup::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+// Type aliases
+
+// Traits

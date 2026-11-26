@@ -1,0 +1,58 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/State"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "opraying/effect/Effect",
+}
+
+// Values
+pub fn[RIn] in_memory(initial_state? : @json.Json, initial_outputs? : @json.Json) -> @Effect.Layer[@Effect.Provided[State], StateStoreError, RIn]
+
+pub fn[RIn] local_state() -> @Effect.Layer[@Effect.Provided[State], StateStoreError, RIn]
+
+pub fn[R : HasState] state_service() -> @Effect.Effect[StateService, StateStoreError, R]
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror StateStoreError {
+  StateStoreError(message~ : String, http_status~ : Int32?)
+}
+pub fn StateStoreError::equal(Self, Self) -> Bool
+pub fn StateStoreError::from_raw(@Effect.RawError) -> Self
+pub fn StateStoreError::http_status(Self) -> Int32?
+pub fn StateStoreError::message(Self) -> String
+pub fn StateStoreError::not_equal(Self, Self) -> Bool
+pub fn StateStoreError::output(Self, &Logger) -> Unit
+pub fn StateStoreError::to_repr(Self) -> @debug.Repr
+pub fn StateStoreError::to_string(Self) -> String
+pub impl Show for StateStoreError
+
+// Types and methods
+#external
+pub type State
+pub fn State::service_id() -> String
+pub impl @Effect.ServiceTag for State
+
+#external
+pub type StateService
+pub fn[R] StateService::delete(Self, String, String, String) -> @Effect.Effect[Unit, StateStoreError, R]
+pub fn[R] StateService::delete_stack(Self, String, stage? : String) -> @Effect.Effect[Unit, StateStoreError, R]
+pub fn[R] StateService::get_json(Self, String, String, String) -> @Effect.Effect[@json.Json?, StateStoreError, R]
+pub fn[R] StateService::get_output(Self, String, String) -> @Effect.Effect[@json.Json?, StateStoreError, R]
+pub fn[R] StateService::get_version(Self) -> @Effect.Effect[Int32, StateStoreError, R]
+pub fn StateService::id(Self) -> String
+pub fn[R] StateService::list(Self, String, String) -> @Effect.Effect[Array[String], StateStoreError, R]
+pub fn[R] StateService::list_stacks(Self) -> @Effect.Effect[Array[String], StateStoreError, R]
+pub fn[R] StateService::list_stages(Self, String) -> @Effect.Effect[Array[String], StateStoreError, R]
+pub fn[R] StateService::set_json(Self, String, String, String, @json.Json) -> @Effect.Effect[@json.Json, StateStoreError, R]
+pub fn[R] StateService::set_output(Self, String, String, @json.Json) -> @Effect.Effect[@json.Json, StateStoreError, R]
+
+// Type aliases
+
+// Traits
+pub(open) trait HasState {
+  fn state_cap(Self) -> @Effect.Provided[State]
+}
+pub impl HasState for @Effect.Provided[State]

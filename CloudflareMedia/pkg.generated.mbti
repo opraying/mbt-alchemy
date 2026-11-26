@@ -1,0 +1,951 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/CloudflareMedia"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Cloudflare",
+  "opraying/effect/Effect",
+  "opraying/effect/Http",
+}
+
+// Values
+pub fn[R : @Cloudflare.HasProviders] ai_custom_topics(String, zone_id~ : &@Alchemy.StringInput, topics~ : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[AICustomTopics, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_custom_topics_json(String, @json.Json) -> @Effect.Effect[AICustomTopics, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] ai_custom_topics_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AICustomTopics]], @Effect.NoError, RIn]
+
+pub fn[R] ai_custom_topics_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AICustomTopics, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_dataset(String, gateway_id~ : &@Alchemy.StringInput, filters~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, enable? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[AIDataset, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_dataset_json(String, @json.Json) -> @Effect.Effect[AIDataset, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] ai_dataset_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AIDataset]], @Effect.NoError, RIn]
+
+pub fn[R] ai_dataset_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AIDataset, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasDurableObjectState] ai_durable_object_chat_persistence() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] ai_dynamic_routing_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AIGatewayDynamicRouting]], @Effect.NoError, RIn]
+
+pub fn[R : @Cloudflare.HasProviders] ai_evaluation(String, gateway_id~ : &@Alchemy.StringInput, dataset_ids~ : &@Alchemy.StringListInput, evaluation_type_ids~ : &@Alchemy.StringListInput, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[AIEvaluation, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_evaluation_json(String, @json.Json) -> @Effect.Effect[AIEvaluation, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] ai_evaluation_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AIEvaluation]], @Effect.NoError, RIn]
+
+pub fn[R] ai_evaluation_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AIEvaluation, @Effect.NoError, R]
+
+pub fn[R] ai_finish_neurons(part~ : @json.Json) -> @Effect.Effect[Double?, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_gateway(String, id_2? : &@Alchemy.StringInput, cache_invalidate_on_update? : &@Alchemy.BoolInput, cache_ttl? : &@Alchemy.NumberInput, collect_logs? : &@Alchemy.BoolInput, rate_limiting_interval? : &@Alchemy.NumberInput, rate_limiting_limit? : &@Alchemy.NumberInput, rate_limiting_technique? : &@Alchemy.StringInput, authentication? : &@Alchemy.BoolInput, dlp? : &@Alchemy.JsonInput, is_default? : &@Alchemy.BoolInput, log_management? : &@Alchemy.NumberInput, log_management_strategy? : &@Alchemy.StringInput, logpush? : &@Alchemy.BoolInput, logpush_public_key? : &@Alchemy.StringInput, otel? : &@Alchemy.JsonInput, store_id? : &@Alchemy.StringInput, stripe? : &@Alchemy.JsonInput, spend_limits? : &@Alchemy.JsonInput, zdr? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[AIGateway, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_gateway_dynamic_routing(String, gateway_id~ : &@Alchemy.StringInput, elements~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[AIGatewayDynamicRouting, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_gateway_dynamic_routing_json(String, @json.Json) -> @Effect.Effect[AIGatewayDynamicRouting, @Effect.NoError, R]
+
+pub fn[R] ai_gateway_dynamic_routing_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AIGatewayDynamicRouting, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_gateway_json(String, @json.Json) -> @Effect.Effect[AIGateway, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_gateway_provider(String, gateway_id~ : &@Alchemy.StringInput, provider_slug~ : &@Alchemy.StringInput, secret_id~ : &@Alchemy.StringInput, alias_? : &@Alchemy.StringInput, default_config? : &@Alchemy.BoolInput, rate_limit? : &@Alchemy.NumberInput, rate_limit_period? : &@Alchemy.NumberInput, extra? : @json.Json) -> @Effect.Effect[AIGatewayProvider, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_gateway_provider_json(String, @json.Json) -> @Effect.Effect[AIGatewayProvider, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] ai_gateway_provider_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AIGatewayProvider]], @Effect.NoError, RIn]
+
+pub fn[R] ai_gateway_provider_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AIGatewayProvider, @Effect.NoError, R]
+
+pub fn[R] ai_gateway_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AIGateway, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] ai_gateway_resource_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AIGateway]], @Effect.NoError, RIn]
+
+pub fn[R] ai_is_ai_gateway(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] ai_is_custom_topics(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] ai_is_dataset(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] ai_is_dynamic_routing(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] ai_is_evaluation(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn ai_is_gateway_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] ai_is_gateway_provider(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn ai_is_search_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] ai_is_search_instance(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] ai_is_search_namespace(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] ai_is_search_token(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] ai_is_security_settings(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Cloudflare.HasDurableObjectState] ai_layer_chat_durable_object() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R : @Cloudflare.HasCredentials + @Http.HasHttpClient] ai_list_evaluation_types(account_id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] ai_make_client(raw_eff~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] ai_make_language_model(p_0~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] ai_make_language_model_layer(options~ : @json.Json) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R : @Cloudflare.HasProviders] ai_model(String, model_name~ : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[AIModel, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_model_json(String, @json.Json) -> @Effect.Effect[AIModel, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] ai_model_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AIModel]], @Effect.NoError, RIn]
+
+pub fn[R] ai_model_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AIModel, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_provider_key(id~ : String, props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] ai_query_gateway(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] ai_query_gateway_binding() -> @Effect.Layer[@Effect.Provided[@Cloudflare.QueryGatewayService], @Effect.NoError, RIn]
+
+pub fn[A, R] ai_query_search(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] ai_query_search_binding() -> @Effect.Layer[@Effect.Provided[@Cloudflare.QuerySearchService], @Effect.NoError, RIn]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] ai_query_search_local() -> @Effect.Layer[@Effect.Provided[@Cloudflare.QuerySearchService], @Effect.NoError, RIn]
+
+pub fn[A, R] ai_query_search_namespace(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] ai_query_search_namespace_binding() -> @Effect.Layer[@Effect.Provided[@Cloudflare.QuerySearchNamespaceService], @Effect.NoError, RIn]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] ai_query_search_namespace_local() -> @Effect.Layer[@Effect.Provided[@Cloudflare.QuerySearchNamespaceService], @Effect.NoError, RIn]
+
+pub fn[R : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasProviders] ai_search(id~ : String, props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_search_instance(String, source~ : &@Alchemy.StringInput, instance_id? : &@Alchemy.StringInput, namespace_? : &@Alchemy.StringInput, type_? : &@Alchemy.StringInput, source_params? : &@Alchemy.JsonInput, token_id? : &@Alchemy.StringInput, ai_gateway_id? : &@Alchemy.StringInput, embedding_model? : &@Alchemy.StringInput, ai_search_model? : &@Alchemy.StringInput, rewrite_query? : &@Alchemy.BoolInput, rewrite_model? : &@Alchemy.StringInput, chunk? : &@Alchemy.BoolInput, chunk_size? : &@Alchemy.NumberInput, chunk_overlap? : &@Alchemy.NumberInput, index_method? : &@Alchemy.JsonInput, indexing_options? : &@Alchemy.JsonInput, custom_metadata? : &@Alchemy.JsonInput, cache? : &@Alchemy.BoolInput, cache_threshold? : &@Alchemy.StringInput, cache_ttl? : &@Alchemy.NumberInput, reranking? : &@Alchemy.BoolInput, reranking_model? : &@Alchemy.StringInput, retrieval_options? : &@Alchemy.JsonInput, fusion_method? : &@Alchemy.StringInput, max_num_results? : &@Alchemy.NumberInput, score_threshold? : &@Alchemy.NumberInput, public_endpoint_params? : &@Alchemy.JsonInput, sync_interval? : &@Alchemy.NumberInput, index_on_create? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[AISearchInstance, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_search_instance_json(String, @json.Json) -> @Effect.Effect[AISearchInstance, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] ai_search_instance_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AISearchInstance]], @Effect.NoError, RIn]
+
+pub fn[R] ai_search_instance_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AISearchInstance, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_search_namespace(String, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[AISearchNamespace, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_search_namespace_json(String, @json.Json) -> @Effect.Effect[AISearchNamespace, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] ai_search_namespace_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AISearchNamespace]], @Effect.NoError, RIn]
+
+pub fn[R] ai_search_namespace_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AISearchNamespace, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_search_token(String, cf_api_id~ : &@Alchemy.StringInput, cf_api_key~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, legacy? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[AISearchToken, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_search_token_json(String, @json.Json) -> @Effect.Effect[AISearchToken, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] ai_search_token_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AISearchToken]], @Effect.NoError, RIn]
+
+pub fn[R] ai_search_token_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AISearchToken, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_security_settings(String, zone_id~ : &@Alchemy.StringInput, enabled? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[AISecuritySettings, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ai_security_settings_json(String, @json.Json) -> @Effect.Effect[AISecuritySettings, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] ai_security_settings_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AISecuritySettings]], @Effect.NoError, RIn]
+
+pub fn[R] ai_security_settings_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AISecuritySettings, @Effect.NoError, R]
+
+pub fn[R] ai_try_ai_search(fn_~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] analytics_engine_dataset(name~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] analytics_engine_is_dataset(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn analytics_engine_is_dataset_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[A, R] analytics_engine_write_dataset(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] analytics_engine_write_dataset_binding() -> @Effect.Layer[@Effect.Provided[@Cloudflare.WriteDatasetService], @Effect.NoError, RIn]
+
+pub fn[R : @Cloudflare.HasProviders] calls_app(String, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[CallsApp, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] calls_app_json(String, @json.Json) -> @Effect.Effect[CallsApp, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] calls_app_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CallsApp]], @Effect.NoError, RIn]
+
+pub fn[R] calls_app_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CallsApp, @Effect.NoError, R]
+
+pub fn[R] calls_is_app(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] calls_is_turn_key(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] calls_turn_key(String, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[CallsTurnKey, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] calls_turn_key_json(String, @json.Json) -> @Effect.Effect[CallsTurnKey, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] calls_turn_key_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CallsTurnKey]], @Effect.NoError, RIn]
+
+pub fn[R] calls_turn_key_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CallsTurnKey, @Effect.NoError, R]
+
+pub fn[A, R] images(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] images_binding() -> @Effect.Layer[@Effect.Provided[@Cloudflare.ImagesService], @Effect.NoError, RIn]
+
+pub fn[R] images_is_images(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn images_is_images_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] images_is_signing_key(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] images_is_variant(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] images_signing_key(String, account_id? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[ImagesSigningKey, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] images_signing_key_json(String, @json.Json) -> @Effect.Effect[ImagesSigningKey, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] images_signing_key_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ImagesSigningKey]], @Effect.NoError, RIn]
+
+pub fn[R] images_signing_key_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ImagesSigningKey, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] images_variant(String, fit~ : &@Alchemy.StringInput, width~ : &@Alchemy.NumberInput, height~ : &@Alchemy.NumberInput, account_id? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, metadata? : &@Alchemy.StringInput, never_require_signed_ur_ls? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[ImagesVariant, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] images_variant_json(String, @json.Json) -> @Effect.Effect[ImagesVariant, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] images_variant_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ImagesVariant]], @Effect.NoError, RIn]
+
+pub fn[R] images_variant_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ImagesVariant, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] intel_indicator_feed(String, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, is_attributable? : &@Alchemy.BoolInput, is_downloadable? : &@Alchemy.BoolInput, is_public? : &@Alchemy.BoolInput, snapshot? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[IntelIndicatorFeed, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] intel_indicator_feed_json(String, @json.Json) -> @Effect.Effect[IntelIndicatorFeed, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] intel_indicator_feed_permission(String, feed_id~ : &@Alchemy.NumberInput, account_tag~ : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[IntelIndicatorFeedPermission, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] intel_indicator_feed_permission_json(String, @json.Json) -> @Effect.Effect[IntelIndicatorFeedPermission, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] intel_indicator_feed_permission_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[IntelIndicatorFeedPermission]], @Effect.NoError, RIn]
+
+pub fn[R] intel_indicator_feed_permission_ref(String, stack? : String, stage? : String) -> @Effect.Effect[IntelIndicatorFeedPermission, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] intel_indicator_feed_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[IntelIndicatorFeed]], @Effect.NoError, RIn]
+
+pub fn[R] intel_indicator_feed_ref(String, stack? : String, stage? : String) -> @Effect.Effect[IntelIndicatorFeed, @Effect.NoError, R]
+
+pub fn[R] intel_is_indicator_feed(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] intel_is_indicator_feed_permission(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] logpush_is_job(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] logpush_job(String, dataset~ : &@Alchemy.StringInput, destination_conf~ : &@Alchemy.JsonInput, zone_id? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, enabled? : &@Alchemy.BoolInput, filter? : &@Alchemy.StringInput, kind? : &@Alchemy.StringInput, output_options? : &@Alchemy.JsonInput, max_upload_bytes? : &@Alchemy.NumberInput, max_upload_interval_seconds? : &@Alchemy.NumberInput, max_upload_records? : &@Alchemy.NumberInput, ownership_challenge? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[LogpushJob, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] logpush_job_json(String, @json.Json) -> @Effect.Effect[LogpushJob, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] logpush_job_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[LogpushJob]], @Effect.NoError, RIn]
+
+pub fn[R] logpush_job_ref(String, stack? : String, stage? : String) -> @Effect.Effect[LogpushJob, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] logs_control_cmb_config(String, account_id? : &@Alchemy.StringInput, regions? : &@Alchemy.StringInput, allow_out_of_region_access? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[LogsControlCmbConfig, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] logs_control_cmb_config_json(String, @json.Json) -> @Effect.Effect[LogsControlCmbConfig, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] logs_control_cmb_config_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[LogsControlCmbConfig]], @Effect.NoError, RIn]
+
+pub fn[R] logs_control_cmb_config_ref(String, stack? : String, stage? : String) -> @Effect.Effect[LogsControlCmbConfig, @Effect.NoError, R]
+
+pub fn[R] logs_control_is_cmb_config(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] logs_control_is_logs_retention_flag(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] logs_control_logs_retention_flag(String, zone_id~ : &@Alchemy.StringInput, flag~ : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[LogsControlLogsRetentionFlag, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] logs_control_logs_retention_flag_json(String, @json.Json) -> @Effect.Effect[LogsControlLogsRetentionFlag, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] logs_control_logs_retention_flag_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[LogsControlLogsRetentionFlag]], @Effect.NoError, RIn]
+
+pub fn[R] logs_control_logs_retention_flag_ref(String, stack? : String, stage? : String) -> @Effect.Effect[LogsControlLogsRetentionFlag, @Effect.NoError, R]
+
+pub fn[R] pipelines_canonical_stream_fields(fields~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] pipelines_is_effect_schema(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] pipelines_is_legacy_pipeline(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] pipelines_is_pipeline(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] pipelines_is_sink(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] pipelines_is_stream(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn pipelines_is_stream_send_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : @Cloudflare.HasProviders] pipelines_legacy_pipeline(String, destination~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, source? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[PipelinesLegacyPipeline, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] pipelines_legacy_pipeline_json(String, @json.Json) -> @Effect.Effect[PipelinesLegacyPipeline, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] pipelines_legacy_pipeline_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[PipelinesLegacyPipeline]], @Effect.NoError, RIn]
+
+pub fn[R] pipelines_legacy_pipeline_ref(String, stack? : String, stage? : String) -> @Effect.Effect[PipelinesLegacyPipeline, @Effect.NoError, R]
+
+pub fn[R] pipelines_make_write_stream_client(env~ : @json.Json, stream~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] pipelines_pipeline(String, sql~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[PipelinesPipeline, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] pipelines_pipeline_json(String, @json.Json) -> @Effect.Effect[PipelinesPipeline, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] pipelines_pipeline_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[PipelinesPipeline]], @Effect.NoError, RIn]
+
+pub fn[R] pipelines_pipeline_ref(String, stack? : String, stage? : String) -> @Effect.Effect[PipelinesPipeline, @Effect.NoError, R]
+
+pub fn[R] pipelines_resolve_stream_schema(schema? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] pipelines_sink(String, type_~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, format? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[PipelinesSink, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] pipelines_sink_json(String, @json.Json) -> @Effect.Effect[PipelinesSink, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] pipelines_sink_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[PipelinesSink]], @Effect.NoError, RIn]
+
+pub fn[R] pipelines_sink_ref(String, stack? : String, stage? : String) -> @Effect.Effect[PipelinesSink, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] pipelines_stream(String, name? : &@Alchemy.StringInput, schema? : &@Alchemy.JsonInput, format? : &@Alchemy.JsonInput, http? : &@Alchemy.JsonInput, worker_binding? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[PipelinesStream, @Effect.NoError, R]
+
+pub fn[R] pipelines_stream_field_type_annotation() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] pipelines_stream_fields_from_schema(schema~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] pipelines_stream_json(String, @json.Json) -> @Effect.Effect[PipelinesStream, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] pipelines_stream_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[PipelinesStream]], @Effect.NoError, RIn]
+
+pub fn[R] pipelines_stream_ref(String, stack? : String, stage? : String) -> @Effect.Effect[PipelinesStream, @Effect.NoError, R]
+
+pub fn[A, R] pipelines_stream_sink(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] pipelines_stream_sink_binding() -> @Effect.Layer[@Effect.Provided[@Cloudflare.StreamSinkService], @Effect.NoError, RIn]
+
+pub fn[RIn] pipelines_stream_sink_http() -> @Effect.Layer[@Effect.Provided[@Cloudflare.StreamSinkService], @Effect.NoError, RIn]
+
+pub fn[RIn : @Cloudflare.HasCredentials + @Http.HasHttpClient] pipelines_stream_sink_local() -> @Effect.Layer[@Effect.Provided[@Cloudflare.StreamSinkService], @Effect.NoError, RIn]
+
+pub fn[A, R] pipelines_write_stream(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] pipelines_write_stream_binding() -> @Effect.Layer[@Effect.Provided[@Cloudflare.WriteStreamService], @Effect.NoError, RIn]
+
+pub fn[RIn] pipelines_write_stream_http() -> @Effect.Layer[@Effect.Provided[@Cloudflare.WriteStreamService], @Effect.NoError, RIn]
+
+pub fn[RIn : @Cloudflare.HasCredentials + @Http.HasHttpClient] pipelines_write_stream_local() -> @Effect.Layer[@Effect.Provided[@Cloudflare.WriteStreamService], @Effect.NoError, RIn]
+
+pub fn[R : @Cloudflare.HasProviders] realtime_kit_app(String, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[RealtimeKitApp, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] realtime_kit_app_json(String, @json.Json) -> @Effect.Effect[RealtimeKitApp, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] realtime_kit_app_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RealtimeKitApp]], @Effect.NoError, RIn]
+
+pub fn[R] realtime_kit_app_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RealtimeKitApp, @Effect.NoError, R]
+
+pub fn[R] realtime_kit_default_realtime_kit_preset_config() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] realtime_kit_default_realtime_kit_preset_permissions() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] realtime_kit_default_realtime_kit_preset_ui() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] realtime_kit_is_app(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] realtime_kit_is_preset(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] realtime_kit_is_webhook(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] realtime_kit_preset(String, app_id~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, config? : &@Alchemy.JsonInput, ui? : &@Alchemy.JsonInput, permissions? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[RealtimeKitPreset, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] realtime_kit_preset_json(String, @json.Json) -> @Effect.Effect[RealtimeKitPreset, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] realtime_kit_preset_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RealtimeKitPreset]], @Effect.NoError, RIn]
+
+pub fn[R] realtime_kit_preset_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RealtimeKitPreset, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] realtime_kit_webhook(String, app_id~ : &@Alchemy.StringInput, url~ : &@Alchemy.StringInput, events~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, enabled? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[RealtimeKitWebhook, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] realtime_kit_webhook_json(String, @json.Json) -> @Effect.Effect[RealtimeKitWebhook, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] realtime_kit_webhook_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RealtimeKitWebhook]], @Effect.NoError, RIn]
+
+pub fn[R] realtime_kit_webhook_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RealtimeKitWebhook, @Effect.NoError, R]
+
+pub fn[R] rum_is_rule(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] rum_is_site(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] rum_rule(String, ruleset_id~ : &@Alchemy.StringInput, host? : &@Alchemy.StringInput, paths? : &@Alchemy.StringListInput, inclusive? : &@Alchemy.BoolInput, is_paused? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[RumRule, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] rum_rule_json(String, @json.Json) -> @Effect.Effect[RumRule, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] rum_rule_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RumRule]], @Effect.NoError, RIn]
+
+pub fn[R] rum_rule_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RumRule, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] rum_site(String, host? : &@Alchemy.StringInput, zone_tag? : &@Alchemy.StringInput, auto_install? : &@Alchemy.BoolInput, enabled? : &@Alchemy.BoolInput, lite? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[RumSite, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] rum_site_json(String, @json.Json) -> @Effect.Effect[RumSite, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] rum_site_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RumSite]], @Effect.NoError, RIn]
+
+pub fn[R] rum_site_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RumSite, @Effect.NoError, R]
+
+pub fn[A, R] stream(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] stream_binding() -> @Effect.Layer[@Effect.Provided[@Cloudflare.StreamService], @Effect.NoError, RIn]
+
+pub fn[R] stream_is_live_input(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] stream_is_live_input_output(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] stream_is_signing_key(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] stream_is_stream(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn stream_is_stream_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] stream_is_watermark(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] stream_is_webhook(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] stream_live_input(String, default_creator? : &@Alchemy.StringInput, delete_recording_after_days? : &@Alchemy.NumberInput, enabled? : &@Alchemy.BoolInput, meta? : &@Alchemy.JsonInput, recording? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[StreamLiveInput, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] stream_live_input_json(String, @json.Json) -> @Effect.Effect[StreamLiveInput, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] stream_live_input_output(String, live_input_id~ : &@Alchemy.StringInput, url~ : &@Alchemy.StringInput, stream_key~ : &@Alchemy.StringInput, enabled? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[StreamLiveInputOutput, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] stream_live_input_output_json(String, @json.Json) -> @Effect.Effect[StreamLiveInputOutput, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] stream_live_input_output_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[StreamLiveInputOutput]], @Effect.NoError, RIn]
+
+pub fn[R] stream_live_input_output_ref(String, stack? : String, stage? : String) -> @Effect.Effect[StreamLiveInputOutput, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] stream_live_input_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[StreamLiveInput]], @Effect.NoError, RIn]
+
+pub fn[R] stream_live_input_ref(String, stack? : String, stage? : String) -> @Effect.Effect[StreamLiveInput, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] stream_signing_key(String, extra? : @json.Json) -> @Effect.Effect[StreamSigningKey, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] stream_signing_key_json(String, @json.Json) -> @Effect.Effect[StreamSigningKey, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] stream_signing_key_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[StreamSigningKey]], @Effect.NoError, RIn]
+
+pub fn[R] stream_signing_key_ref(String, stack? : String, stage? : String) -> @Effect.Effect[StreamSigningKey, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] stream_watermark(String, url~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, opacity? : &@Alchemy.NumberInput, padding? : &@Alchemy.NumberInput, position? : &@Alchemy.StringInput, scale? : &@Alchemy.NumberInput, extra? : @json.Json) -> @Effect.Effect[StreamWatermark, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] stream_watermark_json(String, @json.Json) -> @Effect.Effect[StreamWatermark, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] stream_watermark_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[StreamWatermark]], @Effect.NoError, RIn]
+
+pub fn[R] stream_watermark_ref(String, stack? : String, stage? : String) -> @Effect.Effect[StreamWatermark, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] stream_webhook(String, notification_url~ : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[StreamWebhook, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] stream_webhook_json(String, @json.Json) -> @Effect.Effect[StreamWebhook, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] stream_webhook_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[StreamWebhook]], @Effect.NoError, RIn]
+
+pub fn[R] stream_webhook_ref(String, stack? : String, stage? : String) -> @Effect.Effect[StreamWebhook, @Effect.NoError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type AICustomTopics
+pub fn AICustomTopics::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AICustomTopics::fqn(Self) -> String
+pub fn AICustomTopics::initial_topics(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AICustomTopics::logical_id(Self) -> String
+pub fn AICustomTopics::props_json(Self) -> @json.Json
+pub fn AICustomTopics::topics(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AICustomTopics::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type AIDataset
+pub fn AIDataset::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIDataset::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AIDataset::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIDataset::dataset_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIDataset::enable(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AIDataset::filters(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AIDataset::fqn(Self) -> String
+pub fn AIDataset::gateway_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIDataset::logical_id(Self) -> String
+pub fn AIDataset::modified_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIDataset::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIDataset::props_json(Self) -> @json.Json
+
+#external
+pub type AIEvaluation
+pub fn AIEvaluation::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIEvaluation::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AIEvaluation::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIEvaluation::dataset_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn AIEvaluation::evaluation_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIEvaluation::evaluation_type_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn AIEvaluation::fqn(Self) -> String
+pub fn AIEvaluation::gateway_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIEvaluation::logical_id(Self) -> String
+pub fn AIEvaluation::modified_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIEvaluation::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIEvaluation::processed(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AIEvaluation::props_json(Self) -> @json.Json
+pub fn AIEvaluation::total_logs(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+
+#external
+pub type AIGateway
+pub fn AIGateway::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGateway::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AIGateway::authentication(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AIGateway::cache_invalidate_on_update(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AIGateway::cache_ttl(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn AIGateway::collect_logs(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AIGateway::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGateway::dlp(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AIGateway::fqn(Self) -> String
+pub fn AIGateway::gateway_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGateway::is_default(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AIGateway::log_management(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn AIGateway::log_management_strategy(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGateway::logical_id(Self) -> String
+pub fn AIGateway::logpush(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AIGateway::logpush_public_key(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AIGateway::modified_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGateway::otel(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AIGateway::props_json(Self) -> @json.Json
+pub fn AIGateway::rate_limiting_interval(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn AIGateway::rate_limiting_limit(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn AIGateway::rate_limiting_technique(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGateway::spend_limits(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AIGateway::store_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGateway::stripe(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AIGateway::zdr(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+
+#external
+pub type AIGatewayDynamicRouting
+pub fn AIGatewayDynamicRouting::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGatewayDynamicRouting::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AIGatewayDynamicRouting::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGatewayDynamicRouting::deployment_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGatewayDynamicRouting::elements(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AIGatewayDynamicRouting::fqn(Self) -> String
+pub fn AIGatewayDynamicRouting::gateway_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGatewayDynamicRouting::logical_id(Self) -> String
+pub fn AIGatewayDynamicRouting::modified_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGatewayDynamicRouting::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGatewayDynamicRouting::props_json(Self) -> @json.Json
+pub fn AIGatewayDynamicRouting::route_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGatewayDynamicRouting::version_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type AIGatewayProvider
+pub fn AIGatewayProvider::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGatewayProvider::alias_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGatewayProvider::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AIGatewayProvider::default_config(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AIGatewayProvider::fqn(Self) -> String
+pub fn AIGatewayProvider::gateway_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGatewayProvider::logical_id(Self) -> String
+pub fn AIGatewayProvider::modified_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGatewayProvider::props_json(Self) -> @json.Json
+pub fn AIGatewayProvider::provider_config_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGatewayProvider::provider_slug(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGatewayProvider::rate_limit(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn AIGatewayProvider::rate_limit_period(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn AIGatewayProvider::secret_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIGatewayProvider::secret_preview(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type AIModel
+pub fn AIModel::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIModel::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AIModel::fqn(Self) -> String
+pub fn AIModel::logical_id(Self) -> String
+pub fn AIModel::model_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AIModel::props_json(Self) -> @json.Json
+
+#external
+pub type AISearchInstance
+pub fn AISearchInstance::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AISearchInstance::ai_gateway_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AISearchInstance::ai_search_model(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AISearchInstance::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AISearchInstance::created_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AISearchInstance::embedding_model(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AISearchInstance::fqn(Self) -> String
+pub fn AISearchInstance::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AISearchInstance::logical_id(Self) -> String
+pub fn AISearchInstance::modified_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AISearchInstance::namespace_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AISearchInstance::paused(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn AISearchInstance::props_json(Self) -> @json.Json
+pub fn AISearchInstance::public_endpoint_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AISearchInstance::source(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AISearchInstance::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AISearchInstance::token_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AISearchInstance::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type AISearchNamespace
+pub fn AISearchNamespace::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AISearchNamespace::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AISearchNamespace::created_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AISearchNamespace::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AISearchNamespace::fqn(Self) -> String
+pub fn AISearchNamespace::logical_id(Self) -> String
+pub fn AISearchNamespace::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AISearchNamespace::props_json(Self) -> @json.Json
+
+#external
+pub type AISearchToken
+pub fn AISearchToken::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AISearchToken::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AISearchToken::cf_api_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AISearchToken::created_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AISearchToken::created_by(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AISearchToken::enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn AISearchToken::fqn(Self) -> String
+pub fn AISearchToken::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AISearchToken::legacy(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn AISearchToken::logical_id(Self) -> String
+pub fn AISearchToken::modified_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AISearchToken::modified_by(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AISearchToken::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AISearchToken::props_json(Self) -> @json.Json
+
+#external
+pub type AISecuritySettings
+pub fn AISecuritySettings::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AISecuritySettings::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AISecuritySettings::fqn(Self) -> String
+pub fn AISecuritySettings::initial_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AISecuritySettings::logical_id(Self) -> String
+pub fn AISecuritySettings::props_json(Self) -> @json.Json
+pub fn AISecuritySettings::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type CallsApp
+pub fn CallsApp::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CallsApp::app_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CallsApp::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CallsApp::created(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CallsApp::fqn(Self) -> String
+pub fn CallsApp::logical_id(Self) -> String
+pub fn CallsApp::modified(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CallsApp::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CallsApp::props_json(Self) -> @json.Json
+pub fn CallsApp::secret(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type CallsTurnKey
+pub fn CallsTurnKey::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CallsTurnKey::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CallsTurnKey::created(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CallsTurnKey::fqn(Self) -> String
+pub fn CallsTurnKey::key(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CallsTurnKey::key_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CallsTurnKey::logical_id(Self) -> String
+pub fn CallsTurnKey::modified(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CallsTurnKey::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CallsTurnKey::props_json(Self) -> @json.Json
+
+#external
+pub type ImagesSigningKey
+pub fn ImagesSigningKey::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ImagesSigningKey::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ImagesSigningKey::fqn(Self) -> String
+pub fn ImagesSigningKey::key_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ImagesSigningKey::logical_id(Self) -> String
+pub fn ImagesSigningKey::props_json(Self) -> @json.Json
+pub fn ImagesSigningKey::value(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type ImagesVariant
+pub fn ImagesVariant::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ImagesVariant::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ImagesVariant::fit(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ImagesVariant::fqn(Self) -> String
+pub fn ImagesVariant::height(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn ImagesVariant::logical_id(Self) -> String
+pub fn ImagesVariant::metadata(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ImagesVariant::never_require_signed_ur_ls(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn ImagesVariant::props_json(Self) -> @json.Json
+pub fn ImagesVariant::variant_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ImagesVariant::width(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+
+#external
+pub type IntelIndicatorFeed
+pub fn IntelIndicatorFeed::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IntelIndicatorFeed::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn IntelIndicatorFeed::created_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IntelIndicatorFeed::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IntelIndicatorFeed::feed_id(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn IntelIndicatorFeed::fqn(Self) -> String
+pub fn IntelIndicatorFeed::is_attributable(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn IntelIndicatorFeed::is_downloadable(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn IntelIndicatorFeed::is_public(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn IntelIndicatorFeed::latest_upload_status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IntelIndicatorFeed::logical_id(Self) -> String
+pub fn IntelIndicatorFeed::modified_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IntelIndicatorFeed::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IntelIndicatorFeed::props_json(Self) -> @json.Json
+pub fn IntelIndicatorFeed::snapshot_hash(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type IntelIndicatorFeedPermission
+pub fn IntelIndicatorFeedPermission::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IntelIndicatorFeedPermission::account_tag(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IntelIndicatorFeedPermission::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn IntelIndicatorFeedPermission::feed_id(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn IntelIndicatorFeedPermission::fqn(Self) -> String
+pub fn IntelIndicatorFeedPermission::logical_id(Self) -> String
+pub fn IntelIndicatorFeedPermission::props_json(Self) -> @json.Json
+
+#external
+pub type LogpushJob
+pub fn LogpushJob::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn LogpushJob::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn LogpushJob::dataset(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn LogpushJob::destination_conf(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn LogpushJob::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn LogpushJob::error_message(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn LogpushJob::fqn(Self) -> String
+pub fn LogpushJob::job_id(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn LogpushJob::kind(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn LogpushJob::last_complete(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn LogpushJob::last_error(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn LogpushJob::logical_id(Self) -> String
+pub fn LogpushJob::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn LogpushJob::props_json(Self) -> @json.Json
+pub fn LogpushJob::zone_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type LogsControlCmbConfig
+pub fn LogsControlCmbConfig::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn LogsControlCmbConfig::allow_out_of_region_access(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn LogsControlCmbConfig::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn LogsControlCmbConfig::fqn(Self) -> String
+pub fn LogsControlCmbConfig::logical_id(Self) -> String
+pub fn LogsControlCmbConfig::props_json(Self) -> @json.Json
+pub fn LogsControlCmbConfig::regions(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type LogsControlLogsRetentionFlag
+pub fn LogsControlLogsRetentionFlag::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn LogsControlLogsRetentionFlag::flag(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn LogsControlLogsRetentionFlag::fqn(Self) -> String
+pub fn LogsControlLogsRetentionFlag::initial_flag(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn LogsControlLogsRetentionFlag::logical_id(Self) -> String
+pub fn LogsControlLogsRetentionFlag::props_json(Self) -> @json.Json
+pub fn LogsControlLogsRetentionFlag::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type PipelinesLegacyPipeline
+pub fn PipelinesLegacyPipeline::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesLegacyPipeline::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn PipelinesLegacyPipeline::bucket(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesLegacyPipeline::endpoint(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesLegacyPipeline::fqn(Self) -> String
+pub fn PipelinesLegacyPipeline::logical_id(Self) -> String
+pub fn PipelinesLegacyPipeline::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesLegacyPipeline::pipeline_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesLegacyPipeline::props_json(Self) -> @json.Json
+pub fn PipelinesLegacyPipeline::version(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+
+#external
+pub type PipelinesPipeline
+pub fn PipelinesPipeline::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesPipeline::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn PipelinesPipeline::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesPipeline::fqn(Self) -> String
+pub fn PipelinesPipeline::logical_id(Self) -> String
+pub fn PipelinesPipeline::modified_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesPipeline::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesPipeline::pipeline_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesPipeline::props_json(Self) -> @json.Json
+pub fn PipelinesPipeline::sql(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesPipeline::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type PipelinesSink
+pub fn PipelinesSink::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesSink::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn PipelinesSink::bucket(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesSink::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesSink::fqn(Self) -> String
+pub fn PipelinesSink::logical_id(Self) -> String
+pub fn PipelinesSink::modified_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesSink::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesSink::namespace_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn PipelinesSink::path(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn PipelinesSink::props_json(Self) -> @json.Json
+pub fn PipelinesSink::sink_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesSink::table_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn PipelinesSink::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type PipelinesStream
+pub fn PipelinesStream::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesStream::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn PipelinesStream::cors_origins(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn PipelinesStream::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesStream::endpoint(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn PipelinesStream::fqn(Self) -> String
+pub fn PipelinesStream::http_authentication(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PipelinesStream::http_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PipelinesStream::logical_id(Self) -> String
+pub fn PipelinesStream::modified_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesStream::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesStream::props_json(Self) -> @json.Json
+pub fn PipelinesStream::stream_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PipelinesStream::version(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn PipelinesStream::worker_binding_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+
+#external
+pub type RealtimeKitApp
+pub fn RealtimeKitApp::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RealtimeKitApp::app_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RealtimeKitApp::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RealtimeKitApp::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RealtimeKitApp::fqn(Self) -> String
+pub fn RealtimeKitApp::logical_id(Self) -> String
+pub fn RealtimeKitApp::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RealtimeKitApp::props_json(Self) -> @json.Json
+
+#external
+pub type RealtimeKitPreset
+pub fn RealtimeKitPreset::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RealtimeKitPreset::app_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RealtimeKitPreset::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RealtimeKitPreset::config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn RealtimeKitPreset::fqn(Self) -> String
+pub fn RealtimeKitPreset::logical_id(Self) -> String
+pub fn RealtimeKitPreset::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RealtimeKitPreset::permissions(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn RealtimeKitPreset::preset_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RealtimeKitPreset::props_json(Self) -> @json.Json
+pub fn RealtimeKitPreset::ui(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type RealtimeKitWebhook
+pub fn RealtimeKitWebhook::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RealtimeKitWebhook::app_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RealtimeKitWebhook::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RealtimeKitWebhook::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RealtimeKitWebhook::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn RealtimeKitWebhook::events(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn RealtimeKitWebhook::fqn(Self) -> String
+pub fn RealtimeKitWebhook::logical_id(Self) -> String
+pub fn RealtimeKitWebhook::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RealtimeKitWebhook::props_json(Self) -> @json.Json
+pub fn RealtimeKitWebhook::updated_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RealtimeKitWebhook::url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RealtimeKitWebhook::webhook_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type RumRule
+pub fn RumRule::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RumRule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RumRule::created(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RumRule::fqn(Self) -> String
+pub fn RumRule::host(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RumRule::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RumRule::inclusive(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn RumRule::is_paused(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn RumRule::logical_id(Self) -> String
+pub fn RumRule::paths(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn RumRule::priority(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn RumRule::props_json(Self) -> @json.Json
+pub fn RumRule::ruleset_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type RumSite
+pub fn RumSite::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RumSite::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RumSite::auto_install(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn RumSite::created(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RumSite::fqn(Self) -> String
+pub fn RumSite::host(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RumSite::logical_id(Self) -> String
+pub fn RumSite::props_json(Self) -> @json.Json
+pub fn RumSite::ruleset_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RumSite::site_tag(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RumSite::site_token(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RumSite::snippet(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RumSite::zone_tag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type StreamLiveInput
+pub fn StreamLiveInput::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StreamLiveInput::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn StreamLiveInput::created(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn StreamLiveInput::delete_recording_after_days(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn StreamLiveInput::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn StreamLiveInput::fqn(Self) -> String
+pub fn StreamLiveInput::live_input_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StreamLiveInput::logical_id(Self) -> String
+pub fn StreamLiveInput::meta(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn StreamLiveInput::modified(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn StreamLiveInput::props_json(Self) -> @json.Json
+
+#external
+pub type StreamLiveInputOutput
+pub fn StreamLiveInputOutput::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StreamLiveInputOutput::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn StreamLiveInputOutput::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn StreamLiveInputOutput::fqn(Self) -> String
+pub fn StreamLiveInputOutput::live_input_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StreamLiveInputOutput::logical_id(Self) -> String
+pub fn StreamLiveInputOutput::output_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StreamLiveInputOutput::props_json(Self) -> @json.Json
+pub fn StreamLiveInputOutput::stream_key(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StreamLiveInputOutput::url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type StreamSigningKey
+pub fn StreamSigningKey::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StreamSigningKey::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn StreamSigningKey::created(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn StreamSigningKey::fqn(Self) -> String
+pub fn StreamSigningKey::jwk(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn StreamSigningKey::key_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StreamSigningKey::logical_id(Self) -> String
+pub fn StreamSigningKey::pem(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn StreamSigningKey::props_json(Self) -> @json.Json
+
+#external
+pub type StreamWatermark
+pub fn StreamWatermark::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StreamWatermark::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn StreamWatermark::created(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn StreamWatermark::downloaded_from(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn StreamWatermark::fqn(Self) -> String
+pub fn StreamWatermark::height(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn StreamWatermark::logical_id(Self) -> String
+pub fn StreamWatermark::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StreamWatermark::opacity(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn StreamWatermark::padding(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn StreamWatermark::position(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StreamWatermark::props_json(Self) -> @json.Json
+pub fn StreamWatermark::scale(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn StreamWatermark::size(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn StreamWatermark::watermark_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StreamWatermark::width(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+
+#external
+pub type StreamWebhook
+pub fn StreamWebhook::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StreamWebhook::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn StreamWebhook::fqn(Self) -> String
+pub fn StreamWebhook::logical_id(Self) -> String
+pub fn StreamWebhook::modified(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn StreamWebhook::notification_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StreamWebhook::props_json(Self) -> @json.Json
+pub fn StreamWebhook::secret(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+// Type aliases
+
+// Traits

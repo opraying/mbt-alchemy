@@ -1,0 +1,1909 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/GcpStorage"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Gcp",
+  "opraying/effect/Crypto",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
+}
+
+// Values
+pub fn[R : @Gcp.HasProviders] alloy_db_backup(String, cluster_name~ : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, backup_id? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, annotations? : &@Alchemy.StringMapInput, type_? : &@Alchemy.JsonInput, encryption_config? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[AlloyDBBackup, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] alloy_db_backup_json(String, @json.Json) -> @Effect.Effect[AlloyDBBackup, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] alloy_db_backup_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AlloyDBBackup]], @Effect.NoError, RIn]
+
+pub fn[R] alloy_db_backup_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AlloyDBBackup, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] alloy_db_cluster(String, cluster_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, annotations? : &@Alchemy.StringMapInput, network? : &@Alchemy.StringInput, network_config? : &@Alchemy.JsonInput, psc_config? : &@Alchemy.JsonInput, encryption_config? : &@Alchemy.JsonInput, database_version? : &@Alchemy.JsonInput, cluster_type? : &@Alchemy.JsonInput, secondary_config? : &@Alchemy.JsonInput, initial_user? : &@Alchemy.JsonInput, automated_backup_policy? : &@Alchemy.JsonInput, continuous_backup_config? : &@Alchemy.JsonInput, maintenance_update_policy? : &@Alchemy.JsonInput, ssl_config? : &@Alchemy.JsonInput, dataplex_config? : &@Alchemy.JsonInput, subscription_type? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[AlloyDBCluster, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] alloy_db_cluster_json(String, @json.Json) -> @Effect.Effect[AlloyDBCluster, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] alloy_db_cluster_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AlloyDBCluster]], @Effect.NoError, RIn]
+
+pub fn[R] alloy_db_cluster_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AlloyDBCluster, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] alloy_db_clusters_user(String, cluster~ : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, user_id? : &@Alchemy.StringInput, user_type? : &@Alchemy.JsonInput, password? : &@Alchemy.StringInput, database_roles? : &@Alchemy.StringListInput, keep_extra_roles? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[AlloyDBClustersUser, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] alloy_db_clusters_user_json(String, @json.Json) -> @Effect.Effect[AlloyDBClustersUser, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] alloy_db_clusters_user_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AlloyDBClustersUser]], @Effect.NoError, RIn]
+
+pub fn[R] alloy_db_clusters_user_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AlloyDBClustersUser, @Effect.NoError, R]
+
+pub fn[A, R] alloy_db_get_backup(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] alloy_db_get_backup_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetBackupService], @Effect.NoError, RIn]
+
+pub fn[A, R] alloy_db_get_cluster(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] alloy_db_get_cluster_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetClusterService], @Effect.NoError, RIn]
+
+pub fn[A, R] alloy_db_get_connection_info(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] alloy_db_get_connection_info_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetConnectionInfoService], @Effect.NoError, RIn]
+
+pub fn[A, R] alloy_db_get_instance(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] alloy_db_get_instance_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetInstanceService], @Effect.NoError, RIn]
+
+pub fn[A, R] alloy_db_get_user(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] alloy_db_get_user_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetUserService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] alloy_db_instance(String, cluster~ : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, instance_id? : &@Alchemy.StringInput, instance_type? : &@Alchemy.JsonInput, display_name? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, annotations? : &@Alchemy.StringMapInput, machine_config? : &@Alchemy.JsonInput, availability_type? : &@Alchemy.JsonInput, gce_zone? : &@Alchemy.StringInput, activation_policy? : &@Alchemy.JsonInput, database_flags? : &@Alchemy.StringMapInput, read_pool_config? : &@Alchemy.JsonInput, query_insights_config? : &@Alchemy.JsonInput, observability_config? : &@Alchemy.JsonInput, client_connection_config? : &@Alchemy.JsonInput, network_config? : &@Alchemy.JsonInput, psc_instance_config? : &@Alchemy.JsonInput, connection_pool_config? : &@Alchemy.JsonInput, data_api_access? : &@Alchemy.JsonInput, migrations? : &@Alchemy.JsonInput, migrations_database? : &@Alchemy.StringInput, migrations_user? : &@Alchemy.StringInput, migrations_password? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[AlloyDBInstance, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] alloy_db_instance_json(String, @json.Json) -> @Effect.Effect[AlloyDBInstance, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @FileSystem.HasFileSystem + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] alloy_db_instance_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AlloyDBInstance]], @Effect.NoError, RIn]
+
+pub fn[R] alloy_db_instance_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AlloyDBInstance, @Effect.NoError, R]
+
+pub fn alloy_db_is_backup_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn alloy_db_is_cluster_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn alloy_db_is_instance_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : @Gcp.HasProviders] backup_dr_backup_plan(String, backup_vault~ : &@Alchemy.StringInput, resource_type~ : &@Alchemy.StringInput, backup_plan_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, backup_rules? : &@Alchemy.JsonInput, log_retention_days? : &@Alchemy.StringInput, max_custom_on_demand_retention_days? : &@Alchemy.NumberInput, disk_backup_plan_properties? : &@Alchemy.JsonInput, compute_instance_backup_plan_properties? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[BackupDRBackupPlan, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] backup_dr_backup_plan_association(String, resource~ : &@Alchemy.StringInput, resource_type~ : &@Alchemy.StringInput, backup_plan~ : &@Alchemy.StringInput, backup_plan_association_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[BackupDRBackupPlanAssociation, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] backup_dr_backup_plan_association_json(String, @json.Json) -> @Effect.Effect[BackupDRBackupPlanAssociation, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] backup_dr_backup_plan_association_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BackupDRBackupPlanAssociation]], @Effect.NoError, RIn]
+
+pub fn[R] backup_dr_backup_plan_association_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BackupDRBackupPlanAssociation, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] backup_dr_backup_plan_json(String, @json.Json) -> @Effect.Effect[BackupDRBackupPlan, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] backup_dr_backup_plan_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BackupDRBackupPlan]], @Effect.NoError, RIn]
+
+pub fn[R] backup_dr_backup_plan_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BackupDRBackupPlan, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] backup_dr_backup_vault(String, backup_vault_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, backup_minimum_enforced_retention_duration? : &@Alchemy.StringInput, backup_retention_inheritance? : &@Alchemy.JsonInput, access_restriction? : &@Alchemy.JsonInput, encryption_config? : &@Alchemy.JsonInput, effective_time? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, annotations? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[BackupDRBackupVault, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] backup_dr_backup_vault_json(String, @json.Json) -> @Effect.Effect[BackupDRBackupVault, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] backup_dr_backup_vault_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BackupDRBackupVault]], @Effect.NoError, RIn]
+
+pub fn[R] backup_dr_backup_vault_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BackupDRBackupVault, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] backup_dr_management_server(String, management_server_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, type_? : &@Alchemy.JsonInput, networks? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[BackupDRManagementServer, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] backup_dr_management_server_json(String, @json.Json) -> @Effect.Effect[BackupDRManagementServer, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] backup_dr_management_server_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BackupDRManagementServer]], @Effect.NoError, RIn]
+
+pub fn[R] backup_dr_management_server_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BackupDRManagementServer, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] bigtable_app_profile(String, instance~ : &@Alchemy.StringInput, app_profile_id? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, single_cluster_routing? : &@Alchemy.JsonInput, multi_cluster_routing? : &@Alchemy.JsonInput, standard_isolation? : &@Alchemy.JsonInput, ignore_warnings? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[BigtableAppProfile, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] bigtable_app_profile_json(String, @json.Json) -> @Effect.Effect[BigtableAppProfile, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] bigtable_app_profile_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BigtableAppProfile]], @Effect.NoError, RIn]
+
+pub fn[R] bigtable_app_profile_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BigtableAppProfile, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] bigtable_cluster(String, instance~ : &@Alchemy.StringInput, cluster_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, default_storage_type? : &@Alchemy.JsonInput, serve_nodes? : &@Alchemy.NumberInput, node_scaling_factor? : &@Alchemy.JsonInput, encryption_config? : &@Alchemy.JsonInput, cluster_config? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[BigtableCluster, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] bigtable_cluster_json(String, @json.Json) -> @Effect.Effect[BigtableCluster, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] bigtable_cluster_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BigtableCluster]], @Effect.NoError, RIn]
+
+pub fn[R] bigtable_cluster_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BigtableCluster, @Effect.NoError, R]
+
+pub fn[A, R] bigtable_get_cluster(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] bigtable_get_cluster_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetClusterService], @Effect.NoError, RIn]
+
+pub fn[A, R] bigtable_get_instance(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] bigtable_get_instance_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetInstanceService], @Effect.NoError, RIn]
+
+pub fn[A, R] bigtable_get_table(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] bigtable_get_table_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetTableService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] bigtable_instance(String, instance_id? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, type_? : &@Alchemy.JsonInput, edition? : &@Alchemy.JsonInput, labels? : &@Alchemy.StringMapInput, clusters? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[BigtableInstance, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] bigtable_instance_json(String, @json.Json) -> @Effect.Effect[BigtableInstance, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] bigtable_instance_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BigtableInstance]], @Effect.NoError, RIn]
+
+pub fn[R] bigtable_instance_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BigtableInstance, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] bigtable_instances_clusters_backup(String, instance~ : &@Alchemy.StringInput, cluster~ : &@Alchemy.StringInput, source_table~ : &@Alchemy.StringInput, backup_id? : &@Alchemy.StringInput, expire_time? : &@Alchemy.StringInput, backup_type? : &@Alchemy.JsonInput, hot_to_standard_time? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[BigtableInstancesClustersBackup, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] bigtable_instances_clusters_backup_json(String, @json.Json) -> @Effect.Effect[BigtableInstancesClustersBackup, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] bigtable_instances_clusters_backup_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BigtableInstancesClustersBackup]], @Effect.NoError, RIn]
+
+pub fn[R] bigtable_instances_clusters_backup_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BigtableInstancesClustersBackup, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] bigtable_instances_logical_view(String, instance~ : &@Alchemy.StringInput, query~ : &@Alchemy.StringInput, logical_view_id? : &@Alchemy.StringInput, deletion_protection? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[BigtableInstancesLogicalView, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] bigtable_instances_logical_view_json(String, @json.Json) -> @Effect.Effect[BigtableInstancesLogicalView, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] bigtable_instances_logical_view_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BigtableInstancesLogicalView]], @Effect.NoError, RIn]
+
+pub fn[R] bigtable_instances_logical_view_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BigtableInstancesLogicalView, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] bigtable_instances_materialized_view(String, instance~ : &@Alchemy.StringInput, query~ : &@Alchemy.StringInput, materialized_view_id? : &@Alchemy.StringInput, deletion_protection? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[BigtableInstancesMaterializedView, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] bigtable_instances_materialized_view_json(String, @json.Json) -> @Effect.Effect[BigtableInstancesMaterializedView, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] bigtable_instances_materialized_view_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BigtableInstancesMaterializedView]], @Effect.NoError, RIn]
+
+pub fn[R] bigtable_instances_materialized_view_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BigtableInstancesMaterializedView, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] bigtable_instances_tables_authorized_view(String, instance~ : &@Alchemy.StringInput, table~ : &@Alchemy.StringInput, authorized_view_id? : &@Alchemy.StringInput, subset_view? : &@Alchemy.JsonInput, deletion_protection? : &@Alchemy.BoolInput, ignore_warnings? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[BigtableInstancesTablesAuthorizedView, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] bigtable_instances_tables_authorized_view_json(String, @json.Json) -> @Effect.Effect[BigtableInstancesTablesAuthorizedView, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] bigtable_instances_tables_authorized_view_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BigtableInstancesTablesAuthorizedView]], @Effect.NoError, RIn]
+
+pub fn[R] bigtable_instances_tables_authorized_view_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BigtableInstancesTablesAuthorizedView, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] bigtable_instances_tables_schema_bundle(String, instance~ : &@Alchemy.StringInput, table~ : &@Alchemy.StringInput, proto_descriptors~ : &@Alchemy.StringInput, schema_bundle_id? : &@Alchemy.StringInput, ignore_warnings? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[BigtableInstancesTablesSchemaBundle, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] bigtable_instances_tables_schema_bundle_json(String, @json.Json) -> @Effect.Effect[BigtableInstancesTablesSchemaBundle, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] bigtable_instances_tables_schema_bundle_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BigtableInstancesTablesSchemaBundle]], @Effect.NoError, RIn]
+
+pub fn[R] bigtable_instances_tables_schema_bundle_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BigtableInstancesTablesSchemaBundle, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] bigtable_table(String, instance~ : &@Alchemy.StringInput, table_id? : &@Alchemy.StringInput, column_families? : &@Alchemy.JsonInput, deletion_protection? : &@Alchemy.BoolInput, granularity? : &@Alchemy.JsonInput, change_stream_config? : &@Alchemy.JsonInput, automated_backup_policy? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[BigtableTable, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] bigtable_table_json(String, @json.Json) -> @Effect.Effect[BigtableTable, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] bigtable_table_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BigtableTable]], @Effect.NoError, RIn]
+
+pub fn[R] bigtable_table_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BigtableTable, @Effect.NoError, R]
+
+pub fn[A, R] datastore_commit(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] datastore_commit_http() -> @Effect.Layer[@Effect.Provided[@Gcp.CommitService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] datastore_index(String, properties~ : &@Alchemy.JsonInput, kind? : &@Alchemy.StringInput, ancestor? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[DatastoreIndex, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] datastore_index_json(String, @json.Json) -> @Effect.Effect[DatastoreIndex, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] datastore_index_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DatastoreIndex]], @Effect.NoError, RIn]
+
+pub fn[R] datastore_index_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DatastoreIndex, @Effect.NoError, R]
+
+pub fn[A, R] datastore_lookup(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] datastore_lookup_http() -> @Effect.Layer[@Effect.Provided[@Gcp.LookupService], @Effect.NoError, RIn]
+
+pub fn[A, R] datastore_run_query(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] datastore_run_query_http() -> @Effect.Layer[@Effect.Provided[@Gcp.RunQueryService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] filestore_backup(String, source_instance~ : &@Alchemy.StringInput, source_file_share? : &@Alchemy.StringInput, instance_location? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, backup_id? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, kms_key? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[FilestoreBackup, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] filestore_backup_json(String, @json.Json) -> @Effect.Effect[FilestoreBackup, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] filestore_backup_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[FilestoreBackup]], @Effect.NoError, RIn]
+
+pub fn[R] filestore_backup_ref(String, stack? : String, stage? : String) -> @Effect.Effect[FilestoreBackup, @Effect.NoError, R]
+
+pub fn[A, R] filestore_get_backup(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] filestore_get_backup_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetBackupService], @Effect.NoError, RIn]
+
+pub fn[A, R] filestore_get_instance(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] filestore_get_instance_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetInstanceService], @Effect.NoError, RIn]
+
+pub fn[A, R] filestore_get_instances_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] filestore_get_instances_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetInstancesSnapshotService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] filestore_instance(String, instance_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, tier? : &@Alchemy.JsonInput, protocol? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, file_shares? : &@Alchemy.JsonInput, networks? : &@Alchemy.JsonInput, kms_key_name? : &@Alchemy.StringInput, performance_config? : &@Alchemy.JsonInput, directory_services? : &@Alchemy.JsonInput, deletion_protection_enabled? : &@Alchemy.BoolInput, deletion_protection_reason? : &@Alchemy.StringInput, replication? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[FilestoreInstance, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] filestore_instance_json(String, @json.Json) -> @Effect.Effect[FilestoreInstance, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] filestore_instance_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[FilestoreInstance]], @Effect.NoError, RIn]
+
+pub fn[R] filestore_instance_ref(String, stack? : String, stage? : String) -> @Effect.Effect[FilestoreInstance, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] filestore_instances_snapshot(String, instance~ : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, snapshot_id? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[FilestoreInstancesSnapshot, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] filestore_instances_snapshot_json(String, @json.Json) -> @Effect.Effect[FilestoreInstancesSnapshot, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] filestore_instances_snapshot_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[FilestoreInstancesSnapshot]], @Effect.NoError, RIn]
+
+pub fn[R] filestore_instances_snapshot_ref(String, stack? : String, stage? : String) -> @Effect.Effect[FilestoreInstancesSnapshot, @Effect.NoError, R]
+
+pub fn filestore_is_instance_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[A, R] memcache_get_instance(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] memcache_get_instance_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetInstanceService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] memcache_instance(String, instance_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, authorized_network? : &@Alchemy.StringInput, zones? : &@Alchemy.StringListInput, node_count? : &@Alchemy.NumberInput, node_config? : &@Alchemy.JsonInput, memcache_version? : &@Alchemy.JsonInput, parameters? : &@Alchemy.StringMapInput, maintenance_policy? : &@Alchemy.JsonInput, reserved_ip_range_id? : &@Alchemy.StringListInput, maintenance_version? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[MemcacheInstance, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] memcache_instance_json(String, @json.Json) -> @Effect.Effect[MemcacheInstance, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] memcache_instance_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[MemcacheInstance]], @Effect.NoError, RIn]
+
+pub fn[R] memcache_instance_ref(String, stack? : String, stage? : String) -> @Effect.Effect[MemcacheInstance, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_active_directory(String, domain~ : &@Alchemy.StringInput, dns~ : &@Alchemy.StringInput, net_bios_prefix~ : &@Alchemy.StringInput, username~ : &@Alchemy.StringInput, active_directory_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, password? : &@Alchemy.StringInput, site? : &@Alchemy.StringInput, organizational_unit? : &@Alchemy.StringInput, administrators? : &@Alchemy.StringListInput, backup_operators? : &@Alchemy.StringListInput, security_operators? : &@Alchemy.StringListInput, encrypt_dc_connections? : &@Alchemy.BoolInput, nfs_users_with_ldap? : &@Alchemy.BoolInput, ldap_signing? : &@Alchemy.BoolInput, aes_encryption? : &@Alchemy.BoolInput, kdc_ip? : &@Alchemy.StringInput, kdc_hostname? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[NetAppActiveDirectory, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_active_directory_json(String, @json.Json) -> @Effect.Effect[NetAppActiveDirectory, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] net_app_active_directory_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NetAppActiveDirectory]], @Effect.NoError, RIn]
+
+pub fn[R] net_app_active_directory_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NetAppActiveDirectory, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_backup_policy(String, backup_policy_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, daily_backup_limit? : &@Alchemy.NumberInput, weekly_backup_limit? : &@Alchemy.NumberInput, monthly_backup_limit? : &@Alchemy.NumberInput, enabled? : &@Alchemy.BoolInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[NetAppBackupPolicy, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_backup_policy_json(String, @json.Json) -> @Effect.Effect[NetAppBackupPolicy, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] net_app_backup_policy_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NetAppBackupPolicy]], @Effect.NoError, RIn]
+
+pub fn[R] net_app_backup_policy_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NetAppBackupPolicy, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_backup_vault(String, backup_vault_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, backup_vault_type? : &@Alchemy.JsonInput, backup_region? : &@Alchemy.StringInput, kms_config? : &@Alchemy.StringInput, backup_retention_policy? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[NetAppBackupVault, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_backup_vault_json(String, @json.Json) -> @Effect.Effect[NetAppBackupVault, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] net_app_backup_vault_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NetAppBackupVault]], @Effect.NoError, RIn]
+
+pub fn[R] net_app_backup_vault_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NetAppBackupVault, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_backup_vaults_backup(String, backup_vault~ : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, backup_id? : &@Alchemy.StringInput, source_volume? : &@Alchemy.StringInput, source_snapshot? : &@Alchemy.StringInput, ontap_source? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[NetAppBackupVaultsBackup, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_backup_vaults_backup_json(String, @json.Json) -> @Effect.Effect[NetAppBackupVaultsBackup, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] net_app_backup_vaults_backup_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NetAppBackupVaultsBackup]], @Effect.NoError, RIn]
+
+pub fn[R] net_app_backup_vaults_backup_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NetAppBackupVaultsBackup, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_host_group(String, hosts~ : &@Alchemy.StringListInput, host_group_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, type_? : &@Alchemy.JsonInput, os_type? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[NetAppHostGroup, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_host_group_json(String, @json.Json) -> @Effect.Effect[NetAppHostGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] net_app_host_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NetAppHostGroup]], @Effect.NoError, RIn]
+
+pub fn[R] net_app_host_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NetAppHostGroup, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_kms_config(String, crypto_key_name~ : &@Alchemy.StringInput, kms_config_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[NetAppKmsConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_kms_config_json(String, @json.Json) -> @Effect.Effect[NetAppKmsConfig, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] net_app_kms_config_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NetAppKmsConfig]], @Effect.NoError, RIn]
+
+pub fn[R] net_app_kms_config_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NetAppKmsConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_storage_pool(String, storage_pool_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, network? : &@Alchemy.StringInput, service_level? : &@Alchemy.JsonInput, capacity_gib? : &@Alchemy.JsonInput, zone? : &@Alchemy.StringInput, replica_zone? : &@Alchemy.StringInput, kms_config? : &@Alchemy.StringInput, active_directory? : &@Alchemy.StringInput, ldap_enabled? : &@Alchemy.BoolInput, allow_auto_tiering? : &@Alchemy.BoolInput, type_? : &@Alchemy.JsonInput, mode? : &@Alchemy.JsonInput, qos_type? : &@Alchemy.JsonInput, custom_performance_enabled? : &@Alchemy.BoolInput, total_throughput_mibps? : &@Alchemy.JsonInput, total_iops? : &@Alchemy.JsonInput, hot_tier_size_gib? : &@Alchemy.JsonInput, enable_hot_tier_auto_resize? : &@Alchemy.BoolInput, scale_type? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[NetAppStoragePool, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_storage_pool_json(String, @json.Json) -> @Effect.Effect[NetAppStoragePool, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] net_app_storage_pool_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NetAppStoragePool]], @Effect.NoError, RIn]
+
+pub fn[R] net_app_storage_pool_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NetAppStoragePool, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_volume(String, storage_pool~ : &@Alchemy.StringInput, volume_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, share_name? : &@Alchemy.StringInput, protocols? : &@Alchemy.JsonInput, capacity_gib? : &@Alchemy.JsonInput, unix_permissions? : &@Alchemy.StringInput, security_style? : &@Alchemy.JsonInput, snap_reserve? : &@Alchemy.NumberInput, snapshot_directory? : &@Alchemy.BoolInput, throughput_mibps? : &@Alchemy.NumberInput, kerberos_enabled? : &@Alchemy.BoolInput, smb_settings? : &@Alchemy.JsonInput, restricted_actions? : &@Alchemy.JsonInput, export_policy? : &@Alchemy.JsonInput, snapshot_policy? : &@Alchemy.JsonInput, backup_config? : &@Alchemy.JsonInput, tiering_policy? : &@Alchemy.JsonInput, restore_parameters? : &@Alchemy.JsonInput, block_devices? : &@Alchemy.JsonInput, large_capacity? : &@Alchemy.BoolInput, large_capacity_config? : &@Alchemy.JsonInput, multiple_endpoints? : &@Alchemy.BoolInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[NetAppVolume, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_volume_json(String, @json.Json) -> @Effect.Effect[NetAppVolume, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] net_app_volume_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NetAppVolume]], @Effect.NoError, RIn]
+
+pub fn[R] net_app_volume_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NetAppVolume, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_volumes_quota_rule(String, volume~ : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, quota_rule_id? : &@Alchemy.StringInput, type_? : &@Alchemy.JsonInput, disk_limit_mib? : &@Alchemy.NumberInput, target? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[NetAppVolumesQuotaRule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_volumes_quota_rule_json(String, @json.Json) -> @Effect.Effect[NetAppVolumesQuotaRule, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] net_app_volumes_quota_rule_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NetAppVolumesQuotaRule]], @Effect.NoError, RIn]
+
+pub fn[R] net_app_volumes_quota_rule_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NetAppVolumesQuotaRule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_volumes_replication(String, volume~ : &@Alchemy.StringInput, destination_volume_parameters~ : &@Alchemy.JsonInput, location? : &@Alchemy.StringInput, replication_id? : &@Alchemy.StringInput, replication_schedule? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, cluster_location? : &@Alchemy.StringInput, replication_enabled? : &@Alchemy.BoolInput, force_stopping? : &@Alchemy.BoolInput, delete_destination_volume? : &@Alchemy.BoolInput, wait_for_mirror? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[NetAppVolumesReplication, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_volumes_replication_json(String, @json.Json) -> @Effect.Effect[NetAppVolumesReplication, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] net_app_volumes_replication_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NetAppVolumesReplication]], @Effect.NoError, RIn]
+
+pub fn[R] net_app_volumes_replication_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NetAppVolumesReplication, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_volumes_snapshot(String, volume~ : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, snapshot_id? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[NetAppVolumesSnapshot, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] net_app_volumes_snapshot_json(String, @json.Json) -> @Effect.Effect[NetAppVolumesSnapshot, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] net_app_volumes_snapshot_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NetAppVolumesSnapshot]], @Effect.NoError, RIn]
+
+pub fn[R] net_app_volumes_snapshot_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NetAppVolumesSnapshot, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_autonomous_database(String, autonomous_database_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, database? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, network? : &@Alchemy.StringInput, cidr? : &@Alchemy.StringInput, odb_network? : &@Alchemy.StringInput, odb_subnet? : &@Alchemy.StringInput, admin_password? : &@Alchemy.StringInput, admin_password_secret_version? : &@Alchemy.StringInput, source_config? : &@Alchemy.JsonInput, labels? : &@Alchemy.StringMapInput, properties? : &@Alchemy.JsonInput, license_type? : &@Alchemy.JsonInput, db_workload? : &@Alchemy.JsonInput, cpu_core_count? : &@Alchemy.NumberInput, compute_count? : &@Alchemy.NumberInput, data_storage_size_gb? : &@Alchemy.NumberInput, data_storage_size_tb? : &@Alchemy.NumberInput, is_auto_scaling_enabled? : &@Alchemy.BoolInput, is_storage_auto_scaling_enabled? : &@Alchemy.BoolInput, db_version? : &@Alchemy.StringInput, db_edition? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[OracleDatabaseAutonomousDatabase, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_autonomous_database_json(String, @json.Json) -> @Effect.Effect[OracleDatabaseAutonomousDatabase, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] oracle_database_autonomous_database_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[OracleDatabaseAutonomousDatabase]], @Effect.NoError, RIn]
+
+pub fn[R] oracle_database_autonomous_database_ref(String, stack? : String, stage? : String) -> @Effect.Effect[OracleDatabaseAutonomousDatabase, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_cloud_exadata_infrastructure(String, cloud_exadata_infrastructure_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, gcp_oracle_zone? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, properties? : &@Alchemy.JsonInput, shape? : &@Alchemy.StringInput, compute_count? : &@Alchemy.NumberInput, storage_count? : &@Alchemy.NumberInput, extra? : @json.Json) -> @Effect.Effect[OracleDatabaseCloudExadataInfrastructure, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_cloud_exadata_infrastructure_json(String, @json.Json) -> @Effect.Effect[OracleDatabaseCloudExadataInfrastructure, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] oracle_database_cloud_exadata_infrastructure_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[OracleDatabaseCloudExadataInfrastructure]], @Effect.NoError, RIn]
+
+pub fn[R] oracle_database_cloud_exadata_infrastructure_ref(String, stack? : String, stage? : String) -> @Effect.Effect[OracleDatabaseCloudExadataInfrastructure, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_cloud_vm_cluster(String, cloud_vm_cluster_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, exadata_infrastructure? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, network? : &@Alchemy.StringInput, cidr? : &@Alchemy.StringInput, backup_subnet_cidr? : &@Alchemy.StringInput, odb_network? : &@Alchemy.StringInput, odb_subnet? : &@Alchemy.StringInput, backup_odb_subnet? : &@Alchemy.StringInput, exascale_db_storage_vault? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, properties? : &@Alchemy.JsonInput, license_type? : &@Alchemy.JsonInput, cpu_core_count? : &@Alchemy.NumberInput, gi_version? : &@Alchemy.StringInput, hostname_prefix? : &@Alchemy.StringInput, ssh_public_keys? : &@Alchemy.StringListInput, extra? : @json.Json) -> @Effect.Effect[OracleDatabaseCloudVmCluster, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_cloud_vm_cluster_json(String, @json.Json) -> @Effect.Effect[OracleDatabaseCloudVmCluster, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] oracle_database_cloud_vm_cluster_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[OracleDatabaseCloudVmCluster]], @Effect.NoError, RIn]
+
+pub fn[R] oracle_database_cloud_vm_cluster_ref(String, stack? : String, stage? : String) -> @Effect.Effect[OracleDatabaseCloudVmCluster, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_db_system(String, db_system_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, odb_network? : &@Alchemy.StringInput, odb_subnet? : &@Alchemy.StringInput, gcp_oracle_zone? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, properties? : &@Alchemy.JsonInput, shape? : &@Alchemy.StringInput, ssh_public_keys? : &@Alchemy.StringListInput, compute_count? : &@Alchemy.NumberInput, license_model? : &@Alchemy.JsonInput, database_edition? : &@Alchemy.JsonInput, initial_data_storage_size_gb? : &@Alchemy.NumberInput, extra? : @json.Json) -> @Effect.Effect[OracleDatabaseDbSystem, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_db_system_json(String, @json.Json) -> @Effect.Effect[OracleDatabaseDbSystem, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] oracle_database_db_system_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[OracleDatabaseDbSystem]], @Effect.NoError, RIn]
+
+pub fn[R] oracle_database_db_system_ref(String, stack? : String, stage? : String) -> @Effect.Effect[OracleDatabaseDbSystem, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_exadb_vm_cluster(String, exadb_vm_cluster_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, odb_subnet? : &@Alchemy.StringInput, backup_odb_subnet? : &@Alchemy.StringInput, odb_network? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, properties? : &@Alchemy.JsonInput, node_count? : &@Alchemy.NumberInput, grid_image_id? : &@Alchemy.StringInput, hostname_prefix? : &@Alchemy.StringInput, ssh_public_keys? : &@Alchemy.StringListInput, exascale_db_storage_vault? : &@Alchemy.StringInput, enabled_ecpu_count_per_node? : &@Alchemy.NumberInput, extra? : @json.Json) -> @Effect.Effect[OracleDatabaseExadbVmCluster, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_exadb_vm_cluster_json(String, @json.Json) -> @Effect.Effect[OracleDatabaseExadbVmCluster, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] oracle_database_exadb_vm_cluster_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[OracleDatabaseExadbVmCluster]], @Effect.NoError, RIn]
+
+pub fn[R] oracle_database_exadb_vm_cluster_ref(String, stack? : String, stage? : String) -> @Effect.Effect[OracleDatabaseExadbVmCluster, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_exascale_db_storage_vault(String, exascale_db_storage_vault_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, gcp_oracle_zone? : &@Alchemy.StringInput, exadata_infrastructure? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, properties? : &@Alchemy.JsonInput, total_size_gbs? : &@Alchemy.NumberInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[OracleDatabaseExascaleDbStorageVault, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_exascale_db_storage_vault_json(String, @json.Json) -> @Effect.Effect[OracleDatabaseExascaleDbStorageVault, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] oracle_database_exascale_db_storage_vault_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[OracleDatabaseExascaleDbStorageVault]], @Effect.NoError, RIn]
+
+pub fn[R] oracle_database_exascale_db_storage_vault_ref(String, stack? : String, stage? : String) -> @Effect.Effect[OracleDatabaseExascaleDbStorageVault, @Effect.NoError, R]
+
+pub fn[A, R] oracle_database_generate_wallet(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] oracle_database_generate_wallet_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GenerateWalletService], @Effect.NoError, RIn]
+
+pub fn[A, R] oracle_database_get_autonomous_database(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] oracle_database_get_autonomous_database_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetAutonomousDatabaseService], @Effect.NoError, RIn]
+
+pub fn[A, R] oracle_database_get_cloud_exadata_infrastructure(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] oracle_database_get_cloud_exadata_infrastructure_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetCloudExadataInfrastructureService], @Effect.NoError, RIn]
+
+pub fn[A, R] oracle_database_get_cloud_vm_cluster(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] oracle_database_get_cloud_vm_cluster_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetCloudVmClusterService], @Effect.NoError, RIn]
+
+pub fn[A, R] oracle_database_get_db_system(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] oracle_database_get_db_system_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetDbSystemService], @Effect.NoError, RIn]
+
+pub fn[A, R] oracle_database_get_exadb_vm_cluster(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] oracle_database_get_exadb_vm_cluster_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetExadbVmClusterService], @Effect.NoError, RIn]
+
+pub fn[A, R] oracle_database_get_exascale_db_storage_vault(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] oracle_database_get_exascale_db_storage_vault_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetExascaleDbStorageVaultService], @Effect.NoError, RIn]
+
+pub fn[A, R] oracle_database_get_goldengate_connection(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] oracle_database_get_goldengate_connection_assignment(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] oracle_database_get_goldengate_connection_assignment_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetGoldengateConnectionAssignmentService], @Effect.NoError, RIn]
+
+pub fn[RIn] oracle_database_get_goldengate_connection_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetGoldengateConnectionService], @Effect.NoError, RIn]
+
+pub fn[A, R] oracle_database_get_goldengate_deployment(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] oracle_database_get_goldengate_deployment_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetGoldengateDeploymentService], @Effect.NoError, RIn]
+
+pub fn[A, R] oracle_database_get_odb_network(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] oracle_database_get_odb_network_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetOdbNetworkService], @Effect.NoError, RIn]
+
+pub fn[A, R] oracle_database_get_odb_networks_odb_subnet(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] oracle_database_get_odb_networks_odb_subnet_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetOdbNetworksOdbSubnetService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_goldengate_connection(String, goldengate_connection_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, gcp_oracle_zone? : &@Alchemy.StringInput, odb_network? : &@Alchemy.StringInput, odb_subnet? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, properties? : &@Alchemy.JsonInput, connection_type? : &@Alchemy.JsonInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, routing_method? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[OracleDatabaseGoldengateConnection, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_goldengate_connection_assignment(String, goldengate_connection_assignment_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, properties? : &@Alchemy.JsonInput, goldengate_connection? : &@Alchemy.StringInput, goldengate_deployment? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[OracleDatabaseGoldengateConnectionAssignment, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_goldengate_connection_assignment_json(String, @json.Json) -> @Effect.Effect[OracleDatabaseGoldengateConnectionAssignment, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] oracle_database_goldengate_connection_assignment_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[OracleDatabaseGoldengateConnectionAssignment]], @Effect.NoError, RIn]
+
+pub fn[R] oracle_database_goldengate_connection_assignment_ref(String, stack? : String, stage? : String) -> @Effect.Effect[OracleDatabaseGoldengateConnectionAssignment, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_goldengate_connection_json(String, @json.Json) -> @Effect.Effect[OracleDatabaseGoldengateConnection, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] oracle_database_goldengate_connection_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[OracleDatabaseGoldengateConnection]], @Effect.NoError, RIn]
+
+pub fn[R] oracle_database_goldengate_connection_ref(String, stack? : String, stage? : String) -> @Effect.Effect[OracleDatabaseGoldengateConnection, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_goldengate_deployment(String, odb_subnet~ : &@Alchemy.StringInput, ogg_data~ : &@Alchemy.JsonInput, goldengate_deployment_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, odb_network? : &@Alchemy.StringInput, gcp_oracle_zone? : &@Alchemy.StringInput, deployment_type? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, cpu_core_count? : &@Alchemy.NumberInput, license_model? : &@Alchemy.JsonInput, environment_type? : &@Alchemy.StringInput, is_auto_scaling_enabled? : &@Alchemy.BoolInput, maintenance_window? : &@Alchemy.JsonInput, maintenance_config? : &@Alchemy.JsonInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[OracleDatabaseGoldengateDeployment, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_goldengate_deployment_json(String, @json.Json) -> @Effect.Effect[OracleDatabaseGoldengateDeployment, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] oracle_database_goldengate_deployment_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[OracleDatabaseGoldengateDeployment]], @Effect.NoError, RIn]
+
+pub fn[R] oracle_database_goldengate_deployment_ref(String, stack? : String, stage? : String) -> @Effect.Effect[OracleDatabaseGoldengateDeployment, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_odb_network(String, odb_network_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, network? : &@Alchemy.StringInput, gcp_oracle_zone? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[OracleDatabaseOdbNetwork, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_odb_network_json(String, @json.Json) -> @Effect.Effect[OracleDatabaseOdbNetwork, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] oracle_database_odb_network_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[OracleDatabaseOdbNetwork]], @Effect.NoError, RIn]
+
+pub fn[R] oracle_database_odb_network_ref(String, stack? : String, stage? : String) -> @Effect.Effect[OracleDatabaseOdbNetwork, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_odb_networks_odb_subnet(String, odb_network~ : &@Alchemy.StringInput, cidr_range~ : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, odb_subnet_id? : &@Alchemy.StringInput, purpose? : &@Alchemy.JsonInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[OracleDatabaseOdbNetworksOdbSubnet, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] oracle_database_odb_networks_odb_subnet_json(String, @json.Json) -> @Effect.Effect[OracleDatabaseOdbNetworksOdbSubnet, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] oracle_database_odb_networks_odb_subnet_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[OracleDatabaseOdbNetworksOdbSubnet]], @Effect.NoError, RIn]
+
+pub fn[R] oracle_database_odb_networks_odb_subnet_ref(String, stack? : String, stage? : String) -> @Effect.Effect[OracleDatabaseOdbNetworksOdbSubnet, @Effect.NoError, R]
+
+pub fn[A, R] oracle_database_restart_autonomous_database(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] oracle_database_restart_autonomous_database_http() -> @Effect.Layer[@Effect.Provided[@Gcp.RestartAutonomousDatabaseService], @Effect.NoError, RIn]
+
+pub fn[A, R] oracle_database_start_autonomous_database(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] oracle_database_start_autonomous_database_http() -> @Effect.Layer[@Effect.Provided[@Gcp.StartAutonomousDatabaseService], @Effect.NoError, RIn]
+
+pub fn[A, R] oracle_database_stop_autonomous_database(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] oracle_database_stop_autonomous_database_http() -> @Effect.Layer[@Effect.Provided[@Gcp.StopAutonomousDatabaseService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] redis_acl_policy(String, acl_policy_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, rules? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[RedisAclPolicy, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] redis_acl_policy_json(String, @json.Json) -> @Effect.Effect[RedisAclPolicy, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] redis_acl_policy_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RedisAclPolicy]], @Effect.NoError, RIn]
+
+pub fn[R] redis_acl_policy_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RedisAclPolicy, @Effect.NoError, R]
+
+pub fn[A, R] redis_get_acl_policy(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redis_get_acl_policy_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetAclPolicyService], @Effect.NoError, RIn]
+
+pub fn[A, R] redis_get_auth_string(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redis_get_auth_string_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetAuthStringService], @Effect.NoError, RIn]
+
+pub fn[A, R] redis_get_instance(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redis_get_instance_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetInstanceService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] redis_instance(String, instance_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, location_id? : &@Alchemy.StringInput, alternative_location_id? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, redis_version? : &@Alchemy.StringInput, reserved_ip_range? : &@Alchemy.StringInput, secondary_ip_range? : &@Alchemy.StringInput, redis_configs? : &@Alchemy.StringMapInput, tier? : &@Alchemy.JsonInput, memory_size_gb? : &@Alchemy.NumberInput, authorized_network? : &@Alchemy.StringInput, connect_mode? : &@Alchemy.JsonInput, auth_enabled? : &@Alchemy.BoolInput, transit_encryption_mode? : &@Alchemy.JsonInput, maintenance_policy? : &@Alchemy.JsonInput, replica_count? : &@Alchemy.NumberInput, read_replicas_mode? : &@Alchemy.JsonInput, customer_managed_key? : &@Alchemy.StringInput, persistence_config? : &@Alchemy.JsonInput, maintenance_version? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[RedisInstance, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] redis_instance_json(String, @json.Json) -> @Effect.Effect[RedisInstance, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] redis_instance_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RedisInstance]], @Effect.NoError, RIn]
+
+pub fn[R] redis_instance_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RedisInstance, @Effect.NoError, R]
+
+pub fn[A, R] redis_read_redis(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redis_read_redis_http() -> @Effect.Layer[@Effect.Provided[@Gcp.ReadRedisService], @Effect.NoError, RIn]
+
+pub fn[A, R] redis_read_write_redis(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redis_read_write_redis_http() -> @Effect.Layer[@Effect.Provided[@Gcp.ReadWriteRedisService], @Effect.NoError, RIn]
+
+pub fn[A, R] redis_write_redis(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redis_write_redis_http() -> @Effect.Layer[@Effect.Provided[@Gcp.WriteRedisService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] spanner_database(String, instance~ : &@Alchemy.StringInput, database_id? : &@Alchemy.StringInput, database_dialect? : &@Alchemy.JsonInput, extra_statements? : &@Alchemy.StringListInput, migrations? : &@Alchemy.JsonInput, encryption_config? : &@Alchemy.JsonInput, enable_drop_protection? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[SpannerDatabase, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] spanner_database_json(String, @json.Json) -> @Effect.Effect[SpannerDatabase, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @FileSystem.HasFileSystem + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] spanner_database_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SpannerDatabase]], @Effect.NoError, RIn]
+
+pub fn[R] spanner_database_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SpannerDatabase, @Effect.NoError, R]
+
+pub fn[A, R] spanner_execute_sql(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] spanner_execute_sql_http() -> @Effect.Layer[@Effect.Provided[@Gcp.ExecuteSqlService], @Effect.NoError, RIn]
+
+pub fn[A, R] spanner_get_ddl(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] spanner_get_ddl_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetDdlService], @Effect.NoError, RIn]
+
+pub fn[A, R] spanner_get_instance(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] spanner_get_instance_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetInstanceService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] spanner_instance(String, instance_id? : &@Alchemy.StringInput, config? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, processing_units? : &@Alchemy.NumberInput, node_count? : &@Alchemy.NumberInput, autoscaling_config? : &@Alchemy.JsonInput, instance_type? : &@Alchemy.JsonInput, edition? : &@Alchemy.JsonInput, default_backup_schedule_type? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[SpannerInstance, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] spanner_instance_config(String, instance_config_id? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, base_config? : &@Alchemy.StringInput, replicas? : &@Alchemy.JsonInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[SpannerInstanceConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] spanner_instance_config_json(String, @json.Json) -> @Effect.Effect[SpannerInstanceConfig, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] spanner_instance_config_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SpannerInstanceConfig]], @Effect.NoError, RIn]
+
+pub fn[R] spanner_instance_config_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SpannerInstanceConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] spanner_instance_json(String, @json.Json) -> @Effect.Effect[SpannerInstance, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] spanner_instance_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SpannerInstance]], @Effect.NoError, RIn]
+
+pub fn[R] spanner_instance_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SpannerInstance, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] spanner_instances_backup(String, instance~ : &@Alchemy.StringInput, database~ : &@Alchemy.StringInput, backup_id? : &@Alchemy.StringInput, expire_time? : &@Alchemy.StringInput, version_time? : &@Alchemy.StringInput, encryption_config? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[SpannerInstancesBackup, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] spanner_instances_backup_json(String, @json.Json) -> @Effect.Effect[SpannerInstancesBackup, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] spanner_instances_backup_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SpannerInstancesBackup]], @Effect.NoError, RIn]
+
+pub fn[R] spanner_instances_backup_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SpannerInstancesBackup, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] spanner_instances_databases_backup_schedule(String, instance~ : &@Alchemy.StringInput, database~ : &@Alchemy.StringInput, backup_schedule_id? : &@Alchemy.StringInput, spec? : &@Alchemy.JsonInput, retention_duration? : &@Alchemy.StringInput, encryption_config? : &@Alchemy.JsonInput, incremental? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[SpannerInstancesDatabasesBackupSchedule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] spanner_instances_databases_backup_schedule_json(String, @json.Json) -> @Effect.Effect[SpannerInstancesDatabasesBackupSchedule, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] spanner_instances_databases_backup_schedule_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SpannerInstancesDatabasesBackupSchedule]], @Effect.NoError, RIn]
+
+pub fn[R] spanner_instances_databases_backup_schedule_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SpannerInstancesDatabasesBackupSchedule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] spanner_instances_instance_partition(String, instance~ : &@Alchemy.StringInput, config~ : &@Alchemy.StringInput, instance_partition_id? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, processing_units? : &@Alchemy.NumberInput, node_count? : &@Alchemy.NumberInput, autoscaling_config? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[SpannerInstancesInstancePartition, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] spanner_instances_instance_partition_json(String, @json.Json) -> @Effect.Effect[SpannerInstancesInstancePartition, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] spanner_instances_instance_partition_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SpannerInstancesInstancePartition]], @Effect.NoError, RIn]
+
+pub fn[R] spanner_instances_instance_partition_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SpannerInstancesInstancePartition, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] storage_insights_report_config(String, frequency_options~ : &@Alchemy.JsonInput, object_metadata_report_options~ : &@Alchemy.JsonInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, csv_options? : &@Alchemy.JsonInput, parquet_options? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[StorageInsightsReportConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] storage_insights_report_config_json(String, @json.Json) -> @Effect.Effect[StorageInsightsReportConfig, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Crypto.HasSecureRandom + @Alchemy.HasStack + @Alchemy.HasStage] storage_insights_report_config_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[StorageInsightsReportConfig]], @Effect.NoError, RIn]
+
+pub fn[R] storage_insights_report_config_ref(String, stack? : String, stage? : String) -> @Effect.Effect[StorageInsightsReportConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] storage_transfer_agent_pool(String, agent_pool_id? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, bandwidth_limit? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[StorageTransferAgentPool, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] storage_transfer_agent_pool_json(String, @json.Json) -> @Effect.Effect[StorageTransferAgentPool, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] storage_transfer_agent_pool_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[StorageTransferAgentPool]], @Effect.NoError, RIn]
+
+pub fn[R] storage_transfer_agent_pool_ref(String, stack? : String, stage? : String) -> @Effect.Effect[StorageTransferAgentPool, @Effect.NoError, R]
+
+pub fn[A, R] storage_transfer_get_google_service_account(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Http.HasHttpClient] storage_transfer_get_google_service_account_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetGoogleServiceAccountService], @Effect.NoError, RIn]
+
+pub fn[A, R] storage_transfer_run_transfer_job(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Http.HasHttpClient] storage_transfer_run_transfer_job_http() -> @Effect.Layer[@Effect.Provided[@Gcp.RunTransferJobService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] storage_transfer_transfer_job(String, job_id? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, transfer_spec? : &@Alchemy.JsonInput, replication_spec? : &@Alchemy.JsonInput, schedule? : &@Alchemy.JsonInput, event_stream? : &@Alchemy.JsonInput, notification_config? : &@Alchemy.JsonInput, logging_config? : &@Alchemy.JsonInput, status? : &@Alchemy.JsonInput, service_account? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[StorageTransferTransferJob, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] storage_transfer_transfer_job_json(String, @json.Json) -> @Effect.Effect[StorageTransferTransferJob, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] storage_transfer_transfer_job_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[StorageTransferTransferJob]], @Effect.NoError, RIn]
+
+pub fn[R] storage_transfer_transfer_job_ref(String, stack? : String, stage? : String) -> @Effect.Effect[StorageTransferTransferJob, @Effect.NoError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type AlloyDBBackup
+pub fn AlloyDBBackup::annotations(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn AlloyDBBackup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AlloyDBBackup::backup_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBBackup::cluster_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBBackup::cluster_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBBackup::cluster_uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBBackup::create_completion_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBBackup::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBBackup::database_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBBackup::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBBackup::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBBackup::encryption_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AlloyDBBackup::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBBackup::expiry_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBBackup::fqn(Self) -> String
+pub fn AlloyDBBackup::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn AlloyDBBackup::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBBackup::logical_id(Self) -> String
+pub fn AlloyDBBackup::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBBackup::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBBackup::props_json(Self) -> @json.Json
+pub fn AlloyDBBackup::reconciling(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AlloyDBBackup::size_bytes(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBBackup::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBBackup::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBBackup::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBBackup::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type AlloyDBCluster
+pub fn AlloyDBCluster::annotations(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn AlloyDBCluster::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AlloyDBCluster::automated_backup_policy(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AlloyDBCluster::cluster_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBCluster::cluster_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBCluster::continuous_backup_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AlloyDBCluster::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBCluster::database_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBCluster::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBCluster::encryption_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AlloyDBCluster::fqn(Self) -> String
+pub fn AlloyDBCluster::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn AlloyDBCluster::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBCluster::logical_id(Self) -> String
+pub fn AlloyDBCluster::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBCluster::network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBCluster::network_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AlloyDBCluster::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBCluster::props_json(Self) -> @json.Json
+pub fn AlloyDBCluster::psc_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AlloyDBCluster::reconciling(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AlloyDBCluster::secondary_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AlloyDBCluster::ssl_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AlloyDBCluster::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBCluster::subscription_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBCluster::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBCluster::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type AlloyDBClustersUser
+pub fn AlloyDBClustersUser::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AlloyDBClustersUser::cluster_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBClustersUser::cluster_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBClustersUser::database_roles(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn AlloyDBClustersUser::fqn(Self) -> String
+pub fn AlloyDBClustersUser::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBClustersUser::logical_id(Self) -> String
+pub fn AlloyDBClustersUser::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBClustersUser::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBClustersUser::props_json(Self) -> @json.Json
+pub fn AlloyDBClustersUser::user_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBClustersUser::user_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type AlloyDBInstance
+pub fn AlloyDBInstance::activation_policy(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBInstance::annotations(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn AlloyDBInstance::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AlloyDBInstance::availability_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBInstance::cluster_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBInstance::cluster_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBInstance::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBInstance::database_flags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn AlloyDBInstance::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBInstance::fqn(Self) -> String
+pub fn AlloyDBInstance::gce_zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBInstance::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBInstance::instance_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBInstance::ip_address(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBInstance::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn AlloyDBInstance::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBInstance::logical_id(Self) -> String
+pub fn AlloyDBInstance::machine_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AlloyDBInstance::migrations_dir(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBInstance::migrations_hashes(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn AlloyDBInstance::migrations_table(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBInstance::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBInstance::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AlloyDBInstance::props_json(Self) -> @json.Json
+pub fn AlloyDBInstance::public_ip_address(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBInstance::read_pool_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AlloyDBInstance::reconciling(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AlloyDBInstance::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBInstance::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AlloyDBInstance::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type BackupDRBackupPlan
+pub fn BackupDRBackupPlan::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BackupDRBackupPlan::backup_plan_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BackupDRBackupPlan::backup_rules(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BackupDRBackupPlan::backup_vault(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlan::backup_vault_service_account(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlan::compute_instance_backup_plan_properties(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BackupDRBackupPlan::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlan::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlan::disk_backup_plan_properties(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BackupDRBackupPlan::fqn(Self) -> String
+pub fn BackupDRBackupPlan::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn BackupDRBackupPlan::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BackupDRBackupPlan::log_retention_days(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlan::logical_id(Self) -> String
+pub fn BackupDRBackupPlan::max_custom_on_demand_retention_days(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn BackupDRBackupPlan::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BackupDRBackupPlan::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BackupDRBackupPlan::props_json(Self) -> @json.Json
+pub fn BackupDRBackupPlan::resource_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlan::revision_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlan::revision_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlan::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlan::supported_resource_types(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn BackupDRBackupPlan::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type BackupDRBackupPlanAssociation
+pub fn BackupDRBackupPlanAssociation::alloydb_cluster_uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlanAssociation::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BackupDRBackupPlanAssociation::backup_plan(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlanAssociation::backup_plan_association_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BackupDRBackupPlanAssociation::backup_plan_revision_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlanAssociation::backup_plan_revision_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlanAssociation::cloud_sql_instance_create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlanAssociation::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlanAssociation::data_source(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlanAssociation::filestore_instance_create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlanAssociation::fqn(Self) -> String
+pub fn BackupDRBackupPlanAssociation::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BackupDRBackupPlanAssociation::logical_id(Self) -> String
+pub fn BackupDRBackupPlanAssociation::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BackupDRBackupPlanAssociation::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BackupDRBackupPlanAssociation::props_json(Self) -> @json.Json
+pub fn BackupDRBackupPlanAssociation::resource(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlanAssociation::resource_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlanAssociation::rules_config_info(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BackupDRBackupPlanAssociation::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupPlanAssociation::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type BackupDRBackupVault
+pub fn BackupDRBackupVault::access_restriction(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupVault::annotations(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn BackupDRBackupVault::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BackupDRBackupVault::backup_count(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupVault::backup_minimum_enforced_retention_duration(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupVault::backup_retention_inheritance(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupVault::backup_vault_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BackupDRBackupVault::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupVault::deletable(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn BackupDRBackupVault::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupVault::effective_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupVault::encryption_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BackupDRBackupVault::fqn(Self) -> String
+pub fn BackupDRBackupVault::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn BackupDRBackupVault::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BackupDRBackupVault::logical_id(Self) -> String
+pub fn BackupDRBackupVault::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BackupDRBackupVault::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BackupDRBackupVault::props_json(Self) -> @json.Json
+pub fn BackupDRBackupVault::service_account(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupVault::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupVault::total_stored_bytes(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupVault::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRBackupVault::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type BackupDRManagementServer
+pub fn BackupDRManagementServer::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BackupDRManagementServer::ba_proxy_uri(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn BackupDRManagementServer::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRManagementServer::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRManagementServer::fqn(Self) -> String
+pub fn BackupDRManagementServer::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn BackupDRManagementServer::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BackupDRManagementServer::logical_id(Self) -> String
+pub fn BackupDRManagementServer::management_server_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BackupDRManagementServer::management_uri(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BackupDRManagementServer::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BackupDRManagementServer::networks(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BackupDRManagementServer::oauth2_client_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRManagementServer::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BackupDRManagementServer::props_json(Self) -> @json.Json
+pub fn BackupDRManagementServer::satisfies_pzi(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn BackupDRManagementServer::satisfies_pzs(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn BackupDRManagementServer::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRManagementServer::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRManagementServer::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BackupDRManagementServer::workforce_identity_based_management_uri(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BackupDRManagementServer::workforce_identity_based_oauth2_client_id(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type BigtableAppProfile
+pub fn BigtableAppProfile::app_profile_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableAppProfile::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BigtableAppProfile::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableAppProfile::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableAppProfile::fqn(Self) -> String
+pub fn BigtableAppProfile::instance(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableAppProfile::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableAppProfile::logical_id(Self) -> String
+pub fn BigtableAppProfile::multi_cluster_routing(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BigtableAppProfile::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableAppProfile::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableAppProfile::props_json(Self) -> @json.Json
+pub fn BigtableAppProfile::single_cluster_routing(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BigtableAppProfile::standard_isolation(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type BigtableCluster
+pub fn BigtableCluster::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BigtableCluster::cluster_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BigtableCluster::cluster_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableCluster::default_storage_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableCluster::encryption_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BigtableCluster::fqn(Self) -> String
+pub fn BigtableCluster::instance(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableCluster::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableCluster::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableCluster::logical_id(Self) -> String
+pub fn BigtableCluster::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableCluster::node_scaling_factor(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableCluster::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableCluster::props_json(Self) -> @json.Json
+pub fn BigtableCluster::serve_nodes(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn BigtableCluster::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type BigtableInstance
+pub fn BigtableInstance::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BigtableInstance::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableInstance::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableInstance::edition(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableInstance::fqn(Self) -> String
+pub fn BigtableInstance::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstance::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn BigtableInstance::logical_id(Self) -> String
+pub fn BigtableInstance::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstance::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstance::props_json(Self) -> @json.Json
+pub fn BigtableInstance::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableInstance::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type BigtableInstancesClustersBackup
+pub fn BigtableInstancesClustersBackup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BigtableInstancesClustersBackup::backup_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesClustersBackup::backup_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableInstancesClustersBackup::cluster(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesClustersBackup::cluster_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesClustersBackup::encryption_info(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BigtableInstancesClustersBackup::end_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableInstancesClustersBackup::expire_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableInstancesClustersBackup::fqn(Self) -> String
+pub fn BigtableInstancesClustersBackup::hot_to_standard_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableInstancesClustersBackup::instance(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesClustersBackup::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesClustersBackup::logical_id(Self) -> String
+pub fn BigtableInstancesClustersBackup::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesClustersBackup::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesClustersBackup::props_json(Self) -> @json.Json
+pub fn BigtableInstancesClustersBackup::size_bytes(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableInstancesClustersBackup::source_backup(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableInstancesClustersBackup::source_table(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableInstancesClustersBackup::start_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableInstancesClustersBackup::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type BigtableInstancesLogicalView
+pub fn BigtableInstancesLogicalView::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BigtableInstancesLogicalView::deletion_protection(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn BigtableInstancesLogicalView::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableInstancesLogicalView::fqn(Self) -> String
+pub fn BigtableInstancesLogicalView::instance(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesLogicalView::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesLogicalView::logical_id(Self) -> String
+pub fn BigtableInstancesLogicalView::logical_view_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesLogicalView::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesLogicalView::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesLogicalView::props_json(Self) -> @json.Json
+pub fn BigtableInstancesLogicalView::query(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type BigtableInstancesMaterializedView
+pub fn BigtableInstancesMaterializedView::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BigtableInstancesMaterializedView::cluster_states(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BigtableInstancesMaterializedView::deletion_protection(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn BigtableInstancesMaterializedView::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableInstancesMaterializedView::fqn(Self) -> String
+pub fn BigtableInstancesMaterializedView::instance(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesMaterializedView::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesMaterializedView::logical_id(Self) -> String
+pub fn BigtableInstancesMaterializedView::materialized_view_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesMaterializedView::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesMaterializedView::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesMaterializedView::props_json(Self) -> @json.Json
+pub fn BigtableInstancesMaterializedView::query(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type BigtableInstancesTablesAuthorizedView
+pub fn BigtableInstancesTablesAuthorizedView::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BigtableInstancesTablesAuthorizedView::authorized_view_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesTablesAuthorizedView::deletion_protection(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn BigtableInstancesTablesAuthorizedView::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableInstancesTablesAuthorizedView::fqn(Self) -> String
+pub fn BigtableInstancesTablesAuthorizedView::instance(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesTablesAuthorizedView::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesTablesAuthorizedView::logical_id(Self) -> String
+pub fn BigtableInstancesTablesAuthorizedView::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesTablesAuthorizedView::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesTablesAuthorizedView::props_json(Self) -> @json.Json
+pub fn BigtableInstancesTablesAuthorizedView::subset_view(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BigtableInstancesTablesAuthorizedView::table(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesTablesAuthorizedView::table_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type BigtableInstancesTablesSchemaBundle
+pub fn BigtableInstancesTablesSchemaBundle::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BigtableInstancesTablesSchemaBundle::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableInstancesTablesSchemaBundle::fqn(Self) -> String
+pub fn BigtableInstancesTablesSchemaBundle::instance(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesTablesSchemaBundle::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesTablesSchemaBundle::logical_id(Self) -> String
+pub fn BigtableInstancesTablesSchemaBundle::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesTablesSchemaBundle::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesTablesSchemaBundle::props_json(Self) -> @json.Json
+pub fn BigtableInstancesTablesSchemaBundle::proto_descriptors(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableInstancesTablesSchemaBundle::schema_bundle_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesTablesSchemaBundle::table(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableInstancesTablesSchemaBundle::table_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type BigtableTable
+pub fn BigtableTable::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BigtableTable::automated_backup_policy(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BigtableTable::change_stream_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BigtableTable::column_families(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BigtableTable::deletion_protection(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn BigtableTable::fqn(Self) -> String
+pub fn BigtableTable::granularity(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BigtableTable::instance(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableTable::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableTable::logical_id(Self) -> String
+pub fn BigtableTable::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableTable::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BigtableTable::props_json(Self) -> @json.Json
+pub fn BigtableTable::restore_info(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BigtableTable::table_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type DatastoreIndex
+pub fn DatastoreIndex::ancestor(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DatastoreIndex::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DatastoreIndex::fqn(Self) -> String
+pub fn DatastoreIndex::index_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DatastoreIndex::kind(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DatastoreIndex::logical_id(Self) -> String
+pub fn DatastoreIndex::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DatastoreIndex::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DatastoreIndex::properties(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DatastoreIndex::props_json(Self) -> @json.Json
+pub fn DatastoreIndex::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type FilestoreBackup
+pub fn FilestoreBackup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn FilestoreBackup::backup_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FilestoreBackup::capacity_gb(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreBackup::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreBackup::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreBackup::download_bytes(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreBackup::file_system_protocol(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreBackup::fqn(Self) -> String
+pub fn FilestoreBackup::kms_key(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreBackup::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn FilestoreBackup::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FilestoreBackup::logical_id(Self) -> String
+pub fn FilestoreBackup::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FilestoreBackup::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FilestoreBackup::props_json(Self) -> @json.Json
+pub fn FilestoreBackup::source_file_share(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreBackup::source_instance(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreBackup::source_instance_tier(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreBackup::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreBackup::storage_bytes(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type FilestoreInstance
+pub fn FilestoreInstance::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn FilestoreInstance::capacity_step_size_gb(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn FilestoreInstance::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreInstance::custom_performance_supported(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn FilestoreInstance::deletion_protection_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn FilestoreInstance::deletion_protection_reason(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreInstance::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreInstance::directory_services(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn FilestoreInstance::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreInstance::file_shares(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn FilestoreInstance::fqn(Self) -> String
+pub fn FilestoreInstance::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FilestoreInstance::kms_key_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreInstance::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn FilestoreInstance::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FilestoreInstance::logical_id(Self) -> String
+pub fn FilestoreInstance::max_capacity_gb(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn FilestoreInstance::min_capacity_gb(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn FilestoreInstance::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FilestoreInstance::networks(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn FilestoreInstance::performance_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn FilestoreInstance::performance_limits(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn FilestoreInstance::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FilestoreInstance::props_json(Self) -> @json.Json
+pub fn FilestoreInstance::protocol(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreInstance::replication(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn FilestoreInstance::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreInstance::status_message(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreInstance::suspension_reasons(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn FilestoreInstance::tier(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type FilestoreInstancesSnapshot
+pub fn FilestoreInstancesSnapshot::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn FilestoreInstancesSnapshot::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreInstancesSnapshot::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreInstancesSnapshot::filesystem_used_bytes(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FilestoreInstancesSnapshot::fqn(Self) -> String
+pub fn FilestoreInstancesSnapshot::instance(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FilestoreInstancesSnapshot::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn FilestoreInstancesSnapshot::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FilestoreInstancesSnapshot::logical_id(Self) -> String
+pub fn FilestoreInstancesSnapshot::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FilestoreInstancesSnapshot::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FilestoreInstancesSnapshot::props_json(Self) -> @json.Json
+pub fn FilestoreInstancesSnapshot::snapshot_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FilestoreInstancesSnapshot::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type MemcacheInstance
+pub fn MemcacheInstance::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn MemcacheInstance::authorized_network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemcacheInstance::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemcacheInstance::discovery_endpoint(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemcacheInstance::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemcacheInstance::effective_maintenance_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemcacheInstance::fqn(Self) -> String
+pub fn MemcacheInstance::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MemcacheInstance::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn MemcacheInstance::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MemcacheInstance::logical_id(Self) -> String
+pub fn MemcacheInstance::maintenance_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemcacheInstance::memcache_full_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemcacheInstance::memcache_nodes(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn MemcacheInstance::memcache_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemcacheInstance::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MemcacheInstance::node_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn MemcacheInstance::node_count(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn MemcacheInstance::parameter_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemcacheInstance::parameters(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn MemcacheInstance::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MemcacheInstance::props_json(Self) -> @json.Json
+pub fn MemcacheInstance::reserved_ip_range_id(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn MemcacheInstance::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemcacheInstance::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemcacheInstance::zones(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+
+#external
+pub type NetAppActiveDirectory
+pub fn NetAppActiveDirectory::active_directory_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppActiveDirectory::administrators(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn NetAppActiveDirectory::aes_encryption(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NetAppActiveDirectory::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NetAppActiveDirectory::backup_operators(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn NetAppActiveDirectory::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppActiveDirectory::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppActiveDirectory::dns(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppActiveDirectory::domain(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppActiveDirectory::encrypt_dc_connections(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NetAppActiveDirectory::fqn(Self) -> String
+pub fn NetAppActiveDirectory::kdc_hostname(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppActiveDirectory::kdc_ip(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppActiveDirectory::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn NetAppActiveDirectory::ldap_signing(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NetAppActiveDirectory::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppActiveDirectory::logical_id(Self) -> String
+pub fn NetAppActiveDirectory::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppActiveDirectory::net_bios_prefix(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppActiveDirectory::nfs_users_with_ldap(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NetAppActiveDirectory::organizational_unit(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppActiveDirectory::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppActiveDirectory::props_json(Self) -> @json.Json
+pub fn NetAppActiveDirectory::security_operators(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn NetAppActiveDirectory::site(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppActiveDirectory::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppActiveDirectory::state_details(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppActiveDirectory::username(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type NetAppBackupPolicy
+pub fn NetAppBackupPolicy::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NetAppBackupPolicy::assigned_volume_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn NetAppBackupPolicy::backup_policy_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppBackupPolicy::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupPolicy::daily_backup_limit(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn NetAppBackupPolicy::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupPolicy::enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NetAppBackupPolicy::fqn(Self) -> String
+pub fn NetAppBackupPolicy::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn NetAppBackupPolicy::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppBackupPolicy::logical_id(Self) -> String
+pub fn NetAppBackupPolicy::monthly_backup_limit(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn NetAppBackupPolicy::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppBackupPolicy::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppBackupPolicy::props_json(Self) -> @json.Json
+pub fn NetAppBackupPolicy::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupPolicy::weekly_backup_limit(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+
+#external
+pub type NetAppBackupVault
+pub fn NetAppBackupVault::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NetAppBackupVault::backup_region(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVault::backup_retention_policy(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn NetAppBackupVault::backup_vault_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppBackupVault::backup_vault_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVault::backups_crypto_key_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVault::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVault::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVault::destination_backup_vault(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVault::encryption_state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVault::fqn(Self) -> String
+pub fn NetAppBackupVault::kms_config(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVault::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn NetAppBackupVault::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppBackupVault::logical_id(Self) -> String
+pub fn NetAppBackupVault::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppBackupVault::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppBackupVault::props_json(Self) -> @json.Json
+pub fn NetAppBackupVault::source_backup_vault(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVault::source_region(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVault::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type NetAppBackupVaultsBackup
+pub fn NetAppBackupVaultsBackup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NetAppBackupVaultsBackup::backup_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppBackupVaultsBackup::backup_region(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVaultsBackup::backup_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVaultsBackup::backup_vault(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppBackupVaultsBackup::chain_storage_bytes(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVaultsBackup::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVaultsBackup::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVaultsBackup::enforced_retention_end_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVaultsBackup::fqn(Self) -> String
+pub fn NetAppBackupVaultsBackup::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn NetAppBackupVaultsBackup::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppBackupVaultsBackup::logical_id(Self) -> String
+pub fn NetAppBackupVaultsBackup::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppBackupVaultsBackup::ontap_source(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn NetAppBackupVaultsBackup::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppBackupVaultsBackup::props_json(Self) -> @json.Json
+pub fn NetAppBackupVaultsBackup::source_snapshot(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVaultsBackup::source_volume(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVaultsBackup::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVaultsBackup::volume_region(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppBackupVaultsBackup::volume_usage_bytes(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type NetAppHostGroup
+pub fn NetAppHostGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NetAppHostGroup::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppHostGroup::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppHostGroup::fqn(Self) -> String
+pub fn NetAppHostGroup::host_group_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppHostGroup::hosts(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn NetAppHostGroup::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn NetAppHostGroup::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppHostGroup::logical_id(Self) -> String
+pub fn NetAppHostGroup::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppHostGroup::os_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppHostGroup::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppHostGroup::props_json(Self) -> @json.Json
+pub fn NetAppHostGroup::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppHostGroup::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type NetAppKmsConfig
+pub fn NetAppKmsConfig::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NetAppKmsConfig::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppKmsConfig::crypto_key_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppKmsConfig::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppKmsConfig::fqn(Self) -> String
+pub fn NetAppKmsConfig::instructions(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppKmsConfig::kms_config_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppKmsConfig::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn NetAppKmsConfig::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppKmsConfig::logical_id(Self) -> String
+pub fn NetAppKmsConfig::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppKmsConfig::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppKmsConfig::props_json(Self) -> @json.Json
+pub fn NetAppKmsConfig::service_account(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppKmsConfig::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppKmsConfig::state_details(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type NetAppStoragePool
+pub fn NetAppStoragePool::active_directory(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::allow_auto_tiering(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NetAppStoragePool::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NetAppStoragePool::available_throughput_mibps(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn NetAppStoragePool::capacity_gib(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::cold_tier_size_used_gib(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::custom_performance_enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NetAppStoragePool::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::enable_hot_tier_auto_resize(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NetAppStoragePool::encryption_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::fqn(Self) -> String
+pub fn NetAppStoragePool::hot_tier_size_gib(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::hot_tier_size_used_gib(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::kms_config(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn NetAppStoragePool::ldap_enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NetAppStoragePool::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppStoragePool::logical_id(Self) -> String
+pub fn NetAppStoragePool::mode(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppStoragePool::network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppStoragePool::props_json(Self) -> @json.Json
+pub fn NetAppStoragePool::qos_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::replica_zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::scale_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::service_level(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::state_details(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::storage_pool_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppStoragePool::total_iops(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::total_throughput_mibps(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::volume_capacity_gib(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppStoragePool::volume_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn NetAppStoragePool::zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type NetAppVolume
+pub fn NetAppVolume::active_directory(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolume::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NetAppVolume::backup_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn NetAppVolume::capacity_gib(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolume::cold_tier_size_gib(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolume::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolume::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolume::encryption_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolume::export_policy(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn NetAppVolume::fqn(Self) -> String
+pub fn NetAppVolume::has_replication(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NetAppVolume::hot_tier_size_used_gib(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolume::kerberos_enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NetAppVolume::kms_config(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolume::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn NetAppVolume::ldap_enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NetAppVolume::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppVolume::logical_id(Self) -> String
+pub fn NetAppVolume::mount_options(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn NetAppVolume::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppVolume::network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolume::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppVolume::props_json(Self) -> @json.Json
+pub fn NetAppVolume::protocols(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn NetAppVolume::replica_zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolume::restricted_actions(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn NetAppVolume::security_style(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolume::service_level(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolume::share_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolume::smb_settings(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn NetAppVolume::snap_reserve(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn NetAppVolume::snapshot_directory(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NetAppVolume::snapshot_policy(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn NetAppVolume::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolume::state_details(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolume::storage_pool(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolume::throughput_mibps(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn NetAppVolume::tiering_policy(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn NetAppVolume::unix_permissions(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolume::used_gib(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolume::volume_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppVolume::zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type NetAppVolumesQuotaRule
+pub fn NetAppVolumesQuotaRule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NetAppVolumesQuotaRule::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesQuotaRule::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesQuotaRule::disk_limit_mib(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn NetAppVolumesQuotaRule::fqn(Self) -> String
+pub fn NetAppVolumesQuotaRule::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn NetAppVolumesQuotaRule::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppVolumesQuotaRule::logical_id(Self) -> String
+pub fn NetAppVolumesQuotaRule::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppVolumesQuotaRule::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppVolumesQuotaRule::props_json(Self) -> @json.Json
+pub fn NetAppVolumesQuotaRule::quota_rule_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppVolumesQuotaRule::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesQuotaRule::state_details(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesQuotaRule::target(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesQuotaRule::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesQuotaRule::volume(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type NetAppVolumesReplication
+pub fn NetAppVolumesReplication::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NetAppVolumesReplication::cluster_location(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesReplication::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesReplication::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesReplication::destination_volume(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesReplication::fqn(Self) -> String
+pub fn NetAppVolumesReplication::healthy(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NetAppVolumesReplication::hybrid_replication_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesReplication::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn NetAppVolumesReplication::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppVolumesReplication::logical_id(Self) -> String
+pub fn NetAppVolumesReplication::mirror_state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesReplication::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppVolumesReplication::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppVolumesReplication::props_json(Self) -> @json.Json
+pub fn NetAppVolumesReplication::replication_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn NetAppVolumesReplication::replication_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppVolumesReplication::replication_schedule(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesReplication::role(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesReplication::source_volume(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesReplication::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesReplication::state_details(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesReplication::volume(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type NetAppVolumesSnapshot
+pub fn NetAppVolumesSnapshot::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NetAppVolumesSnapshot::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesSnapshot::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesSnapshot::fqn(Self) -> String
+pub fn NetAppVolumesSnapshot::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn NetAppVolumesSnapshot::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppVolumesSnapshot::logical_id(Self) -> String
+pub fn NetAppVolumesSnapshot::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppVolumesSnapshot::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppVolumesSnapshot::props_json(Self) -> @json.Json
+pub fn NetAppVolumesSnapshot::snapshot_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NetAppVolumesSnapshot::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesSnapshot::state_details(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NetAppVolumesSnapshot::used_bytes(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn NetAppVolumesSnapshot::volume(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type OracleDatabaseAutonomousDatabase
+pub fn OracleDatabaseAutonomousDatabase::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn OracleDatabaseAutonomousDatabase::autonomous_database_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::cidr(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::compute_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::connection_strings(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::cpu_core_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::data_storage_size_gb(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::data_storage_size_tb(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::database(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::db_edition(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::db_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::db_workload(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::entitlement_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::fqn(Self) -> String
+pub fn OracleDatabaseAutonomousDatabase::is_auto_scaling_enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::is_storage_auto_scaling_enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::license_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::logical_id(Self) -> String
+pub fn OracleDatabaseAutonomousDatabase::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::ocid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::odb_network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::odb_subnet(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseAutonomousDatabase::props_json(Self) -> @json.Json
+pub fn OracleDatabaseAutonomousDatabase::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type OracleDatabaseCloudExadataInfrastructure
+pub fn OracleDatabaseCloudExadataInfrastructure::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn OracleDatabaseCloudExadataInfrastructure::cloud_exadata_infrastructure_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseCloudExadataInfrastructure::compute_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudExadataInfrastructure::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudExadataInfrastructure::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudExadataInfrastructure::entitlement_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudExadataInfrastructure::fqn(Self) -> String
+pub fn OracleDatabaseCloudExadataInfrastructure::gcp_oracle_zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudExadataInfrastructure::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn OracleDatabaseCloudExadataInfrastructure::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseCloudExadataInfrastructure::logical_id(Self) -> String
+pub fn OracleDatabaseCloudExadataInfrastructure::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseCloudExadataInfrastructure::ocid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudExadataInfrastructure::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseCloudExadataInfrastructure::props_json(Self) -> @json.Json
+pub fn OracleDatabaseCloudExadataInfrastructure::shape(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudExadataInfrastructure::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudExadataInfrastructure::storage_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+
+#external
+pub type OracleDatabaseCloudVmCluster
+pub fn OracleDatabaseCloudVmCluster::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn OracleDatabaseCloudVmCluster::backup_odb_subnet(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudVmCluster::backup_subnet_cidr(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudVmCluster::cidr(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudVmCluster::cloud_vm_cluster_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseCloudVmCluster::cpu_core_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudVmCluster::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudVmCluster::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudVmCluster::exadata_infrastructure(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudVmCluster::fqn(Self) -> String
+pub fn OracleDatabaseCloudVmCluster::gcp_oracle_zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudVmCluster::hostname(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudVmCluster::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn OracleDatabaseCloudVmCluster::license_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudVmCluster::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseCloudVmCluster::logical_id(Self) -> String
+pub fn OracleDatabaseCloudVmCluster::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseCloudVmCluster::network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudVmCluster::ocid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudVmCluster::odb_network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudVmCluster::odb_subnet(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseCloudVmCluster::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseCloudVmCluster::props_json(Self) -> @json.Json
+pub fn OracleDatabaseCloudVmCluster::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type OracleDatabaseDbSystem
+pub fn OracleDatabaseDbSystem::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn OracleDatabaseDbSystem::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseDbSystem::db_system_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseDbSystem::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseDbSystem::entitlement_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseDbSystem::fqn(Self) -> String
+pub fn OracleDatabaseDbSystem::gcp_oracle_zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseDbSystem::hostname(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseDbSystem::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn OracleDatabaseDbSystem::lifecycle_state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseDbSystem::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseDbSystem::logical_id(Self) -> String
+pub fn OracleDatabaseDbSystem::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseDbSystem::ocid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseDbSystem::odb_network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseDbSystem::odb_subnet(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseDbSystem::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseDbSystem::props_json(Self) -> @json.Json
+pub fn OracleDatabaseDbSystem::shape(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type OracleDatabaseExadbVmCluster
+pub fn OracleDatabaseExadbVmCluster::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn OracleDatabaseExadbVmCluster::backup_odb_subnet(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseExadbVmCluster::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseExadbVmCluster::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseExadbVmCluster::entitlement_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseExadbVmCluster::exadb_vm_cluster_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseExadbVmCluster::fqn(Self) -> String
+pub fn OracleDatabaseExadbVmCluster::gcp_oracle_zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseExadbVmCluster::gi_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseExadbVmCluster::hostname(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseExadbVmCluster::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn OracleDatabaseExadbVmCluster::lifecycle_state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseExadbVmCluster::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseExadbVmCluster::logical_id(Self) -> String
+pub fn OracleDatabaseExadbVmCluster::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseExadbVmCluster::node_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn OracleDatabaseExadbVmCluster::odb_network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseExadbVmCluster::odb_subnet(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseExadbVmCluster::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseExadbVmCluster::props_json(Self) -> @json.Json
+
+#external
+pub type OracleDatabaseExascaleDbStorageVault
+pub fn OracleDatabaseExascaleDbStorageVault::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn OracleDatabaseExascaleDbStorageVault::available_size_gbs(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn OracleDatabaseExascaleDbStorageVault::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseExascaleDbStorageVault::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseExascaleDbStorageVault::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseExascaleDbStorageVault::entitlement_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseExascaleDbStorageVault::exadata_infrastructure(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseExascaleDbStorageVault::exascale_db_storage_vault_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseExascaleDbStorageVault::fqn(Self) -> String
+pub fn OracleDatabaseExascaleDbStorageVault::gcp_oracle_zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseExascaleDbStorageVault::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn OracleDatabaseExascaleDbStorageVault::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseExascaleDbStorageVault::logical_id(Self) -> String
+pub fn OracleDatabaseExascaleDbStorageVault::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseExascaleDbStorageVault::ocid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseExascaleDbStorageVault::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseExascaleDbStorageVault::props_json(Self) -> @json.Json
+pub fn OracleDatabaseExascaleDbStorageVault::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseExascaleDbStorageVault::total_size_gbs(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+
+#external
+pub type OracleDatabaseGoldengateConnection
+pub fn OracleDatabaseGoldengateConnection::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn OracleDatabaseGoldengateConnection::connection_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnection::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnection::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnection::entitlement_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnection::fqn(Self) -> String
+pub fn OracleDatabaseGoldengateConnection::gcp_oracle_zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnection::goldengate_connection_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnection::ingress_ip_addresses(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnection::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnection::lifecycle_state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnection::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnection::logical_id(Self) -> String
+pub fn OracleDatabaseGoldengateConnection::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnection::ocid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnection::odb_network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnection::odb_subnet(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnection::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnection::props_json(Self) -> @json.Json
+
+#external
+pub type OracleDatabaseGoldengateConnectionAssignment
+pub fn OracleDatabaseGoldengateConnectionAssignment::alias_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnectionAssignment::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn OracleDatabaseGoldengateConnectionAssignment::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnectionAssignment::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnectionAssignment::entitlement_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnectionAssignment::fqn(Self) -> String
+pub fn OracleDatabaseGoldengateConnectionAssignment::goldengate_connection(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnectionAssignment::goldengate_connection_assignment_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnectionAssignment::goldengate_deployment(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnectionAssignment::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnectionAssignment::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnectionAssignment::logical_id(Self) -> String
+pub fn OracleDatabaseGoldengateConnectionAssignment::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnectionAssignment::ocid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnectionAssignment::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateConnectionAssignment::props_json(Self) -> @json.Json
+pub fn OracleDatabaseGoldengateConnectionAssignment::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type OracleDatabaseGoldengateDeployment
+pub fn OracleDatabaseGoldengateDeployment::admin_username(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn OracleDatabaseGoldengateDeployment::cpu_core_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::deployment_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::deployment_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::entitlement_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::environment_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::fqdn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::fqn(Self) -> String
+pub fn OracleDatabaseGoldengateDeployment::gcp_oracle_zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::goldengate_deployment_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::is_auto_scaling_enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::license_model(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::lifecycle_details(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::lifecycle_state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::logical_id(Self) -> String
+pub fn OracleDatabaseGoldengateDeployment::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::oci_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::ocid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::odb_network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::odb_subnet(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::ogg_deployment(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::ogg_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::private_ip_address(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseGoldengateDeployment::props_json(Self) -> @json.Json
+pub fn OracleDatabaseGoldengateDeployment::public_ip_address(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type OracleDatabaseOdbNetwork
+pub fn OracleDatabaseOdbNetwork::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn OracleDatabaseOdbNetwork::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseOdbNetwork::entitlement_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseOdbNetwork::fqn(Self) -> String
+pub fn OracleDatabaseOdbNetwork::gcp_oracle_zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseOdbNetwork::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn OracleDatabaseOdbNetwork::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseOdbNetwork::logical_id(Self) -> String
+pub fn OracleDatabaseOdbNetwork::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseOdbNetwork::network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseOdbNetwork::odb_network_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseOdbNetwork::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseOdbNetwork::props_json(Self) -> @json.Json
+pub fn OracleDatabaseOdbNetwork::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type OracleDatabaseOdbNetworksOdbSubnet
+pub fn OracleDatabaseOdbNetworksOdbSubnet::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn OracleDatabaseOdbNetworksOdbSubnet::cidr_range(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseOdbNetworksOdbSubnet::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseOdbNetworksOdbSubnet::fqn(Self) -> String
+pub fn OracleDatabaseOdbNetworksOdbSubnet::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn OracleDatabaseOdbNetworksOdbSubnet::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseOdbNetworksOdbSubnet::logical_id(Self) -> String
+pub fn OracleDatabaseOdbNetworksOdbSubnet::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseOdbNetworksOdbSubnet::odb_network(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseOdbNetworksOdbSubnet::odb_subnet_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseOdbNetworksOdbSubnet::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OracleDatabaseOdbNetworksOdbSubnet::props_json(Self) -> @json.Json
+pub fn OracleDatabaseOdbNetworksOdbSubnet::purpose(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OracleDatabaseOdbNetworksOdbSubnet::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type RedisAclPolicy
+pub fn RedisAclPolicy::acl_policy_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedisAclPolicy::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RedisAclPolicy::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisAclPolicy::fqn(Self) -> String
+pub fn RedisAclPolicy::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedisAclPolicy::logical_id(Self) -> String
+pub fn RedisAclPolicy::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedisAclPolicy::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedisAclPolicy::props_json(Self) -> @json.Json
+pub fn RedisAclPolicy::rules(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn RedisAclPolicy::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisAclPolicy::version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type RedisInstance
+pub fn RedisInstance::alternative_location_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisInstance::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RedisInstance::auth_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn RedisInstance::authorized_network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisInstance::connect_mode(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisInstance::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisInstance::current_location_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisInstance::customer_managed_key(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisInstance::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisInstance::fqn(Self) -> String
+pub fn RedisInstance::host(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisInstance::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedisInstance::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn RedisInstance::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedisInstance::location_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisInstance::logical_id(Self) -> String
+pub fn RedisInstance::maintenance_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisInstance::memory_size_gb(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn RedisInstance::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedisInstance::nodes(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn RedisInstance::persistence_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn RedisInstance::persistence_iam_identity(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisInstance::port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn RedisInstance::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedisInstance::props_json(Self) -> @json.Json
+pub fn RedisInstance::read_endpoint(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisInstance::read_endpoint_port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn RedisInstance::read_replicas_mode(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisInstance::redis_configs(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn RedisInstance::redis_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisInstance::replica_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn RedisInstance::reserved_ip_range(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisInstance::secondary_ip_range(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisInstance::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisInstance::status_message(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisInstance::tier(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedisInstance::transit_encryption_mode(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SpannerDatabase
+pub fn SpannerDatabase::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SpannerDatabase::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerDatabase::database_dialect(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerDatabase::database_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerDatabase::default_leader(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerDatabase::earliest_version_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerDatabase::enable_drop_protection(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn SpannerDatabase::encryption_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn SpannerDatabase::fqn(Self) -> String
+pub fn SpannerDatabase::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerDatabase::logical_id(Self) -> String
+pub fn SpannerDatabase::migrations_dir(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerDatabase::migrations_hashes(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn SpannerDatabase::migrations_table(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerDatabase::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerDatabase::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerDatabase::props_json(Self) -> @json.Json
+pub fn SpannerDatabase::reconciling(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn SpannerDatabase::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerDatabase::version_retention_period(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SpannerInstance
+pub fn SpannerInstance::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SpannerInstance::autoscaling_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn SpannerInstance::config(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstance::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstance::default_backup_schedule_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstance::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstance::edition(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstance::fqn(Self) -> String
+pub fn SpannerInstance::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstance::instance_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstance::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn SpannerInstance::logical_id(Self) -> String
+pub fn SpannerInstance::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstance::node_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn SpannerInstance::processing_units(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn SpannerInstance::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstance::props_json(Self) -> @json.Json
+pub fn SpannerInstance::replica_compute_capacity(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn SpannerInstance::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstance::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SpannerInstanceConfig
+pub fn SpannerInstanceConfig::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SpannerInstanceConfig::base_config(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstanceConfig::config_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstanceConfig::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstanceConfig::fqn(Self) -> String
+pub fn SpannerInstanceConfig::free_instance_availability(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstanceConfig::instance_config_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstanceConfig::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn SpannerInstanceConfig::leader_options(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn SpannerInstanceConfig::logical_id(Self) -> String
+pub fn SpannerInstanceConfig::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstanceConfig::optional_replicas(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn SpannerInstanceConfig::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstanceConfig::props_json(Self) -> @json.Json
+pub fn SpannerInstanceConfig::quorum_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstanceConfig::reconciling(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn SpannerInstanceConfig::replicas(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn SpannerInstanceConfig::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstanceConfig::storage_limit_per_processing_unit(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SpannerInstancesBackup
+pub fn SpannerInstancesBackup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SpannerInstancesBackup::backup_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstancesBackup::backup_schedules(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn SpannerInstancesBackup::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstancesBackup::database(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstancesBackup::database_dialect(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstancesBackup::encryption_info(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn SpannerInstancesBackup::exclusive_size_bytes(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstancesBackup::expire_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstancesBackup::fqn(Self) -> String
+pub fn SpannerInstancesBackup::freeable_size_bytes(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstancesBackup::incremental_backup_chain_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstancesBackup::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstancesBackup::instance_partitions(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn SpannerInstancesBackup::logical_id(Self) -> String
+pub fn SpannerInstancesBackup::max_expire_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstancesBackup::minimum_restorable_edition(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstancesBackup::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstancesBackup::oldest_version_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstancesBackup::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstancesBackup::props_json(Self) -> @json.Json
+pub fn SpannerInstancesBackup::referencing_backups(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn SpannerInstancesBackup::referencing_databases(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn SpannerInstancesBackup::size_bytes(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstancesBackup::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstancesBackup::version_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SpannerInstancesDatabasesBackupSchedule
+pub fn SpannerInstancesDatabasesBackupSchedule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SpannerInstancesDatabasesBackupSchedule::backup_schedule_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstancesDatabasesBackupSchedule::creation_window(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstancesDatabasesBackupSchedule::cron(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstancesDatabasesBackupSchedule::database_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstancesDatabasesBackupSchedule::encryption_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn SpannerInstancesDatabasesBackupSchedule::fqn(Self) -> String
+pub fn SpannerInstancesDatabasesBackupSchedule::incremental(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn SpannerInstancesDatabasesBackupSchedule::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstancesDatabasesBackupSchedule::logical_id(Self) -> String
+pub fn SpannerInstancesDatabasesBackupSchedule::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstancesDatabasesBackupSchedule::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstancesDatabasesBackupSchedule::props_json(Self) -> @json.Json
+pub fn SpannerInstancesDatabasesBackupSchedule::retention_duration(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstancesDatabasesBackupSchedule::time_zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstancesDatabasesBackupSchedule::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SpannerInstancesInstancePartition
+pub fn SpannerInstancesInstancePartition::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SpannerInstancesInstancePartition::autoscaling_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn SpannerInstancesInstancePartition::config(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstancesInstancePartition::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstancesInstancePartition::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstancesInstancePartition::fqn(Self) -> String
+pub fn SpannerInstancesInstancePartition::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstancesInstancePartition::instance_partition_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstancesInstancePartition::logical_id(Self) -> String
+pub fn SpannerInstancesInstancePartition::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstancesInstancePartition::node_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn SpannerInstancesInstancePartition::processing_units(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn SpannerInstancesInstancePartition::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SpannerInstancesInstancePartition::props_json(Self) -> @json.Json
+pub fn SpannerInstancesInstancePartition::referencing_backups(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn SpannerInstancesInstancePartition::referencing_databases(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn SpannerInstancesInstancePartition::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SpannerInstancesInstancePartition::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type StorageInsightsReportConfig
+pub fn StorageInsightsReportConfig::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn StorageInsightsReportConfig::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn StorageInsightsReportConfig::csv_options(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn StorageInsightsReportConfig::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn StorageInsightsReportConfig::fqn(Self) -> String
+pub fn StorageInsightsReportConfig::frequency_options(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn StorageInsightsReportConfig::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn StorageInsightsReportConfig::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StorageInsightsReportConfig::logical_id(Self) -> String
+pub fn StorageInsightsReportConfig::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StorageInsightsReportConfig::object_metadata_report_options(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn StorageInsightsReportConfig::parquet_options(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn StorageInsightsReportConfig::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StorageInsightsReportConfig::props_json(Self) -> @json.Json
+pub fn StorageInsightsReportConfig::report_config_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StorageInsightsReportConfig::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type StorageTransferAgentPool
+pub fn StorageTransferAgentPool::agent_pool_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StorageTransferAgentPool::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn StorageTransferAgentPool::bandwidth_limit(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn StorageTransferAgentPool::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn StorageTransferAgentPool::fqn(Self) -> String
+pub fn StorageTransferAgentPool::logical_id(Self) -> String
+pub fn StorageTransferAgentPool::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StorageTransferAgentPool::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StorageTransferAgentPool::props_json(Self) -> @json.Json
+pub fn StorageTransferAgentPool::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type StorageTransferTransferJob
+pub fn StorageTransferTransferJob::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn StorageTransferTransferJob::creation_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn StorageTransferTransferJob::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn StorageTransferTransferJob::event_stream(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn StorageTransferTransferJob::fqn(Self) -> String
+pub fn StorageTransferTransferJob::job_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StorageTransferTransferJob::last_modification_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn StorageTransferTransferJob::latest_operation_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn StorageTransferTransferJob::logging_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn StorageTransferTransferJob::logical_id(Self) -> String
+pub fn StorageTransferTransferJob::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StorageTransferTransferJob::notification_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn StorageTransferTransferJob::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn StorageTransferTransferJob::props_json(Self) -> @json.Json
+pub fn StorageTransferTransferJob::replication_spec(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn StorageTransferTransferJob::schedule(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn StorageTransferTransferJob::service_account(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn StorageTransferTransferJob::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn StorageTransferTransferJob::transfer_spec(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+// Type aliases
+
+// Traits

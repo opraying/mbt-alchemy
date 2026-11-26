@@ -1,0 +1,91 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Dns"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/effect/Effect",
+}
+
+// Values
+pub fn adapter_layer(String, alias_fn~ : (String, @json.Json) -> @Effect.Effect[Unit, @Effect.NoError, @Effect.NoEnv], alias_set_fn~ : (String, @json.Json) -> @Effect.Effect[@Alchemy.Resource[@json.Json], @Effect.NoError, @Effect.NoEnv], records_fn~ : (String, @json.Json) -> @Effect.Effect[Unit, @Effect.NoError, @Effect.NoEnv]) -> @Effect.Layer[@Effect.NoEnv, DnsError, @Effect.NoEnv]
+
+pub fn alias_records(String, DnsAliasTarget) -> @json.Json
+
+pub fn normalize_dns_name(String) -> String
+
+pub fn[R] resolve(DnsConfig) -> @Effect.Effect[DnsAdapter, DnsError, R]
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror DnsError {
+  DnsAdapterError(message~ : String)
+  DnsAdapterNotRegistered(adapter_type~ : String, message~ : String)
+  RawDnsError(tag~ : String, message~ : String)
+}
+pub fn DnsError::equal(Self, Self) -> Bool
+pub fn DnsError::message(Self) -> String
+pub fn DnsError::not_equal(Self, Self) -> Bool
+pub fn DnsError::output(Self, &Logger) -> Unit
+pub fn DnsError::to_repr(Self) -> @debug.Repr
+pub fn DnsError::to_string(Self) -> String
+pub impl Show for DnsError
+
+// Types and methods
+#external
+pub type DnsAdapter
+pub fn[R] DnsAdapter::create_alias(Self, String, String, DnsAliasTarget, ipv6? : Bool) -> @Effect.Effect[Unit, DnsError, R]
+pub fn[R] DnsAdapter::records(Self, String, ArrayView[DnsRecord], retain? : Bool) -> @Effect.Effect[Unit, DnsError, R]
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DnsAliasTarget {
+  Hostname(hostname~ : String, hosted_zone_id~ : String?, evaluate_health~ : Bool)
+  Address(ipv4~ : Array[String], ipv6~ : Array[String])
+}
+pub fn DnsAliasTarget::equal(Self, Self) -> Bool
+pub fn DnsAliasTarget::not_equal(Self, Self) -> Bool
+pub fn DnsAliasTarget::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DnsConfig {
+  adapter_type : String
+  zone : String?
+  options : @json.Json?
+}
+pub fn DnsConfig::equal(Self, Self) -> Bool
+pub fn DnsConfig::new(String, zone? : String, options? : @json.Json) -> Self
+pub fn DnsConfig::not_equal(Self, Self) -> Bool
+pub fn DnsConfig::to_json(Self) -> @json.Json
+pub fn DnsConfig::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DnsRecord {
+  name : String
+  record_type : DnsRecordType
+  value : String
+  ttl : Int32?
+}
+pub fn DnsRecord::equal(Self, Self) -> Bool
+pub fn DnsRecord::not_equal(Self, Self) -> Bool
+pub fn DnsRecord::to_json(Self) -> @json.Json
+pub fn DnsRecord::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DnsRecordType {
+  A
+  AAAA
+  CNAME
+  TXT
+}
+pub fn DnsRecordType::equal(Self, Self) -> Bool
+pub fn DnsRecordType::not_equal(Self, Self) -> Bool
+pub fn DnsRecordType::output(Self, &Logger) -> Unit
+pub fn DnsRecordType::to_repr(Self) -> @debug.Repr
+pub fn DnsRecordType::to_string(Self) -> String
+pub fn DnsRecordType::to_wire(Self) -> String
+pub impl Show for DnsRecordType
+
+// Type aliases
+
+// Traits

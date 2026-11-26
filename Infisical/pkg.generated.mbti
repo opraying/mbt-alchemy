@@ -1,0 +1,42 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Infisical"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Auth",
+  "opraying/effect/Crypto",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
+}
+
+// Values
+pub fn[R] infisical_api_url_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Crypto.HasSecureRandom] infisical_auth() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] infisical_identity_id_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] infisical_oidc_audience_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] infisical_oidc_token_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] infisical_token_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn is_infisical_secrets_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : @Http.HasHttpClient] mint_access_token(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Http.HasHttpClient] mint_access_token_from_oidc(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] secrets(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

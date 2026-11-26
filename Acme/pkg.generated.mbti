@@ -1,0 +1,208 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Acme"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/effect/Effect",
+  "opraying/effect/Http",
+}
+
+// Values
+pub fn[R : HasProviders] account(String, ca~ : &@Alchemy.JsonInput, terms_of_service_agreed~ : &@Alchemy.BoolInput, contact? : &@Alchemy.StringListInput, eab? : &@Alchemy.JsonInput, key_algorithm? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Account, @Effect.NoError, R]
+
+pub fn[R : HasProviders] account_json(String, @json.Json) -> @Effect.Effect[Account, @Effect.NoError, R]
+
+pub fn[RIn] account_layer(credentials~ : @json.Json) -> @Effect.Layer[AccountLayerOut, @Effect.NoError, RIn]
+
+pub fn[RIn] account_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Account]], @Effect.NoError, RIn]
+
+pub fn[R] account_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Account, @Effect.NoError, R]
+
+pub fn[R] bit_string(body~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] certificate(String, account~ : &@Alchemy.JsonInput, identifiers~ : &@Alchemy.StringListInput, solver~ : &@Alchemy.JsonInput, key_algorithm? : &@Alchemy.StringInput, renew_before? : &@Alchemy.JsonInput, revoke_on_delete? : &@Alchemy.BoolInput, preferred_chain? : &@Alchemy.StringInput, propagation? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[Certificate, @Effect.NoError, R]
+
+pub fn[R : HasProviders] certificate_json(String, @json.Json) -> @Effect.Effect[Certificate, @Effect.NoError, R]
+
+pub fn[RIn] certificate_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Certificate]], @Effect.NoError, RIn]
+
+pub fn[R] certificate_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Certificate, @Effect.NoError, R]
+
+pub fn[R] children(node~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] concat(parts~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] content(node~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] context_primitive(n~ : Double, body~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] context_tag(n~ : Double, body~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] create_csr(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] csr_to_base64_url(der~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] decode_oid(node~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] decode_time(node~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] default_propagation_delay() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] default_resolvers() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dns_solver_layer(type_~ : String, make~ : @json.Json) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] from_pem(pem~ : String, index? : Double) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] generate_key(algorithm? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] google_trust_services() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] google_trust_services_staging() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] ia5_string(text~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] import_private_key(pem~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] integer(value~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn is_challenge_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn is_dns_propagation_timeout(@Alchemy.AlchemyError) -> Bool
+
+pub fn is_dns_solver_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn is_order_timeout(@Alchemy.AlchemyError) -> Bool
+
+pub fn is_pki_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] issue_certificate(request~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] issue_certificate_bind(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] issue_certificate_http() -> @Effect.Layer[@Effect.Provided[IssueCertificateService], @Effect.NoError, RIn]
+
+pub fn[R] lets_encrypt() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] lets_encrypt_staging() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] null_value() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octet_string(body~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] oid(dotted~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] parse_certificate(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] private_key_to_jwk(pem~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] propagation_delay(options? : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] provide_solver(solver~ : @json.Json, context~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] providers() -> @Effect.Layer[Providers, @Effect.NoError, RIn]
+
+pub fn[R] read(bytes~ : @json.Json, offset~ : Double) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] resolve_dns_solver(descriptor~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Http.HasHttpClient] resolve_txt(resolver~ : String, fqdn~ : String) -> @Effect.Effect[Array[String], @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] revoke_certificate(request~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] sequence(items~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] set(items~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] split_pem_chain(pem~ : String) -> @Effect.Effect[Array[String], @Alchemy.AlchemyError, R]
+
+pub fn[R] tlv(tag~ : Double, body~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] to_hex(bytes~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] utf8_string(text~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Http.HasHttpClient] wait_for_txt(fqdn~ : String, value~ : String, options? : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] zero_ssl() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type Account
+pub fn Account::account_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Account::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Account::contact(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn Account::directory_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Account::fqn(Self) -> String
+pub fn Account::key_algorithm(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Account::logical_id(Self) -> String
+pub fn Account::private_key(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Account::props_json(Self) -> @json.Json
+pub fn Account::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Account::trusted_root(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type AccountLayerOut
+pub impl HasCredentials for AccountLayerOut
+pub impl @Http.HasHttpClient for AccountLayerOut
+
+#external
+pub type Certificate
+pub fn Certificate::account_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Certificate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Certificate::certificate(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Certificate::certificate_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Certificate::chain(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Certificate::directory_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Certificate::fqn(Self) -> String
+pub fn Certificate::identifiers(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn Certificate::issuer(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Certificate::key_algorithm(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Certificate::logical_id(Self) -> String
+pub fn Certificate::not_after(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Certificate::not_before(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Certificate::order_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Certificate::private_key(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Certificate::props_json(Self) -> @json.Json
+pub fn Certificate::serial(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Certificate::trusted_root(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type CredentialsService
+
+#external
+pub type IssueCertificateService
+
+#external
+pub type Providers
+pub fn[ROut, E, RIn] Providers::unsafe_from_layer(@Effect.Layer[ROut, E, RIn]) -> @Effect.Layer[Self, E, RIn]
+pub impl HasIssueCertificate for Providers
+pub impl HasProviders for Providers
+pub impl @Http.HasHttpClient for Providers
+
+// Type aliases
+
+// Traits
+pub(open) trait HasCredentials {
+  fn credentials_cap(Self) -> @Effect.Provided[CredentialsService]
+}
+pub impl[P : HasCredentials] HasCredentials for @Alchemy.StackEnv[P]
+pub impl[A : HasCredentials, R] HasCredentials for @Alchemy.With[A, R]
+pub impl HasCredentials for @Effect.Provided[CredentialsService]
+
+pub(open) trait HasIssueCertificate {
+  fn issue_certificate_cap(Self) -> @Effect.Provided[IssueCertificateService]
+}
+pub impl[P : HasIssueCertificate] HasIssueCertificate for @Alchemy.StackEnv[P]
+pub impl[A : HasIssueCertificate, R] HasIssueCertificate for @Alchemy.With[A, R]
+pub impl HasIssueCertificate for @Effect.Provided[IssueCertificateService]
+
+pub(open) trait HasProviders {
+  fn acme_providers_cap(Self) -> @Effect.Provided[Providers]
+}
+pub impl[P : HasProviders] HasProviders for @Alchemy.StackEnv[P]
+pub impl[A : HasProviders, R] HasProviders for @Alchemy.With[A, R]
+pub impl HasProviders for @Effect.Provided[Providers]

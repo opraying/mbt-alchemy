@@ -1,0 +1,251 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Boat"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Auth",
+  "opraying/effect/Crypto",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
+  "opraying/effect/Process",
+}
+
+// Values
+pub fn[R : HasProviders] ai_proxy(String, enabled? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[AiProxy, @Effect.NoError, R]
+
+pub fn[R : HasProviders] ai_proxy_json(String, @json.Json) -> @Effect.Effect[AiProxy, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] ai_proxy_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AiProxy]], @Effect.NoError, RIn]
+
+pub fn[R] ai_proxy_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AiProxy, @Effect.NoError, R]
+
+pub fn[R] all_sandbox_events() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] api_key(String, name? : &@Alchemy.StringInput, preset? : &@Alchemy.StringInput, actions? : &@Alchemy.JsonInput, sandbox_ids? : &@Alchemy.StringListInput, environment_ids? : &@Alchemy.StringListInput, ttl? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[ApiKey, @Effect.NoError, R]
+
+pub fn[R : HasProviders] api_key_json(String, @json.Json) -> @Effect.Effect[ApiKey, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] api_key_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ApiKey]], @Effect.NoError, RIn]
+
+pub fn[R] api_key_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ApiKey, @Effect.NoError, R]
+
+pub fn[R] bind_boat(key_id~ : String, env_name~ : String, scope? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] bind_owner_labels() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom] boat_auth() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] boat_auth_provider_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] connect_sandbox(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] connect_sandbox_http() -> @Effect.Layer[@Effect.Provided[ConnectSandboxService], @Effect.NoError, RIn]
+
+pub fn[R : HasSandboxEvents] consume_sandbox_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] create_sandbox(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] create_sandbox_http() -> @Effect.Layer[@Effect.Provided[CreateSandboxService], @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] credential_profile(String, name? : &@Alchemy.StringInput, anthropic? : &@Alchemy.JsonInput, openai? : &@Alchemy.JsonInput, openrouter? : &@Alchemy.JsonInput, llmgateway? : &@Alchemy.JsonInput, deepseek? : &@Alchemy.JsonInput, moonshot? : &@Alchemy.JsonInput, mistral? : &@Alchemy.JsonInput, xai? : &@Alchemy.JsonInput, opencode? : &@Alchemy.JsonInput, apis? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[CredentialProfile, @Effect.NoError, R]
+
+pub fn[R : HasProviders] credential_profile_json(String, @json.Json) -> @Effect.Effect[CredentialProfile, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] credential_profile_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CredentialProfile]], @Effect.NoError, RIn]
+
+pub fn[R] credential_profile_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CredentialProfile, @Effect.NoError, R]
+
+pub fn[RIn] credentials_from_env() -> @Effect.Layer[@Effect.Provided[CredentialsService], @Effect.NoError, RIn]
+
+pub fn[R] default_api_base_url() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] delete_sandbox(sandbox_id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] environment(String, name? : &@Alchemy.StringInput, env? : &@Alchemy.JsonInput, secret_files? : &@Alchemy.JsonInput, safe_for_third_parties? : &@Alchemy.BoolInput, pass_secrets? : &@Alchemy.BoolInput, pass_github? : &@Alchemy.BoolInput, pass_sandbox_credentials? : &@Alchemy.BoolInput, pass_agents_credentials? : &@Alchemy.BoolInput, credential_profile? : &@Alchemy.JsonInput, proxy_ai_credentials? : &@Alchemy.JsonInput, is_default? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[Environment, @Effect.NoError, R]
+
+pub fn[R : HasProviders] environment_json(String, @json.Json) -> @Effect.Effect[Environment, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] environment_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Environment]], @Effect.NoError, RIn]
+
+pub fn[R] environment_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Environment, @Effect.NoError, R]
+
+pub fn[RIn] from_api_key(config? : @json.Json) -> @Effect.Layer[@Effect.Provided[CredentialsService], @Effect.NoError, RIn]
+
+pub fn[RIn : @Auth.HasAuthProviders + @Auth.HasProfileStore] from_auth_provider(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[CredentialsService], @Effect.NoError, RIn]
+
+pub fn is_snapshot_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn is_snapshot_setup_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] observe_sandbox(sandbox_id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom + @Alchemy.HasStack + @Alchemy.HasStage] providers(options? : @json.Json) -> @Effect.Layer[Providers, @Effect.NoError, RIn]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] revoke_api_key(api_key_id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] sandbox() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] sandbox_events_live() -> @Effect.Layer[@Effect.Provided[SandboxEventsService], @Effect.NoError, RIn]
+
+pub fn[R] sandbox_events_path(props~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] sandbox_events_secret_env_name(path~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] sandbox_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] snapshot(String, run~ : &@Alchemy.StringListInput, from? : &@Alchemy.JsonInput, env? : &@Alchemy.StringMapInput, cwd? : &@Alchemy.StringInput, type_? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Snapshot, @Effect.NoError, R]
+
+pub fn[R : HasProviders] snapshot_json(String, @json.Json) -> @Effect.Effect[Snapshot, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] snapshot_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Snapshot]], @Effect.NoError, RIn]
+
+pub fn[R] snapshot_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Snapshot, @Effect.NoError, R]
+
+pub fn[R] to_attributes(sandbox~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] webhook(String, url~ : &@Alchemy.StringInput, events~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Webhook, @Effect.NoError, R]
+
+pub fn[R : HasProviders] webhook_json(String, @json.Json) -> @Effect.Effect[Webhook, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] webhook_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Webhook]], @Effect.NoError, RIn]
+
+pub fn[R] webhook_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Webhook, @Effect.NoError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type AiProxy
+pub fn AiProxy::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AiProxy::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AiProxy::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AiProxy::fqn(Self) -> String
+pub fn AiProxy::initial_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AiProxy::logical_id(Self) -> String
+pub fn AiProxy::org(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AiProxy::props_json(Self) -> @json.Json
+pub fn AiProxy::proxy_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ApiKey
+pub fn ApiKey::api_key_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiKey::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ApiKey::expires_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ApiKey::fqn(Self) -> String
+pub fn ApiKey::key(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ApiKey::key_last_four(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiKey::key_prefix(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiKey::logical_id(Self) -> String
+pub fn ApiKey::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiKey::props_json(Self) -> @json.Json
+
+#external
+pub type ConnectSandboxService
+
+#external
+pub type CreateSandboxService
+
+#external
+pub type CredentialProfile
+pub fn CredentialProfile::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CredentialProfile::connected(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn CredentialProfile::credential_profile_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CredentialProfile::custom_apis(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn CredentialProfile::fqn(Self) -> String
+pub fn CredentialProfile::is_default(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn CredentialProfile::logical_id(Self) -> String
+pub fn CredentialProfile::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CredentialProfile::org(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CredentialProfile::props_json(Self) -> @json.Json
+
+#external
+pub type CredentialsService
+
+#external
+pub type Environment
+pub fn Environment::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Environment::environment_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Environment::fqn(Self) -> String
+pub fn Environment::is_default(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Environment::latest_version_number(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Environment::logical_id(Self) -> String
+pub fn Environment::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Environment::org(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Environment::props_json(Self) -> @json.Json
+
+#external
+pub type Providers
+pub fn[ROut, E, RIn] Providers::unsafe_from_layer(@Effect.Layer[ROut, E, RIn]) -> @Effect.Layer[Self, E, RIn]
+pub impl @Auth.HasCredentialsStore for Providers
+pub impl @Auth.HasProfileStore for Providers
+pub impl HasCredentials for Providers
+pub impl HasProviders for Providers
+pub impl @Http.HasHttpClient for Providers
+
+#external
+pub type SandboxEventsService
+
+#external
+pub type Snapshot
+pub fn Snapshot::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Snapshot::fqn(Self) -> String
+pub fn Snapshot::logical_id(Self) -> String
+pub fn Snapshot::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Snapshot::props_json(Self) -> @json.Json
+pub fn Snapshot::setup_hash(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Snapshot::size_bytes(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Snapshot::snapshot_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Snapshot::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type Webhook
+pub fn Webhook::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Webhook::events(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Webhook::fqn(Self) -> String
+pub fn Webhook::logical_id(Self) -> String
+pub fn Webhook::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Webhook::props_json(Self) -> @json.Json
+pub fn Webhook::secret(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Webhook::url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Webhook::webhook_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+// Type aliases
+
+// Traits
+pub(open) trait HasConnectSandbox {
+  fn connect_sandbox_cap(Self) -> @Effect.Provided[ConnectSandboxService]
+}
+pub impl[P : HasConnectSandbox] HasConnectSandbox for @Alchemy.StackEnv[P]
+pub impl[A : HasConnectSandbox, R] HasConnectSandbox for @Alchemy.With[A, R]
+pub impl HasConnectSandbox for @Effect.Provided[ConnectSandboxService]
+
+pub(open) trait HasCreateSandbox {
+  fn create_sandbox_cap(Self) -> @Effect.Provided[CreateSandboxService]
+}
+pub impl[P : HasCreateSandbox] HasCreateSandbox for @Alchemy.StackEnv[P]
+pub impl[A : HasCreateSandbox, R] HasCreateSandbox for @Alchemy.With[A, R]
+pub impl HasCreateSandbox for @Effect.Provided[CreateSandboxService]
+
+pub(open) trait HasCredentials {
+  fn credentials_cap(Self) -> @Effect.Provided[CredentialsService]
+}
+pub impl[P : HasCredentials] HasCredentials for @Alchemy.StackEnv[P]
+pub impl[A : HasCredentials, R] HasCredentials for @Alchemy.With[A, R]
+pub impl HasCredentials for @Effect.Provided[CredentialsService]
+
+pub(open) trait HasProviders {
+  fn boat_providers_cap(Self) -> @Effect.Provided[Providers]
+}
+pub impl[P : HasProviders] HasProviders for @Alchemy.StackEnv[P]
+pub impl[A : HasProviders, R] HasProviders for @Alchemy.With[A, R]
+pub impl HasProviders for @Effect.Provided[Providers]
+
+pub(open) trait HasSandboxEvents {
+  fn sandbox_events_cap(Self) -> @Effect.Provided[SandboxEventsService]
+}
+pub impl[P : HasSandboxEvents] HasSandboxEvents for @Alchemy.StackEnv[P]
+pub impl[A : HasSandboxEvents, R] HasSandboxEvents for @Alchemy.With[A, R]
+pub impl HasSandboxEvents for @Effect.Provided[SandboxEventsService]

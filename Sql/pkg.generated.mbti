@@ -1,0 +1,173 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Sql"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Path",
+}
+
+// Values
+pub fn[R] connection_source_digest(source~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] connection_source_resolve_connection_source(source~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] connection_source_static_connection_source(source~ : @json.Json, override_? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] deferred_client_make_deferred_client(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_alchemy_default_table() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_apply_alchemy_format(options~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] migrations_apply_migrations(options~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_attrs(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] migrations_classify_migration_history(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_classify_table(columns~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_describe_rewritten_history(options~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] migrations_detect_layout(dir~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] migrations_diff_migrations(options? : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_find_foreign_history(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_inline_sql_params(sql~ : String, params~ : @json.Json, dialect~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_input_of(props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn migrations_is_drizzle_v0_layout_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn migrations_is_migration_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn migrations_is_migration_history_conflict_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn migrations_is_non_linear_migration_history_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn migrations_is_rewritten_migration_history_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] migrations_make_my_sql_migration_executor(connection~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_make_pg_migration_executor(client~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_make_statement_executor(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_match_foreign_rows(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_migration_attributes_of(prior? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_migration_error(context~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_normalize_migrations_input(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_probe_executor(executor~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_quote_identifier(identifier~ : String, dialect~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] migrations_read_drizzle_dir_records(dir~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] migrations_read_flat_records(dir~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] migrations_read_migration_records(dir~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_resolve_migrations(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_retry_login(effect~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_rewritten_migration_history(previous? : Map[String, String], next~ : Map[String, String]) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_rows_from_cells(columns? : @json.Json, rows? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_run_migrations(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_scan_sql_script(sql~ : String, dialect~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_split_sql_script(sql~ : String, dialect~ : String) -> @Effect.Effect[Array[String], @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_stamped_of(output? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_table_columns(executor~ : @json.Json, table~ : String, schema? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_timestamp_prefix_millis(name~ : String) -> @Effect.Effect[Double?, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_with_my_sql_connection(config~ : @json.Json, use_~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_with_my_sql_executor(config~ : @json.Json, use_~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_with_pg_client(config~ : @json.Json, use_~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] migrations_with_pg_executor(config~ : @json.Json, use_~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] my_sql(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] my_sql_driver_import_my_sql() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Effect.HasScope] my_sql_driver_open_my_sql_pool(url~ : @json.Json, config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn my_sql_is_my_sql_url_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[RIn] my_sql_layer(config~ : @json.Json) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] my_sql_resolve_my_sql_config(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] postgres(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] postgres_driver_import_pg() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Effect.HasScope] postgres_driver_open_postgres_pool(url~ : @json.Json, config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] postgres_driver_strip_ssl_query_params(uri~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] postgres_layer(config~ : @json.Json) -> @Effect.Layer[@Effect.Provided[PgClientService], @Effect.NoError, RIn]
+
+pub fn[RIn] postgres_state(options~ : @json.Json) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] postgres_state_make_postgres_state(options~ : @json.Json, scope~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] postgres_tls_resolve_connection_options(url~ : @json.Json, ssl~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] postgres_tls_resolve_pool_config(url~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] postgres_tls_resolve_ssl(url~ : @json.Json, ssl~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sq_lite_lib_sql(source~ : @json.Json, config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] sq_lite_lib_sql_layer(source~ : @json.Json, config? : @json.Json) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] sq_lite_resolve_lib_sql_config(source~ : @json.Json, config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sql_file_apply_sql_imports(options? : @json.Json) -> @Effect.Effect[Map[String, String], @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] sql_file_hash_imports(import_files~ : ArrayView[String], root_dir~ : String) -> @Effect.Effect[Map[String, String], @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] sql_file_hash_migrations(migrations_dir~ : String) -> @Effect.Effect[Map[String, String], @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] sql_file_list_sql_files(directory~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] sql_file_read_sql_file(directory~ : String, name~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sql_file_split_sql_statements(sql~ : String) -> @Effect.Effect[Array[String], @Alchemy.AlchemyError, R]
+
+pub fn[R] sql_file_split_sqlite_statements(sql~ : String) -> @Effect.Effect[Array[String], @Alchemy.AlchemyError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type PgClientService
+
+// Type aliases
+
+// Traits
+pub(open) trait HasPgClient {
+  fn pg_client_cap(Self) -> @Effect.Provided[PgClientService]
+}
+pub impl[P : HasPgClient] HasPgClient for @Alchemy.StackEnv[P]
+pub impl[A : HasPgClient, R] HasPgClient for @Alchemy.With[A, R]
+pub impl HasPgClient for @Effect.Provided[PgClientService]

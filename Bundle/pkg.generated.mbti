@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Bundle"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "opraying/effect/Effect",
+}
+
+// Values
+pub fn[R] build(@json.Json, output_options? : @json.Json, extra_options? : @json.Json) -> @Effect.Effect[BundleOutput, BundleError, R]
+
+pub fn bun_condition_names() -> Array[String]
+
+pub fn node_condition_names() -> Array[String]
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror BundleError {
+  BundleError(message~ : String)
+}
+pub fn BundleError::equal(Self, Self) -> Bool
+pub fn BundleError::message(Self) -> String
+pub fn BundleError::not_equal(Self, Self) -> Bool
+pub fn BundleError::output(Self, &Logger) -> Unit
+pub fn BundleError::to_repr(Self) -> @debug.Repr
+pub fn BundleError::to_string(Self) -> String
+pub impl Show for BundleError
+
+// Types and methods
+#external
+pub type BundleFile
+pub fn BundleFile::content_text(Self) -> String
+pub fn BundleFile::hash(Self) -> String
+pub fn BundleFile::module_type(Self) -> String?
+pub fn BundleFile::path(Self) -> String
+
+#external
+pub type BundleOutput
+pub fn BundleOutput::files(Self) -> Array[BundleFile]
+pub fn BundleOutput::hash(Self) -> String
+
+// Type aliases
+
+// Traits

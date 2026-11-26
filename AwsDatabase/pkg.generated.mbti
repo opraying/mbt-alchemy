@@ -1,0 +1,1738 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/AwsDatabase"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Aws",
+  "opraying/effect/Crypto",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
+}
+
+// Values
+pub fn[R : @Aws.HasProviders] dax_cluster(String, iam_role_arn~ : &@Alchemy.StringInput, cluster_name? : &@Alchemy.StringInput, node_type? : &@Alchemy.StringInput, replication_factor? : &@Alchemy.NumberInput, description? : &@Alchemy.StringInput, availability_zones? : &@Alchemy.StringListInput, subnet_group_name? : &@Alchemy.StringInput, security_group_ids? : &@Alchemy.StringListInput, preferred_maintenance_window? : &@Alchemy.StringInput, notification_topic_arn? : &@Alchemy.StringInput, parameter_group_name? : &@Alchemy.StringInput, sse_enabled? : &@Alchemy.BoolInput, cluster_endpoint_encryption_type? : &@Alchemy.JsonInput, network_type? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[DAXCluster, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] dax_cluster_json(String, @json.Json) -> @Effect.Effect[DAXCluster, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dax_cluster_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DAXCluster]], @Effect.NoError, RIn]
+
+pub fn[R] dax_cluster_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DAXCluster, @Effect.NoError, R]
+
+pub fn[R] dax_connect_env_prefix(logical_id~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] dax_connect_read(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dax_connect_read_http() -> @Effect.Layer[@Effect.Provided[@Aws.ConnectReadService], @Effect.NoError, RIn]
+
+pub fn[A, R] dax_connect_read_write(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dax_connect_read_write_http() -> @Effect.Layer[@Effect.Provided[@Aws.ConnectReadWriteService], @Effect.NoError, RIn]
+
+pub fn[A, R] dax_connect_write(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dax_connect_write_http() -> @Effect.Layer[@Effect.Provided[@Aws.ConnectWriteService], @Effect.NoError, RIn]
+
+pub fn[A, R] dax_decrease_replication_factor(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dax_decrease_replication_factor_http() -> @Effect.Layer[@Effect.Provided[@Aws.DecreaseReplicationFactorService], @Effect.NoError, RIn]
+
+pub fn[A, R] dax_describe_clusters(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dax_describe_clusters_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeClustersService], @Effect.NoError, RIn]
+
+pub fn[A, R] dax_describe_events(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dax_describe_events_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeEventsService], @Effect.NoError, RIn]
+
+pub fn[A, R] dax_increase_replication_factor(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dax_increase_replication_factor_http() -> @Effect.Layer[@Effect.Provided[@Aws.IncreaseReplicationFactorService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] dax_parameter_group(String, parameter_group_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, parameters? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[DAXParameterGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] dax_parameter_group_json(String, @json.Json) -> @Effect.Effect[DAXParameterGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dax_parameter_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DAXParameterGroup]], @Effect.NoError, RIn]
+
+pub fn[R] dax_parameter_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DAXParameterGroup, @Effect.NoError, R]
+
+pub fn[A, R] dax_reboot_node(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dax_reboot_node_http() -> @Effect.Layer[@Effect.Provided[@Aws.RebootNodeService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] dax_subnet_group(String, subnet_ids~ : &@Alchemy.StringListInput, subnet_group_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[DAXSubnetGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] dax_subnet_group_json(String, @json.Json) -> @Effect.Effect[DAXSubnetGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dax_subnet_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DAXSubnetGroup]], @Effect.NoError, RIn]
+
+pub fn[R] dax_subnet_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DAXSubnetGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasEventSource] dms_consume_replication_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] dms_describe_connections(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dms_describe_connections_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeConnectionsService], @Effect.NoError, RIn]
+
+pub fn[A, R] dms_describe_endpoint_settings(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dms_describe_endpoint_settings_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeEndpointSettingsService], @Effect.NoError, RIn]
+
+pub fn[A, R] dms_describe_events(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dms_describe_events_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeEventsService], @Effect.NoError, RIn]
+
+pub fn[A, R] dms_describe_orderable_replication_instances(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dms_describe_orderable_replication_instances_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeOrderableReplicationInstancesService], @Effect.NoError, RIn]
+
+pub fn[A, R] dms_describe_refresh_schemas_status(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dms_describe_refresh_schemas_status_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeRefreshSchemasStatusService], @Effect.NoError, RIn]
+
+pub fn[A, R] dms_describe_replication_instance_task_logs(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dms_describe_replication_instance_task_logs_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeReplicationInstanceTaskLogsService], @Effect.NoError, RIn]
+
+pub fn[A, R] dms_describe_replication_tasks(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dms_describe_replication_tasks_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeReplicationTasksService], @Effect.NoError, RIn]
+
+pub fn[A, R] dms_describe_replications(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dms_describe_replications_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeReplicationsService], @Effect.NoError, RIn]
+
+pub fn[A, R] dms_describe_schemas(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dms_describe_schemas_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeSchemasService], @Effect.NoError, RIn]
+
+pub fn[A, R] dms_describe_table_statistics(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dms_describe_table_statistics_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeTableStatisticsService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] dms_endpoint(String, endpoint_type~ : &@Alchemy.StringInput, engine_name~ : &@Alchemy.StringInput, endpoint_identifier? : &@Alchemy.StringInput, username? : &@Alchemy.StringInput, password? : &@Alchemy.JsonInput, server_name? : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, database_name? : &@Alchemy.StringInput, extra_connection_attributes? : &@Alchemy.StringInput, kms_key_id? : &@Alchemy.StringInput, certificate_arn? : &@Alchemy.StringInput, ssl_mode? : &@Alchemy.JsonInput, service_access_role_arn? : &@Alchemy.StringInput, external_table_definition? : &@Alchemy.StringInput, s3_settings? : &@Alchemy.JsonInput, dynamo_db_settings? : &@Alchemy.JsonInput, kinesis_settings? : &@Alchemy.JsonInput, kafka_settings? : &@Alchemy.JsonInput, elasticsearch_settings? : &@Alchemy.JsonInput, neptune_settings? : &@Alchemy.JsonInput, redshift_settings? : &@Alchemy.JsonInput, postgre_sql_settings? : &@Alchemy.JsonInput, my_sql_settings? : &@Alchemy.JsonInput, oracle_settings? : &@Alchemy.JsonInput, microsoft_sql_server_settings? : &@Alchemy.JsonInput, mongo_db_settings? : &@Alchemy.JsonInput, doc_db_settings? : &@Alchemy.JsonInput, redis_settings? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[DMSEndpoint, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] dms_endpoint_json(String, @json.Json) -> @Effect.Effect[DMSEndpoint, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dms_endpoint_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DMSEndpoint]], @Effect.NoError, RIn]
+
+pub fn[R] dms_endpoint_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DMSEndpoint, @Effect.NoError, R]
+
+pub fn[A, R] dms_reboot_replication_instance(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dms_reboot_replication_instance_http() -> @Effect.Layer[@Effect.Provided[@Aws.RebootReplicationInstanceService], @Effect.NoError, RIn]
+
+pub fn[A, R] dms_refresh_schemas(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dms_refresh_schemas_http() -> @Effect.Layer[@Effect.Provided[@Aws.RefreshSchemasService], @Effect.NoError, RIn]
+
+pub fn[A, R] dms_reload_tables(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dms_reload_tables_http() -> @Effect.Layer[@Effect.Provided[@Aws.ReloadTablesService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] dms_replication_instance(String, replication_instance_class~ : &@Alchemy.StringInput, replication_instance_identifier? : &@Alchemy.StringInput, allocated_storage? : &@Alchemy.NumberInput, vpc_security_group_ids? : &@Alchemy.StringListInput, availability_zone? : &@Alchemy.StringInput, replication_subnet_group_identifier? : &@Alchemy.StringInput, preferred_maintenance_window? : &@Alchemy.StringInput, multi_az? : &@Alchemy.BoolInput, engine_version? : &@Alchemy.StringInput, auto_minor_version_upgrade? : &@Alchemy.BoolInput, kms_key_id? : &@Alchemy.StringInput, publicly_accessible? : &@Alchemy.BoolInput, network_type? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[DMSReplicationInstance, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] dms_replication_instance_json(String, @json.Json) -> @Effect.Effect[DMSReplicationInstance, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dms_replication_instance_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DMSReplicationInstance]], @Effect.NoError, RIn]
+
+pub fn[R] dms_replication_instance_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DMSReplicationInstance, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] dms_replication_subnet_group(String, subnet_ids~ : &@Alchemy.StringListInput, replication_subnet_group_identifier? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[DMSReplicationSubnetGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] dms_replication_subnet_group_json(String, @json.Json) -> @Effect.Effect[DMSReplicationSubnetGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dms_replication_subnet_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DMSReplicationSubnetGroup]], @Effect.NoError, RIn]
+
+pub fn[R] dms_replication_subnet_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DMSReplicationSubnetGroup, @Effect.NoError, R]
+
+pub fn[A, R] dms_start_replication(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dms_start_replication_http() -> @Effect.Layer[@Effect.Provided[@Aws.StartReplicationService], @Effect.NoError, RIn]
+
+pub fn[A, R] dms_start_replication_task(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dms_start_replication_task_http() -> @Effect.Layer[@Effect.Provided[@Aws.StartReplicationTaskService], @Effect.NoError, RIn]
+
+pub fn[A, R] dms_stop_replication(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dms_stop_replication_http() -> @Effect.Layer[@Effect.Provided[@Aws.StopReplicationService], @Effect.NoError, RIn]
+
+pub fn[A, R] dms_stop_replication_task(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dms_stop_replication_task_http() -> @Effect.Layer[@Effect.Provided[@Aws.StopReplicationTaskService], @Effect.NoError, RIn]
+
+pub fn[A, R] dms_test_connection(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dms_test_connection_http() -> @Effect.Layer[@Effect.Provided[@Aws.TestConnectionService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_apply_pending_maintenance_action(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_apply_pending_maintenance_action_http() -> @Effect.Layer[@Effect.Provided[@Aws.ApplyPendingMaintenanceActionService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_connect(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] doc_db_connect_env_prefix(logical_id~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_connect_http() -> @Effect.Layer[@Effect.Provided[@Aws.ConnectService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasClusterEventSource] doc_db_consume_cluster_changes(cluster~ : @json.Json, props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] doc_db_copy_db_cluster_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_copy_db_cluster_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.CopyDBClusterSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_create_db_cluster_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_create_db_cluster_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateDBClusterSnapshotService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] doc_db_db_cluster(String, db_cluster_identifier? : &@Alchemy.StringInput, engine? : &@Alchemy.StringInput, engine_version? : &@Alchemy.StringInput, db_subnet_group_name? : &@Alchemy.StringInput, db_cluster_parameter_group_name? : &@Alchemy.StringInput, vpc_security_group_ids? : &@Alchemy.StringListInput, port? : &@Alchemy.NumberInput, availability_zones? : &@Alchemy.StringListInput, backup_retention_period? : &@Alchemy.JsonInput, preferred_backup_window? : &@Alchemy.StringInput, preferred_maintenance_window? : &@Alchemy.StringInput, enable_cloudwatch_logs_exports? : &@Alchemy.StringListInput, deletion_protection? : &@Alchemy.BoolInput, storage_encrypted? : &@Alchemy.BoolInput, kms_key_id? : &@Alchemy.StringInput, storage_type? : &@Alchemy.StringInput, network_type? : &@Alchemy.StringInput, global_cluster_identifier? : &@Alchemy.StringInput, master_username? : &@Alchemy.StringInput, master_user_password? : &@Alchemy.JsonInput, manage_master_user_password? : &@Alchemy.BoolInput, rotate_master_user_password? : &@Alchemy.BoolInput, master_user_secret_kms_key_id? : &@Alchemy.StringInput, allow_major_version_upgrade? : &@Alchemy.BoolInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[DocDBDBCluster, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] doc_db_db_cluster_json(String, @json.Json) -> @Effect.Effect[DocDBDBCluster, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] doc_db_db_cluster_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DocDBDBCluster]], @Effect.NoError, RIn]
+
+pub fn[R] doc_db_db_cluster_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DocDBDBCluster, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] doc_db_db_instance(String, db_cluster_identifier~ : &@Alchemy.StringInput, db_instance_class~ : &@Alchemy.StringInput, db_instance_identifier? : &@Alchemy.StringInput, engine? : &@Alchemy.StringInput, availability_zone? : &@Alchemy.StringInput, preferred_maintenance_window? : &@Alchemy.StringInput, auto_minor_version_upgrade? : &@Alchemy.BoolInput, promotion_tier? : &@Alchemy.NumberInput, enable_performance_insights? : &@Alchemy.BoolInput, performance_insights_kms_key_id? : &@Alchemy.StringInput, ca_certificate_identifier? : &@Alchemy.StringInput, copy_tags_to_snapshot? : &@Alchemy.BoolInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[DocDBDBInstance, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] doc_db_db_instance_json(String, @json.Json) -> @Effect.Effect[DocDBDBInstance, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] doc_db_db_instance_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DocDBDBInstance]], @Effect.NoError, RIn]
+
+pub fn[R] doc_db_db_instance_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DocDBDBInstance, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] doc_db_db_subnet_group(String, subnet_ids~ : &@Alchemy.JsonInput, db_subnet_group_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[DocDBDBSubnetGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] doc_db_db_subnet_group_json(String, @json.Json) -> @Effect.Effect[DocDBDBSubnetGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] doc_db_db_subnet_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DocDBDBSubnetGroup]], @Effect.NoError, RIn]
+
+pub fn[R] doc_db_db_subnet_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DocDBDBSubnetGroup, @Effect.NoError, R]
+
+pub fn[A, R] doc_db_delete_db_cluster_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_delete_db_cluster_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteDBClusterSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_describe_db_cluster_snapshots(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_describe_db_cluster_snapshots_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeDBClusterSnapshotsService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_describe_db_clusters(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_describe_db_clusters_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeDBClustersService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_describe_db_instances(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_describe_db_instances_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeDBInstancesService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_describe_events(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_describe_events_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeEventsService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_describe_pending_maintenance_actions(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_describe_pending_maintenance_actions_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribePendingMaintenanceActionsService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_elastic_apply_pending_maintenance_action(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_elastic_apply_pending_maintenance_action_http() -> @Effect.Layer[@Effect.Provided[@Aws.ApplyPendingMaintenanceActionService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] doc_db_elastic_cluster(String, admin_user_name~ : &@Alchemy.StringInput, admin_user_password~ : &@Alchemy.JsonInput, cluster_name? : &@Alchemy.StringInput, auth_type? : &@Alchemy.StringInput, shard_capacity? : &@Alchemy.NumberInput, shard_count? : &@Alchemy.NumberInput, shard_instance_count? : &@Alchemy.NumberInput, vpc_security_group_ids? : &@Alchemy.StringListInput, subnet_ids? : &@Alchemy.StringListInput, kms_key_id? : &@Alchemy.StringInput, preferred_maintenance_window? : &@Alchemy.StringInput, backup_retention_period? : &@Alchemy.JsonInput, preferred_backup_window? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[DocDBElasticCluster, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] doc_db_elastic_cluster_json(String, @json.Json) -> @Effect.Effect[DocDBElasticCluster, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] doc_db_elastic_cluster_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DocDBElasticCluster]], @Effect.NoError, RIn]
+
+pub fn[R] doc_db_elastic_cluster_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DocDBElasticCluster, @Effect.NoError, R]
+
+pub fn[A, R] doc_db_elastic_copy_cluster_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_elastic_copy_cluster_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.CopyClusterSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_elastic_create_cluster_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_elastic_create_cluster_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateClusterSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_elastic_delete_cluster_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_elastic_delete_cluster_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteClusterSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_elastic_get_cluster_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_elastic_get_cluster_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetClusterSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_elastic_get_pending_maintenance_action(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_elastic_get_pending_maintenance_action_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetPendingMaintenanceActionService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_elastic_list_cluster_snapshots(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_elastic_list_cluster_snapshots_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListClusterSnapshotsService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_elastic_list_pending_maintenance_actions(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_elastic_list_pending_maintenance_actions_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListPendingMaintenanceActionsService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_elastic_restore_cluster_from_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_elastic_restore_cluster_from_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.RestoreClusterFromSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_elastic_start_cluster(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_elastic_start_cluster_http() -> @Effect.Layer[@Effect.Provided[@Aws.StartClusterService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_elastic_stop_cluster(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_elastic_stop_cluster_http() -> @Effect.Layer[@Effect.Provided[@Aws.StopClusterService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_failover_db_cluster(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_failover_db_cluster_http() -> @Effect.Layer[@Effect.Provided[@Aws.FailoverDBClusterService], @Effect.NoError, RIn]
+
+pub fn[R] doc_db_format_mongo_connection_url(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn doc_db_is_db_subnet_group_operation_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn doc_db_is_mongo_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] doc_db_mongo(connection~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] doc_db_reboot_db_instance(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_reboot_db_instance_http() -> @Effect.Layer[@Effect.Provided[@Aws.RebootDBInstanceService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_start_db_cluster(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_start_db_cluster_http() -> @Effect.Layer[@Effect.Provided[@Aws.StartDBClusterService], @Effect.NoError, RIn]
+
+pub fn[A, R] doc_db_stop_db_cluster(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] doc_db_stop_db_cluster_http() -> @Effect.Layer[@Effect.Provided[@Aws.StopDBClusterService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] dsql_cluster(String, migrations? : &@Alchemy.JsonInput, deletion_protection_enabled? : &@Alchemy.BoolInput, kms_encryption_key? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[DSQLCluster, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] dsql_cluster_json(String, @json.Json) -> @Effect.Effect[DSQLCluster, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] dsql_cluster_policy(String, cluster_id~ : &@Alchemy.StringInput, policy~ : &@Alchemy.StringInput, bypass_policy_lockout_safety_check? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[DSQLClusterPolicy, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] dsql_cluster_policy_json(String, @json.Json) -> @Effect.Effect[DSQLClusterPolicy, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] dsql_cluster_policy_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DSQLClusterPolicy]], @Effect.NoError, RIn]
+
+pub fn[R] dsql_cluster_policy_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DSQLClusterPolicy, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Aws.HasRegion + @Crypto.HasSecureRandom + @Alchemy.HasStack + @Alchemy.HasStage] dsql_cluster_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DSQLCluster]], @Effect.NoError, RIn]
+
+pub fn[R] dsql_cluster_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DSQLCluster, @Effect.NoError, R]
+
+pub fn[A, R] dsql_connect(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] dsql_connect_env_prefix(logical_id~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dsql_connect_http() -> @Effect.Layer[@Effect.Provided[@Aws.ConnectService], @Effect.NoError, RIn]
+
+pub fn[A, R] dsql_get_vpc_endpoint_service_name(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] dsql_get_vpc_endpoint_service_name_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetVpcEndpointServiceNameService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] dsql_stream(String, cluster_id~ : &@Alchemy.StringInput, kinesis_stream_arn~ : &@Alchemy.StringInput, role_arn~ : &@Alchemy.StringInput, ordering? : &@Alchemy.JsonInput, format? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[DSQLStream, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] dsql_stream_json(String, @json.Json) -> @Effect.Effect[DSQLStream, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dsql_stream_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DSQLStream]], @Effect.NoError, RIn]
+
+pub fn[R] dsql_stream_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DSQLStream, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] elasti_cache_cache_cluster(String, cache_cluster_id? : &@Alchemy.StringInput, engine? : &@Alchemy.StringInput, engine_version? : &@Alchemy.StringInput, node_type? : &@Alchemy.StringInput, num_cache_nodes? : &@Alchemy.NumberInput, subnet_group_name? : &@Alchemy.StringInput, security_group_ids? : &@Alchemy.StringListInput, parameter_group_name? : &@Alchemy.StringInput, preferred_availability_zones? : &@Alchemy.StringListInput, maintenance_window? : &@Alchemy.StringInput, notification_topic_arn? : &@Alchemy.StringInput, auto_minor_version_upgrade? : &@Alchemy.BoolInput, port? : &@Alchemy.NumberInput, network_type? : &@Alchemy.JsonInput, ip_discovery? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ElastiCacheCacheCluster, @Effect.NoError, R]
+
+pub fn[R] elasti_cache_cache_cluster_connect_env_prefix(logical_id~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Aws.HasProviders] elasti_cache_cache_cluster_json(String, @json.Json) -> @Effect.Effect[ElastiCacheCacheCluster, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] elasti_cache_cache_cluster_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ElastiCacheCacheCluster]], @Effect.NoError, RIn]
+
+pub fn[R] elasti_cache_cache_cluster_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ElastiCacheCacheCluster, @Effect.NoError, R]
+
+pub fn[A, R] elasti_cache_connect(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] elasti_cache_connect_cache_cluster(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] elasti_cache_connect_cache_cluster_http() -> @Effect.Layer[@Effect.Provided[@Aws.ConnectCacheClusterService], @Effect.NoError, RIn]
+
+pub fn[R] elasti_cache_connect_env_prefix(logical_id~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] elasti_cache_connect_http() -> @Effect.Layer[@Effect.Provided[@Aws.ConnectService], @Effect.NoError, RIn]
+
+pub fn[A, R] elasti_cache_connect_replication_group(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] elasti_cache_connect_replication_group_http() -> @Effect.Layer[@Effect.Provided[@Aws.ConnectReplicationGroupService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasEventSource] elasti_cache_consume_cache_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] elasti_cache_copy_serverless_cache_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] elasti_cache_copy_serverless_cache_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.CopyServerlessCacheSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] elasti_cache_create_serverless_cache_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] elasti_cache_create_serverless_cache_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateServerlessCacheSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] elasti_cache_delete_serverless_cache_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] elasti_cache_delete_serverless_cache_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteServerlessCacheSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] elasti_cache_describe_events(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] elasti_cache_describe_events_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeEventsService], @Effect.NoError, RIn]
+
+pub fn[A, R] elasti_cache_describe_serverless_cache_snapshots(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] elasti_cache_describe_serverless_cache_snapshots_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeServerlessCacheSnapshotsService], @Effect.NoError, RIn]
+
+pub fn[A, R] elasti_cache_describe_serverless_caches(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] elasti_cache_describe_serverless_caches_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeServerlessCachesService], @Effect.NoError, RIn]
+
+pub fn[A, R] elasti_cache_export_serverless_cache_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] elasti_cache_export_serverless_cache_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.ExportServerlessCacheSnapshotService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] elasti_cache_replication_group(String, description~ : &@Alchemy.StringInput, engine~ : &@Alchemy.StringInput, replication_group_id? : &@Alchemy.StringInput, engine_version? : &@Alchemy.StringInput, node_type? : &@Alchemy.StringInput, subnet_group_name? : &@Alchemy.StringInput, security_group_ids? : &@Alchemy.StringListInput, num_node_groups? : &@Alchemy.NumberInput, replicas_per_node_group? : &@Alchemy.NumberInput, automatic_failover_enabled? : &@Alchemy.BoolInput, multi_az_enabled? : &@Alchemy.BoolInput, parameter_group_name? : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, maintenance_window? : &@Alchemy.StringInput, snapshot_retention_limit? : &@Alchemy.NumberInput, snapshot_window? : &@Alchemy.StringInput, auto_minor_version_upgrade? : &@Alchemy.BoolInput, transit_encryption_enabled? : &@Alchemy.BoolInput, transit_encryption_mode? : &@Alchemy.JsonInput, at_rest_encryption_enabled? : &@Alchemy.BoolInput, kms_key_id? : &@Alchemy.StringInput, network_type? : &@Alchemy.JsonInput, ip_discovery? : &@Alchemy.JsonInput, user_group_ids? : &@Alchemy.StringListInput, snapshot_name? : &@Alchemy.StringInput, snapshot_arns? : &@Alchemy.StringListInput, final_snapshot_name? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ElastiCacheReplicationGroup, @Effect.NoError, R]
+
+pub fn[R] elasti_cache_replication_group_connect_env_prefix(logical_id~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Aws.HasProviders] elasti_cache_replication_group_json(String, @json.Json) -> @Effect.Effect[ElastiCacheReplicationGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] elasti_cache_replication_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ElastiCacheReplicationGroup]], @Effect.NoError, RIn]
+
+pub fn[R] elasti_cache_replication_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ElastiCacheReplicationGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] elasti_cache_serverless_cache(String, serverless_cache_name? : &@Alchemy.StringInput, engine? : &@Alchemy.StringInput, major_engine_version? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, cache_usage_limits? : &@Alchemy.JsonInput, kms_key_id? : &@Alchemy.StringInput, security_group_ids? : &@Alchemy.StringListInput, subnet_ids? : &@Alchemy.StringListInput, user_group_id? : &@Alchemy.StringInput, snapshot_retention_limit? : &@Alchemy.NumberInput, daily_snapshot_time? : &@Alchemy.StringInput, network_type? : &@Alchemy.JsonInput, snapshot_arns_to_restore? : &@Alchemy.StringListInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ElastiCacheServerlessCache, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] elasti_cache_serverless_cache_json(String, @json.Json) -> @Effect.Effect[ElastiCacheServerlessCache, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] elasti_cache_serverless_cache_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ElastiCacheServerlessCache]], @Effect.NoError, RIn]
+
+pub fn[R] elasti_cache_serverless_cache_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ElastiCacheServerlessCache, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] elasti_cache_subnet_group(String, description~ : &@Alchemy.StringInput, subnet_ids~ : &@Alchemy.StringListInput, subnet_group_name? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ElastiCacheSubnetGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] elasti_cache_subnet_group_json(String, @json.Json) -> @Effect.Effect[ElastiCacheSubnetGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] elasti_cache_subnet_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ElastiCacheSubnetGroup]], @Effect.NoError, RIn]
+
+pub fn[R] elasti_cache_subnet_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ElastiCacheSubnetGroup, @Effect.NoError, R]
+
+pub fn[R] elasti_cache_validate_replication_group_props(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Aws.HasProviders] keyspaces_keyspace(String, keyspace_name? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[KeyspacesKeyspace, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] keyspaces_keyspace_json(String, @json.Json) -> @Effect.Effect[KeyspacesKeyspace, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] keyspaces_keyspace_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[KeyspacesKeyspace]], @Effect.NoError, RIn]
+
+pub fn[R] keyspaces_keyspace_ref(String, stack? : String, stage? : String) -> @Effect.Effect[KeyspacesKeyspace, @Effect.NoError, R]
+
+pub fn[A, R] keyspaces_restore_table(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] keyspaces_restore_table_http() -> @Effect.Layer[@Effect.Provided[@Aws.RestoreTableService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] keyspaces_table(String, keyspace_name~ : &@Alchemy.StringInput, columns~ : &@Alchemy.JsonInput, partition_keys~ : &@Alchemy.StringListInput, table_name? : &@Alchemy.StringInput, clustering_keys? : &@Alchemy.JsonInput, static_columns? : &@Alchemy.StringListInput, capacity? : &@Alchemy.JsonInput, point_in_time_recovery? : &@Alchemy.BoolInput, ttl_enabled? : &@Alchemy.BoolInput, default_time_to_live? : &@Alchemy.JsonInput, cdc_specification? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[KeyspacesTable, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] keyspaces_table_json(String, @json.Json) -> @Effect.Effect[KeyspacesTable, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] keyspaces_table_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[KeyspacesTable]], @Effect.NoError, RIn]
+
+pub fn[R] keyspaces_table_ref(String, stack? : String, stage? : String) -> @Effect.Effect[KeyspacesTable, @Effect.NoError, R]
+
+pub fn[A, R] keyspaces_table_streams(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] keyspaces_table_streams_http() -> @Effect.Layer[@Effect.Provided[@Aws.TableStreamsService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] keyspaces_type(String, keyspace_name~ : &@Alchemy.StringInput, fields~ : &@Alchemy.JsonInput, type_name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[KeyspacesType, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] keyspaces_type_json(String, @json.Json) -> @Effect.Effect[KeyspacesType, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] keyspaces_type_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[KeyspacesType]], @Effect.NoError, RIn]
+
+pub fn[R] keyspaces_type_ref(String, stack? : String, stage? : String) -> @Effect.Effect[KeyspacesType, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] memory_db_acl(String, acl_name? : &@Alchemy.StringInput, user_names? : &@Alchemy.StringListInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[MemoryDBACL, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] memory_db_acl_json(String, @json.Json) -> @Effect.Effect[MemoryDBACL, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] memory_db_acl_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[MemoryDBACL]], @Effect.NoError, RIn]
+
+pub fn[R] memory_db_acl_ref(String, stack? : String, stage? : String) -> @Effect.Effect[MemoryDBACL, @Effect.NoError, R]
+
+pub fn[A, R] memory_db_batch_update_cluster(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] memory_db_batch_update_cluster_http() -> @Effect.Layer[@Effect.Provided[@Aws.BatchUpdateClusterService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] memory_db_cluster(String, acl_name~ : &@Alchemy.StringInput, cluster_name? : &@Alchemy.StringInput, node_type? : &@Alchemy.StringInput, subnet_group_name? : &@Alchemy.StringInput, security_group_ids? : &@Alchemy.StringListInput, num_shards? : &@Alchemy.NumberInput, num_replicas_per_shard? : &@Alchemy.NumberInput, parameter_group_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, engine? : &@Alchemy.StringInput, engine_version? : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, tls_enabled? : &@Alchemy.BoolInput, kms_key_id? : &@Alchemy.StringInput, maintenance_window? : &@Alchemy.StringInput, snapshot_retention_limit? : &@Alchemy.JsonInput, snapshot_window? : &@Alchemy.StringInput, sns_topic_arn? : &@Alchemy.StringInput, auto_minor_version_upgrade? : &@Alchemy.BoolInput, data_tiering? : &@Alchemy.BoolInput, network_type? : &@Alchemy.JsonInput, ip_discovery? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[MemoryDBCluster, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] memory_db_cluster_json(String, @json.Json) -> @Effect.Effect[MemoryDBCluster, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] memory_db_cluster_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[MemoryDBCluster]], @Effect.NoError, RIn]
+
+pub fn[R] memory_db_cluster_ref(String, stack? : String, stage? : String) -> @Effect.Effect[MemoryDBCluster, @Effect.NoError, R]
+
+pub fn[A, R] memory_db_connect(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] memory_db_connect_env_prefix(logical_id~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] memory_db_connect_http() -> @Effect.Layer[@Effect.Provided[@Aws.ConnectService], @Effect.NoError, RIn]
+
+pub fn[A, R] memory_db_copy_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] memory_db_copy_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.CopySnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] memory_db_create_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] memory_db_create_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] memory_db_delete_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] memory_db_delete_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] memory_db_describe_clusters(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] memory_db_describe_clusters_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeClustersService], @Effect.NoError, RIn]
+
+pub fn[A, R] memory_db_describe_engine_versions(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] memory_db_describe_engine_versions_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeEngineVersionsService], @Effect.NoError, RIn]
+
+pub fn[A, R] memory_db_describe_events(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] memory_db_describe_events_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeEventsService], @Effect.NoError, RIn]
+
+pub fn[A, R] memory_db_describe_service_updates(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] memory_db_describe_service_updates_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeServiceUpdatesService], @Effect.NoError, RIn]
+
+pub fn[A, R] memory_db_describe_snapshots(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] memory_db_describe_snapshots_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeSnapshotsService], @Effect.NoError, RIn]
+
+pub fn[A, R] memory_db_failover_shard(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] memory_db_failover_shard_http() -> @Effect.Layer[@Effect.Provided[@Aws.FailoverShardService], @Effect.NoError, RIn]
+
+pub fn[A, R] memory_db_list_allowed_node_type_updates(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] memory_db_list_allowed_node_type_updates_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListAllowedNodeTypeUpdatesService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] memory_db_parameter_group(String, family~ : &@Alchemy.StringInput, parameter_group_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, parameters? : &@Alchemy.StringMapInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[MemoryDBParameterGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] memory_db_parameter_group_json(String, @json.Json) -> @Effect.Effect[MemoryDBParameterGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] memory_db_parameter_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[MemoryDBParameterGroup]], @Effect.NoError, RIn]
+
+pub fn[R] memory_db_parameter_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[MemoryDBParameterGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] memory_db_subnet_group(String, subnet_ids~ : &@Alchemy.StringListInput, subnet_group_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[MemoryDBSubnetGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] memory_db_subnet_group_json(String, @json.Json) -> @Effect.Effect[MemoryDBSubnetGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] memory_db_subnet_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[MemoryDBSubnetGroup]], @Effect.NoError, RIn]
+
+pub fn[R] memory_db_subnet_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[MemoryDBSubnetGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] memory_db_user(String, authentication_mode~ : &@Alchemy.JsonInput, access_string~ : &@Alchemy.StringInput, user_name? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[MemoryDBUser, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] memory_db_user_json(String, @json.Json) -> @Effect.Effect[MemoryDBUser, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] memory_db_user_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[MemoryDBUser]], @Effect.NoError, RIn]
+
+pub fn[R] memory_db_user_ref(String, stack? : String, stage? : String) -> @Effect.Effect[MemoryDBUser, @Effect.NoError, R]
+
+pub fn[A, R] neptune_apply_pending_maintenance_action(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_apply_pending_maintenance_action_http() -> @Effect.Layer[@Effect.Provided[@Aws.ApplyPendingMaintenanceActionService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasEventSource] neptune_consume_neptune_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] neptune_copy_db_cluster_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_copy_db_cluster_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.CopyDBClusterSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_create_db_cluster_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_create_db_cluster_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateDBClusterSnapshotService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] neptune_db_cluster(String, db_cluster_identifier? : &@Alchemy.StringInput, engine? : &@Alchemy.StringInput, engine_version? : &@Alchemy.StringInput, db_subnet_group_name? : &@Alchemy.StringInput, db_cluster_parameter_group_name? : &@Alchemy.StringInput, vpc_security_group_ids? : &@Alchemy.StringListInput, port? : &@Alchemy.NumberInput, availability_zones? : &@Alchemy.StringListInput, backup_retention_period? : &@Alchemy.JsonInput, preferred_backup_window? : &@Alchemy.StringInput, preferred_maintenance_window? : &@Alchemy.StringInput, enable_cloudwatch_logs_exports? : &@Alchemy.StringListInput, enable_iam_database_authentication? : &@Alchemy.BoolInput, serverless_v2_scaling_configuration? : &@Alchemy.JsonInput, deletion_protection? : &@Alchemy.BoolInput, storage_encrypted? : &@Alchemy.BoolInput, kms_key_id? : &@Alchemy.StringInput, storage_type? : &@Alchemy.StringInput, copy_tags_to_snapshot? : &@Alchemy.BoolInput, global_cluster_identifier? : &@Alchemy.StringInput, allow_major_version_upgrade? : &@Alchemy.BoolInput, associated_roles? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[NeptuneDBCluster, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] neptune_db_cluster_json(String, @json.Json) -> @Effect.Effect[NeptuneDBCluster, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] neptune_db_cluster_parameter_group(String, family~ : &@Alchemy.StringInput, db_cluster_parameter_group_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, parameters? : &@Alchemy.StringMapInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[NeptuneDBClusterParameterGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] neptune_db_cluster_parameter_group_json(String, @json.Json) -> @Effect.Effect[NeptuneDBClusterParameterGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] neptune_db_cluster_parameter_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NeptuneDBClusterParameterGroup]], @Effect.NoError, RIn]
+
+pub fn[R] neptune_db_cluster_parameter_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NeptuneDBClusterParameterGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] neptune_db_cluster_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NeptuneDBCluster]], @Effect.NoError, RIn]
+
+pub fn[R] neptune_db_cluster_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NeptuneDBCluster, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] neptune_db_instance(String, db_cluster_identifier~ : &@Alchemy.StringInput, db_instance_class~ : &@Alchemy.StringInput, db_instance_identifier? : &@Alchemy.StringInput, engine? : &@Alchemy.StringInput, availability_zone? : &@Alchemy.StringInput, preferred_maintenance_window? : &@Alchemy.StringInput, auto_minor_version_upgrade? : &@Alchemy.BoolInput, promotion_tier? : &@Alchemy.NumberInput, db_parameter_group_name? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[NeptuneDBInstance, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] neptune_db_instance_json(String, @json.Json) -> @Effect.Effect[NeptuneDBInstance, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] neptune_db_instance_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NeptuneDBInstance]], @Effect.NoError, RIn]
+
+pub fn[R] neptune_db_instance_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NeptuneDBInstance, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] neptune_db_parameter_group(String, family~ : &@Alchemy.StringInput, db_parameter_group_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, parameters? : &@Alchemy.StringMapInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[NeptuneDBParameterGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] neptune_db_parameter_group_json(String, @json.Json) -> @Effect.Effect[NeptuneDBParameterGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] neptune_db_parameter_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NeptuneDBParameterGroup]], @Effect.NoError, RIn]
+
+pub fn[R] neptune_db_parameter_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NeptuneDBParameterGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] neptune_db_subnet_group(String, subnet_ids~ : &@Alchemy.JsonInput, db_subnet_group_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[NeptuneDBSubnetGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] neptune_db_subnet_group_json(String, @json.Json) -> @Effect.Effect[NeptuneDBSubnetGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] neptune_db_subnet_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NeptuneDBSubnetGroup]], @Effect.NoError, RIn]
+
+pub fn[R] neptune_db_subnet_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NeptuneDBSubnetGroup, @Effect.NoError, R]
+
+pub fn[A, R] neptune_delete_db_cluster_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_delete_db_cluster_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteDBClusterSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_describe_db_cluster_endpoints(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_describe_db_cluster_endpoints_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeDBClusterEndpointsService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_describe_db_cluster_snapshots(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_describe_db_cluster_snapshots_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeDBClusterSnapshotsService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_describe_db_clusters(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_describe_db_clusters_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeDBClustersService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_describe_db_instances(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_describe_db_instances_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeDBInstancesService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_describe_events(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_describe_events_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeEventsService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_describe_pending_maintenance_actions(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_describe_pending_maintenance_actions_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribePendingMaintenanceActionsService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_failover_db_cluster(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_failover_db_cluster_http() -> @Effect.Layer[@Effect.Provided[@Aws.FailoverDBClusterService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_graph_cancel_export_task(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_cancel_export_task_http() -> @Effect.Layer[@Effect.Provided[@Aws.CancelExportTaskService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_graph_cancel_import_task(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_cancel_import_task_http() -> @Effect.Layer[@Effect.Provided[@Aws.CancelImportTaskService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_graph_cancel_query(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_cancel_query_http() -> @Effect.Layer[@Effect.Provided[@Aws.CancelQueryService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_graph_create_graph_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_create_graph_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateGraphSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_graph_delete_graph_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_delete_graph_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteGraphSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_graph_execute_query(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_execute_query_http() -> @Effect.Layer[@Effect.Provided[@Aws.ExecuteQueryService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_graph_get_export_task(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_get_export_task_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetExportTaskService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_graph_get_graph_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_get_graph_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetGraphSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_graph_get_graph_summary(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_get_graph_summary_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetGraphSummaryService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_graph_get_import_task(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_get_import_task_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetImportTaskService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_graph_get_query(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_get_query_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetQueryService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] neptune_graph_graph(String, provisioned_memory~ : &@Alchemy.NumberInput, graph_name? : &@Alchemy.StringInput, public_connectivity? : &@Alchemy.BoolInput, replica_count? : &@Alchemy.NumberInput, kms_key_identifier? : &@Alchemy.StringInput, vector_search_configuration? : &@Alchemy.JsonInput, deletion_protection? : &@Alchemy.BoolInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[NeptuneGraphGraph, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] neptune_graph_graph_json(String, @json.Json) -> @Effect.Effect[NeptuneGraphGraph, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] neptune_graph_graph_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[NeptuneGraphGraph]], @Effect.NoError, RIn]
+
+pub fn[R] neptune_graph_graph_ref(String, stack? : String, stage? : String) -> @Effect.Effect[NeptuneGraphGraph, @Effect.NoError, R]
+
+pub fn neptune_graph_is_graph_provisioning_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[A, R] neptune_graph_list_export_tasks(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_list_export_tasks_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListExportTasksService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_graph_list_graph_snapshots(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_list_graph_snapshots_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListGraphSnapshotsService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_graph_list_import_tasks(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_list_import_tasks_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListImportTasksService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_graph_list_queries(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_list_queries_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListQueriesService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_graph_reset_graph(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_reset_graph_http() -> @Effect.Layer[@Effect.Provided[@Aws.ResetGraphService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_graph_start_export_task(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_start_export_task_http() -> @Effect.Layer[@Effect.Provided[@Aws.StartExportTaskService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_graph_start_graph(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_start_graph_http() -> @Effect.Layer[@Effect.Provided[@Aws.StartGraphService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_graph_start_import_task(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_start_import_task_http() -> @Effect.Layer[@Effect.Provided[@Aws.StartImportTaskService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_graph_stop_graph(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_graph_stop_graph_http() -> @Effect.Layer[@Effect.Provided[@Aws.StopGraphService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_reboot_db_instance(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_reboot_db_instance_http() -> @Effect.Layer[@Effect.Provided[@Aws.RebootDBInstanceService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_start_db_cluster(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_start_db_cluster_http() -> @Effect.Layer[@Effect.Provided[@Aws.StartDBClusterService], @Effect.NoError, RIn]
+
+pub fn[A, R] neptune_stop_db_cluster(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] neptune_stop_db_cluster_http() -> @Effect.Layer[@Effect.Provided[@Aws.StopDBClusterService], @Effect.NoError, RIn]
+
+pub fn[A, R] rds_data_batch_execute_statement(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] rds_data_batch_execute_statement_http() -> @Effect.Layer[@Effect.Provided[@Aws.BatchExecuteStatementService], @Effect.NoError, RIn]
+
+pub fn[A, R] rds_data_begin_transaction(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] rds_data_begin_transaction_http() -> @Effect.Layer[@Effect.Provided[@Aws.BeginTransactionService], @Effect.NoError, RIn]
+
+pub fn[A, R] rds_data_commit_transaction(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] rds_data_commit_transaction_http() -> @Effect.Layer[@Effect.Provided[@Aws.CommitTransactionService], @Effect.NoError, RIn]
+
+pub fn[A, R] rds_data_execute_sql(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] rds_data_execute_sql_http() -> @Effect.Layer[@Effect.Provided[@Aws.ExecuteSqlService], @Effect.NoError, RIn]
+
+pub fn[A, R] rds_data_execute_statement(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] rds_data_execute_statement_http() -> @Effect.Layer[@Effect.Provided[@Aws.ExecuteStatementService], @Effect.NoError, RIn]
+
+pub fn[R] rds_data_from_field(field~ : @json.Json, type_name? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] rds_data_rollback_transaction(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] rds_data_rollback_transaction_http() -> @Effect.Layer[@Effect.Provided[@Aws.RollbackTransactionService], @Effect.NoError, RIn]
+
+pub fn[R] rds_data_to_rows(response? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rds_data_to_sql_parameter(name~ : String, value~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Aws.HasProviders] redshift_cluster(String, cluster_identifier? : &@Alchemy.StringInput, node_type? : &@Alchemy.StringInput, number_of_nodes? : &@Alchemy.NumberInput, master_username? : &@Alchemy.StringInput, master_user_password? : &@Alchemy.JsonInput, manage_master_password? : &@Alchemy.BoolInput, db_name? : &@Alchemy.StringInput, cluster_subnet_group_name? : &@Alchemy.StringInput, vpc_security_group_ids? : &@Alchemy.StringListInput, cluster_parameter_group_name? : &@Alchemy.StringInput, publicly_accessible? : &@Alchemy.BoolInput, encrypted? : &@Alchemy.BoolInput, kms_key_id? : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, availability_zone? : &@Alchemy.StringInput, preferred_maintenance_window? : &@Alchemy.StringInput, automated_snapshot_retention_period? : &@Alchemy.JsonInput, allow_version_upgrade? : &@Alchemy.BoolInput, enhanced_vpc_routing? : &@Alchemy.BoolInput, iam_roles? : &@Alchemy.StringListInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[RedshiftCluster, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] redshift_cluster_json(String, @json.Json) -> @Effect.Effect[RedshiftCluster, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] redshift_cluster_parameter_group(String, family~ : &@Alchemy.StringInput, cluster_parameter_group_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, parameters? : &@Alchemy.StringMapInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[RedshiftClusterParameterGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] redshift_cluster_parameter_group_json(String, @json.Json) -> @Effect.Effect[RedshiftClusterParameterGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] redshift_cluster_parameter_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RedshiftClusterParameterGroup]], @Effect.NoError, RIn]
+
+pub fn[R] redshift_cluster_parameter_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RedshiftClusterParameterGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] redshift_cluster_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RedshiftCluster]], @Effect.NoError, RIn]
+
+pub fn[R] redshift_cluster_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RedshiftCluster, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] redshift_cluster_subnet_group(String, subnet_ids~ : &@Alchemy.JsonInput, cluster_subnet_group_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[RedshiftClusterSubnetGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] redshift_cluster_subnet_group_json(String, @json.Json) -> @Effect.Effect[RedshiftClusterSubnetGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] redshift_cluster_subnet_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RedshiftClusterSubnetGroup]], @Effect.NoError, RIn]
+
+pub fn[R] redshift_cluster_subnet_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RedshiftClusterSubnetGroup, @Effect.NoError, R]
+
+pub fn[A, R] redshift_connect(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] redshift_connect_env_prefix(logical_id~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_connect_http() -> @Effect.Layer[@Effect.Provided[@Aws.ConnectService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_copy_cluster_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_copy_cluster_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.CopyClusterSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_create_cluster_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_create_cluster_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateClusterSnapshotService], @Effect.NoError, RIn]
+
+pub fn redshift_data_is_redshift_statement_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[A, R] redshift_data_statements(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_data_statements_http() -> @Effect.Layer[@Effect.Provided[@Aws.StatementsService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_delete_cluster_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_delete_cluster_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteClusterSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_describe_cluster_snapshots(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_describe_cluster_snapshots_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeClusterSnapshotsService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_describe_clusters(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_describe_clusters_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeClustersService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_describe_events(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_describe_events_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeEventsService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] redshift_event_subscription(String, sns_topic_arn~ : &@Alchemy.StringInput, subscription_name? : &@Alchemy.StringInput, source_type? : &@Alchemy.StringInput, source_ids? : &@Alchemy.StringListInput, event_categories? : &@Alchemy.JsonInput, severity? : &@Alchemy.StringInput, enabled? : &@Alchemy.BoolInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[RedshiftEventSubscription, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] redshift_event_subscription_json(String, @json.Json) -> @Effect.Effect[RedshiftEventSubscription, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] redshift_event_subscription_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RedshiftEventSubscription]], @Effect.NoError, RIn]
+
+pub fn[R] redshift_event_subscription_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RedshiftEventSubscription, @Effect.NoError, R]
+
+pub fn[A, R] redshift_pause_cluster(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_pause_cluster_http() -> @Effect.Layer[@Effect.Provided[@Aws.PauseClusterService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_reboot_cluster(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_reboot_cluster_http() -> @Effect.Layer[@Effect.Provided[@Aws.RebootClusterService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_resume_cluster(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_resume_cluster_http() -> @Effect.Layer[@Effect.Provided[@Aws.ResumeClusterService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_serverless_connect(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] redshift_serverless_connect_env_prefix(logical_id~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_serverless_connect_http() -> @Effect.Layer[@Effect.Provided[@Aws.ConnectService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasEventSource] redshift_serverless_consume_redshift_serverless_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] redshift_serverless_convert_recovery_point_to_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_serverless_convert_recovery_point_to_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.ConvertRecoveryPointToSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_serverless_create_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_serverless_create_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_serverless_delete_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_serverless_delete_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_serverless_get_identity_center_auth_token(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_serverless_get_identity_center_auth_token_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetIdentityCenterAuthTokenService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_serverless_get_recovery_point(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_serverless_get_recovery_point_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetRecoveryPointService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_serverless_get_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_serverless_get_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_serverless_get_table_restore_status(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_serverless_get_table_restore_status_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetTableRestoreStatusService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_serverless_list_recovery_points(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_serverless_list_recovery_points_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListRecoveryPointsService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_serverless_list_snapshots(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_serverless_list_snapshots_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListSnapshotsService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_serverless_list_table_restore_status(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_serverless_list_table_restore_status_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListTableRestoreStatusService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] redshift_serverless_namespace(String, namespace_name? : &@Alchemy.StringInput, db_name? : &@Alchemy.StringInput, admin_username? : &@Alchemy.StringInput, admin_user_password? : &@Alchemy.JsonInput, manage_admin_password? : &@Alchemy.BoolInput, admin_password_secret_kms_key_id? : &@Alchemy.StringInput, kms_key_id? : &@Alchemy.StringInput, default_iam_role_arn? : &@Alchemy.StringInput, iam_roles? : &@Alchemy.StringListInput, log_exports? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[RedshiftServerlessNamespace, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] redshift_serverless_namespace_json(String, @json.Json) -> @Effect.Effect[RedshiftServerlessNamespace, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] redshift_serverless_namespace_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RedshiftServerlessNamespace]], @Effect.NoError, RIn]
+
+pub fn[R] redshift_serverless_namespace_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RedshiftServerlessNamespace, @Effect.NoError, R]
+
+pub fn[A, R] redshift_serverless_restore_from_recovery_point(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_serverless_restore_from_recovery_point_http() -> @Effect.Layer[@Effect.Provided[@Aws.RestoreFromRecoveryPointService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_serverless_restore_from_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_serverless_restore_from_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.RestoreFromSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_serverless_restore_table_from_recovery_point(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_serverless_restore_table_from_recovery_point_http() -> @Effect.Layer[@Effect.Provided[@Aws.RestoreTableFromRecoveryPointService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_serverless_restore_table_from_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_serverless_restore_table_from_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.RestoreTableFromSnapshotService], @Effect.NoError, RIn]
+
+pub fn[A, R] redshift_serverless_update_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] redshift_serverless_update_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.UpdateSnapshotService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] redshift_serverless_workgroup(String, namespace_name~ : &@Alchemy.StringInput, workgroup_name? : &@Alchemy.StringInput, base_capacity? : &@Alchemy.NumberInput, max_capacity? : &@Alchemy.NumberInput, enhanced_vpc_routing? : &@Alchemy.BoolInput, publicly_accessible? : &@Alchemy.BoolInput, subnet_ids? : &@Alchemy.StringListInput, security_group_ids? : &@Alchemy.StringListInput, port? : &@Alchemy.NumberInput, config_parameters? : &@Alchemy.StringMapInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[RedshiftServerlessWorkgroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] redshift_serverless_workgroup_json(String, @json.Json) -> @Effect.Effect[RedshiftServerlessWorkgroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] redshift_serverless_workgroup_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RedshiftServerlessWorkgroup]], @Effect.NoError, RIn]
+
+pub fn[R] redshift_serverless_workgroup_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RedshiftServerlessWorkgroup, @Effect.NoError, R]
+
+pub fn[A, R] simple_db_batch_delete_attributes(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] simple_db_batch_delete_attributes_http() -> @Effect.Layer[@Effect.Provided[@Aws.BatchDeleteAttributesService], @Effect.NoError, RIn]
+
+pub fn[A, R] simple_db_batch_put_attributes(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] simple_db_batch_put_attributes_http() -> @Effect.Layer[@Effect.Provided[@Aws.BatchPutAttributesService], @Effect.NoError, RIn]
+
+pub fn[A, R] simple_db_delete_attributes(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] simple_db_delete_attributes_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteAttributesService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] simple_db_domain(String, domain_name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[SimpleDBDomain, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] simple_db_domain_json(String, @json.Json) -> @Effect.Effect[SimpleDBDomain, @Effect.NoError, R]
+
+pub fn[A, R] simple_db_domain_metadata(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] simple_db_domain_metadata_http() -> @Effect.Layer[@Effect.Provided[@Aws.DomainMetadataService], @Effect.NoError, RIn]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] simple_db_domain_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SimpleDBDomain]], @Effect.NoError, RIn]
+
+pub fn[R] simple_db_domain_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SimpleDBDomain, @Effect.NoError, R]
+
+pub fn[A, R] simple_db_get_attributes(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] simple_db_get_attributes_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetAttributesService], @Effect.NoError, RIn]
+
+pub fn[A, R] simple_db_list_domains(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] simple_db_list_domains_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListDomainsService], @Effect.NoError, RIn]
+
+pub fn[A, R] simple_db_put_attributes(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] simple_db_put_attributes_http() -> @Effect.Layer[@Effect.Provided[@Aws.PutAttributesService], @Effect.NoError, RIn]
+
+pub fn[A, R] simple_db_select(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] simple_db_select_http() -> @Effect.Layer[@Effect.Provided[@Aws.SelectService], @Effect.NoError, RIn]
+
+pub fn[A, R] timestream_cancel_query(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] timestream_cancel_query_http() -> @Effect.Layer[@Effect.Provided[@Aws.CancelQueryService], @Effect.NoError, RIn]
+
+pub fn[A, R] timestream_create_batch_load_task(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] timestream_create_batch_load_task_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateBatchLoadTaskService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] timestream_database(String, database_name? : &@Alchemy.StringInput, kms_key_id? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[TimestreamDatabase, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] timestream_database_json(String, @json.Json) -> @Effect.Effect[TimestreamDatabase, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] timestream_database_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[TimestreamDatabase]], @Effect.NoError, RIn]
+
+pub fn[R] timestream_database_ref(String, stack? : String, stage? : String) -> @Effect.Effect[TimestreamDatabase, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] timestream_db_instance(String, db_instance_type~ : &@Alchemy.JsonInput, allocated_storage~ : &@Alchemy.NumberInput, vpc_subnet_ids~ : &@Alchemy.StringListInput, vpc_security_group_ids~ : &@Alchemy.StringListInput, password~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, username? : &@Alchemy.StringInput, organization? : &@Alchemy.StringInput, bucket? : &@Alchemy.StringInput, db_storage_type? : &@Alchemy.JsonInput, publicly_accessible? : &@Alchemy.BoolInput, deployment_type? : &@Alchemy.JsonInput, db_parameter_group_identifier? : &@Alchemy.StringInput, log_delivery_configuration? : &@Alchemy.JsonInput, port? : &@Alchemy.NumberInput, network_type? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[TimestreamDbInstance, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] timestream_db_instance_json(String, @json.Json) -> @Effect.Effect[TimestreamDbInstance, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] timestream_db_instance_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[TimestreamDbInstance]], @Effect.NoError, RIn]
+
+pub fn[R] timestream_db_instance_ref(String, stack? : String, stage? : String) -> @Effect.Effect[TimestreamDbInstance, @Effect.NoError, R]
+
+pub fn[A, R] timestream_describe_batch_load_task(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] timestream_describe_batch_load_task_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeBatchLoadTaskService], @Effect.NoError, RIn]
+
+pub fn[A, R] timestream_execute_scheduled_query(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] timestream_execute_scheduled_query_http() -> @Effect.Layer[@Effect.Provided[@Aws.ExecuteScheduledQueryService], @Effect.NoError, RIn]
+
+pub fn timestream_is_db_instance_provisioning_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[A, R] timestream_list_batch_load_tasks(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] timestream_list_batch_load_tasks_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListBatchLoadTasksService], @Effect.NoError, RIn]
+
+pub fn[A, R] timestream_prepare_query(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] timestream_prepare_query_http() -> @Effect.Layer[@Effect.Provided[@Aws.PrepareQueryService], @Effect.NoError, RIn]
+
+pub fn[A, R] timestream_query(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] timestream_query_http() -> @Effect.Layer[@Effect.Provided[@Aws.QueryService], @Effect.NoError, RIn]
+
+pub fn[A, R] timestream_records_sink(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Aws.HasWriteRecords] timestream_records_sink_http() -> @Effect.Layer[@Effect.Provided[@Aws.RecordsSinkService], @Effect.NoError, RIn]
+
+pub fn[A, R] timestream_resume_batch_load_task(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] timestream_resume_batch_load_task_http() -> @Effect.Layer[@Effect.Provided[@Aws.ResumeBatchLoadTaskService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] timestream_scheduled_query(String, query_string~ : &@Alchemy.StringInput, schedule_expression~ : &@Alchemy.StringInput, notification_topic_arn~ : &@Alchemy.StringInput, execution_role_arn~ : &@Alchemy.StringInput, error_report_s3~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, target_configuration? : &@Alchemy.JsonInput, kms_key_id? : &@Alchemy.StringInput, state? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[TimestreamScheduledQuery, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] timestream_scheduled_query_json(String, @json.Json) -> @Effect.Effect[TimestreamScheduledQuery, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] timestream_scheduled_query_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[TimestreamScheduledQuery]], @Effect.NoError, RIn]
+
+pub fn[R] timestream_scheduled_query_ref(String, stack? : String, stage? : String) -> @Effect.Effect[TimestreamScheduledQuery, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] timestream_table(String, database_name~ : &@Alchemy.StringInput, table_name? : &@Alchemy.StringInput, retention_properties? : &@Alchemy.JsonInput, magnetic_store_write_properties? : &@Alchemy.JsonInput, schema? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[TimestreamTable, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] timestream_table_json(String, @json.Json) -> @Effect.Effect[TimestreamTable, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] timestream_table_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[TimestreamTable]], @Effect.NoError, RIn]
+
+pub fn[R] timestream_table_ref(String, stack? : String, stage? : String) -> @Effect.Effect[TimestreamTable, @Effect.NoError, R]
+
+pub fn[A, R] timestream_write_records(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] timestream_write_records_http() -> @Effect.Layer[@Effect.Provided[@Aws.WriteRecordsService], @Effect.NoError, RIn]
+
+// Errors
+
+// Types and methods
+#external
+pub type DAXCluster
+pub fn DAXCluster::active_nodes(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn DAXCluster::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DAXCluster::cluster_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DAXCluster::cluster_endpoint_encryption_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DAXCluster::cluster_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DAXCluster::discovery_endpoint_address(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DAXCluster::discovery_endpoint_port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn DAXCluster::discovery_endpoint_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DAXCluster::fqn(Self) -> String
+pub fn DAXCluster::iam_role_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DAXCluster::logical_id(Self) -> String
+pub fn DAXCluster::node_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DAXCluster::parameter_group_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DAXCluster::props_json(Self) -> @json.Json
+pub fn DAXCluster::security_group_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn DAXCluster::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DAXCluster::subnet_group_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DAXCluster::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn DAXCluster::total_nodes(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+
+#external
+pub type DAXParameterGroup
+pub fn DAXParameterGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DAXParameterGroup::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DAXParameterGroup::fqn(Self) -> String
+pub fn DAXParameterGroup::logical_id(Self) -> String
+pub fn DAXParameterGroup::parameter_group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DAXParameterGroup::parameters(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn DAXParameterGroup::props_json(Self) -> @json.Json
+
+#external
+pub type DAXSubnetGroup
+pub fn DAXSubnetGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DAXSubnetGroup::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DAXSubnetGroup::fqn(Self) -> String
+pub fn DAXSubnetGroup::logical_id(Self) -> String
+pub fn DAXSubnetGroup::props_json(Self) -> @json.Json
+pub fn DAXSubnetGroup::subnet_group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DAXSubnetGroup::subnet_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn DAXSubnetGroup::vpc_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DMSEndpoint
+pub fn DMSEndpoint::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DMSEndpoint::endpoint_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DMSEndpoint::endpoint_identifier(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DMSEndpoint::endpoint_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DMSEndpoint::engine_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DMSEndpoint::fqn(Self) -> String
+pub fn DMSEndpoint::logical_id(Self) -> String
+pub fn DMSEndpoint::props_json(Self) -> @json.Json
+pub fn DMSEndpoint::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DMSEndpoint::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type DMSReplicationInstance
+pub fn DMSReplicationInstance::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DMSReplicationInstance::engine_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DMSReplicationInstance::fqn(Self) -> String
+pub fn DMSReplicationInstance::logical_id(Self) -> String
+pub fn DMSReplicationInstance::private_ip_addresses(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn DMSReplicationInstance::props_json(Self) -> @json.Json
+pub fn DMSReplicationInstance::public_ip_addresses(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn DMSReplicationInstance::replication_instance_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DMSReplicationInstance::replication_instance_class(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DMSReplicationInstance::replication_instance_identifier(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DMSReplicationInstance::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DMSReplicationInstance::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type DMSReplicationSubnetGroup
+pub fn DMSReplicationSubnetGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DMSReplicationSubnetGroup::fqn(Self) -> String
+pub fn DMSReplicationSubnetGroup::logical_id(Self) -> String
+pub fn DMSReplicationSubnetGroup::props_json(Self) -> @json.Json
+pub fn DMSReplicationSubnetGroup::replication_subnet_group_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DMSReplicationSubnetGroup::replication_subnet_group_identifier(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DMSReplicationSubnetGroup::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DMSReplicationSubnetGroup::subnet_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn DMSReplicationSubnetGroup::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn DMSReplicationSubnetGroup::vpc_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DSQLCluster
+pub fn DSQLCluster::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DSQLCluster::cluster_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DSQLCluster::cluster_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DSQLCluster::deletion_protection_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn DSQLCluster::endpoint(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DSQLCluster::fqn(Self) -> String
+pub fn DSQLCluster::logical_id(Self) -> String
+pub fn DSQLCluster::migrations_dir(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DSQLCluster::migrations_hashes(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn DSQLCluster::migrations_table(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DSQLCluster::props_json(Self) -> @json.Json
+pub fn DSQLCluster::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type DSQLClusterPolicy
+pub fn DSQLClusterPolicy::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DSQLClusterPolicy::cluster_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DSQLClusterPolicy::fqn(Self) -> String
+pub fn DSQLClusterPolicy::logical_id(Self) -> String
+pub fn DSQLClusterPolicy::policy(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DSQLClusterPolicy::policy_version(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DSQLClusterPolicy::props_json(Self) -> @json.Json
+
+#external
+pub type DSQLStream
+pub fn DSQLStream::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DSQLStream::cluster_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DSQLStream::format(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DSQLStream::fqn(Self) -> String
+pub fn DSQLStream::kinesis_stream_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DSQLStream::logical_id(Self) -> String
+pub fn DSQLStream::ordering(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DSQLStream::props_json(Self) -> @json.Json
+pub fn DSQLStream::role_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DSQLStream::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DSQLStream::stream_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DSQLStream::stream_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type DocDBDBCluster
+pub fn DocDBDBCluster::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DocDBDBCluster::backup_retention_period(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn DocDBDBCluster::cluster_create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBCluster::db_cluster_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DocDBDBCluster::db_cluster_identifier(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DocDBDBCluster::db_cluster_members(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DocDBDBCluster::db_cluster_resource_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBCluster::db_subnet_group_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBCluster::deletion_protection(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DocDBDBCluster::enabled_cloudwatch_logs_exports(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn DocDBDBCluster::endpoint(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBCluster::engine(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DocDBDBCluster::engine_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBCluster::fqn(Self) -> String
+pub fn DocDBDBCluster::hosted_zone_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBCluster::kms_key_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBCluster::logical_id(Self) -> String
+pub fn DocDBDBCluster::master_user_secret_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBCluster::master_username(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBCluster::multi_az(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DocDBDBCluster::network_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBCluster::port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn DocDBDBCluster::preferred_backup_window(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBCluster::preferred_maintenance_window(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBCluster::props_json(Self) -> @json.Json
+pub fn DocDBDBCluster::reader_endpoint(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBCluster::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBCluster::storage_encrypted(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DocDBDBCluster::storage_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBCluster::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn DocDBDBCluster::vpc_security_group_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+
+#external
+pub type DocDBDBInstance
+pub fn DocDBDBInstance::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DocDBDBInstance::auto_minor_version_upgrade(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DocDBDBInstance::availability_zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBInstance::backup_retention_period(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn DocDBDBInstance::ca_certificate_identifier(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBInstance::copy_tags_to_snapshot(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DocDBDBInstance::db_cluster_identifier(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBInstance::db_instance_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DocDBDBInstance::db_instance_class(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBInstance::db_instance_identifier(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DocDBDBInstance::db_subnet_group_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBInstance::dbi_resource_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBInstance::enabled_cloudwatch_logs_exports(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn DocDBDBInstance::endpoint_address(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBInstance::endpoint_port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn DocDBDBInstance::engine(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBInstance::engine_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBInstance::fqn(Self) -> String
+pub fn DocDBDBInstance::kms_key_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBInstance::logical_id(Self) -> String
+pub fn DocDBDBInstance::performance_insights_enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DocDBDBInstance::preferred_maintenance_window(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBInstance::promotion_tier(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn DocDBDBInstance::props_json(Self) -> @json.Json
+pub fn DocDBDBInstance::publicly_accessible(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DocDBDBInstance::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBInstance::storage_encrypted(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DocDBDBInstance::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type DocDBDBSubnetGroup
+pub fn DocDBDBSubnetGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DocDBDBSubnetGroup::db_subnet_group_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBSubnetGroup::db_subnet_group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DocDBDBSubnetGroup::fqn(Self) -> String
+pub fn DocDBDBSubnetGroup::logical_id(Self) -> String
+pub fn DocDBDBSubnetGroup::props_json(Self) -> @json.Json
+pub fn DocDBDBSubnetGroup::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBDBSubnetGroup::subnet_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn DocDBDBSubnetGroup::supported_network_types(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn DocDBDBSubnetGroup::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn DocDBDBSubnetGroup::vpc_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DocDBElasticCluster
+pub fn DocDBElasticCluster::admin_user_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DocDBElasticCluster::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DocDBElasticCluster::auth_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DocDBElasticCluster::backup_retention_period(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn DocDBElasticCluster::cluster_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DocDBElasticCluster::cluster_endpoint(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBElasticCluster::cluster_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DocDBElasticCluster::fqn(Self) -> String
+pub fn DocDBElasticCluster::kms_key_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DocDBElasticCluster::logical_id(Self) -> String
+pub fn DocDBElasticCluster::preferred_backup_window(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DocDBElasticCluster::preferred_maintenance_window(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DocDBElasticCluster::props_json(Self) -> @json.Json
+pub fn DocDBElasticCluster::shard_capacity(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn DocDBElasticCluster::shard_count(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn DocDBElasticCluster::shard_instance_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn DocDBElasticCluster::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DocDBElasticCluster::subnet_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn DocDBElasticCluster::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn DocDBElasticCluster::vpc_security_group_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+
+#external
+pub type ElastiCacheCacheCluster
+pub fn ElastiCacheCacheCluster::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ElastiCacheCacheCluster::cache_cluster_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ElastiCacheCacheCluster::cache_cluster_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ElastiCacheCacheCluster::endpoints(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ElastiCacheCacheCluster::engine(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ElastiCacheCacheCluster::engine_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ElastiCacheCacheCluster::fqn(Self) -> String
+pub fn ElastiCacheCacheCluster::logical_id(Self) -> String
+pub fn ElastiCacheCacheCluster::node_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ElastiCacheCacheCluster::props_json(Self) -> @json.Json
+pub fn ElastiCacheCacheCluster::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ElastiCacheCacheCluster::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ElastiCacheCacheCluster::transit_encryption_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+
+#external
+pub type ElastiCacheReplicationGroup
+pub fn ElastiCacheReplicationGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ElastiCacheReplicationGroup::configuration_endpoint_address(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ElastiCacheReplicationGroup::configuration_endpoint_port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn ElastiCacheReplicationGroup::engine(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ElastiCacheReplicationGroup::engine_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ElastiCacheReplicationGroup::fqn(Self) -> String
+pub fn ElastiCacheReplicationGroup::logical_id(Self) -> String
+pub fn ElastiCacheReplicationGroup::node_group_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn ElastiCacheReplicationGroup::node_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ElastiCacheReplicationGroup::primary_endpoint_address(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ElastiCacheReplicationGroup::primary_endpoint_port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn ElastiCacheReplicationGroup::props_json(Self) -> @json.Json
+pub fn ElastiCacheReplicationGroup::reader_endpoint_address(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ElastiCacheReplicationGroup::reader_endpoint_port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn ElastiCacheReplicationGroup::replication_group_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ElastiCacheReplicationGroup::replication_group_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ElastiCacheReplicationGroup::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ElastiCacheReplicationGroup::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ElastiCacheReplicationGroup::transit_encryption_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+
+#external
+pub type ElastiCacheServerlessCache
+pub fn ElastiCacheServerlessCache::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ElastiCacheServerlessCache::endpoint_address(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ElastiCacheServerlessCache::endpoint_port(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn ElastiCacheServerlessCache::engine(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ElastiCacheServerlessCache::fqn(Self) -> String
+pub fn ElastiCacheServerlessCache::full_engine_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ElastiCacheServerlessCache::logical_id(Self) -> String
+pub fn ElastiCacheServerlessCache::major_engine_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ElastiCacheServerlessCache::props_json(Self) -> @json.Json
+pub fn ElastiCacheServerlessCache::reader_endpoint_address(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ElastiCacheServerlessCache::reader_endpoint_port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn ElastiCacheServerlessCache::security_group_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn ElastiCacheServerlessCache::serverless_cache_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ElastiCacheServerlessCache::serverless_cache_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ElastiCacheServerlessCache::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ElastiCacheServerlessCache::subnet_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn ElastiCacheServerlessCache::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type ElastiCacheSubnetGroup
+pub fn ElastiCacheSubnetGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ElastiCacheSubnetGroup::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ElastiCacheSubnetGroup::fqn(Self) -> String
+pub fn ElastiCacheSubnetGroup::logical_id(Self) -> String
+pub fn ElastiCacheSubnetGroup::props_json(Self) -> @json.Json
+pub fn ElastiCacheSubnetGroup::subnet_group_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ElastiCacheSubnetGroup::subnet_group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ElastiCacheSubnetGroup::subnet_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn ElastiCacheSubnetGroup::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ElastiCacheSubnetGroup::vpc_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type KeyspacesKeyspace
+pub fn KeyspacesKeyspace::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn KeyspacesKeyspace::fqn(Self) -> String
+pub fn KeyspacesKeyspace::keyspace_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn KeyspacesKeyspace::keyspace_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn KeyspacesKeyspace::logical_id(Self) -> String
+pub fn KeyspacesKeyspace::props_json(Self) -> @json.Json
+pub fn KeyspacesKeyspace::replication_strategy(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type KeyspacesTable
+pub fn KeyspacesTable::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn KeyspacesTable::fqn(Self) -> String
+pub fn KeyspacesTable::keyspace_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn KeyspacesTable::latest_stream_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn KeyspacesTable::logical_id(Self) -> String
+pub fn KeyspacesTable::props_json(Self) -> @json.Json
+pub fn KeyspacesTable::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn KeyspacesTable::table_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn KeyspacesTable::table_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type KeyspacesType
+pub fn KeyspacesType::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn KeyspacesType::fqn(Self) -> String
+pub fn KeyspacesType::keyspace_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn KeyspacesType::keyspace_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn KeyspacesType::logical_id(Self) -> String
+pub fn KeyspacesType::props_json(Self) -> @json.Json
+pub fn KeyspacesType::type_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type MemoryDBACL
+pub fn MemoryDBACL::acl_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MemoryDBACL::acl_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MemoryDBACL::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn MemoryDBACL::fqn(Self) -> String
+pub fn MemoryDBACL::logical_id(Self) -> String
+pub fn MemoryDBACL::minimum_engine_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemoryDBACL::props_json(Self) -> @json.Json
+pub fn MemoryDBACL::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MemoryDBACL::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn MemoryDBACL::user_names(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+
+#external
+pub type MemoryDBCluster
+pub fn MemoryDBCluster::acl_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemoryDBCluster::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn MemoryDBCluster::cluster_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MemoryDBCluster::cluster_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MemoryDBCluster::endpoint_address(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemoryDBCluster::endpoint_port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn MemoryDBCluster::engine(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MemoryDBCluster::engine_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemoryDBCluster::fqn(Self) -> String
+pub fn MemoryDBCluster::logical_id(Self) -> String
+pub fn MemoryDBCluster::node_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MemoryDBCluster::number_of_shards(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn MemoryDBCluster::parameter_group_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemoryDBCluster::props_json(Self) -> @json.Json
+pub fn MemoryDBCluster::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MemoryDBCluster::subnet_group_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemoryDBCluster::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn MemoryDBCluster::tls_enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+
+#external
+pub type MemoryDBParameterGroup
+pub fn MemoryDBParameterGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn MemoryDBParameterGroup::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemoryDBParameterGroup::family(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemoryDBParameterGroup::fqn(Self) -> String
+pub fn MemoryDBParameterGroup::logical_id(Self) -> String
+pub fn MemoryDBParameterGroup::parameter_group_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MemoryDBParameterGroup::parameter_group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MemoryDBParameterGroup::props_json(Self) -> @json.Json
+pub fn MemoryDBParameterGroup::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type MemoryDBSubnetGroup
+pub fn MemoryDBSubnetGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn MemoryDBSubnetGroup::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemoryDBSubnetGroup::fqn(Self) -> String
+pub fn MemoryDBSubnetGroup::logical_id(Self) -> String
+pub fn MemoryDBSubnetGroup::props_json(Self) -> @json.Json
+pub fn MemoryDBSubnetGroup::subnet_group_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MemoryDBSubnetGroup::subnet_group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MemoryDBSubnetGroup::subnet_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn MemoryDBSubnetGroup::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn MemoryDBSubnetGroup::vpc_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type MemoryDBUser
+pub fn MemoryDBUser::access_string(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemoryDBUser::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn MemoryDBUser::authentication_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemoryDBUser::fqn(Self) -> String
+pub fn MemoryDBUser::logical_id(Self) -> String
+pub fn MemoryDBUser::minimum_engine_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MemoryDBUser::props_json(Self) -> @json.Json
+pub fn MemoryDBUser::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MemoryDBUser::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn MemoryDBUser::user_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MemoryDBUser::user_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type NeptuneDBCluster
+pub fn NeptuneDBCluster::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NeptuneDBCluster::associated_roles(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn NeptuneDBCluster::backup_retention_period(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::cluster_create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::copy_tags_to_snapshot(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::db_cluster_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NeptuneDBCluster::db_cluster_identifier(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NeptuneDBCluster::db_cluster_members(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn NeptuneDBCluster::db_cluster_parameter_group_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::db_cluster_resource_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::db_subnet_group_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::deletion_protection(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::enabled_cloudwatch_logs_exports(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn NeptuneDBCluster::endpoint(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::engine(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NeptuneDBCluster::engine_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::fqn(Self) -> String
+pub fn NeptuneDBCluster::hosted_zone_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::iam_database_authentication_enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::kms_key_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::logical_id(Self) -> String
+pub fn NeptuneDBCluster::multi_az(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::preferred_backup_window(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::preferred_maintenance_window(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::props_json(Self) -> @json.Json
+pub fn NeptuneDBCluster::reader_endpoint(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::serverless_v2_scaling_configuration(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn NeptuneDBCluster::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::storage_encrypted(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::storage_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBCluster::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn NeptuneDBCluster::vpc_security_group_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+
+#external
+pub type NeptuneDBClusterParameterGroup
+pub fn NeptuneDBClusterParameterGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NeptuneDBClusterParameterGroup::db_cluster_parameter_group_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBClusterParameterGroup::db_cluster_parameter_group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NeptuneDBClusterParameterGroup::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBClusterParameterGroup::family(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NeptuneDBClusterParameterGroup::fqn(Self) -> String
+pub fn NeptuneDBClusterParameterGroup::logical_id(Self) -> String
+pub fn NeptuneDBClusterParameterGroup::parameters(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn NeptuneDBClusterParameterGroup::props_json(Self) -> @json.Json
+pub fn NeptuneDBClusterParameterGroup::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type NeptuneDBInstance
+pub fn NeptuneDBInstance::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NeptuneDBInstance::auto_minor_version_upgrade(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NeptuneDBInstance::availability_zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBInstance::db_cluster_identifier(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBInstance::db_instance_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NeptuneDBInstance::db_instance_class(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBInstance::db_instance_identifier(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NeptuneDBInstance::db_subnet_group_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBInstance::dbi_resource_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBInstance::endpoint_address(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBInstance::endpoint_port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn NeptuneDBInstance::engine(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBInstance::engine_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBInstance::fqn(Self) -> String
+pub fn NeptuneDBInstance::kms_key_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBInstance::logical_id(Self) -> String
+pub fn NeptuneDBInstance::preferred_maintenance_window(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBInstance::promotion_tier(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn NeptuneDBInstance::props_json(Self) -> @json.Json
+pub fn NeptuneDBInstance::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBInstance::storage_encrypted(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NeptuneDBInstance::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type NeptuneDBParameterGroup
+pub fn NeptuneDBParameterGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NeptuneDBParameterGroup::db_parameter_group_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBParameterGroup::db_parameter_group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NeptuneDBParameterGroup::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBParameterGroup::family(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NeptuneDBParameterGroup::fqn(Self) -> String
+pub fn NeptuneDBParameterGroup::logical_id(Self) -> String
+pub fn NeptuneDBParameterGroup::parameters(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn NeptuneDBParameterGroup::props_json(Self) -> @json.Json
+pub fn NeptuneDBParameterGroup::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type NeptuneDBSubnetGroup
+pub fn NeptuneDBSubnetGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NeptuneDBSubnetGroup::db_subnet_group_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBSubnetGroup::db_subnet_group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NeptuneDBSubnetGroup::fqn(Self) -> String
+pub fn NeptuneDBSubnetGroup::logical_id(Self) -> String
+pub fn NeptuneDBSubnetGroup::props_json(Self) -> @json.Json
+pub fn NeptuneDBSubnetGroup::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneDBSubnetGroup::subnet_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn NeptuneDBSubnetGroup::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn NeptuneDBSubnetGroup::vpc_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type NeptuneGraphGraph
+pub fn NeptuneGraphGraph::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn NeptuneGraphGraph::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneGraphGraph::deletion_protection(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NeptuneGraphGraph::endpoint(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneGraphGraph::fqn(Self) -> String
+pub fn NeptuneGraphGraph::graph_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NeptuneGraphGraph::graph_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NeptuneGraphGraph::graph_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn NeptuneGraphGraph::kms_key_identifier(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneGraphGraph::logical_id(Self) -> String
+pub fn NeptuneGraphGraph::props_json(Self) -> @json.Json
+pub fn NeptuneGraphGraph::provisioned_memory(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn NeptuneGraphGraph::public_connectivity(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn NeptuneGraphGraph::replica_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn NeptuneGraphGraph::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn NeptuneGraphGraph::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn NeptuneGraphGraph::vector_search_dimension(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+
+#external
+pub type RedshiftCluster
+pub fn RedshiftCluster::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RedshiftCluster::availability_zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedshiftCluster::cluster_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedshiftCluster::cluster_identifier(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedshiftCluster::cluster_namespace_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedshiftCluster::cluster_status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedshiftCluster::cluster_subnet_group_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedshiftCluster::db_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedshiftCluster::encrypted(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn RedshiftCluster::endpoint_address(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedshiftCluster::endpoint_port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn RedshiftCluster::fqn(Self) -> String
+pub fn RedshiftCluster::kms_key_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedshiftCluster::logical_id(Self) -> String
+pub fn RedshiftCluster::master_password_secret_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedshiftCluster::master_username(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedshiftCluster::node_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedshiftCluster::number_of_nodes(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn RedshiftCluster::props_json(Self) -> @json.Json
+pub fn RedshiftCluster::publicly_accessible(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn RedshiftCluster::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn RedshiftCluster::vpc_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type RedshiftClusterParameterGroup
+pub fn RedshiftClusterParameterGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RedshiftClusterParameterGroup::cluster_parameter_group_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedshiftClusterParameterGroup::cluster_parameter_group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedshiftClusterParameterGroup::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedshiftClusterParameterGroup::family(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedshiftClusterParameterGroup::fqn(Self) -> String
+pub fn RedshiftClusterParameterGroup::logical_id(Self) -> String
+pub fn RedshiftClusterParameterGroup::parameters(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn RedshiftClusterParameterGroup::props_json(Self) -> @json.Json
+pub fn RedshiftClusterParameterGroup::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type RedshiftClusterSubnetGroup
+pub fn RedshiftClusterSubnetGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RedshiftClusterSubnetGroup::cluster_subnet_group_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedshiftClusterSubnetGroup::cluster_subnet_group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedshiftClusterSubnetGroup::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedshiftClusterSubnetGroup::fqn(Self) -> String
+pub fn RedshiftClusterSubnetGroup::logical_id(Self) -> String
+pub fn RedshiftClusterSubnetGroup::props_json(Self) -> @json.Json
+pub fn RedshiftClusterSubnetGroup::subnet_group_status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedshiftClusterSubnetGroup::subnet_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn RedshiftClusterSubnetGroup::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn RedshiftClusterSubnetGroup::vpc_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type RedshiftEventSubscription
+pub fn RedshiftEventSubscription::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RedshiftEventSubscription::enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn RedshiftEventSubscription::event_categories(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn RedshiftEventSubscription::event_subscription_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedshiftEventSubscription::fqn(Self) -> String
+pub fn RedshiftEventSubscription::logical_id(Self) -> String
+pub fn RedshiftEventSubscription::props_json(Self) -> @json.Json
+pub fn RedshiftEventSubscription::severity(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedshiftEventSubscription::sns_topic_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedshiftEventSubscription::source_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn RedshiftEventSubscription::source_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedshiftEventSubscription::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedshiftEventSubscription::subscription_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedshiftEventSubscription::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type RedshiftServerlessNamespace
+pub fn RedshiftServerlessNamespace::admin_password_secret_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedshiftServerlessNamespace::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RedshiftServerlessNamespace::db_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedshiftServerlessNamespace::fqn(Self) -> String
+pub fn RedshiftServerlessNamespace::logical_id(Self) -> String
+pub fn RedshiftServerlessNamespace::namespace_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedshiftServerlessNamespace::namespace_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedshiftServerlessNamespace::namespace_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedshiftServerlessNamespace::props_json(Self) -> @json.Json
+pub fn RedshiftServerlessNamespace::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type RedshiftServerlessWorkgroup
+pub fn RedshiftServerlessWorkgroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RedshiftServerlessWorkgroup::endpoint_address(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedshiftServerlessWorkgroup::endpoint_port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn RedshiftServerlessWorkgroup::fqn(Self) -> String
+pub fn RedshiftServerlessWorkgroup::logical_id(Self) -> String
+pub fn RedshiftServerlessWorkgroup::namespace_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedshiftServerlessWorkgroup::props_json(Self) -> @json.Json
+pub fn RedshiftServerlessWorkgroup::publicly_accessible(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn RedshiftServerlessWorkgroup::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedshiftServerlessWorkgroup::workgroup_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedshiftServerlessWorkgroup::workgroup_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedshiftServerlessWorkgroup::workgroup_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type SimpleDBDomain
+pub fn SimpleDBDomain::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SimpleDBDomain::domain_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SimpleDBDomain::domain_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SimpleDBDomain::fqn(Self) -> String
+pub fn SimpleDBDomain::logical_id(Self) -> String
+pub fn SimpleDBDomain::props_json(Self) -> @json.Json
+
+#external
+pub type TimestreamDatabase
+pub fn TimestreamDatabase::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn TimestreamDatabase::database_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TimestreamDatabase::database_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TimestreamDatabase::fqn(Self) -> String
+pub fn TimestreamDatabase::kms_key_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn TimestreamDatabase::logical_id(Self) -> String
+pub fn TimestreamDatabase::props_json(Self) -> @json.Json
+pub fn TimestreamDatabase::table_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn TimestreamDatabase::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type TimestreamDbInstance
+pub fn TimestreamDbInstance::allocated_storage(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn TimestreamDbInstance::arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TimestreamDbInstance::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn TimestreamDbInstance::db_instance_type(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TimestreamDbInstance::endpoint(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn TimestreamDbInstance::fqn(Self) -> String
+pub fn TimestreamDbInstance::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TimestreamDbInstance::influx_auth_parameters_secret_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn TimestreamDbInstance::logical_id(Self) -> String
+pub fn TimestreamDbInstance::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TimestreamDbInstance::port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn TimestreamDbInstance::props_json(Self) -> @json.Json
+pub fn TimestreamDbInstance::status(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TimestreamDbInstance::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn TimestreamDbInstance::vpc_subnet_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+
+#external
+pub type TimestreamScheduledQuery
+pub fn TimestreamScheduledQuery::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn TimestreamScheduledQuery::fqn(Self) -> String
+pub fn TimestreamScheduledQuery::logical_id(Self) -> String
+pub fn TimestreamScheduledQuery::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TimestreamScheduledQuery::props_json(Self) -> @json.Json
+pub fn TimestreamScheduledQuery::scheduled_query_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TimestreamScheduledQuery::state(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TimestreamScheduledQuery::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type TimestreamTable
+pub fn TimestreamTable::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn TimestreamTable::database_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TimestreamTable::fqn(Self) -> String
+pub fn TimestreamTable::logical_id(Self) -> String
+pub fn TimestreamTable::magnetic_store_write_properties(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TimestreamTable::props_json(Self) -> @json.Json
+pub fn TimestreamTable::retention_properties(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TimestreamTable::table_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TimestreamTable::table_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TimestreamTable::table_status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TimestreamTable::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+// Type aliases
+
+// Traits

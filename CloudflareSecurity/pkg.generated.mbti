@@ -1,0 +1,1956 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/CloudflareSecurity"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Cloudflare",
+  "opraying/alchemy/CloudflareRuntime",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
+  "opraying/effect/Process",
+}
+
+// Values
+pub fn[R] access_all_worker_previews() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] access_all_workers() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_application(String, type_~ : &@Alchemy.StringInput, application_id? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, domain? : &@Alchemy.StringInput, destinations? : &@Alchemy.JsonInput, oauth_configuration? : &@Alchemy.JsonInput, saas_app? : &@Alchemy.JsonInput, cors_headers? : &@Alchemy.JsonInput, options_preflight_bypass? : &@Alchemy.BoolInput, same_site_cookie_attribute? : &@Alchemy.StringInput, http_only_cookie_attribute? : &@Alchemy.BoolInput, enable_binding_cookie? : &@Alchemy.BoolInput, path_cookie_attribute? : &@Alchemy.BoolInput, eager_redirect_cookie_setting? : &@Alchemy.BoolInput, session_duration? : &@Alchemy.StringInput, allowed_idps? : &@Alchemy.StringListInput, auto_redirect_to_identity? : &@Alchemy.BoolInput, app_launcher_visible? : &@Alchemy.BoolInput, tags? : &@Alchemy.StringListInput, policies? : &@Alchemy.JsonInput, adopt? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[AccessApplication, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_application_json(String, @json.Json) -> @Effect.Effect[AccessApplication, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] access_application_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AccessApplication]], @Effect.NoError, RIn]
+
+pub fn[R] access_application_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AccessApplication, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_bookmark(String, domain~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, logo_url? : &@Alchemy.StringInput, app_launcher_visible? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[AccessBookmark, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_bookmark_json(String, @json.Json) -> @Effect.Effect[AccessBookmark, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] access_bookmark_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AccessBookmark]], @Effect.NoError, RIn]
+
+pub fn[R] access_bookmark_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AccessBookmark, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_certificate(String, certificate~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, associated_hostnames? : &@Alchemy.StringListInput, extra? : @json.Json) -> @Effect.Effect[AccessCertificate, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_certificate_json(String, @json.Json) -> @Effect.Effect[AccessCertificate, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] access_certificate_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AccessCertificate]], @Effect.NoError, RIn]
+
+pub fn[R] access_certificate_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AccessCertificate, @Effect.NoError, R]
+
+pub fn[R] access_context() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_custom_page(String, type_~ : &@Alchemy.StringInput, custom_html~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[AccessCustomPage, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_custom_page_json(String, @json.Json) -> @Effect.Effect[AccessCustomPage, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] access_custom_page_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AccessCustomPage]], @Effect.NoError, RIn]
+
+pub fn[R] access_custom_page_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AccessCustomPage, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_group(String, include_~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, exclude? : &@Alchemy.JsonInput, require? : &@Alchemy.JsonInput, is_default? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[AccessGroup, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_group_json(String, @json.Json) -> @Effect.Effect[AccessGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] access_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AccessGroup]], @Effect.NoError, RIn]
+
+pub fn[R] access_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AccessGroup, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_identity_provider(String, type_~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, zone_id? : &@Alchemy.StringInput, scim_config? : &@Alchemy.JsonInput, config? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[AccessIdentityProvider, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_identity_provider_json(String, @json.Json) -> @Effect.Effect[AccessIdentityProvider, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] access_identity_provider_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AccessIdentityProvider]], @Effect.NoError, RIn]
+
+pub fn[R] access_identity_provider_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AccessIdentityProvider, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_infrastructure_target(String, hostname~ : &@Alchemy.StringInput, ip~ : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[AccessInfrastructureTarget, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_infrastructure_target_json(String, @json.Json) -> @Effect.Effect[AccessInfrastructureTarget, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] access_infrastructure_target_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AccessInfrastructureTarget]], @Effect.NoError, RIn]
+
+pub fn[R] access_infrastructure_target_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AccessInfrastructureTarget, @Effect.NoError, R]
+
+pub fn access_is_access_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] access_is_application(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] access_is_bookmark(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] access_is_certificate(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] access_is_custom_page(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn access_is_declared_application_not_found(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] access_is_group(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] access_is_identity_provider(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] access_is_infrastructure_target(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] access_is_key_configuration(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] access_is_mcp_portal(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] access_is_mcp_server(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] access_is_service_token(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] access_is_tag(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_key_configuration(String, key_rotation_interval_days~ : &@Alchemy.NumberInput, extra? : @json.Json) -> @Effect.Effect[AccessKeyConfiguration, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_key_configuration_json(String, @json.Json) -> @Effect.Effect[AccessKeyConfiguration, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] access_key_configuration_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AccessKeyConfiguration]], @Effect.NoError, RIn]
+
+pub fn[R] access_key_configuration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AccessKeyConfiguration, @Effect.NoError, R]
+
+pub fn[RIn : @Process.HasChildProcessSpawner] access_live() -> @Effect.Layer[@Effect.Provided[@Cloudflare.AccessService], @Effect.NoError, RIn]
+
+pub fn[R : @Cloudflare.HasProviders] access_mcp_portal(String, hostname~ : &@Alchemy.StringInput, portal_id? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, allow_code_mode? : &@Alchemy.BoolInput, secure_web_gateway? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[AccessMcpPortal, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_mcp_portal_json(String, @json.Json) -> @Effect.Effect[AccessMcpPortal, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] access_mcp_portal_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AccessMcpPortal]], @Effect.NoError, RIn]
+
+pub fn[R] access_mcp_portal_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AccessMcpPortal, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_mcp_server(String, hostname~ : &@Alchemy.StringInput, auth_type~ : &@Alchemy.StringInput, server_id? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, auth_credentials? : &@Alchemy.JsonInput, client_secret? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, secure_web_gateway? : &@Alchemy.BoolInput, is_shared_oauth_callback_enabled? : &@Alchemy.BoolInput, updated_tools? : &@Alchemy.JsonInput, updated_prompts? : &@Alchemy.JsonInput, sync? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[AccessMcpServer, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_mcp_server_json(String, @json.Json) -> @Effect.Effect[AccessMcpServer, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] access_mcp_server_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AccessMcpServer]], @Effect.NoError, RIn]
+
+pub fn[R] access_mcp_server_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AccessMcpServer, @Effect.NoError, R]
+
+pub fn[R] access_normalize_policy_rule(rule~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] access_normalize_policy_rules(rules~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_organization(String, auth_domain~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, session_duration? : &@Alchemy.StringInput, allow_authenticate_via_warp? : &@Alchemy.BoolInput, is_ui_read_only? : &@Alchemy.BoolInput, auto_redirect_to_identity? : &@Alchemy.BoolInput, ui_read_only_toggle_reason? : &@Alchemy.StringInput, user_seat_expiration_inactive_time? : &@Alchemy.StringInput, warp_auth_session_duration? : &@Alchemy.StringInput, login_design? : &@Alchemy.JsonInput, custom_pages? : &@Alchemy.JsonInput, deny_unmatched_requests? : &@Alchemy.BoolInput, deny_unmatched_requests_exempted_zone_names? : &@Alchemy.StringListInput, disable_end_user_app_creation? : &@Alchemy.BoolInput, mfa_config? : &@Alchemy.JsonInput, mfa_piv_key_requirements? : &@Alchemy.JsonInput, mfa_required_for_all_apps? : &@Alchemy.BoolInput, service_token_inactivity? : &@Alchemy.JsonInput, strict_service_token_auth? : &@Alchemy.BoolInput, warp_auth_non_browser401? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[AccessOrganization, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_organization_json(String, @json.Json) -> @Effect.Effect[AccessOrganization, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] access_organization_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AccessOrganization]], @Effect.NoError, RIn]
+
+pub fn[R] access_organization_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AccessOrganization, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_policy(String, decision~ : &@Alchemy.JsonInput, include_~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, exclude? : &@Alchemy.JsonInput, require? : &@Alchemy.JsonInput, session_duration? : &@Alchemy.StringInput, approval_required? : &@Alchemy.BoolInput, purpose_justification_required? : &@Alchemy.BoolInput, purpose_justification_prompt? : &@Alchemy.StringInput, approval_groups? : &@Alchemy.JsonInput, isolation_required? : &@Alchemy.BoolInput, connection_rules? : &@Alchemy.JsonInput, mfa_config? : &@Alchemy.JsonInput, adopt? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[AccessPolicy, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_policy_json(String, @json.Json) -> @Effect.Effect[AccessPolicy, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] access_policy_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AccessPolicy]], @Effect.NoError, RIn]
+
+pub fn[R] access_policy_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AccessPolicy, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_service_token(String, name? : &@Alchemy.StringInput, duration? : &@Alchemy.StringInput, client_secret_version? : &@Alchemy.NumberInput, previous_client_secret_expires_at? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[AccessServiceToken, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_service_token_json(String, @json.Json) -> @Effect.Effect[AccessServiceToken, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] access_service_token_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AccessServiceToken]], @Effect.NoError, RIn]
+
+pub fn[R] access_service_token_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AccessServiceToken, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_tag(String, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[AccessTag, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] access_tag_json(String, @json.Json) -> @Effect.Effect[AccessTag, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] access_tag_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AccessTag]], @Effect.NoError, RIn]
+
+pub fn[R] access_tag_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AccessTag, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] api_shield_configuration(String, zone_id~ : &@Alchemy.StringInput, auth_id_characteristics~ : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[ApiShieldConfiguration, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] api_shield_configuration_json(String, @json.Json) -> @Effect.Effect[ApiShieldConfiguration, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] api_shield_configuration_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ApiShieldConfiguration]], @Effect.NoError, RIn]
+
+pub fn[R] api_shield_configuration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ApiShieldConfiguration, @Effect.NoError, R]
+
+pub fn[R] api_shield_is_configuration(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] api_shield_is_label(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] api_shield_is_operation(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] api_shield_is_user_schema(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] api_shield_label(String, zone_id~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[ApiShieldLabel, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] api_shield_label_json(String, @json.Json) -> @Effect.Effect[ApiShieldLabel, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] api_shield_label_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ApiShieldLabel]], @Effect.NoError, RIn]
+
+pub fn[R] api_shield_label_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ApiShieldLabel, @Effect.NoError, R]
+
+pub fn[R] api_shield_normalize_endpoint(endpoint~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] api_shield_operation(String, zone_id~ : &@Alchemy.StringInput, method_~ : &@Alchemy.StringInput, host~ : &@Alchemy.StringInput, endpoint~ : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[ApiShieldOperation, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] api_shield_operation_json(String, @json.Json) -> @Effect.Effect[ApiShieldOperation, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] api_shield_operation_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ApiShieldOperation]], @Effect.NoError, RIn]
+
+pub fn[R] api_shield_operation_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ApiShieldOperation, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] api_shield_user_schema(String, zone_id~ : &@Alchemy.StringInput, schema~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, validation_enabled? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[ApiShieldUserSchema, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] api_shield_user_schema_json(String, @json.Json) -> @Effect.Effect[ApiShieldUserSchema, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] api_shield_user_schema_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ApiShieldUserSchema]], @Effect.NoError, RIn]
+
+pub fn[R] api_shield_user_schema_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ApiShieldUserSchema, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] api_token_account_api_token(String, name? : &@Alchemy.StringInput, account_id? : &@Alchemy.StringInput, policies? : &@Alchemy.JsonInput, expires_on? : &@Alchemy.StringInput, not_before? : &@Alchemy.StringInput, condition? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[ApiTokenAccountApiToken, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] api_token_account_api_token_json(String, @json.Json) -> @Effect.Effect[ApiTokenAccountApiToken, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] api_token_account_api_token_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ApiTokenAccountApiToken]], @Effect.NoError, RIn]
+
+pub fn[R] api_token_account_api_token_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ApiTokenAccountApiToken, @Effect.NoError, R]
+
+pub fn[R] api_token_build_condition_payload(condition? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] api_token_collect_policies(props? : @json.Json, bindings~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] api_token_condition_fingerprint(condition? : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] api_token_find_top_level_worker_script_key(policies~ : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] api_token_permission_groups() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] api_token_permission_groups_by_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] api_token_policy_fingerprint(policies~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] api_token_resolve_permission_group(ref_~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] api_token_resolve_policies(policies~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] api_token_user_api_token(String, name? : &@Alchemy.StringInput, account_id? : &@Alchemy.StringInput, policies? : &@Alchemy.JsonInput, expires_on? : &@Alchemy.StringInput, not_before? : &@Alchemy.StringInput, condition? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[ApiTokenUserApiToken, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] api_token_user_api_token_json(String, @json.Json) -> @Effect.Effect[ApiTokenUserApiToken, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] api_token_user_api_token_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ApiTokenUserApiToken]], @Effect.NoError, RIn]
+
+pub fn[R] api_token_user_api_token_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ApiTokenUserApiToken, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] bot_management(String, zone_id~ : &@Alchemy.StringInput, ai_search? : &@Alchemy.StringInput, ai_user? : &@Alchemy.StringInput, ai_training? : &@Alchemy.StringInput, bot_preference_sync_enabled? : &@Alchemy.BoolInput, ai_bots_protection? : &@Alchemy.StringInput, crawler_protection? : &@Alchemy.StringInput, content_bots_protection? : &@Alchemy.StringInput, cf_robots_variant? : &@Alchemy.StringInput, enable_js? : &@Alchemy.BoolInput, is_robots_txt_managed? : &@Alchemy.BoolInput, fight_mode? : &@Alchemy.BoolInput, sbfm_definitely_automated? : &@Alchemy.StringInput, sbfm_likely_automated? : &@Alchemy.StringInput, sbfm_verified_bots? : &@Alchemy.StringInput, sbfm_static_resource_protection? : &@Alchemy.BoolInput, optimize_wordpress? : &@Alchemy.BoolInput, auto_update_model? : &@Alchemy.BoolInput, bm_cookie_enabled? : &@Alchemy.BoolInput, suppress_session_score? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[BotManagement, @Effect.NoError, R]
+
+pub fn[R] bot_management_is_bot_management(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] bot_management_json(String, @json.Json) -> @Effect.Effect[BotManagement, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] bot_management_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BotManagement]], @Effect.NoError, RIn]
+
+pub fn[R] bot_management_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BotManagement, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] certificate_authorities_hostname_association(String, zone_id~ : &@Alchemy.StringInput, hostnames~ : &@Alchemy.StringListInput, mtls_certificate_id? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[CertificateAuthoritiesHostnameAssociation, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] certificate_authorities_hostname_association_json(String, @json.Json) -> @Effect.Effect[CertificateAuthoritiesHostnameAssociation, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] certificate_authorities_hostname_association_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CertificateAuthoritiesHostnameAssociation]], @Effect.NoError, RIn]
+
+pub fn[R] certificate_authorities_hostname_association_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CertificateAuthoritiesHostnameAssociation, @Effect.NoError, R]
+
+pub fn[R] certificate_authorities_is_hostname_association(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] client_certificate(String, zone_id~ : &@Alchemy.StringInput, csr~ : &@Alchemy.StringInput, validity_days~ : &@Alchemy.NumberInput, extra? : @json.Json) -> @Effect.Effect[ClientCertificate, @Effect.NoError, R]
+
+pub fn[R] client_certificate_is_client_certificate(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] client_certificate_json(String, @json.Json) -> @Effect.Effect[ClientCertificate, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] client_certificate_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ClientCertificate]], @Effect.NoError, RIn]
+
+pub fn[R] client_certificate_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ClientCertificate, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] content_scanning(String, zone_id~ : &@Alchemy.StringInput, enabled? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[ContentScanning, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] content_scanning_expression(String, zone_id~ : &@Alchemy.StringInput, payload~ : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[ContentScanningExpression, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] content_scanning_expression_json(String, @json.Json) -> @Effect.Effect[ContentScanningExpression, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] content_scanning_expression_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ContentScanningExpression]], @Effect.NoError, RIn]
+
+pub fn[R] content_scanning_expression_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ContentScanningExpression, @Effect.NoError, R]
+
+pub fn[R] content_scanning_is_content_scanning(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] content_scanning_is_expression(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] content_scanning_json(String, @json.Json) -> @Effect.Effect[ContentScanning, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] content_scanning_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ContentScanning]], @Effect.NoError, RIn]
+
+pub fn[R] content_scanning_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ContentScanning, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] custom_certificate(String, zone_id~ : &@Alchemy.StringInput, certificate~ : &@Alchemy.StringInput, private_key? : &@Alchemy.JsonInput, custom_csr_id? : &@Alchemy.StringInput, bundle_method? : &@Alchemy.StringInput, type_? : &@Alchemy.StringInput, geo_restrictions? : &@Alchemy.JsonInput, policy? : &@Alchemy.StringInput, deploy? : &@Alchemy.StringInput, priority? : &@Alchemy.NumberInput, extra? : @json.Json) -> @Effect.Effect[CustomCertificate, @Effect.NoError, R]
+
+pub fn[R] custom_certificate_is_custom_certificate(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] custom_certificate_json(String, @json.Json) -> @Effect.Effect[CustomCertificate, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] custom_certificate_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CustomCertificate]], @Effect.NoError, RIn]
+
+pub fn[R] custom_certificate_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CustomCertificate, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ddos_protection_ddos_allowlist_entry(String, prefix~ : &@Alchemy.StringInput, comment? : &@Alchemy.StringInput, enabled? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[DdosProtectionDdosAllowlistEntry, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ddos_protection_ddos_allowlist_entry_json(String, @json.Json) -> @Effect.Effect[DdosProtectionDdosAllowlistEntry, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] ddos_protection_ddos_allowlist_entry_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DdosProtectionDdosAllowlistEntry]], @Effect.NoError, RIn]
+
+pub fn[R] ddos_protection_ddos_allowlist_entry_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DdosProtectionDdosAllowlistEntry, @Effect.NoError, R]
+
+pub fn[R] ddos_protection_is_ddos_allowlist_entry(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] ddos_protection_is_syn_protection_filter(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] ddos_protection_is_syn_protection_rule(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] ddos_protection_is_tcp_flow_protection_filter(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] ddos_protection_is_tcp_flow_protection_rule(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ddos_protection_syn_protection_filter(String, expression~ : &@Alchemy.StringInput, mode~ : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[DdosProtectionSynProtectionFilter, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ddos_protection_syn_protection_filter_json(String, @json.Json) -> @Effect.Effect[DdosProtectionSynProtectionFilter, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] ddos_protection_syn_protection_filter_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DdosProtectionSynProtectionFilter]], @Effect.NoError, RIn]
+
+pub fn[R] ddos_protection_syn_protection_filter_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DdosProtectionSynProtectionFilter, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ddos_protection_syn_protection_rule(String, scope~ : &@Alchemy.StringInput, mode~ : &@Alchemy.StringInput, burst_sensitivity~ : &@Alchemy.StringInput, rate_sensitivity~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, mitigation_type? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[DdosProtectionSynProtectionRule, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ddos_protection_syn_protection_rule_json(String, @json.Json) -> @Effect.Effect[DdosProtectionSynProtectionRule, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] ddos_protection_syn_protection_rule_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DdosProtectionSynProtectionRule]], @Effect.NoError, RIn]
+
+pub fn[R] ddos_protection_syn_protection_rule_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DdosProtectionSynProtectionRule, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ddos_protection_tcp_flow_protection_filter(String, expression~ : &@Alchemy.StringInput, mode~ : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[DdosProtectionTcpFlowProtectionFilter, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ddos_protection_tcp_flow_protection_filter_json(String, @json.Json) -> @Effect.Effect[DdosProtectionTcpFlowProtectionFilter, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] ddos_protection_tcp_flow_protection_filter_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DdosProtectionTcpFlowProtectionFilter]], @Effect.NoError, RIn]
+
+pub fn[R] ddos_protection_tcp_flow_protection_filter_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DdosProtectionTcpFlowProtectionFilter, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ddos_protection_tcp_flow_protection_rule(String, scope~ : &@Alchemy.StringInput, mode~ : &@Alchemy.StringInput, burst_sensitivity~ : &@Alchemy.StringInput, rate_sensitivity~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[DdosProtectionTcpFlowProtectionRule, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ddos_protection_tcp_flow_protection_rule_json(String, @json.Json) -> @Effect.Effect[DdosProtectionTcpFlowProtectionRule, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] ddos_protection_tcp_flow_protection_rule_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DdosProtectionTcpFlowProtectionRule]], @Effect.NoError, RIn]
+
+pub fn[R] ddos_protection_tcp_flow_protection_rule_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DdosProtectionTcpFlowProtectionRule, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] devices_device_custom_profile(String, match_~ : &@Alchemy.StringInput, precedence~ : &@Alchemy.NumberInput, name? : &@Alchemy.StringInput, enabled? : &@Alchemy.BoolInput, description? : &@Alchemy.StringInput, include_? : &@Alchemy.JsonInput, exclude? : &@Alchemy.JsonInput, fallback_domains? : &@Alchemy.JsonInput, captive_portal? : &@Alchemy.NumberInput, auto_connect? : &@Alchemy.NumberInput, allowed_to_leave? : &@Alchemy.BoolInput, allow_mode_switch? : &@Alchemy.BoolInput, allow_updates? : &@Alchemy.BoolInput, disable_auto_fallback? : &@Alchemy.BoolInput, exclude_office_ips? : &@Alchemy.BoolInput, switch_locked? : &@Alchemy.BoolInput, service_mode_v2? : &@Alchemy.JsonInput, lan_allow_minutes? : &@Alchemy.NumberInput, lan_allow_subnet_size? : &@Alchemy.NumberInput, register_interface_ip_with_dns? : &@Alchemy.BoolInput, sccm_vpn_boundary_support? : &@Alchemy.BoolInput, support_url? : &@Alchemy.StringInput, tunnel_protocol? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[DevicesDeviceCustomProfile, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] devices_device_custom_profile_json(String, @json.Json) -> @Effect.Effect[DevicesDeviceCustomProfile, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] devices_device_custom_profile_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DevicesDeviceCustomProfile]], @Effect.NoError, RIn]
+
+pub fn[R] devices_device_custom_profile_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DevicesDeviceCustomProfile, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] devices_device_default_profile(String, mode? : &@Alchemy.StringInput, split_tunnel_include? : &@Alchemy.JsonInput, split_tunnel_exclude? : &@Alchemy.JsonInput, fallback_domains? : &@Alchemy.JsonInput, captive_portal? : &@Alchemy.NumberInput, auto_connect? : &@Alchemy.NumberInput, allowed_to_leave? : &@Alchemy.BoolInput, allow_mode_switch? : &@Alchemy.BoolInput, allow_updates? : &@Alchemy.BoolInput, disable_auto_fallback? : &@Alchemy.BoolInput, exclude_office_ips? : &@Alchemy.BoolInput, switch_locked? : &@Alchemy.BoolInput, service_mode_v2? : &@Alchemy.JsonInput, lan_allow_minutes? : &@Alchemy.NumberInput, lan_allow_subnet_size? : &@Alchemy.NumberInput, register_interface_ip_with_dns? : &@Alchemy.BoolInput, sccm_vpn_boundary_support? : &@Alchemy.BoolInput, support_url? : &@Alchemy.StringInput, tunnel_protocol? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[DevicesDeviceDefaultProfile, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] devices_device_default_profile_json(String, @json.Json) -> @Effect.Effect[DevicesDeviceDefaultProfile, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] devices_device_default_profile_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DevicesDeviceDefaultProfile]], @Effect.NoError, RIn]
+
+pub fn[R] devices_device_default_profile_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DevicesDeviceDefaultProfile, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] devices_device_dex_test(String, data~ : &@Alchemy.JsonInput, interval~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, enabled? : &@Alchemy.BoolInput, description? : &@Alchemy.StringInput, target_policies? : &@Alchemy.JsonInput, targeted? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[DevicesDeviceDexTest, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] devices_device_dex_test_json(String, @json.Json) -> @Effect.Effect[DevicesDeviceDexTest, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] devices_device_dex_test_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DevicesDeviceDexTest]], @Effect.NoError, RIn]
+
+pub fn[R] devices_device_dex_test_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DevicesDeviceDexTest, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] devices_device_managed_network(String, config~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[DevicesDeviceManagedNetwork, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] devices_device_managed_network_json(String, @json.Json) -> @Effect.Effect[DevicesDeviceManagedNetwork, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] devices_device_managed_network_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DevicesDeviceManagedNetwork]], @Effect.NoError, RIn]
+
+pub fn[R] devices_device_managed_network_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DevicesDeviceManagedNetwork, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] devices_device_posture_integration(String, type_~ : &@Alchemy.StringInput, interval~ : &@Alchemy.StringInput, config~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[DevicesDevicePostureIntegration, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] devices_device_posture_integration_json(String, @json.Json) -> @Effect.Effect[DevicesDevicePostureIntegration, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] devices_device_posture_integration_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DevicesDevicePostureIntegration]], @Effect.NoError, RIn]
+
+pub fn[R] devices_device_posture_integration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DevicesDevicePostureIntegration, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] devices_device_posture_rule(String, type_~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, schedule? : &@Alchemy.StringInput, expiration? : &@Alchemy.StringInput, match_? : &@Alchemy.JsonInput, input? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[DevicesDevicePostureRule, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] devices_device_posture_rule_json(String, @json.Json) -> @Effect.Effect[DevicesDevicePostureRule, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] devices_device_posture_rule_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DevicesDevicePostureRule]], @Effect.NoError, RIn]
+
+pub fn[R] devices_device_posture_rule_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DevicesDevicePostureRule, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] devices_device_settings(String, disable_for_time? : &@Alchemy.NumberInput, external_emergency_signal_enabled? : &@Alchemy.BoolInput, external_emergency_signal_fingerprint? : &@Alchemy.StringInput, external_emergency_signal_interval? : &@Alchemy.StringInput, external_emergency_signal_url? : &@Alchemy.StringInput, gateway_proxy_enabled? : &@Alchemy.BoolInput, gateway_udp_proxy_enabled? : &@Alchemy.BoolInput, root_certificate_installation_enabled? : &@Alchemy.BoolInput, use_zt_virtual_ip? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[DeviceSettings, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] devices_device_settings_json(String, @json.Json) -> @Effect.Effect[DeviceSettings, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] devices_device_settings_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DeviceSettings]], @Effect.NoError, RIn]
+
+pub fn[R] devices_device_settings_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DeviceSettings, @Effect.NoError, R]
+
+pub fn[R] devices_is_device_custom_profile(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] devices_is_device_dex_test(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] devices_is_device_managed_network(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] devices_is_device_posture_integration(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] devices_is_device_posture_rule(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] devices_is_device_settings(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] dlp_entry(String, name? : &@Alchemy.StringInput, enabled? : &@Alchemy.BoolInput, pattern? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, profile_id? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[DlpEntry, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] dlp_entry_json(String, @json.Json) -> @Effect.Effect[DlpEntry, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_entry_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DlpEntry]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_entry_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DlpEntry, @Effect.NoError, R]
+
+pub fn[R] dlp_is_entry(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] dlp_is_profile(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] dlp_profile(String, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, allowed_match_count? : &@Alchemy.NumberInput, ocr_enabled? : &@Alchemy.BoolInput, confidence_threshold? : &@Alchemy.StringInput, entries? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[DlpProfile, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] dlp_profile_json(String, @json.Json) -> @Effect.Effect[DlpProfile, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_profile_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DlpProfile]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_profile_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DlpProfile, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] firewall_access_rule(String, configuration~ : &@Alchemy.JsonInput, mode~ : &@Alchemy.StringInput, zone_id? : &@Alchemy.StringInput, notes? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[FirewallAccessRule, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] firewall_access_rule_json(String, @json.Json) -> @Effect.Effect[FirewallAccessRule, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] firewall_access_rule_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[FirewallAccessRule]], @Effect.NoError, RIn]
+
+pub fn[R] firewall_access_rule_ref(String, stack? : String, stage? : String) -> @Effect.Effect[FirewallAccessRule, @Effect.NoError, R]
+
+pub fn[R] firewall_is_access_rule(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] firewall_is_lockdown(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] firewall_is_ua_rule(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] firewall_lockdown(String, zone_id~ : &@Alchemy.StringInput, urls~ : &@Alchemy.StringListInput, configurations~ : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, paused? : &@Alchemy.BoolInput, priority? : &@Alchemy.NumberInput, extra? : @json.Json) -> @Effect.Effect[FirewallLockdown, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] firewall_lockdown_json(String, @json.Json) -> @Effect.Effect[FirewallLockdown, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] firewall_lockdown_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[FirewallLockdown]], @Effect.NoError, RIn]
+
+pub fn[R] firewall_lockdown_ref(String, stack? : String, stage? : String) -> @Effect.Effect[FirewallLockdown, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] firewall_ua_rule(String, zone_id~ : &@Alchemy.StringInput, user_agent~ : &@Alchemy.StringInput, mode~ : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, paused? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[FirewallUaRule, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] firewall_ua_rule_json(String, @json.Json) -> @Effect.Effect[FirewallUaRule, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] firewall_ua_rule_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[FirewallUaRule]], @Effect.NoError, RIn]
+
+pub fn[R] firewall_ua_rule_ref(String, stack? : String, stage? : String) -> @Effect.Effect[FirewallUaRule, @Effect.NoError, R]
+
+pub fn[R] iam_is_resource_group(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] iam_is_user_group(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] iam_is_user_group_membership(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] iam_resource_group(String, scope~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[IamResourceGroup, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] iam_resource_group_json(String, @json.Json) -> @Effect.Effect[IamResourceGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] iam_resource_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[IamResourceGroup]], @Effect.NoError, RIn]
+
+pub fn[R] iam_resource_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[IamResourceGroup, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] iam_user_group(String, name? : &@Alchemy.StringInput, policies? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[IamUserGroup, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] iam_user_group_json(String, @json.Json) -> @Effect.Effect[IamUserGroup, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] iam_user_group_membership(String, user_group~ : &@Alchemy.StringInput, member_id~ : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[IamUserGroupMembership, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] iam_user_group_membership_json(String, @json.Json) -> @Effect.Effect[IamUserGroupMembership, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] iam_user_group_membership_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[IamUserGroupMembership]], @Effect.NoError, RIn]
+
+pub fn[R] iam_user_group_membership_ref(String, stack? : String, stage? : String) -> @Effect.Effect[IamUserGroupMembership, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] iam_user_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[IamUserGroup]], @Effect.NoError, RIn]
+
+pub fn[R] iam_user_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[IamUserGroup, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] keyless_certificate(String, zone_id~ : &@Alchemy.StringInput, certificate~ : &@Alchemy.StringInput, host~ : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, name? : &@Alchemy.StringInput, bundle_method? : &@Alchemy.StringInput, enabled? : &@Alchemy.BoolInput, tunnel? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[KeylessCertificate, @Effect.NoError, R]
+
+pub fn[R] keyless_certificate_is_keyless_certificate(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] keyless_certificate_json(String, @json.Json) -> @Effect.Effect[KeylessCertificate, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] keyless_certificate_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[KeylessCertificate]], @Effect.NoError, RIn]
+
+pub fn[R] keyless_certificate_ref(String, stack? : String, stage? : String) -> @Effect.Effect[KeylessCertificate, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] leaked_credential_check(String, zone_id~ : &@Alchemy.StringInput, enabled? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[LeakedCredentialCheck, @Effect.NoError, R]
+
+pub fn[R] leaked_credential_check_is_leaked_credential_check(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] leaked_credential_check_is_leaked_credential_detection(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] leaked_credential_check_json(String, @json.Json) -> @Effect.Effect[LeakedCredentialCheck, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] leaked_credential_check_leaked_credential_detection(String, zone_id~ : &@Alchemy.StringInput, username? : &@Alchemy.StringInput, password? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[LeakedCredentialCheckLeakedCredentialDetection, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] leaked_credential_check_leaked_credential_detection_json(String, @json.Json) -> @Effect.Effect[LeakedCredentialCheckLeakedCredentialDetection, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] leaked_credential_check_leaked_credential_detection_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[LeakedCredentialCheckLeakedCredentialDetection]], @Effect.NoError, RIn]
+
+pub fn[R] leaked_credential_check_leaked_credential_detection_ref(String, stack? : String, stage? : String) -> @Effect.Effect[LeakedCredentialCheckLeakedCredentialDetection, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] leaked_credential_check_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[LeakedCredentialCheck]], @Effect.NoError, RIn]
+
+pub fn[R] leaked_credential_check_ref(String, stack? : String, stage? : String) -> @Effect.Effect[LeakedCredentialCheck, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] mtls_certificate(String, ca~ : &@Alchemy.BoolInput, certificates~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, private_key? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[MtlsCertificate, @Effect.NoError, R]
+
+pub fn[A, R] mtls_certificate_fetch(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] mtls_certificate_fetch_binding() -> @Effect.Layer[@Effect.Provided[@Cloudflare.FetchService], @Effect.NoError, RIn]
+
+pub fn[R] mtls_certificate_is_mtls_certificate(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] mtls_certificate_json(String, @json.Json) -> @Effect.Effect[MtlsCertificate, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] mtls_certificate_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[MtlsCertificate]], @Effect.NoError, RIn]
+
+pub fn[R] mtls_certificate_ref(String, stack? : String, stage? : String) -> @Effect.Effect[MtlsCertificate, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] origin_ca_certificate(String, csr~ : &@Alchemy.StringInput, hostnames~ : &@Alchemy.StringListInput, request_type~ : &@Alchemy.StringInput, requested_validity? : &@Alchemy.NumberInput, extra? : @json.Json) -> @Effect.Effect[OriginCaCertificate, @Effect.NoError, R]
+
+pub fn[R] origin_ca_certificate_is_origin_ca_certificate(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] origin_ca_certificate_json(String, @json.Json) -> @Effect.Effect[OriginCaCertificate, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] origin_ca_certificate_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[OriginCaCertificate]], @Effect.NoError, RIn]
+
+pub fn[R] origin_ca_certificate_ref(String, stack? : String, stage? : String) -> @Effect.Effect[OriginCaCertificate, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] origin_post_quantum_encryption(String, zone_id~ : &@Alchemy.StringInput, value? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[OriginPostQuantumEncryption, @Effect.NoError, R]
+
+pub fn[R] origin_post_quantum_encryption_is_origin_post_quantum_encryption(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] origin_post_quantum_encryption_json(String, @json.Json) -> @Effect.Effect[OriginPostQuantumEncryption, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] origin_post_quantum_encryption_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[OriginPostQuantumEncryption]], @Effect.NoError, RIn]
+
+pub fn[R] origin_post_quantum_encryption_ref(String, stack? : String, stage? : String) -> @Effect.Effect[OriginPostQuantumEncryption, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] origin_tls_client_auth_certificate(String, zone_id~ : &@Alchemy.StringInput, certificate~ : &@Alchemy.StringInput, private_key~ : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[OriginTlsClientAuthCertificate, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] origin_tls_client_auth_certificate_json(String, @json.Json) -> @Effect.Effect[OriginTlsClientAuthCertificate, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] origin_tls_client_auth_certificate_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[OriginTlsClientAuthCertificate]], @Effect.NoError, RIn]
+
+pub fn[R] origin_tls_client_auth_certificate_ref(String, stack? : String, stage? : String) -> @Effect.Effect[OriginTlsClientAuthCertificate, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] origin_tls_client_auth_hostname_association(String, zone_id~ : &@Alchemy.StringInput, hostname~ : &@Alchemy.StringInput, cert_id~ : &@Alchemy.StringInput, enabled~ : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[OriginTlsClientAuthHostnameAssociation, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] origin_tls_client_auth_hostname_association_json(String, @json.Json) -> @Effect.Effect[OriginTlsClientAuthHostnameAssociation, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCredentials + @Http.HasHttpClient] origin_tls_client_auth_hostname_association_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[OriginTlsClientAuthHostnameAssociation]], @Effect.NoError, RIn]
+
+pub fn[R] origin_tls_client_auth_hostname_association_ref(String, stack? : String, stage? : String) -> @Effect.Effect[OriginTlsClientAuthHostnameAssociation, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] origin_tls_client_auth_hostname_certificate(String, zone_id~ : &@Alchemy.StringInput, certificate~ : &@Alchemy.StringInput, private_key~ : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[OriginTlsClientAuthHostnameCertificate, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] origin_tls_client_auth_hostname_certificate_json(String, @json.Json) -> @Effect.Effect[OriginTlsClientAuthHostnameCertificate, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] origin_tls_client_auth_hostname_certificate_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[OriginTlsClientAuthHostnameCertificate]], @Effect.NoError, RIn]
+
+pub fn[R] origin_tls_client_auth_hostname_certificate_ref(String, stack? : String, stage? : String) -> @Effect.Effect[OriginTlsClientAuthHostnameCertificate, @Effect.NoError, R]
+
+pub fn[R] origin_tls_client_auth_is_certificate(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] origin_tls_client_auth_is_hostname_association(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] origin_tls_client_auth_is_hostname_certificate(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] origin_tls_client_auth_is_setting(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] origin_tls_client_auth_setting(String, zone_id~ : &@Alchemy.StringInput, enabled~ : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[OriginTlsClientAuthSetting, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] origin_tls_client_auth_setting_json(String, @json.Json) -> @Effect.Effect[OriginTlsClientAuthSetting, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] origin_tls_client_auth_setting_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[OriginTlsClientAuthSetting]], @Effect.NoError, RIn]
+
+pub fn[R] origin_tls_client_auth_setting_ref(String, stack? : String, stage? : String) -> @Effect.Effect[OriginTlsClientAuthSetting, @Effect.NoError, R]
+
+pub fn[R] page_shield_is_policy(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] page_shield_is_settings(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] page_shield_policy(String, zone_id~ : &@Alchemy.StringInput, action~ : &@Alchemy.StringInput, expression~ : &@Alchemy.StringInput, value~ : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, enabled? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[PageShieldPolicy, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] page_shield_policy_json(String, @json.Json) -> @Effect.Effect[PageShieldPolicy, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] page_shield_policy_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[PageShieldPolicy]], @Effect.NoError, RIn]
+
+pub fn[R] page_shield_policy_ref(String, stack? : String, stage? : String) -> @Effect.Effect[PageShieldPolicy, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] page_shield_settings(String, zone_id~ : &@Alchemy.StringInput, enabled? : &@Alchemy.BoolInput, use_cloudflare_reporting_endpoint? : &@Alchemy.BoolInput, use_connection_url_path? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[PageShieldSettings, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] page_shield_settings_json(String, @json.Json) -> @Effect.Effect[PageShieldSettings, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] page_shield_settings_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[PageShieldSettings]], @Effect.NoError, RIn]
+
+pub fn[R] page_shield_settings_ref(String, stack? : String, stage? : String) -> @Effect.Effect[PageShieldSettings, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] risk_scoring_integration(String, tenant_url~ : &@Alchemy.StringInput, integration_type? : &@Alchemy.StringInput, reference_id? : &@Alchemy.StringInput, active? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[RiskScoringIntegration, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] risk_scoring_integration_json(String, @json.Json) -> @Effect.Effect[RiskScoringIntegration, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] risk_scoring_integration_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RiskScoringIntegration]], @Effect.NoError, RIn]
+
+pub fn[R] risk_scoring_integration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RiskScoringIntegration, @Effect.NoError, R]
+
+pub fn[R] risk_scoring_is_integration(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ruleset(String, zone~ : &@Alchemy.JsonInput, phase~ : &@Alchemy.StringInput, rules~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Ruleset, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ruleset_account_entrypoint(String, phase~ : &@Alchemy.StringInput, rules~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[RulesetAccountEntrypoint, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ruleset_account_entrypoint_json(String, @json.Json) -> @Effect.Effect[RulesetAccountEntrypoint, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] ruleset_account_entrypoint_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RulesetAccountEntrypoint]], @Effect.NoError, RIn]
+
+pub fn[R] ruleset_account_entrypoint_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RulesetAccountEntrypoint, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ruleset_custom_ruleset(String, phase~ : &@Alchemy.StringInput, rules~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, kind? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[RulesetCustomRuleset, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ruleset_custom_ruleset_json(String, @json.Json) -> @Effect.Effect[RulesetCustomRuleset, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] ruleset_custom_ruleset_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RulesetCustomRuleset]], @Effect.NoError, RIn]
+
+pub fn[R] ruleset_custom_ruleset_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RulesetCustomRuleset, @Effect.NoError, R]
+
+pub fn[R] ruleset_is_account_entrypoint(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] ruleset_is_custom_ruleset(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ruleset_json(String, @json.Json) -> @Effect.Effect[Ruleset, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] ruleset_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Ruleset]], @Effect.NoError, RIn]
+
+pub fn[R] ruleset_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Ruleset, @Effect.NoError, R]
+
+pub fn[R] ruleset_to_ruleset_attributes(zone_id~ : String, ruleset~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] secrets_store_is_secret(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn secrets_store_is_secret_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] secrets_store_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecretsStoreStore]], @Effect.NoError, RIn]
+
+pub fn[A, R] secrets_store_read_secret(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] secrets_store_read_secret_binding() -> @Effect.Layer[@Effect.Provided[@Cloudflare.ReadSecretService], @Effect.NoError, RIn]
+
+pub fn[R : @Cloudflare.HasProviders] secrets_store_secret(String, store~ : &@Alchemy.JsonInput, value~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, scopes? : &@Alchemy.StringListInput, comment? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[SecretsStoreSecret, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] secrets_store_secret_json(String, @json.Json) -> @Effect.Effect[SecretsStoreSecret, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] secrets_store_secret_provider_live() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecretsStoreSecret]], @Effect.NoError, RIn]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @CloudflareRuntime.HasAnalyticsEngine + @Alchemy.HasArtifacts + @CloudflareRuntime.HasAssets + @CloudflareRuntime.HasBrowser + @CloudflareRuntime.HasCache + @CloudflareRuntime.HasD1 + @CloudflareRuntime.HasDispatchNamespace + @CloudflareRuntime.HasFlagship + @Http.HasHttpClient + @CloudflareRuntime.HasHyperdrive + @CloudflareRuntime.HasImages + @CloudflareRuntime.HasKvNamespace + @CloudflareRuntime.HasLoopback + @CloudflareRuntime.HasQueue + @CloudflareRuntime.HasR2Bucket + @CloudflareRuntime.HasRateLimit + @CloudflareRuntime.HasRegistryProxy + @CloudflareRuntime.HasRemoteBindings + @CloudflareRuntime.HasRuntime + @CloudflareRuntime.HasSecretsStore + @CloudflareRuntime.HasSendEmail + @Alchemy.HasStack + @CloudflareRuntime.HasStream + @CloudflareRuntime.HasWorkflows] secrets_store_secret_provider_local() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecretsStoreSecret]], @Effect.NoError, RIn]
+
+pub fn[R] secrets_store_secret_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecretsStoreSecret, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] secrets_store_store(String, extra? : @json.Json) -> @Effect.Effect[SecretsStoreStore, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] secrets_store_store_json(String, @json.Json) -> @Effect.Effect[SecretsStoreStore, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] secrets_store_store_provider_live() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecretsStoreStore]], @Effect.NoError, RIn]
+
+pub fn[RIn] secrets_store_store_provider_local() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecretsStoreStore]], @Effect.NoError, RIn]
+
+pub fn[R] secrets_store_store_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecretsStoreStore, @Effect.NoError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Alchemy.HasArtifacts + @Process.HasChildProcessSpawner + @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack] secrets_store_store_secret_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecretsStoreSecret]], @Alchemy.AlchemyError, RIn]
+
+pub fn[R : @Cloudflare.HasCredentials + @Http.HasHttpClient] secrets_store_wait_for_secret_active(key~ : @json.Json, initial_status~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] security_txt(String, zone_id~ : &@Alchemy.StringInput, contact~ : &@Alchemy.StringListInput, expires~ : &@Alchemy.StringInput, enabled? : &@Alchemy.BoolInput, acknowledgments? : &@Alchemy.StringListInput, canonical? : &@Alchemy.StringListInput, encryption? : &@Alchemy.StringListInput, hiring? : &@Alchemy.StringListInput, policy? : &@Alchemy.StringListInput, preferred_languages? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[SecurityTxt, @Effect.NoError, R]
+
+pub fn[R] security_txt_is_security_txt(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] security_txt_json(String, @json.Json) -> @Effect.Effect[SecurityTxt, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] security_txt_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecurityTxt]], @Effect.NoError, RIn]
+
+pub fn[R] security_txt_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecurityTxt, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ssl_certificate_pack(String, zone_id~ : &@Alchemy.StringInput, certificate_authority~ : &@Alchemy.StringInput, hosts~ : &@Alchemy.StringListInput, validation_method~ : &@Alchemy.StringInput, validity_days~ : &@Alchemy.NumberInput, cloudflare_branding? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[SslCertificatePack, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ssl_certificate_pack_json(String, @json.Json) -> @Effect.Effect[SslCertificatePack, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] ssl_certificate_pack_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SslCertificatePack]], @Effect.NoError, RIn]
+
+pub fn[R] ssl_certificate_pack_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SslCertificatePack, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ssl_certificate_transparency_alerting(String, zone_id~ : &@Alchemy.StringInput, enabled? : &@Alchemy.BoolInput, emails? : &@Alchemy.StringListInput, extra? : @json.Json) -> @Effect.Effect[SslCertificateTransparencyAlerting, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ssl_certificate_transparency_alerting_json(String, @json.Json) -> @Effect.Effect[SslCertificateTransparencyAlerting, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] ssl_certificate_transparency_alerting_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SslCertificateTransparencyAlerting]], @Effect.NoError, RIn]
+
+pub fn[R] ssl_certificate_transparency_alerting_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SslCertificateTransparencyAlerting, @Effect.NoError, R]
+
+pub fn[R] ssl_is_certificate_pack(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] ssl_is_certificate_transparency_alerting(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] ssl_is_universal_ssl(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ssl_universal_ssl(String, zone_id~ : &@Alchemy.StringInput, enabled~ : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[SslUniversalSsl, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] ssl_universal_ssl_json(String, @json.Json) -> @Effect.Effect[SslUniversalSsl, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] ssl_universal_ssl_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SslUniversalSsl]], @Effect.NoError, RIn]
+
+pub fn[R] ssl_universal_ssl_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SslUniversalSsl, @Effect.NoError, R]
+
+pub fn[R] token_validation_is_rule(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] token_validation_is_token_configuration(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] token_validation_rule(String, zone_id~ : &@Alchemy.StringInput, action~ : &@Alchemy.StringInput, expression~ : &@Alchemy.StringInput, selector~ : &@Alchemy.JsonInput, title? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, enabled? : &@Alchemy.BoolInput, position? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[TokenValidationRule, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] token_validation_rule_json(String, @json.Json) -> @Effect.Effect[TokenValidationRule, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] token_validation_rule_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[TokenValidationRule]], @Effect.NoError, RIn]
+
+pub fn[R] token_validation_rule_ref(String, stack? : String, stage? : String) -> @Effect.Effect[TokenValidationRule, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] token_validation_token_configuration(String, zone_id~ : &@Alchemy.StringInput, token_sources~ : &@Alchemy.StringListInput, keys~ : &@Alchemy.JsonInput, title? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, token_type? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[TokenValidationTokenConfiguration, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] token_validation_token_configuration_json(String, @json.Json) -> @Effect.Effect[TokenValidationTokenConfiguration, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] token_validation_token_configuration_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[TokenValidationTokenConfiguration]], @Effect.NoError, RIn]
+
+pub fn[R] token_validation_token_configuration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[TokenValidationTokenConfiguration, @Effect.NoError, R]
+
+pub fn[R] turnstile_is_widget(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] turnstile_widget(String, domains~ : &@Alchemy.StringListInput, mode~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, region? : &@Alchemy.StringInput, bot_fight_mode? : &@Alchemy.BoolInput, clearance_level? : &@Alchemy.StringInput, ephemeral_id? : &@Alchemy.BoolInput, offlabel? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[TurnstileWidget, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] turnstile_widget_json(String, @json.Json) -> @Effect.Effect[TurnstileWidget, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] turnstile_widget_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[TurnstileWidget]], @Effect.NoError, RIn]
+
+pub fn[R] turnstile_widget_ref(String, stack? : String, stage? : String) -> @Effect.Effect[TurnstileWidget, @Effect.NoError, R]
+
+pub fn[R] vulnerability_scanner_is_vuln_scanner_credential(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] vulnerability_scanner_is_vuln_scanner_credential_set(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] vulnerability_scanner_is_vuln_scanner_target_environment(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] vulnerability_scanner_vuln_scanner_credential(String, credential_set_id~ : &@Alchemy.StringInput, location~ : &@Alchemy.StringInput, location_name~ : &@Alchemy.StringInput, value~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[VulnerabilityScannerVulnScannerCredential, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] vulnerability_scanner_vuln_scanner_credential_json(String, @json.Json) -> @Effect.Effect[VulnerabilityScannerVulnScannerCredential, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] vulnerability_scanner_vuln_scanner_credential_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VulnerabilityScannerVulnScannerCredential]], @Effect.NoError, RIn]
+
+pub fn[R] vulnerability_scanner_vuln_scanner_credential_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VulnerabilityScannerVulnScannerCredential, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] vulnerability_scanner_vuln_scanner_credential_set(String, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[VulnerabilityScannerVulnScannerCredentialSet, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] vulnerability_scanner_vuln_scanner_credential_set_json(String, @json.Json) -> @Effect.Effect[VulnerabilityScannerVulnScannerCredentialSet, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] vulnerability_scanner_vuln_scanner_credential_set_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VulnerabilityScannerVulnScannerCredentialSet]], @Effect.NoError, RIn]
+
+pub fn[R] vulnerability_scanner_vuln_scanner_credential_set_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VulnerabilityScannerVulnScannerCredentialSet, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] vulnerability_scanner_vuln_scanner_target_environment(String, zone_id~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[VulnerabilityScannerVulnScannerTargetEnvironment, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] vulnerability_scanner_vuln_scanner_target_environment_json(String, @json.Json) -> @Effect.Effect[VulnerabilityScannerVulnScannerTargetEnvironment, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] vulnerability_scanner_vuln_scanner_target_environment_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VulnerabilityScannerVulnScannerTargetEnvironment]], @Effect.NoError, RIn]
+
+pub fn[R] vulnerability_scanner_vuln_scanner_target_environment_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VulnerabilityScannerVulnScannerTargetEnvironment, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] waiting_room(String, zone_id~ : &@Alchemy.StringInput, host~ : &@Alchemy.StringInput, total_active_users~ : &@Alchemy.NumberInput, new_users_per_minute~ : &@Alchemy.NumberInput, name? : &@Alchemy.StringInput, path? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, session_duration? : &@Alchemy.NumberInput, disable_session_renewal? : &@Alchemy.BoolInput, queue_all? : &@Alchemy.BoolInput, queueing_method? : &@Alchemy.StringInput, queueing_status_code? : &@Alchemy.NumberInput, suspended? : &@Alchemy.BoolInput, json_response_enabled? : &@Alchemy.BoolInput, custom_page_html? : &@Alchemy.StringInput, default_template_language? : &@Alchemy.StringInput, cookie_suffix? : &@Alchemy.StringInput, cookie_attributes? : &@Alchemy.JsonInput, additional_routes? : &@Alchemy.JsonInput, enabled_origin_commands? : &@Alchemy.JsonInput, turnstile_mode? : &@Alchemy.StringInput, turnstile_action? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[WaitingRoom, @Effect.NoError, R]
+
+pub fn[R] waiting_room_is_settings(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] waiting_room_is_waiting_room(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] waiting_room_json(String, @json.Json) -> @Effect.Effect[WaitingRoom, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] waiting_room_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[WaitingRoom]], @Effect.NoError, RIn]
+
+pub fn[R] waiting_room_ref(String, stack? : String, stage? : String) -> @Effect.Effect[WaitingRoom, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] waiting_room_settings(String, zone_id~ : &@Alchemy.StringInput, search_engine_crawler_bypass? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[WaitingRoomSettings, @Effect.NoError, R]
+
+pub fn[R : @Cloudflare.HasProviders] waiting_room_settings_json(String, @json.Json) -> @Effect.Effect[WaitingRoomSettings, @Effect.NoError, R]
+
+pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient] waiting_room_settings_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[WaitingRoomSettings]], @Effect.NoError, RIn]
+
+pub fn[R] waiting_room_settings_ref(String, stack? : String, stage? : String) -> @Effect.Effect[WaitingRoomSettings, @Effect.NoError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type AccessApplication
+pub fn AccessApplication::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessApplication::application_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessApplication::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AccessApplication::aud(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessApplication::created_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessApplication::destinations(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AccessApplication::domain(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessApplication::fqn(Self) -> String
+pub fn AccessApplication::logical_id(Self) -> String
+pub fn AccessApplication::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessApplication::oauth_configuration(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AccessApplication::props_json(Self) -> @json.Json
+pub fn AccessApplication::saas_app(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AccessApplication::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessApplication::updated_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type AccessBookmark
+pub fn AccessBookmark::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessBookmark::app_launcher_visible(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AccessBookmark::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AccessBookmark::bookmark_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessBookmark::domain(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessBookmark::fqn(Self) -> String
+pub fn AccessBookmark::logical_id(Self) -> String
+pub fn AccessBookmark::logo_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessBookmark::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessBookmark::props_json(Self) -> @json.Json
+
+#external
+pub type AccessCertificate
+pub fn AccessCertificate::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessCertificate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AccessCertificate::associated_hostnames(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn AccessCertificate::certificate(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessCertificate::certificate_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessCertificate::expires_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessCertificate::fingerprint(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessCertificate::fqn(Self) -> String
+pub fn AccessCertificate::logical_id(Self) -> String
+pub fn AccessCertificate::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessCertificate::props_json(Self) -> @json.Json
+
+#external
+pub type AccessCustomPage
+pub fn AccessCustomPage::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessCustomPage::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AccessCustomPage::custom_page_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessCustomPage::fqn(Self) -> String
+pub fn AccessCustomPage::logical_id(Self) -> String
+pub fn AccessCustomPage::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessCustomPage::props_json(Self) -> @json.Json
+pub fn AccessCustomPage::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type AccessGroup
+pub fn AccessGroup::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AccessGroup::fqn(Self) -> String
+pub fn AccessGroup::group_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessGroup::is_default(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn AccessGroup::logical_id(Self) -> String
+pub fn AccessGroup::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessGroup::props_json(Self) -> @json.Json
+
+#external
+pub type AccessIdentityProvider
+pub fn AccessIdentityProvider::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessIdentityProvider::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AccessIdentityProvider::fqn(Self) -> String
+pub fn AccessIdentityProvider::identity_provider_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessIdentityProvider::logical_id(Self) -> String
+pub fn AccessIdentityProvider::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessIdentityProvider::props_json(Self) -> @json.Json
+pub fn AccessIdentityProvider::scim_base_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessIdentityProvider::scim_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AccessIdentityProvider::scim_secret(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AccessIdentityProvider::type_(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AccessIdentityProvider::zone_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type AccessInfrastructureTarget
+pub fn AccessInfrastructureTarget::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessInfrastructureTarget::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AccessInfrastructureTarget::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessInfrastructureTarget::fqn(Self) -> String
+pub fn AccessInfrastructureTarget::hostname(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessInfrastructureTarget::ip(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AccessInfrastructureTarget::logical_id(Self) -> String
+pub fn AccessInfrastructureTarget::modified_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessInfrastructureTarget::props_json(Self) -> @json.Json
+pub fn AccessInfrastructureTarget::target_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type AccessKeyConfiguration
+pub fn AccessKeyConfiguration::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessKeyConfiguration::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AccessKeyConfiguration::days_until_next_rotation(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn AccessKeyConfiguration::fqn(Self) -> String
+pub fn AccessKeyConfiguration::initial_key_rotation_interval_days(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn AccessKeyConfiguration::key_rotation_interval_days(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn AccessKeyConfiguration::last_key_rotation_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessKeyConfiguration::logical_id(Self) -> String
+pub fn AccessKeyConfiguration::props_json(Self) -> @json.Json
+
+#external
+pub type AccessMcpPortal
+pub fn AccessMcpPortal::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessMcpPortal::allow_code_mode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AccessMcpPortal::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AccessMcpPortal::created_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessMcpPortal::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessMcpPortal::fqn(Self) -> String
+pub fn AccessMcpPortal::hostname(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessMcpPortal::logical_id(Self) -> String
+pub fn AccessMcpPortal::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessMcpPortal::portal_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessMcpPortal::props_json(Self) -> @json.Json
+pub fn AccessMcpPortal::secure_web_gateway(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+
+#external
+pub type AccessMcpServer
+pub fn AccessMcpServer::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessMcpServer::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AccessMcpServer::auth_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessMcpServer::authentication_status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessMcpServer::created_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessMcpServer::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessMcpServer::error(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessMcpServer::fqn(Self) -> String
+pub fn AccessMcpServer::hostname(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessMcpServer::is_shared_oauth_callback_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AccessMcpServer::last_successful_sync(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessMcpServer::last_synced(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessMcpServer::logical_id(Self) -> String
+pub fn AccessMcpServer::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessMcpServer::prompts(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AccessMcpServer::props_json(Self) -> @json.Json
+pub fn AccessMcpServer::secure_web_gateway(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AccessMcpServer::server_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessMcpServer::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessMcpServer::tools(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AccessMcpServer::updated_prompts(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AccessMcpServer::updated_tools(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type AccessOrganization
+pub fn AccessOrganization::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessOrganization::allow_authenticate_via_warp(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn AccessOrganization::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AccessOrganization::auth_domain(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessOrganization::auto_redirect_to_identity(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn AccessOrganization::custom_pages(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AccessOrganization::deny_unmatched_requests(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn AccessOrganization::deny_unmatched_requests_exempted_zone_names(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn AccessOrganization::disable_end_user_app_creation(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn AccessOrganization::fqn(Self) -> String
+pub fn AccessOrganization::is_ui_read_only(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn AccessOrganization::logical_id(Self) -> String
+pub fn AccessOrganization::login_design(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AccessOrganization::mfa_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AccessOrganization::mfa_piv_key_requirements(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AccessOrganization::mfa_required_for_all_apps(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn AccessOrganization::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessOrganization::props_json(Self) -> @json.Json
+pub fn AccessOrganization::service_token_inactivity(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AccessOrganization::session_duration(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessOrganization::strict_service_token_auth(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn AccessOrganization::ui_read_only_toggle_reason(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessOrganization::user_seat_expiration_inactive_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessOrganization::warp_auth_non_browser401(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn AccessOrganization::warp_auth_session_duration(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type AccessPolicy
+pub fn AccessPolicy::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessPolicy::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AccessPolicy::created_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessPolicy::decision(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessPolicy::fqn(Self) -> String
+pub fn AccessPolicy::logical_id(Self) -> String
+pub fn AccessPolicy::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessPolicy::policy_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessPolicy::props_json(Self) -> @json.Json
+pub fn AccessPolicy::updated_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type AccessServiceToken
+pub fn AccessServiceToken::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessServiceToken::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AccessServiceToken::client_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessServiceToken::client_secret(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AccessServiceToken::client_secret_version(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn AccessServiceToken::duration(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessServiceToken::expires_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AccessServiceToken::fqn(Self) -> String
+pub fn AccessServiceToken::logical_id(Self) -> String
+pub fn AccessServiceToken::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessServiceToken::props_json(Self) -> @json.Json
+pub fn AccessServiceToken::service_token_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type AccessTag
+pub fn AccessTag::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessTag::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AccessTag::fqn(Self) -> String
+pub fn AccessTag::logical_id(Self) -> String
+pub fn AccessTag::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AccessTag::props_json(Self) -> @json.Json
+
+#external
+pub type ApiShieldConfiguration
+pub fn ApiShieldConfiguration::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ApiShieldConfiguration::auth_id_characteristics(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ApiShieldConfiguration::fqn(Self) -> String
+pub fn ApiShieldConfiguration::initial_auth_id_characteristics(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ApiShieldConfiguration::logical_id(Self) -> String
+pub fn ApiShieldConfiguration::props_json(Self) -> @json.Json
+pub fn ApiShieldConfiguration::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ApiShieldLabel
+pub fn ApiShieldLabel::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ApiShieldLabel::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiShieldLabel::description(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiShieldLabel::fqn(Self) -> String
+pub fn ApiShieldLabel::last_updated(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiShieldLabel::logical_id(Self) -> String
+pub fn ApiShieldLabel::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiShieldLabel::props_json(Self) -> @json.Json
+pub fn ApiShieldLabel::source(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiShieldLabel::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ApiShieldOperation
+pub fn ApiShieldOperation::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ApiShieldOperation::endpoint(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiShieldOperation::fqn(Self) -> String
+pub fn ApiShieldOperation::host(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiShieldOperation::last_updated(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiShieldOperation::logical_id(Self) -> String
+pub fn ApiShieldOperation::method_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiShieldOperation::operation_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiShieldOperation::props_json(Self) -> @json.Json
+pub fn ApiShieldOperation::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ApiShieldUserSchema
+pub fn ApiShieldUserSchema::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ApiShieldUserSchema::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiShieldUserSchema::fqn(Self) -> String
+pub fn ApiShieldUserSchema::kind(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ApiShieldUserSchema::logical_id(Self) -> String
+pub fn ApiShieldUserSchema::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiShieldUserSchema::props_json(Self) -> @json.Json
+pub fn ApiShieldUserSchema::schema_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiShieldUserSchema::source(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiShieldUserSchema::validation_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn ApiShieldUserSchema::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ApiTokenAccountApiToken
+pub fn ApiTokenAccountApiToken::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiTokenAccountApiToken::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ApiTokenAccountApiToken::fqn(Self) -> String
+pub fn ApiTokenAccountApiToken::logical_id(Self) -> String
+pub fn ApiTokenAccountApiToken::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiTokenAccountApiToken::props_json(Self) -> @json.Json
+pub fn ApiTokenAccountApiToken::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiTokenAccountApiToken::token_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiTokenAccountApiToken::value(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type ApiTokenUserApiToken
+pub fn ApiTokenUserApiToken::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ApiTokenUserApiToken::fqn(Self) -> String
+pub fn ApiTokenUserApiToken::logical_id(Self) -> String
+pub fn ApiTokenUserApiToken::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiTokenUserApiToken::props_json(Self) -> @json.Json
+pub fn ApiTokenUserApiToken::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiTokenUserApiToken::token_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiTokenUserApiToken::value(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type BotManagement
+pub fn BotManagement::ai_bots_protection(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BotManagement::ai_search(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BotManagement::ai_training(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BotManagement::ai_user(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BotManagement::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BotManagement::auto_update_model(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn BotManagement::bm_cookie_enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn BotManagement::bot_preference_sync_enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn BotManagement::cf_robots_variant(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BotManagement::content_bots_protection(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BotManagement::crawler_protection(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BotManagement::enable_js(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn BotManagement::fight_mode(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn BotManagement::fqn(Self) -> String
+pub fn BotManagement::initial_settings(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BotManagement::is_robots_txt_managed(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn BotManagement::logical_id(Self) -> String
+pub fn BotManagement::optimize_wordpress(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn BotManagement::props_json(Self) -> @json.Json
+pub fn BotManagement::sbfm_definitely_automated(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BotManagement::sbfm_likely_automated(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BotManagement::sbfm_static_resource_protection(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn BotManagement::sbfm_verified_bots(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BotManagement::suppress_session_score(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn BotManagement::using_latest_model(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn BotManagement::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type CertificateAuthoritiesHostnameAssociation
+pub fn CertificateAuthoritiesHostnameAssociation::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CertificateAuthoritiesHostnameAssociation::fqn(Self) -> String
+pub fn CertificateAuthoritiesHostnameAssociation::hostnames(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn CertificateAuthoritiesHostnameAssociation::logical_id(Self) -> String
+pub fn CertificateAuthoritiesHostnameAssociation::mtls_certificate_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CertificateAuthoritiesHostnameAssociation::props_json(Self) -> @json.Json
+pub fn CertificateAuthoritiesHostnameAssociation::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ClientCertificate
+pub fn ClientCertificate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ClientCertificate::certificate(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ClientCertificate::certificate_authority_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ClientCertificate::certificate_authority_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ClientCertificate::client_certificate_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ClientCertificate::common_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ClientCertificate::country(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ClientCertificate::csr(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ClientCertificate::expires_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ClientCertificate::fingerprint_sha256(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ClientCertificate::fqn(Self) -> String
+pub fn ClientCertificate::issued_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ClientCertificate::location(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ClientCertificate::logical_id(Self) -> String
+pub fn ClientCertificate::organization(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ClientCertificate::organizational_unit(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ClientCertificate::props_json(Self) -> @json.Json
+pub fn ClientCertificate::serial_number(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ClientCertificate::signature(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ClientCertificate::ski(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ClientCertificate::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ClientCertificate::status(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ClientCertificate::validity_days(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn ClientCertificate::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ContentScanning
+pub fn ContentScanning::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ContentScanning::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn ContentScanning::fqn(Self) -> String
+pub fn ContentScanning::initial_value(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContentScanning::logical_id(Self) -> String
+pub fn ContentScanning::modified(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContentScanning::props_json(Self) -> @json.Json
+pub fn ContentScanning::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ContentScanningExpression
+pub fn ContentScanningExpression::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ContentScanningExpression::expression_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContentScanningExpression::fqn(Self) -> String
+pub fn ContentScanningExpression::logical_id(Self) -> String
+pub fn ContentScanningExpression::payload(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContentScanningExpression::props_json(Self) -> @json.Json
+pub fn ContentScanningExpression::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type CustomCertificate
+pub fn CustomCertificate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CustomCertificate::bundle_method(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CustomCertificate::certificate_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CustomCertificate::content_hash(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CustomCertificate::expires_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CustomCertificate::fqn(Self) -> String
+pub fn CustomCertificate::geo_restrictions(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CustomCertificate::hosts(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn CustomCertificate::issuer(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CustomCertificate::logical_id(Self) -> String
+pub fn CustomCertificate::modified_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CustomCertificate::policy_restrictions(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CustomCertificate::priority(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn CustomCertificate::props_json(Self) -> @json.Json
+pub fn CustomCertificate::signature(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CustomCertificate::status(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CustomCertificate::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CustomCertificate::uploaded_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CustomCertificate::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type DdosProtectionDdosAllowlistEntry
+pub fn DdosProtectionDdosAllowlistEntry::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionDdosAllowlistEntry::allowlist_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionDdosAllowlistEntry::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DdosProtectionDdosAllowlistEntry::comment(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionDdosAllowlistEntry::created_on(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionDdosAllowlistEntry::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn DdosProtectionDdosAllowlistEntry::fqn(Self) -> String
+pub fn DdosProtectionDdosAllowlistEntry::logical_id(Self) -> String
+pub fn DdosProtectionDdosAllowlistEntry::modified_on(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionDdosAllowlistEntry::prefix(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionDdosAllowlistEntry::props_json(Self) -> @json.Json
+
+#external
+pub type DdosProtectionSynProtectionFilter
+pub fn DdosProtectionSynProtectionFilter::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionSynProtectionFilter::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DdosProtectionSynProtectionFilter::created_on(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionSynProtectionFilter::expression(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionSynProtectionFilter::filter_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionSynProtectionFilter::fqn(Self) -> String
+pub fn DdosProtectionSynProtectionFilter::logical_id(Self) -> String
+pub fn DdosProtectionSynProtectionFilter::mode(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionSynProtectionFilter::modified_on(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionSynProtectionFilter::props_json(Self) -> @json.Json
+
+#external
+pub type DdosProtectionSynProtectionRule
+pub fn DdosProtectionSynProtectionRule::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionSynProtectionRule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DdosProtectionSynProtectionRule::burst_sensitivity(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionSynProtectionRule::created_on(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionSynProtectionRule::fqn(Self) -> String
+pub fn DdosProtectionSynProtectionRule::logical_id(Self) -> String
+pub fn DdosProtectionSynProtectionRule::mitigation_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionSynProtectionRule::mode(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionSynProtectionRule::modified_on(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionSynProtectionRule::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionSynProtectionRule::props_json(Self) -> @json.Json
+pub fn DdosProtectionSynProtectionRule::rate_sensitivity(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionSynProtectionRule::rule_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionSynProtectionRule::scope(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type DdosProtectionTcpFlowProtectionFilter
+pub fn DdosProtectionTcpFlowProtectionFilter::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionTcpFlowProtectionFilter::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DdosProtectionTcpFlowProtectionFilter::created_on(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionTcpFlowProtectionFilter::expression(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionTcpFlowProtectionFilter::filter_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionTcpFlowProtectionFilter::fqn(Self) -> String
+pub fn DdosProtectionTcpFlowProtectionFilter::logical_id(Self) -> String
+pub fn DdosProtectionTcpFlowProtectionFilter::mode(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionTcpFlowProtectionFilter::modified_on(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionTcpFlowProtectionFilter::props_json(Self) -> @json.Json
+
+#external
+pub type DdosProtectionTcpFlowProtectionRule
+pub fn DdosProtectionTcpFlowProtectionRule::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionTcpFlowProtectionRule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DdosProtectionTcpFlowProtectionRule::burst_sensitivity(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionTcpFlowProtectionRule::created_on(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionTcpFlowProtectionRule::fqn(Self) -> String
+pub fn DdosProtectionTcpFlowProtectionRule::logical_id(Self) -> String
+pub fn DdosProtectionTcpFlowProtectionRule::mode(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionTcpFlowProtectionRule::modified_on(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionTcpFlowProtectionRule::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionTcpFlowProtectionRule::props_json(Self) -> @json.Json
+pub fn DdosProtectionTcpFlowProtectionRule::rate_sensitivity(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionTcpFlowProtectionRule::rule_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DdosProtectionTcpFlowProtectionRule::scope(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type DeviceSettings
+pub fn DeviceSettings::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DeviceSettings::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DeviceSettings::disable_for_time(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn DeviceSettings::external_emergency_signal_enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DeviceSettings::external_emergency_signal_fingerprint(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DeviceSettings::external_emergency_signal_interval(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DeviceSettings::external_emergency_signal_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DeviceSettings::fqn(Self) -> String
+pub fn DeviceSettings::gateway_proxy_enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DeviceSettings::gateway_udp_proxy_enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DeviceSettings::initial_settings(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DeviceSettings::logical_id(Self) -> String
+pub fn DeviceSettings::props_json(Self) -> @json.Json
+pub fn DeviceSettings::root_certificate_installation_enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DeviceSettings::use_zt_virtual_ip(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+
+#external
+pub type DevicesDeviceCustomProfile
+pub fn DevicesDeviceCustomProfile::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::allow_mode_switch(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::allow_updates(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::allowed_to_leave(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DevicesDeviceCustomProfile::auto_connect(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::captive_portal(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::default_(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::disable_auto_fallback(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::exclude(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::exclude_office_ips(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::fallback_domains(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::fqn(Self) -> String
+pub fn DevicesDeviceCustomProfile::include_(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::logical_id(Self) -> String
+pub fn DevicesDeviceCustomProfile::match_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::policy_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::precedence(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::props_json(Self) -> @json.Json
+pub fn DevicesDeviceCustomProfile::register_interface_ip_with_dns(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::sccm_vpn_boundary_support(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::service_mode_v2(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::support_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::switch_locked(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DevicesDeviceCustomProfile::tunnel_protocol(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DevicesDeviceDefaultProfile
+pub fn DevicesDeviceDefaultProfile::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DevicesDeviceDefaultProfile::allow_mode_switch(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DevicesDeviceDefaultProfile::allow_updates(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DevicesDeviceDefaultProfile::allowed_to_leave(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DevicesDeviceDefaultProfile::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DevicesDeviceDefaultProfile::auto_connect(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn DevicesDeviceDefaultProfile::captive_portal(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn DevicesDeviceDefaultProfile::disable_auto_fallback(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DevicesDeviceDefaultProfile::exclude_office_ips(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DevicesDeviceDefaultProfile::fallback_domains(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DevicesDeviceDefaultProfile::fqn(Self) -> String
+pub fn DevicesDeviceDefaultProfile::lan_allow_minutes(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn DevicesDeviceDefaultProfile::lan_allow_subnet_size(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn DevicesDeviceDefaultProfile::logical_id(Self) -> String
+pub fn DevicesDeviceDefaultProfile::mode(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DevicesDeviceDefaultProfile::props_json(Self) -> @json.Json
+pub fn DevicesDeviceDefaultProfile::register_interface_ip_with_dns(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DevicesDeviceDefaultProfile::sccm_vpn_boundary_support(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DevicesDeviceDefaultProfile::service_mode_v2(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DevicesDeviceDefaultProfile::split_tunnel_exclude(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DevicesDeviceDefaultProfile::split_tunnel_include(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DevicesDeviceDefaultProfile::support_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DevicesDeviceDefaultProfile::switch_locked(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn DevicesDeviceDefaultProfile::tunnel_protocol(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DevicesDeviceDexTest
+pub fn DevicesDeviceDexTest::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DevicesDeviceDexTest::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DevicesDeviceDexTest::data(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DevicesDeviceDexTest::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DevicesDeviceDexTest::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn DevicesDeviceDexTest::fqn(Self) -> String
+pub fn DevicesDeviceDexTest::interval(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DevicesDeviceDexTest::logical_id(Self) -> String
+pub fn DevicesDeviceDexTest::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DevicesDeviceDexTest::props_json(Self) -> @json.Json
+pub fn DevicesDeviceDexTest::test_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type DevicesDeviceManagedNetwork
+pub fn DevicesDeviceManagedNetwork::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DevicesDeviceManagedNetwork::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DevicesDeviceManagedNetwork::config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DevicesDeviceManagedNetwork::fqn(Self) -> String
+pub fn DevicesDeviceManagedNetwork::logical_id(Self) -> String
+pub fn DevicesDeviceManagedNetwork::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DevicesDeviceManagedNetwork::network_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DevicesDeviceManagedNetwork::props_json(Self) -> @json.Json
+pub fn DevicesDeviceManagedNetwork::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type DevicesDevicePostureIntegration
+pub fn DevicesDevicePostureIntegration::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DevicesDevicePostureIntegration::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DevicesDevicePostureIntegration::config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DevicesDevicePostureIntegration::fqn(Self) -> String
+pub fn DevicesDevicePostureIntegration::integration_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DevicesDevicePostureIntegration::interval(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DevicesDevicePostureIntegration::logical_id(Self) -> String
+pub fn DevicesDevicePostureIntegration::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DevicesDevicePostureIntegration::props_json(Self) -> @json.Json
+pub fn DevicesDevicePostureIntegration::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type DevicesDevicePostureRule
+pub fn DevicesDevicePostureRule::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DevicesDevicePostureRule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DevicesDevicePostureRule::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DevicesDevicePostureRule::expiration(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DevicesDevicePostureRule::fqn(Self) -> String
+pub fn DevicesDevicePostureRule::input(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DevicesDevicePostureRule::logical_id(Self) -> String
+pub fn DevicesDevicePostureRule::match_(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DevicesDevicePostureRule::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DevicesDevicePostureRule::posture_rule_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DevicesDevicePostureRule::props_json(Self) -> @json.Json
+pub fn DevicesDevicePostureRule::schedule(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DevicesDevicePostureRule::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type DlpEntry
+pub fn DlpEntry::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DlpEntry::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DlpEntry::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn DlpEntry::entry_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DlpEntry::fqn(Self) -> String
+pub fn DlpEntry::logical_id(Self) -> String
+pub fn DlpEntry::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DlpEntry::pattern(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DlpEntry::profile_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DlpEntry::props_json(Self) -> @json.Json
+
+#external
+pub type DlpProfile
+pub fn DlpProfile::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DlpProfile::allowed_match_count(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn DlpProfile::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DlpProfile::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DlpProfile::entry_ids(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn DlpProfile::fqn(Self) -> String
+pub fn DlpProfile::logical_id(Self) -> String
+pub fn DlpProfile::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DlpProfile::ocr_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn DlpProfile::profile_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DlpProfile::props_json(Self) -> @json.Json
+
+#external
+pub type FirewallAccessRule
+pub fn FirewallAccessRule::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FirewallAccessRule::allowed_modes(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn FirewallAccessRule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn FirewallAccessRule::configuration(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn FirewallAccessRule::created_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FirewallAccessRule::fqn(Self) -> String
+pub fn FirewallAccessRule::logical_id(Self) -> String
+pub fn FirewallAccessRule::mode(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FirewallAccessRule::modified_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FirewallAccessRule::notes(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FirewallAccessRule::props_json(Self) -> @json.Json
+pub fn FirewallAccessRule::rule_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FirewallAccessRule::zone_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type FirewallLockdown
+pub fn FirewallLockdown::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn FirewallLockdown::configurations(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn FirewallLockdown::created_on(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FirewallLockdown::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FirewallLockdown::fqn(Self) -> String
+pub fn FirewallLockdown::lockdown_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FirewallLockdown::logical_id(Self) -> String
+pub fn FirewallLockdown::modified_on(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FirewallLockdown::paused(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn FirewallLockdown::priority(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn FirewallLockdown::props_json(Self) -> @json.Json
+pub fn FirewallLockdown::urls(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn FirewallLockdown::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type FirewallUaRule
+pub fn FirewallUaRule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn FirewallUaRule::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn FirewallUaRule::fqn(Self) -> String
+pub fn FirewallUaRule::logical_id(Self) -> String
+pub fn FirewallUaRule::mode(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FirewallUaRule::paused(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn FirewallUaRule::props_json(Self) -> @json.Json
+pub fn FirewallUaRule::ua_rule_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FirewallUaRule::user_agent(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn FirewallUaRule::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type IamResourceGroup
+pub fn IamResourceGroup::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IamResourceGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn IamResourceGroup::fqn(Self) -> String
+pub fn IamResourceGroup::logical_id(Self) -> String
+pub fn IamResourceGroup::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IamResourceGroup::props_json(Self) -> @json.Json
+pub fn IamResourceGroup::resource_group_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IamResourceGroup::scope(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type IamUserGroup
+pub fn IamUserGroup::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IamUserGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn IamUserGroup::created_on(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IamUserGroup::fqn(Self) -> String
+pub fn IamUserGroup::logical_id(Self) -> String
+pub fn IamUserGroup::modified_on(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IamUserGroup::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IamUserGroup::policies(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn IamUserGroup::props_json(Self) -> @json.Json
+pub fn IamUserGroup::user_group_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type IamUserGroupMembership
+pub fn IamUserGroupMembership::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IamUserGroupMembership::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn IamUserGroupMembership::email(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IamUserGroupMembership::fqn(Self) -> String
+pub fn IamUserGroupMembership::logical_id(Self) -> String
+pub fn IamUserGroupMembership::member_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IamUserGroupMembership::props_json(Self) -> @json.Json
+pub fn IamUserGroupMembership::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IamUserGroupMembership::user_group_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type KeylessCertificate
+pub fn KeylessCertificate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn KeylessCertificate::created_on(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn KeylessCertificate::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn KeylessCertificate::fqn(Self) -> String
+pub fn KeylessCertificate::host(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn KeylessCertificate::keyless_certificate_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn KeylessCertificate::logical_id(Self) -> String
+pub fn KeylessCertificate::modified_on(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn KeylessCertificate::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn KeylessCertificate::permissions(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn KeylessCertificate::port(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn KeylessCertificate::props_json(Self) -> @json.Json
+pub fn KeylessCertificate::status(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn KeylessCertificate::tunnel(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn KeylessCertificate::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type LeakedCredentialCheck
+pub fn LeakedCredentialCheck::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn LeakedCredentialCheck::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn LeakedCredentialCheck::fqn(Self) -> String
+pub fn LeakedCredentialCheck::initial_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn LeakedCredentialCheck::logical_id(Self) -> String
+pub fn LeakedCredentialCheck::props_json(Self) -> @json.Json
+pub fn LeakedCredentialCheck::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type LeakedCredentialCheckLeakedCredentialDetection
+pub fn LeakedCredentialCheckLeakedCredentialDetection::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn LeakedCredentialCheckLeakedCredentialDetection::detection_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn LeakedCredentialCheckLeakedCredentialDetection::fqn(Self) -> String
+pub fn LeakedCredentialCheckLeakedCredentialDetection::logical_id(Self) -> String
+pub fn LeakedCredentialCheckLeakedCredentialDetection::password(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn LeakedCredentialCheckLeakedCredentialDetection::props_json(Self) -> @json.Json
+pub fn LeakedCredentialCheckLeakedCredentialDetection::username(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn LeakedCredentialCheckLeakedCredentialDetection::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type MtlsCertificate
+pub fn MtlsCertificate::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MtlsCertificate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn MtlsCertificate::ca(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn MtlsCertificate::expires_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MtlsCertificate::fqn(Self) -> String
+pub fn MtlsCertificate::issuer(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MtlsCertificate::logical_id(Self) -> String
+pub fn MtlsCertificate::mtls_certificate_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MtlsCertificate::name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MtlsCertificate::props_json(Self) -> @json.Json
+pub fn MtlsCertificate::serial_number(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MtlsCertificate::signature(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MtlsCertificate::type_(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn MtlsCertificate::uploaded_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type OriginCaCertificate
+pub fn OriginCaCertificate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn OriginCaCertificate::certificate(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OriginCaCertificate::certificate_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OriginCaCertificate::csr(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OriginCaCertificate::expires_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OriginCaCertificate::fqn(Self) -> String
+pub fn OriginCaCertificate::hostnames(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn OriginCaCertificate::logical_id(Self) -> String
+pub fn OriginCaCertificate::props_json(Self) -> @json.Json
+pub fn OriginCaCertificate::request_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OriginCaCertificate::requested_validity(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+
+#external
+pub type OriginPostQuantumEncryption
+pub fn OriginPostQuantumEncryption::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn OriginPostQuantumEncryption::editable(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn OriginPostQuantumEncryption::fqn(Self) -> String
+pub fn OriginPostQuantumEncryption::initial_value(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OriginPostQuantumEncryption::logical_id(Self) -> String
+pub fn OriginPostQuantumEncryption::modified_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OriginPostQuantumEncryption::props_json(Self) -> @json.Json
+pub fn OriginPostQuantumEncryption::value(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OriginPostQuantumEncryption::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type OriginTlsClientAuthCertificate
+pub fn OriginTlsClientAuthCertificate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn OriginTlsClientAuthCertificate::certificate_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OriginTlsClientAuthCertificate::expires_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OriginTlsClientAuthCertificate::fqn(Self) -> String
+pub fn OriginTlsClientAuthCertificate::issuer(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OriginTlsClientAuthCertificate::logical_id(Self) -> String
+pub fn OriginTlsClientAuthCertificate::props_json(Self) -> @json.Json
+pub fn OriginTlsClientAuthCertificate::signature(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OriginTlsClientAuthCertificate::status(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn OriginTlsClientAuthCertificate::uploaded_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OriginTlsClientAuthCertificate::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type OriginTlsClientAuthHostnameAssociation
+pub fn OriginTlsClientAuthHostnameAssociation::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn OriginTlsClientAuthHostnameAssociation::cert_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OriginTlsClientAuthHostnameAssociation::cert_status(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn OriginTlsClientAuthHostnameAssociation::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn OriginTlsClientAuthHostnameAssociation::fqn(Self) -> String
+pub fn OriginTlsClientAuthHostnameAssociation::hostname(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OriginTlsClientAuthHostnameAssociation::logical_id(Self) -> String
+pub fn OriginTlsClientAuthHostnameAssociation::props_json(Self) -> @json.Json
+pub fn OriginTlsClientAuthHostnameAssociation::status(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn OriginTlsClientAuthHostnameAssociation::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type OriginTlsClientAuthHostnameCertificate
+pub fn OriginTlsClientAuthHostnameCertificate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn OriginTlsClientAuthHostnameCertificate::certificate_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OriginTlsClientAuthHostnameCertificate::expires_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OriginTlsClientAuthHostnameCertificate::fqn(Self) -> String
+pub fn OriginTlsClientAuthHostnameCertificate::issuer(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OriginTlsClientAuthHostnameCertificate::logical_id(Self) -> String
+pub fn OriginTlsClientAuthHostnameCertificate::props_json(Self) -> @json.Json
+pub fn OriginTlsClientAuthHostnameCertificate::serial_number(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OriginTlsClientAuthHostnameCertificate::signature(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OriginTlsClientAuthHostnameCertificate::status(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn OriginTlsClientAuthHostnameCertificate::uploaded_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OriginTlsClientAuthHostnameCertificate::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type OriginTlsClientAuthSetting
+pub fn OriginTlsClientAuthSetting::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn OriginTlsClientAuthSetting::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn OriginTlsClientAuthSetting::fqn(Self) -> String
+pub fn OriginTlsClientAuthSetting::initial_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn OriginTlsClientAuthSetting::logical_id(Self) -> String
+pub fn OriginTlsClientAuthSetting::props_json(Self) -> @json.Json
+pub fn OriginTlsClientAuthSetting::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type PageShieldPolicy
+pub fn PageShieldPolicy::action(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PageShieldPolicy::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn PageShieldPolicy::description(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PageShieldPolicy::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PageShieldPolicy::expression(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PageShieldPolicy::fqn(Self) -> String
+pub fn PageShieldPolicy::logical_id(Self) -> String
+pub fn PageShieldPolicy::policy_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PageShieldPolicy::props_json(Self) -> @json.Json
+pub fn PageShieldPolicy::value(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PageShieldPolicy::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type PageShieldSettings
+pub fn PageShieldSettings::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn PageShieldSettings::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PageShieldSettings::fqn(Self) -> String
+pub fn PageShieldSettings::initial_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PageShieldSettings::initial_use_cloudflare_reporting_endpoint(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PageShieldSettings::initial_use_connection_url_path(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PageShieldSettings::logical_id(Self) -> String
+pub fn PageShieldSettings::props_json(Self) -> @json.Json
+pub fn PageShieldSettings::updated_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PageShieldSettings::use_cloudflare_reporting_endpoint(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PageShieldSettings::use_connection_url_path(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PageShieldSettings::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type RiskScoringIntegration
+pub fn RiskScoringIntegration::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RiskScoringIntegration::active(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn RiskScoringIntegration::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RiskScoringIntegration::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RiskScoringIntegration::fqn(Self) -> String
+pub fn RiskScoringIntegration::integration_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RiskScoringIntegration::integration_type(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn RiskScoringIntegration::logical_id(Self) -> String
+pub fn RiskScoringIntegration::props_json(Self) -> @json.Json
+pub fn RiskScoringIntegration::reference_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RiskScoringIntegration::tenant_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RiskScoringIntegration::well_known_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Ruleset
+pub fn Ruleset::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Ruleset::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Ruleset::fqn(Self) -> String
+pub fn Ruleset::kind(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Ruleset::last_updated(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Ruleset::logical_id(Self) -> String
+pub fn Ruleset::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Ruleset::phase(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Ruleset::props_json(Self) -> @json.Json
+pub fn Ruleset::rules(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Ruleset::ruleset_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Ruleset::version(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Ruleset::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type RulesetAccountEntrypoint
+pub fn RulesetAccountEntrypoint::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RulesetAccountEntrypoint::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RulesetAccountEntrypoint::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RulesetAccountEntrypoint::fqn(Self) -> String
+pub fn RulesetAccountEntrypoint::kind(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RulesetAccountEntrypoint::last_updated(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RulesetAccountEntrypoint::logical_id(Self) -> String
+pub fn RulesetAccountEntrypoint::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RulesetAccountEntrypoint::phase(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RulesetAccountEntrypoint::props_json(Self) -> @json.Json
+pub fn RulesetAccountEntrypoint::rules(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn RulesetAccountEntrypoint::ruleset_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RulesetAccountEntrypoint::version(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type RulesetCustomRuleset
+pub fn RulesetCustomRuleset::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RulesetCustomRuleset::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RulesetCustomRuleset::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RulesetCustomRuleset::fqn(Self) -> String
+pub fn RulesetCustomRuleset::kind(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RulesetCustomRuleset::last_updated(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RulesetCustomRuleset::logical_id(Self) -> String
+pub fn RulesetCustomRuleset::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RulesetCustomRuleset::phase(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RulesetCustomRuleset::props_json(Self) -> @json.Json
+pub fn RulesetCustomRuleset::rules(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn RulesetCustomRuleset::ruleset_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RulesetCustomRuleset::version(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type SecretsStoreSecret
+pub fn SecretsStoreSecret::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecretsStoreSecret::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecretsStoreSecret::comment(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecretsStoreSecret::fqn(Self) -> String
+pub fn SecretsStoreSecret::logical_id(Self) -> String
+pub fn SecretsStoreSecret::props_json(Self) -> @json.Json
+pub fn SecretsStoreSecret::scopes(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn SecretsStoreSecret::secret_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecretsStoreSecret::secret_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecretsStoreSecret::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecretsStoreSecret::store_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type SecretsStoreStore
+pub fn SecretsStoreStore::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecretsStoreStore::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecretsStoreStore::fqn(Self) -> String
+pub fn SecretsStoreStore::logical_id(Self) -> String
+pub fn SecretsStoreStore::props_json(Self) -> @json.Json
+pub fn SecretsStoreStore::store_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecretsStoreStore::store_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type SecurityTxt
+pub fn SecurityTxt::acknowledgments(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn SecurityTxt::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecurityTxt::canonical(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn SecurityTxt::contact(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn SecurityTxt::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn SecurityTxt::encryption(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn SecurityTxt::expires(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityTxt::fqn(Self) -> String
+pub fn SecurityTxt::hiring(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn SecurityTxt::logical_id(Self) -> String
+pub fn SecurityTxt::policy(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn SecurityTxt::preferred_languages(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityTxt::props_json(Self) -> @json.Json
+pub fn SecurityTxt::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type SslCertificatePack
+pub fn SslCertificatePack::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SslCertificatePack::certificate_authority(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SslCertificatePack::certificate_pack_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SslCertificatePack::dcv_delegation_records(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn SslCertificatePack::fqn(Self) -> String
+pub fn SslCertificatePack::hosts(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn SslCertificatePack::logical_id(Self) -> String
+pub fn SslCertificatePack::props_json(Self) -> @json.Json
+pub fn SslCertificatePack::validation_method(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SslCertificatePack::validation_records(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn SslCertificatePack::validity_days(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn SslCertificatePack::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type SslCertificateTransparencyAlerting
+pub fn SslCertificateTransparencyAlerting::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SslCertificateTransparencyAlerting::emails(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn SslCertificateTransparencyAlerting::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn SslCertificateTransparencyAlerting::fqn(Self) -> String
+pub fn SslCertificateTransparencyAlerting::initial_emails(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn SslCertificateTransparencyAlerting::initial_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn SslCertificateTransparencyAlerting::logical_id(Self) -> String
+pub fn SslCertificateTransparencyAlerting::props_json(Self) -> @json.Json
+pub fn SslCertificateTransparencyAlerting::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type SslUniversalSsl
+pub fn SslUniversalSsl::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SslUniversalSsl::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn SslUniversalSsl::fqn(Self) -> String
+pub fn SslUniversalSsl::initial_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn SslUniversalSsl::logical_id(Self) -> String
+pub fn SslUniversalSsl::props_json(Self) -> @json.Json
+pub fn SslUniversalSsl::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type TokenValidationRule
+pub fn TokenValidationRule::action(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TokenValidationRule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn TokenValidationRule::created_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn TokenValidationRule::description(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TokenValidationRule::enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn TokenValidationRule::expression(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TokenValidationRule::fqn(Self) -> String
+pub fn TokenValidationRule::last_updated(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn TokenValidationRule::logical_id(Self) -> String
+pub fn TokenValidationRule::props_json(Self) -> @json.Json
+pub fn TokenValidationRule::rule_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TokenValidationRule::selector(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TokenValidationRule::title(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TokenValidationRule::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type TokenValidationTokenConfiguration
+pub fn TokenValidationTokenConfiguration::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn TokenValidationTokenConfiguration::config_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TokenValidationTokenConfiguration::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TokenValidationTokenConfiguration::description(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TokenValidationTokenConfiguration::fqn(Self) -> String
+pub fn TokenValidationTokenConfiguration::keys(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TokenValidationTokenConfiguration::last_updated(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TokenValidationTokenConfiguration::logical_id(Self) -> String
+pub fn TokenValidationTokenConfiguration::props_json(Self) -> @json.Json
+pub fn TokenValidationTokenConfiguration::title(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TokenValidationTokenConfiguration::token_sources(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn TokenValidationTokenConfiguration::token_type(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TokenValidationTokenConfiguration::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type TurnstileWidget
+pub fn TurnstileWidget::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TurnstileWidget::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn TurnstileWidget::bot_fight_mode(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn TurnstileWidget::clearance_level(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TurnstileWidget::created_on(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TurnstileWidget::domains(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn TurnstileWidget::ephemeral_id(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn TurnstileWidget::fqn(Self) -> String
+pub fn TurnstileWidget::logical_id(Self) -> String
+pub fn TurnstileWidget::mode(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TurnstileWidget::modified_on(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TurnstileWidget::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TurnstileWidget::offlabel(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn TurnstileWidget::props_json(Self) -> @json.Json
+pub fn TurnstileWidget::region(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TurnstileWidget::secret(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn TurnstileWidget::sitekey(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type VulnerabilityScannerVulnScannerCredential
+pub fn VulnerabilityScannerVulnScannerCredential::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VulnerabilityScannerVulnScannerCredential::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VulnerabilityScannerVulnScannerCredential::credential_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VulnerabilityScannerVulnScannerCredential::credential_set_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VulnerabilityScannerVulnScannerCredential::fqn(Self) -> String
+pub fn VulnerabilityScannerVulnScannerCredential::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VulnerabilityScannerVulnScannerCredential::location_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VulnerabilityScannerVulnScannerCredential::logical_id(Self) -> String
+pub fn VulnerabilityScannerVulnScannerCredential::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VulnerabilityScannerVulnScannerCredential::props_json(Self) -> @json.Json
+
+#external
+pub type VulnerabilityScannerVulnScannerCredentialSet
+pub fn VulnerabilityScannerVulnScannerCredentialSet::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VulnerabilityScannerVulnScannerCredentialSet::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VulnerabilityScannerVulnScannerCredentialSet::credential_set_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VulnerabilityScannerVulnScannerCredentialSet::fqn(Self) -> String
+pub fn VulnerabilityScannerVulnScannerCredentialSet::logical_id(Self) -> String
+pub fn VulnerabilityScannerVulnScannerCredentialSet::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VulnerabilityScannerVulnScannerCredentialSet::props_json(Self) -> @json.Json
+
+#external
+pub type VulnerabilityScannerVulnScannerTargetEnvironment
+pub fn VulnerabilityScannerVulnScannerTargetEnvironment::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VulnerabilityScannerVulnScannerTargetEnvironment::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VulnerabilityScannerVulnScannerTargetEnvironment::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VulnerabilityScannerVulnScannerTargetEnvironment::fqn(Self) -> String
+pub fn VulnerabilityScannerVulnScannerTargetEnvironment::logical_id(Self) -> String
+pub fn VulnerabilityScannerVulnScannerTargetEnvironment::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VulnerabilityScannerVulnScannerTargetEnvironment::props_json(Self) -> @json.Json
+pub fn VulnerabilityScannerVulnScannerTargetEnvironment::target_environment_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VulnerabilityScannerVulnScannerTargetEnvironment::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type WaitingRoom
+pub fn WaitingRoom::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn WaitingRoom::created_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WaitingRoom::description(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WaitingRoom::fqn(Self) -> String
+pub fn WaitingRoom::host(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WaitingRoom::logical_id(Self) -> String
+pub fn WaitingRoom::modified_on(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WaitingRoom::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WaitingRoom::new_users_per_minute(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn WaitingRoom::path(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WaitingRoom::props_json(Self) -> @json.Json
+pub fn WaitingRoom::queue_all(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn WaitingRoom::queueing_method(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WaitingRoom::queueing_status_code(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn WaitingRoom::session_duration(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn WaitingRoom::suspended(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn WaitingRoom::total_active_users(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn WaitingRoom::waiting_room_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WaitingRoom::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type WaitingRoomSettings
+pub fn WaitingRoomSettings::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn WaitingRoomSettings::fqn(Self) -> String
+pub fn WaitingRoomSettings::initial_search_engine_crawler_bypass(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn WaitingRoomSettings::logical_id(Self) -> String
+pub fn WaitingRoomSettings::props_json(Self) -> @json.Json
+pub fn WaitingRoomSettings::search_engine_crawler_bypass(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn WaitingRoomSettings::zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+// Type aliases
+
+// Traits

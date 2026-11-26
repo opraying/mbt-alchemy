@@ -1,0 +1,185 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/EffectCluster"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Aws",
+  "opraying/alchemy/Cloudflare",
+  "opraying/alchemy/Docker",
+  "opraying/alchemy/Fly",
+  "opraying/alchemy/Gcp",
+  "opraying/alchemy/Hetzner",
+  "opraying/alchemy/Kubernetes",
+  "opraying/effect/Effect",
+  "opraying/effect/Http",
+}
+
+// Values
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + HasProviders + @Aws.HasProviders + HasRegion] aws_database(id~ : String, props? : @json.Json) -> @Effect.Layer[@Effect.Provided[DatabaseService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasDatabase + HasProviders + @Aws.HasProviders + @Alchemy.HasStack] aws_ecs_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[PoolHostService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasProviders + @Cloudflare.HasProviders + @Alchemy.HasStack] cloudflare_durable_object_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[PoolHostService], @Effect.NoError, RIn]
+
+pub fn[R] cron() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] cron_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] cron_resource() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] cron_type_id() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] database_cluster_shard_groups(id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasProviders] database_from_url(props~ : @json.Json) -> @Effect.Layer[@Effect.Provided[DatabaseService], @Alchemy.AlchemyError, RIn]
+
+pub fn[RIn : HasProviders + @Docker.HasProviders] docker_database(id~ : String, props? : @json.Json) -> @Effect.Layer[@Effect.Provided[DatabaseService], @Effect.NoError, RIn]
+
+pub fn[R] docker_default_postgres_image() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasDatabase + HasProviders + @Docker.HasProviders + @Alchemy.HasStack] docker_swarm_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[PoolHostService], @Effect.NoError, RIn]
+
+pub fn[R : HasPoolHost + HasProviders] entity(entity~ : @json.Json, props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] entity_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] entity_resource() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] entity_shard_group_key(type_~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] entity_type_id() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasProviders + @Fly.HasProviders + @Alchemy.HasStack] fly_database(id~ : String, props? : @json.Json) -> @Effect.Layer[@Effect.Provided[DatabaseService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasDatabase + HasProviders + @Fly.HasProviders + @Alchemy.HasStack] fly_machine_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[PoolHostService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasDatabase + HasProviders + @Gcp.HasProviders + @Alchemy.HasStack] gcp_compute_engine_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[PoolHostService], @Effect.NoError, RIn]
+
+pub fn[R] gcp_cos_image() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Gcp.HasGcpEnvironment + HasProviders + @Gcp.HasProviders + @Alchemy.HasStack] gcp_database(id~ : String, props? : @json.Json) -> @Effect.Layer[@Effect.Provided[DatabaseService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasProviders + @Hetzner.HasProviders] hetzner_database(id~ : String, props? : @json.Json) -> @Effect.Layer[@Effect.Provided[DatabaseService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasDatabase + HasProviders + @Hetzner.HasProviders + @Alchemy.HasStack] hetzner_server_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[PoolHostService], @Effect.NoError, RIn]
+
+pub fn[R] host_make_namespace(entity~ : @json.Json, target~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] kubernetes_database(id~ : String, props~ : @json.Json) -> @Effect.Layer[@Effect.Provided[DatabaseService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasDatabase + HasProviders + @Kubernetes.HasProviders + @Alchemy.HasStack] kubernetes_deployment_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[PoolHostService], @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] pool(String, name~ : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Pool, @Effect.NoError, R]
+
+pub fn pool_is_pool_program_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] pool_json(String, @json.Json) -> @Effect.Effect[Pool, @Effect.NoError, R]
+
+pub fn[RIn] pool_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Pool]], @Effect.NoError, RIn]
+
+pub fn[R] pool_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Pool, @Effect.NoError, R]
+
+pub fn[RIn] providers() -> @Effect.Layer[Providers, @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] shard_groups(String, extra? : @json.Json) -> @Effect.Effect[ShardGroups, @Effect.NoError, R]
+
+pub fn[R : HasProviders] shard_groups_json(String, @json.Json) -> @Effect.Effect[ShardGroups, @Effect.NoError, R]
+
+pub fn[RIn] shard_groups_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ShardGroups]], @Effect.NoError, RIn]
+
+pub fn[R] shard_groups_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ShardGroups, @Effect.NoError, R]
+
+pub fn[R] singleton() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] singleton_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] singleton_resource() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] singleton_type_id() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] workflow() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasProviders] workflow_engine(runs~ : @json.Json) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[RIn] workflow_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] workflow_resource() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] workflow_type_id() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type CredentialsService
+
+#external
+pub type DatabaseService
+
+#external
+pub type Pool
+pub fn Pool::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Pool::entities(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Pool::env(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Pool::fqn(Self) -> String
+pub fn Pool::logical_id(Self) -> String
+pub fn Pool::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Pool::props_json(Self) -> @json.Json
+
+#external
+pub type PoolHostService
+
+#external
+pub type Providers
+pub fn[ROut, E, RIn] Providers::unsafe_from_layer(@Effect.Layer[ROut, E, RIn]) -> @Effect.Layer[Self, E, RIn]
+pub impl HasProviders for Providers
+
+#external
+pub type RegionService
+
+#external
+pub type ShardGroups
+pub fn ShardGroups::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ShardGroups::fqn(Self) -> String
+pub fn ShardGroups::groups(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn ShardGroups::logical_id(Self) -> String
+pub fn ShardGroups::props_json(Self) -> @json.Json
+
+// Type aliases
+
+// Traits
+pub(open) trait HasCredentials {
+  fn credentials_cap(Self) -> @Effect.Provided[CredentialsService]
+}
+pub impl[P : HasCredentials] HasCredentials for @Alchemy.StackEnv[P]
+pub impl[A : HasCredentials, R] HasCredentials for @Alchemy.With[A, R]
+pub impl HasCredentials for @Effect.Provided[CredentialsService]
+
+pub(open) trait HasDatabase {
+  fn database_cap(Self) -> @Effect.Provided[DatabaseService]
+}
+pub impl[P : HasDatabase] HasDatabase for @Alchemy.StackEnv[P]
+pub impl[A : HasDatabase, R] HasDatabase for @Alchemy.With[A, R]
+pub impl HasDatabase for @Effect.Provided[DatabaseService]
+
+pub(open) trait HasPoolHost {
+  fn pool_host_cap(Self) -> @Effect.Provided[PoolHostService]
+}
+pub impl[P : HasPoolHost] HasPoolHost for @Alchemy.StackEnv[P]
+pub impl[A : HasPoolHost, R] HasPoolHost for @Alchemy.With[A, R]
+pub impl HasPoolHost for @Effect.Provided[PoolHostService]
+
+pub(open) trait HasProviders {
+  fn cluster_providers_cap(Self) -> @Effect.Provided[Providers]
+}
+pub impl[P : HasProviders] HasProviders for @Alchemy.StackEnv[P]
+pub impl[A : HasProviders, R] HasProviders for @Alchemy.With[A, R]
+pub impl HasProviders for @Effect.Provided[Providers]
+
+pub(open) trait HasRegion {
+  fn region_cap(Self) -> @Effect.Provided[RegionService]
+}
+pub impl[P : HasRegion] HasRegion for @Alchemy.StackEnv[P]
+pub impl[A : HasRegion, R] HasRegion for @Alchemy.With[A, R]
+pub impl HasRegion for @Effect.Provided[RegionService]

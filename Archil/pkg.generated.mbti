@@ -1,0 +1,517 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Archil"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Auth",
+  "opraying/alchemy/Docker",
+  "opraying/effect/Crypto",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
+  "opraying/effect/Process",
+}
+
+// Values
+pub fn[R : HasProviders] api_token(String, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[ApiToken, @Effect.NoError, R]
+
+pub fn[R : HasAccount + HasCredentials + @Http.HasHttpClient] api_token_create_api_token(name~ : String, description? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] api_token_json(String, @json.Json) -> @Effect.Effect[ApiToken, @Effect.NoError, R]
+
+pub fn[RIn : HasAccount + HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] api_token_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ApiToken]], @Effect.NoError, RIn]
+
+pub fn[R] api_token_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ApiToken, @Effect.NoError, R]
+
+pub fn[R] archil_bindings_api_access() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] archil_bindings_disk_key_access() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] archil_bindings_runtime_name(prefix~ : String, name~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] archil_bindings_runtime_name_marker() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] archil_bindings_runtime_prefix(label~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom] auth_provider_archil_auth() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] auth_provider_archil_auth_provider_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] aws_archil_bucket_statements(input? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] aws_archil_s3_principals() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] aws_s3_disk(id~ : String, props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] branch(String, disk~ : &@Alchemy.StringInput, from_checkpoint~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, from_branch? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Branch, @Effect.NoError, R]
+
+pub fn[A, R] branch_disk(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] branch_disk_http() -> @Effect.Layer[@Effect.Provided[BranchDiskService], @Effect.NoError, RIn]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] branch_ensure_branch(input? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] branch_get_branch(disk_id~ : String, name~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] branch_json(String, @json.Json) -> @Effect.Effect[Branch, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] branch_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Branch]], @Effect.NoError, RIn]
+
+pub fn[R] branch_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Branch, @Effect.NoError, R]
+
+pub fn[R] branch_to_branch_attributes(branch~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] checkpoint(String, disk~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, run? : &@Alchemy.StringListInput, extra? : @json.Json) -> @Effect.Effect[Checkpoint, @Effect.NoError, R]
+
+pub fn checkpoint_is_checkpoint_setup_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] checkpoint_json(String, @json.Json) -> @Effect.Effect[Checkpoint, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] checkpoint_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Checkpoint]], @Effect.NoError, RIn]
+
+pub fn[R] checkpoint_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Checkpoint, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] checkpoint_take_checkpoint(disk_id~ : String, name~ : String, run~ : ArrayView[String]) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] clients_control_plane_share(authorize~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] clients_make_branch_disk_client(disk_id~ : @json.Json, authorize~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] clients_make_disk_delegations_client(ref_~ : @json.Json, authorize~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] clients_make_disk_handle(disk~ : @json.Json, authorize~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] clients_make_exec_disk_client(disk_id~ : @json.Json, authorize~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] clients_make_read_disk_client(ref_~ : @json.Json, run~ : @json.Json, share~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] clients_make_sandbox_handle(sandbox~ : @json.Json, authorize~ : @json.Json, fork_name? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] clients_make_sandbox_ops(sid~ : @json.Json, authorize~ : @json.Json, fork_name? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] clients_make_write_disk_client(ref_~ : @json.Json, run~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] clients_presigned_share(run~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] connect_sandbox(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] connect_sandbox_http() -> @Effect.Layer[@Effect.Provided[ConnectSandboxService], @Effect.NoError, RIn]
+
+pub fn[A, R] create_disk(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] create_disk_http() -> @Effect.Layer[@Effect.Provided[CreateDiskService], @Effect.NoError, RIn]
+
+pub fn[A, R] create_image(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] create_image_http() -> @Effect.Layer[@Effect.Provided[CreateImageService], @Effect.NoError, RIn]
+
+pub fn[A, R] create_sandbox(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] create_sandbox_http() -> @Effect.Layer[@Effect.Provided[CreateSandboxService], @Effect.NoError, RIn]
+
+pub fn[R] credentials_account() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] credentials_default_region() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] credentials_from_api_key(input? : @json.Json) -> @Effect.Layer[CredentialsFromApiKeyOut, @Effect.NoError, RIn]
+
+pub fn[RIn : @Auth.HasAuthProviders + @Auth.HasProfileStore] credentials_from_auth_provider() -> @Effect.Layer[CredentialsFromAuthProviderOut, @Effect.NoError, RIn]
+
+pub fn[RIn] credentials_from_env() -> @Effect.Layer[@Effect.Provided[CredentialsService], @Effect.NoError, RIn]
+
+pub fn[R] credentials_regions() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] disk(String, name? : &@Alchemy.StringInput, storage? : &@Alchemy.JsonInput, allowed_ips? : &@Alchemy.StringListInput, allow_sandbox_mount? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[Disk, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] disk_delete_disk(id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] disk_ensure_disk(name~ : String, storage? : @json.Json, known_id? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] disk_json(String, @json.Json) -> @Effect.Effect[Disk, @Effect.NoError, R]
+
+pub fn[RIn] disk_objects_http_read_disk_http() -> @Effect.Layer[@Effect.Provided[ReadDiskService], @Effect.NoError, RIn]
+
+pub fn[RIn] disk_objects_http_read_write_disk_http() -> @Effect.Layer[@Effect.Provided[ReadWriteDiskService], @Effect.NoError, RIn]
+
+pub fn[RIn] disk_objects_http_write_disk_http() -> @Effect.Layer[@Effect.Provided[WriteDiskService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] disk_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Disk]], @Effect.NoError, RIn]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] disk_read_disk_settings(id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] disk_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Disk, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] disk_sync_disk_settings(id~ : String, desired? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] disk_to_disk_attributes(disk~ : @json.Json, settings~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] disk_to_mount_config(storage~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] disk_user(String, disk~ : &@Alchemy.StringInput, nickname? : &@Alchemy.StringInput, principal? : &@Alchemy.StringInput, type_? : &@Alchemy.StringInput, read_only? : &@Alchemy.BoolInput, expires_at? : &@Alchemy.StringInput, one_use? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[DiskUser, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] disk_user_add_disk_user(disk_id~ : String, user~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] disk_user_find_disk_user(disk_id~ : String, match_? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] disk_user_json(String, @json.Json) -> @Effect.Effect[DiskUser, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] disk_user_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DiskUser]], @Effect.NoError, RIn]
+
+pub fn[R] disk_user_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DiskUser, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] disk_user_remove_disk_user(attrs? : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] exec_disk(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] exec_disk_http() -> @Effect.Layer[@Effect.Provided[ExecDiskService], @Effect.NoError, RIn]
+
+pub fn[A, R] exec_disks(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] exec_disks_http() -> @Effect.Layer[@Effect.Provided[ExecDisksService], @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] image(String, image? : &@Alchemy.StringInput, dockerfile? : &@Alchemy.JsonInput, context? : &@Alchemy.StringInput, build? : &@Alchemy.JsonInput, registry? : &@Alchemy.JsonInput, push? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[Image, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Docker.HasDocker + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath] image_build_image(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] image_capabilities() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] image_json(String, @json.Json) -> @Effect.Effect[Image, @Effect.NoError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] image_plan_image(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasCredentials + @Docker.HasDocker + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath] image_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Image]], @Effect.NoError, RIn]
+
+pub fn[R : @Docker.HasDocker + @FileSystem.HasFileSystem + @Path.HasPath] image_publish_plan(plan~ : @json.Json, push? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] image_pull_image(source~ : String, registry? : @json.Json, hash~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] image_pullable_source(plan~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] image_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Image, @Effect.NoError, R]
+
+pub fn[R] image_to_image_attributes(image~ : @json.Json, hash~ : String, source? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn is_archil_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[A, R] mount_disk(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] mount_disk_archil_client_capability() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] mount_disk_default_mount_path() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn mount_disk_is_mount_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn mount_disk_is_mount_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[RIn] mount_disk_live() -> @Effect.Layer[@Effect.Provided[MountDiskService], @Effect.NoError, RIn]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Alchemy.HasArtifacts + @Auth.HasAuthProviders + @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom + @Alchemy.HasStack + @Alchemy.HasStage] providers() -> @Effect.Layer[Providers, @Effect.NoError, RIn]
+
+pub fn[A, R] read_disk(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] read_write_disk(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sandbox() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] sandbox_delete_sandbox(sid~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn sandbox_is_sandbox_setup_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] sandbox_observe_sandbox(sandbox~ : @json.Json, program? : @json.Json, derived_image? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sandbox_options_egress_identity(egress? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sandbox_options_mount_disk_id(disk~ : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] sandbox_options_mount_identity(mount~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sandbox_options_split_archil_egress(egress? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sandbox_options_to_egress_policy(egress~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sandbox_options_to_env(env? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sandbox_options_to_sandbox_mount(disk_id~ : String, mount~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] sandbox_port_token(String, sandbox~ : &@Alchemy.StringInput, port~ : &@Alchemy.NumberInput, ttl? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[SandboxPortToken, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] sandbox_port_token_create_port_token(sid~ : String, port~ : Double, ttl? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] sandbox_port_token_json(String, @json.Json) -> @Effect.Effect[SandboxPortToken, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] sandbox_port_token_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SandboxPortToken]], @Effect.NoError, RIn]
+
+pub fn[R] sandbox_port_token_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SandboxPortToken, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] sandbox_port_token_revoke_port_token(sid~ : String, token_id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Process.HasChildProcessSpawner + HasCredentials + @Docker.HasDocker + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] sandbox_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] sandbox_to_create_sandbox_request(name? : String, props~ : @json.Json, mounts? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sandbox_to_sandbox_attributes(sandbox~ : @json.Json, ports~ : @json.Json, program? : @json.Json, derived_image? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sandbox_to_sandbox_mounts(owner~ : String, mounts~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] write_disk(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type AccountService
+
+#external
+pub type ApiToken
+pub fn ApiToken::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ApiToken::fqn(Self) -> String
+pub fn ApiToken::logical_id(Self) -> String
+pub fn ApiToken::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiToken::props_json(Self) -> @json.Json
+pub fn ApiToken::region(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiToken::token(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ApiToken::token_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiToken::token_suffix(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type Branch
+pub fn Branch::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Branch::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Branch::disk_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Branch::filesystem_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Branch::fqn(Self) -> String
+pub fn Branch::from_checkpoint(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Branch::from_filesystem_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Branch::logical_id(Self) -> String
+pub fn Branch::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Branch::props_json(Self) -> @json.Json
+
+#external
+pub type BranchDiskService
+
+#external
+pub type Checkpoint
+pub fn Checkpoint::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Checkpoint::disk_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Checkpoint::fqn(Self) -> String
+pub fn Checkpoint::logical_id(Self) -> String
+pub fn Checkpoint::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Checkpoint::props_json(Self) -> @json.Json
+
+#external
+pub type ConnectSandboxService
+
+#external
+pub type CreateDiskService
+
+#external
+pub type CreateImageService
+
+#external
+pub type CreateSandboxService
+
+#external
+pub type CredentialsFromApiKeyOut
+pub impl HasAccount for CredentialsFromApiKeyOut
+pub impl HasCredentials for CredentialsFromApiKeyOut
+
+#external
+pub type CredentialsFromAuthProviderOut
+pub impl HasAccount for CredentialsFromAuthProviderOut
+pub impl HasCredentials for CredentialsFromAuthProviderOut
+
+#external
+pub type CredentialsService
+
+#external
+pub type Disk
+pub fn Disk::allow_sandbox_mount(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Disk::allowed_ips(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn Disk::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Disk::bucket_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Disk::bucket_prefix(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Disk::disk_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Disk::fqn(Self) -> String
+pub fn Disk::logical_id(Self) -> String
+pub fn Disk::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Disk::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Disk::props_json(Self) -> @json.Json
+pub fn Disk::region(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Disk::session_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Disk::storage_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type DiskUser
+pub fn DiskUser::access_key_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DiskUser::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DiskUser::disk_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DiskUser::expires_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DiskUser::fqn(Self) -> String
+pub fn DiskUser::identifier(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DiskUser::logical_id(Self) -> String
+pub fn DiskUser::nickname(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DiskUser::one_use(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn DiskUser::principal(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DiskUser::props_json(Self) -> @json.Json
+pub fn DiskUser::read_only(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn DiskUser::secret_access_key(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DiskUser::token(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DiskUser::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ExecDiskService
+
+#external
+pub type ExecDisksService
+
+#external
+pub type Image
+pub fn Image::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Image::canonical_source(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Image::digest(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Image::fqn(Self) -> String
+pub fn Image::hash(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Image::image_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Image::logical_id(Self) -> String
+pub fn Image::private_(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Image::props_json(Self) -> @json.Json
+pub fn Image::source(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type MountDiskService
+
+#external
+pub type Providers
+pub fn[ROut, E, RIn] Providers::unsafe_from_layer(@Effect.Layer[ROut, E, RIn]) -> @Effect.Layer[Self, E, RIn]
+pub impl HasAccount for Providers
+pub impl HasCredentials for Providers
+pub impl HasProviders for Providers
+pub impl @Auth.HasCredentialsStore for Providers
+pub impl @Auth.HasProfileStore for Providers
+pub impl @Docker.HasDocker for Providers
+pub impl @Http.HasHttpClient for Providers
+
+#external
+pub type ReadDiskService
+
+#external
+pub type ReadWriteDiskService
+
+#external
+pub type SandboxPortToken
+pub fn SandboxPortToken::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SandboxPortToken::expires_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SandboxPortToken::fqn(Self) -> String
+pub fn SandboxPortToken::hostname(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SandboxPortToken::logical_id(Self) -> String
+pub fn SandboxPortToken::port(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn SandboxPortToken::props_json(Self) -> @json.Json
+pub fn SandboxPortToken::sandbox_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SandboxPortToken::token(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn SandboxPortToken::token_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type WriteDiskService
+
+// Type aliases
+
+// Traits
+pub(open) trait HasAccount {
+  fn account_cap(Self) -> @Effect.Provided[AccountService]
+}
+pub impl[P : HasAccount] HasAccount for @Alchemy.StackEnv[P]
+pub impl[A : HasAccount, R] HasAccount for @Alchemy.With[A, R]
+pub impl HasAccount for @Effect.Provided[AccountService]
+
+pub(open) trait HasBranchDisk {
+  fn branch_disk_cap(Self) -> @Effect.Provided[BranchDiskService]
+}
+pub impl[P : HasBranchDisk] HasBranchDisk for @Alchemy.StackEnv[P]
+pub impl[A : HasBranchDisk, R] HasBranchDisk for @Alchemy.With[A, R]
+pub impl HasBranchDisk for @Effect.Provided[BranchDiskService]
+
+pub(open) trait HasConnectSandbox {
+  fn connect_sandbox_cap(Self) -> @Effect.Provided[ConnectSandboxService]
+}
+pub impl[P : HasConnectSandbox] HasConnectSandbox for @Alchemy.StackEnv[P]
+pub impl[A : HasConnectSandbox, R] HasConnectSandbox for @Alchemy.With[A, R]
+pub impl HasConnectSandbox for @Effect.Provided[ConnectSandboxService]
+
+pub(open) trait HasCreateDisk {
+  fn create_disk_cap(Self) -> @Effect.Provided[CreateDiskService]
+}
+pub impl[P : HasCreateDisk] HasCreateDisk for @Alchemy.StackEnv[P]
+pub impl[A : HasCreateDisk, R] HasCreateDisk for @Alchemy.With[A, R]
+pub impl HasCreateDisk for @Effect.Provided[CreateDiskService]
+
+pub(open) trait HasCreateImage {
+  fn create_image_cap(Self) -> @Effect.Provided[CreateImageService]
+}
+pub impl[P : HasCreateImage] HasCreateImage for @Alchemy.StackEnv[P]
+pub impl[A : HasCreateImage, R] HasCreateImage for @Alchemy.With[A, R]
+pub impl HasCreateImage for @Effect.Provided[CreateImageService]
+
+pub(open) trait HasCreateSandbox {
+  fn create_sandbox_cap(Self) -> @Effect.Provided[CreateSandboxService]
+}
+pub impl[P : HasCreateSandbox] HasCreateSandbox for @Alchemy.StackEnv[P]
+pub impl[A : HasCreateSandbox, R] HasCreateSandbox for @Alchemy.With[A, R]
+pub impl HasCreateSandbox for @Effect.Provided[CreateSandboxService]
+
+pub(open) trait HasCredentials {
+  fn credentials_cap(Self) -> @Effect.Provided[CredentialsService]
+}
+pub impl[P : HasCredentials] HasCredentials for @Alchemy.StackEnv[P]
+pub impl[A : HasCredentials, R] HasCredentials for @Alchemy.With[A, R]
+pub impl HasCredentials for @Effect.Provided[CredentialsService]
+
+pub(open) trait HasExecDisk {
+  fn exec_disk_cap(Self) -> @Effect.Provided[ExecDiskService]
+}
+pub impl[P : HasExecDisk] HasExecDisk for @Alchemy.StackEnv[P]
+pub impl[A : HasExecDisk, R] HasExecDisk for @Alchemy.With[A, R]
+pub impl HasExecDisk for @Effect.Provided[ExecDiskService]
+
+pub(open) trait HasExecDisks {
+  fn exec_disks_cap(Self) -> @Effect.Provided[ExecDisksService]
+}
+pub impl[P : HasExecDisks] HasExecDisks for @Alchemy.StackEnv[P]
+pub impl[A : HasExecDisks, R] HasExecDisks for @Alchemy.With[A, R]
+pub impl HasExecDisks for @Effect.Provided[ExecDisksService]
+
+pub(open) trait HasMountDisk {
+  fn mount_disk_cap(Self) -> @Effect.Provided[MountDiskService]
+}
+pub impl[P : HasMountDisk] HasMountDisk for @Alchemy.StackEnv[P]
+pub impl[A : HasMountDisk, R] HasMountDisk for @Alchemy.With[A, R]
+pub impl HasMountDisk for @Effect.Provided[MountDiskService]
+
+pub(open) trait HasProviders {
+  fn archil_providers_cap(Self) -> @Effect.Provided[Providers]
+}
+pub impl[P : HasProviders] HasProviders for @Alchemy.StackEnv[P]
+pub impl[A : HasProviders, R] HasProviders for @Alchemy.With[A, R]
+pub impl HasProviders for @Effect.Provided[Providers]
+
+pub(open) trait HasReadDisk {
+  fn read_disk_cap(Self) -> @Effect.Provided[ReadDiskService]
+}
+pub impl[P : HasReadDisk] HasReadDisk for @Alchemy.StackEnv[P]
+pub impl[A : HasReadDisk, R] HasReadDisk for @Alchemy.With[A, R]
+pub impl HasReadDisk for @Effect.Provided[ReadDiskService]
+
+pub(open) trait HasReadWriteDisk {
+  fn read_write_disk_cap(Self) -> @Effect.Provided[ReadWriteDiskService]
+}
+pub impl[P : HasReadWriteDisk] HasReadWriteDisk for @Alchemy.StackEnv[P]
+pub impl[A : HasReadWriteDisk, R] HasReadWriteDisk for @Alchemy.With[A, R]
+pub impl HasReadWriteDisk for @Effect.Provided[ReadWriteDiskService]
+
+pub(open) trait HasWriteDisk {
+  fn write_disk_cap(Self) -> @Effect.Provided[WriteDiskService]
+}
+pub impl[P : HasWriteDisk] HasWriteDisk for @Alchemy.StackEnv[P]
+pub impl[A : HasWriteDisk, R] HasWriteDisk for @Alchemy.With[A, R]
+pub impl HasWriteDisk for @Effect.Provided[WriteDiskService]

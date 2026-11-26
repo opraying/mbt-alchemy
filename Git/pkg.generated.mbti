@@ -1,0 +1,343 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Git"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Aws",
+  "opraying/alchemy/Cloudflare",
+  "opraying/effect/Effect",
+}
+
+// Values
+pub fn api_is_import_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn api_is_merge_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn api_is_object_not_found(@Alchemy.AlchemyError) -> Bool
+
+pub fn api_is_pull_not_found(@Alchemy.AlchemyError) -> Bool
+
+pub fn api_is_pull_state_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn api_is_push_denied(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] api_is_read(request~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn api_is_ref_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn api_is_ref_not_found(@Alchemy.AlchemyError) -> Bool
+
+pub fn api_is_repo_already_exists(@Alchemy.AlchemyError) -> Bool
+
+pub fn api_is_repo_not_found(@Alchemy.AlchemyError) -> Bool
+
+pub fn api_is_validation_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] api_paginated(items~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn blob_store_is_blob_store_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] blob_store_ordered_parts(parts~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Cloudflare.HasReadWriteBucket] blob_store_r2(bucket~ : @json.Json) -> @Effect.Layer[@Effect.Provided[BlobStoreService], @Effect.NoError, RIn]
+
+pub fn[R] blob_store_r2_make_blob_store_r2(bucket~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] blob_store_s3(bucket~ : @json.Json) -> @Effect.Layer[@Effect.Provided[BlobStoreService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasBlobStore + HasHasher + HasRegistryStore + HasRepoStore] engine_live() -> @Effect.Layer[EngineLiveOut, @Effect.NoError, RIn]
+
+pub fn[R] git_hub_compat_routes(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] hasher_binding() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] hasher_bound_scan(scan~ : @json.Json, budget~ : Double) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] hasher_decode_hash_response(response~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] hasher_encode_hash_event(payload~ : @json.Json, options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] hasher_handle_hash_event(event~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] hasher_hash_route() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasBlobStore] hasher_inline() -> @Effect.Layer[@Effect.Provided[HasherService], @Effect.NoError, RIn]
+
+pub fn hasher_is_hash_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] hasher_is_hash_event(event~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Aws.HasInvokeFunction] hasher_lambda(fn_~ : @json.Json) -> @Effect.Layer[@Effect.Provided[HasherService], @Effect.NoError, RIn]
+
+pub fn[R] hasher_lambda_chunk_bytes() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] hasher_loader_chunk_bytes() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] hasher_loader_max_concurrency() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] hasher_make_inline_hasher(blobs~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] hasher_response_budget_bytes() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] hasher_self() -> @Effect.Layer[@Effect.Provided[HasherService], @Effect.NoError, RIn]
+
+pub fn[RIn] hasher_worker_loader(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[HasherService], @Effect.NoError, RIn]
+
+pub fn is_store_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] object_type() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasRegistryStore + HasRepoStore] operations_live() -> @Effect.Layer[@Effect.Provided[OperationsService], @Effect.NoError, RIn]
+
+pub fn[R] operations_make_operations() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] operations_max_json_blob_bytes() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] operations_resolve_cache_max() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] operations_resolve_cache_ttl_ms() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] parse_commit(content~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] parse_tree(content~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] push_incoming_states() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] push_input_from_stream(updates~ : @json.Json, pack~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] push_invalid_push() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] push_prepared_states() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] push_wire_decode_staged_batch(bytes~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] push_wire_encode_staged_batch(objects~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] registry_d1(database~ : @json.Json) -> @Effect.Layer[@Effect.Provided[RegistryStoreService], @Effect.NoError, RIn]
+
+pub fn[R] registry_object_decode_cursor(cursor~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] registry_object_default_list_limit() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] registry_object_encode_cursor(owner~ : String, name~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] registry_object_registry_do_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] registry_object_registry_durable_object() -> @Effect.Layer[@Effect.Provided[RegistryStoreService], @Effect.NoError, RIn]
+
+pub fn[RIn] registry_object_registry_live() -> @Effect.Layer[@Effect.Provided[RegistryService], @Effect.NoError, RIn]
+
+pub fn[R] registry_object_reserved_owners() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] registry_object_to_entry(row~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] registry_object_ulid() -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_build_advertisement(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_bundle_count_header() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_bundle_hash_header() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_bundle_key_header() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_bundle_sideband_header() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_git_agent() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] repo_object_git_repo_live() -> @Effect.Layer[@Effect.Provided[GitRepoService], @Effect.NoError, RIn]
+
+pub fn[R] repo_object_gunzip_if_needed(body~ : @json.Json, content_encoding? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_hash_concurrency() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_hash_part_bytes() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_heap_pop(heap~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_heap_push(heap~ : @json.Json, node~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_ingest_pack(pack~ : @json.Json, options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_ingest_pack_from(source~ : @json.Json, options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_ingest_store_of(store~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn repo_object_is_pack_ingest_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn repo_object_is_wire_protocol_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] repo_object_isolate_push_gate() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_max_compare_commits() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_max_compare_walk() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_max_conflict_paths() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_max_diff_files() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_max_diff_tree_reads() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_max_pack_bytes() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_max_pull_merge_walk() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_max_pull_walk() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_pack_entry_stream(entries~ : @json.Json, objects~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_pack_header(count~ : Double) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_pack_stream(entries~ : @json.Json, objects~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_parse_receive_pack_request(body~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_parse_upload_pack_request(pkts~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_push_memory_budget_mb() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_push_permits_for(content_length? : Double) -> @Effect.Effect[Double, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_push_wait_timeout() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_receive_capabilities() -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_stage_batch_bytes() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_stage_batch_objects() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_staging_ttl_ms() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_upload_capabilities(default_branch~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_object_www_authenticate() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasBlobStore + HasHasher + HasRegistryStore + HasRepoStore] server_api_handlers_live() -> @Effect.Layer[ServerApiHandlersLiveOut, @Effect.NoError, RIn]
+
+pub fn[RIn] server_api_live() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] server_git_worker_options() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] server_groups_live() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[RIn] server_internal_api_live() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[RIn : HasHandlers] server_internal_live() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[RIn] server_repos_durable_object() -> @Effect.Layer[ServerReposDurableObjectOut, @Effect.NoError, RIn]
+
+pub fn[R] zero_oid() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type BlobStoreService
+
+#external
+pub type EngineLiveOut
+pub impl HasEngine for EngineLiveOut
+pub impl HasOperations for EngineLiveOut
+
+#external
+pub type EngineService
+
+#external
+pub type GitRepoService
+
+#external
+pub type HandlersService
+
+#external
+pub type HasherService
+
+#external
+pub type OperationsService
+
+#external
+pub type RegistryService
+
+#external
+pub type RegistryStoreService
+
+#external
+pub type RepoStoreService
+
+#external
+pub type ServerApiHandlersLiveOut
+pub impl HasEngine for ServerApiHandlersLiveOut
+pub impl HasHandlers for ServerApiHandlersLiveOut
+pub impl HasOperations for ServerApiHandlersLiveOut
+
+#external
+pub type ServerReposDurableObjectOut
+pub impl HasGitRepo for ServerReposDurableObjectOut
+pub impl HasRepoStore for ServerReposDurableObjectOut
+
+// Type aliases
+
+// Traits
+pub(open) trait HasBlobStore {
+  fn blob_store_cap(Self) -> @Effect.Provided[BlobStoreService]
+}
+pub impl[P : HasBlobStore] HasBlobStore for @Alchemy.StackEnv[P]
+pub impl[A : HasBlobStore, R] HasBlobStore for @Alchemy.With[A, R]
+pub impl HasBlobStore for @Effect.Provided[BlobStoreService]
+
+pub(open) trait HasEngine {
+  fn engine_cap(Self) -> @Effect.Provided[EngineService]
+}
+pub impl[P : HasEngine] HasEngine for @Alchemy.StackEnv[P]
+pub impl[A : HasEngine, R] HasEngine for @Alchemy.With[A, R]
+pub impl HasEngine for @Effect.Provided[EngineService]
+
+pub(open) trait HasGitRepo {
+  fn git_repo_cap(Self) -> @Effect.Provided[GitRepoService]
+}
+pub impl[P : HasGitRepo] HasGitRepo for @Alchemy.StackEnv[P]
+pub impl[A : HasGitRepo, R] HasGitRepo for @Alchemy.With[A, R]
+pub impl HasGitRepo for @Effect.Provided[GitRepoService]
+
+pub(open) trait HasHandlers {
+  fn handlers_cap(Self) -> @Effect.Provided[HandlersService]
+}
+pub impl[P : HasHandlers] HasHandlers for @Alchemy.StackEnv[P]
+pub impl[A : HasHandlers, R] HasHandlers for @Alchemy.With[A, R]
+pub impl HasHandlers for @Effect.Provided[HandlersService]
+
+pub(open) trait HasHasher {
+  fn hasher_cap(Self) -> @Effect.Provided[HasherService]
+}
+pub impl[P : HasHasher] HasHasher for @Alchemy.StackEnv[P]
+pub impl[A : HasHasher, R] HasHasher for @Alchemy.With[A, R]
+pub impl HasHasher for @Effect.Provided[HasherService]
+
+pub(open) trait HasOperations {
+  fn operations_cap(Self) -> @Effect.Provided[OperationsService]
+}
+pub impl[P : HasOperations] HasOperations for @Alchemy.StackEnv[P]
+pub impl[A : HasOperations, R] HasOperations for @Alchemy.With[A, R]
+pub impl HasOperations for @Effect.Provided[OperationsService]
+
+pub(open) trait HasRegistry {
+  fn registry_cap(Self) -> @Effect.Provided[RegistryService]
+}
+pub impl[P : HasRegistry] HasRegistry for @Alchemy.StackEnv[P]
+pub impl[A : HasRegistry, R] HasRegistry for @Alchemy.With[A, R]
+pub impl HasRegistry for @Effect.Provided[RegistryService]
+
+pub(open) trait HasRegistryStore {
+  fn registry_store_cap(Self) -> @Effect.Provided[RegistryStoreService]
+}
+pub impl[P : HasRegistryStore] HasRegistryStore for @Alchemy.StackEnv[P]
+pub impl[A : HasRegistryStore, R] HasRegistryStore for @Alchemy.With[A, R]
+pub impl HasRegistryStore for @Effect.Provided[RegistryStoreService]
+
+pub(open) trait HasRepoStore {
+  fn repo_store_cap(Self) -> @Effect.Provided[RepoStoreService]
+}
+pub impl[P : HasRepoStore] HasRepoStore for @Alchemy.StackEnv[P]
+pub impl[A : HasRepoStore, R] HasRepoStore for @Alchemy.With[A, R]
+pub impl HasRepoStore for @Effect.Provided[RepoStoreService]

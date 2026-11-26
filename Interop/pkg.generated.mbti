@@ -1,0 +1,47 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Interop"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/effect/Effect",
+}
+
+// Values
+pub fn[A, E, R] decode_error(@Effect.Effect[A, @opraying/effect/Interop.JsError, R], (@opraying/effect/Interop.JsError) -> E?) -> @Effect.Effect[A, E, R]
+
+pub fn error_tag(String, fields? : Array[String]) -> @opraying/effect/Interop.ErrorTag
+
+pub fn[T] from_json(@json.Json) -> T
+
+pub fn[T] is_action(T) -> Bool
+
+pub fn[T] is_output(T) -> Bool
+
+pub fn[T] is_resource(T) -> Bool
+
+pub fn js_error_from_raw(@Effect.RawError) -> @opraying/effect/Interop.JsError
+
+pub fn[A, E : @opraying/effect/Interop.TaggedError, R] tagged(@Effect.Effect[A, E, R]) -> @Effect.Effect[A, @opraying/effect/Interop.Tagged[E], R]
+
+pub fn[A, E : @opraying/effect/Interop.TaggedError, R] tagged_plain(@Effect.Effect[A, E, R]) -> @Effect.Effect[A, @opraying/effect/Interop.TaggedPlain[E], R]
+
+pub fn[T] to_json(T) -> @json.Json
+
+pub fn[From, To] unsafe_cast(From) -> To
+
+pub fn[A, E, R] untag(@Effect.Effect[A, @opraying/effect/Interop.Tagged[E], R]) -> @Effect.Effect[A, E, R]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @opraying/effect/Interop {type ErrorTag}
+
+pub using @opraying/effect/Interop {type JsError}
+
+pub using @opraying/effect/Interop {type Tagged}
+
+pub using @opraying/effect/Interop {type TaggedPlain}
+
+// Traits

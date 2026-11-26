@@ -1,0 +1,1130 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Fly"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Auth",
+  "opraying/effect/Crypto",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
+  "opraying/effect/Process",
+}
+
+// Values
+pub fn[R : HasProviders] app(String, name? : &@Alchemy.StringInput, org_slug? : &@Alchemy.StringInput, network? : &@Alchemy.StringInput, enable_subdomains? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[App, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] app_delete_app(app_name~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] app_ensure_app(input? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] app_json(String, @json.Json) -> @Effect.Effect[App, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] app_list_owned_apps() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] app_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[App]], @Effect.NoError, RIn]
+
+pub fn[R] app_ref(String, stack? : String, stage? : String) -> @Effect.Effect[App, @Effect.NoError, R]
+
+pub fn[R] auth_provider_fly_api_hostname_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] auth_provider_fly_api_token_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom] auth_provider_fly_auth() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] auth_provider_fly_auth_provider_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] bind_service(target~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] bind_service_bind_endpoint(target~ : @json.Json, options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] bind_service_bound_target_env_keys(id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] bluegreen_readiness_roles(config~ : @json.Json, count~ : Double, predecessors~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] bluegreen_reconcile_blue_green(input~ : @json.Json, ownership~ : Map[String, String], metadata~ : Map[String, String], leases? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] bluegreen_set_routing(app_name~ : String, machine_id~ : String, cordoned~ : Bool, existing_leases? : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] bucket(String, name? : &@Alchemy.StringInput, org_slug? : &@Alchemy.StringInput, public_? : &@Alchemy.BoolInput, domain_name? : &@Alchemy.StringInput, accelerate? : &@Alchemy.BoolInput, shadow_bucket? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[Bucket, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] bucket_attach_bucket_secrets(app_name~ : String, attached? : @json.Json, bound_env? : Map[String, String]) -> @Effect.Effect[Double?, @Alchemy.AlchemyError, R]
+
+pub fn[R] bucket_binding_make_tigris_s3_binding(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn bucket_is_bucket_provision_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] bucket_json(String, @json.Json) -> @Effect.Effect[Bucket, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] bucket_list_tigris_add_ons() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] bucket_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Bucket]], @Effect.NoError, RIn]
+
+pub fn[R] bucket_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Bucket, @Effect.NoError, R]
+
+pub fn[R] bucket_secret_names() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] catalog_current_org_slug() -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] catalog_find_region(code~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn catalog_is_catalog_not_found(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] catalog_list_regions() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] certificate(String, app~ : &@Alchemy.JsonInput, hostname~ : &@Alchemy.StringInput, kind? : &@Alchemy.StringInput, fullchain? : &@Alchemy.StringInput, private_key? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[Certificate, @Effect.NoError, R]
+
+pub fn[R : HasProviders] certificate_json(String, @json.Json) -> @Effect.Effect[Certificate, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] certificate_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Certificate]], @Effect.NoError, RIn]
+
+pub fn[R] certificate_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Certificate, @Effect.NoError, R]
+
+pub fn[A, R] checkpoint(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] checkpoint_http() -> @Effect.Layer[@Effect.Provided[CheckpointService], @Effect.NoError, RIn]
+
+pub fn[A, R] connect_postgres(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] connect_postgres_connect_env_keys(postgres~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] connect_postgres_http() -> @Effect.Layer[@Effect.Provided[ConnectPostgresService], @Effect.NoError, RIn]
+
+pub fn[RIn] credentials(config? : @json.Json) -> @Effect.Layer[@Effect.Provided[CredentialsService], @Effect.NoError, RIn]
+
+pub fn[R : HasCredentials] credentials_bind_fly_api_token() -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] credentials_default_api_base_url() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] credentials_from_ambient_or_env() -> @Effect.Layer[@Effect.Provided[CredentialsService], @Effect.NoError, RIn]
+
+pub fn[RIn : @Auth.HasAuthProviders + @Auth.HasProfileStore] credentials_from_auth_provider() -> @Effect.Layer[@Effect.Provided[CredentialsService], @Effect.NoError, RIn]
+
+pub fn[RIn] credentials_from_env() -> @Effect.Layer[@Effect.Provided[CredentialsService], @Effect.NoError, RIn]
+
+pub fn[R] credentials_normalize_api_base_url(hostname? : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] decrypt(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] decrypt_http() -> @Effect.Layer[@Effect.Provided[DecryptService], @Effect.NoError, RIn]
+
+pub fn[A, R] delete_object(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] delete_object_http() -> @Effect.Layer[@Effect.Provided[DeleteObjectService], @Effect.NoError, RIn]
+
+pub fn[R] deployment_images_apply_image_set(config~ : @json.Json, pins~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] deployment_images_decode_image_set(raw? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] deployment_images_encode_image_set(pins~ : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] deployment_images_is_immutable_image(image~ : String) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] deployment_images_pins_from_config(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] deployment_images_same_image_set(left? : @json.Json, right? : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] deployment_images_valid_observed_image_set(machine? : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] deployment_policy(deploy? : @json.Json, shutdown? : @json.Json, managed~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] deployment_state_classify_deployment_state(machine? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] deployment_state_valid_protocol2_generation(group? : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] deployment_validate_deployment(policy~ : @json.Json, config~ : @json.Json, mounted~ : Bool, skip_launch? : Bool) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] encrypt(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] encrypt_http() -> @Effect.Layer[@Effect.Provided[EncryptService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] environment_from_credentials() -> @Effect.Layer[@Effect.Provided[FlyEnvironmentService], @Effect.NoError, RIn]
+
+pub fn environment_is_fly_org_not_found(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] environment_resolve_org_slug() -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] exec(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] exec_http() -> @Effect.Layer[@Effect.Provided[ExecService], @Effect.NoError, RIn]
+
+pub fn[A, R] get_object(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] get_object_http() -> @Effect.Layer[@Effect.Provided[GetObjectService], @Effect.NoError, RIn]
+
+pub fn[A, R] get_secret(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] get_secret_http() -> @Effect.Layer[@Effect.Provided[GetSecretService], @Effect.NoError, RIn]
+
+pub fn[A, R] head_object(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] head_object_http() -> @Effect.Layer[@Effect.Provided[HeadObjectService], @Effect.NoError, RIn]
+
+pub fn[R] hosted_collect_binding_state(bindings~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] hosted_create_fly_host_runtime_context(type_~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] hosted_create_fly_hosted_support(p_0? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] hosted_create_sprite_hosted_support(p_0~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] hosted_default_base_image() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] hosted_default_http_services(port~ : Double, count? : Double, is_public? : Bool) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] hosted_default_port() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] hosted_extra_file_destination(destination~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] hosted_fly_registry() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] hosted_machine_platform() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] hosted_plain_env_value(value~ : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] hosted_to_env_record(env? : @json.Json) -> @Effect.Effect[Map[String, String], @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] ip_assignment(String, app~ : &@Alchemy.JsonInput, type_~ : &@Alchemy.StringInput, region? : &@Alchemy.StringInput, network? : &@Alchemy.StringInput, org_slug? : &@Alchemy.StringInput, service_name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[IpAssignment, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] ip_assignment_ensure_flycast_address(app_name~ : String, network? : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] ip_assignment_has_public_address(app_name~ : String) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] ip_assignment_json(String, @json.Json) -> @Effect.Effect[IpAssignment, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] ip_assignment_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[IpAssignment]], @Effect.NoError, RIn]
+
+pub fn[R] ip_assignment_ref(String, stack? : String, stage? : String) -> @Effect.Effect[IpAssignment, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] ip_assignment_sync_owned_app_addresses(app_name~ : String, is_public~ : Bool, network? : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient + @Effect.HasScope] leases_make_machine_leases(app_name~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] leases_using_machine_leases(app_name~ : String, existing? : @json.Json, use_? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] list_objects_v2(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] list_objects_v2_http() -> @Effect.Layer[@Effect.Provided[ListObjectsV2Service], @Effect.NoError, RIn]
+
+pub fn[A, R] list_secrets(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] list_secrets_http() -> @Effect.Layer[@Effect.Provided[ListSecretsService], @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] machine(String, app~ : &@Alchemy.JsonInput, deploy? : &@Alchemy.JsonInput, shutdown? : &@Alchemy.JsonInput, checks? : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, region? : &@Alchemy.StringInput, count? : &@Alchemy.NumberInput, guest? : &@Alchemy.JsonInput, env? : &@Alchemy.StringMapInput, services? : &@Alchemy.JsonInput, mounts? : &@Alchemy.JsonInput, metadata? : &@Alchemy.StringMapInput, auto_destroy? : &@Alchemy.BoolInput, restart? : &@Alchemy.JsonInput, skip_launch? : &@Alchemy.BoolInput, min_secrets_version? : &@Alchemy.NumberInput, image? : &@Alchemy.StringInput, containers? : &@Alchemy.JsonInput, init_? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[Machine, @Effect.NoError, R]
+
+pub fn[R] machine_containers_canonical_containers(containers? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] machine_containers_same_container_workload(observed? : @json.Json, desired~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] machine_containers_same_containers(observed? : @json.Json, desired? : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] machine_containers_to_fly_containers(containers~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] machine_containers_validate_machine_containers(props~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] machine_json(String, @json.Json) -> @Effect.Effect[Machine, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] machine_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Machine]], @Effect.NoError, RIn]
+
+pub fn[R] machine_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Machine, @Effect.NoError, R]
+
+pub fn[R] metadata_alchemy_metadata_keys() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] metadata_alchemy_metadata_prefix() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Alchemy.HasResourceContext + @Alchemy.HasStack + @Alchemy.HasStage] metadata_create_fly_app_name(id~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Alchemy.HasResourceContext + @Alchemy.HasStack + @Alchemy.HasStage] metadata_create_fly_resource_name(id~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Alchemy.HasResourceContext + @Alchemy.HasStack + @Alchemy.HasStage] metadata_create_fly_volume_name(id~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Alchemy.HasStack + @Alchemy.HasStage] metadata_create_internal_metadata(id~ : String) -> @Effect.Effect[Map[String, String], @Alchemy.AlchemyError, R]
+
+pub fn[R : @Alchemy.HasStack + @Alchemy.HasStage] metadata_create_machine_metadata(id~ : String, type_~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] metadata_diff_machine_metadata(old_tags~ : Map[String, String], new_tags~ : Map[String, String]) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] metadata_from_machine_metadata(metadata? : @json.Json) -> @Effect.Effect[Map[String, String], @Alchemy.AlchemyError, R]
+
+pub fn[R : @Alchemy.HasStack + @Alchemy.HasStage] metadata_has_alchemy_metadata(id~ : String, metadata? : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] metadata_is_alchemy_owned_metadata(metadata? : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] metadata_matches_alchemy_physical_name(name? : String) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] metadata_sanitize_fly_app_name(name~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] metadata_sanitize_fly_volume_name(name~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] metadata_strip_internal_metadata(metadata? : @json.Json) -> @Effect.Effect[Map[String, String], @Alchemy.AlchemyError, R]
+
+pub fn[R] metadata_to_machine_metadata(tags? : @json.Json) -> @Effect.Effect[Map[String, String], @Alchemy.AlchemyError, R]
+
+pub fn[R] metadata_to_metadata_key(tag_key~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] metadata_to_tag_key_from_metadata(metadata_key~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] mount_volume(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] mount_volume_live() -> @Effect.Layer[@Effect.Provided[MountVolumeService], @Effect.NoError, RIn]
+
+pub fn[R] ports_binding_port_of(ports~ : @json.Json, binding_port~ : Double) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] ports_find_port_conflict(app_name~ : String, publishers~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn ports_is_service_port_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] ports_of_fly(services? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] ports_of_props(services? : @json.Json, is_public~ : Bool) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] ports_with_binding_port(ports~ : @json.Json, binding_port~ : Double) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] postgres(String, region~ : &@Alchemy.StringInput, plan? : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, org_slug? : &@Alchemy.StringInput, volume_size_gb? : &@Alchemy.NumberInput, postgis? : &@Alchemy.BoolInput, pg_major_version? : &@Alchemy.JsonInput, migrations? : &@Alchemy.JsonInput, import_files? : &@Alchemy.StringListInput, extra? : @json.Json) -> @Effect.Effect[Postgres, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] postgres_attach_postgres_secrets(app_name~ : String, cluster_id~ : String, variable_name? : String) -> @Effect.Effect[Double?, @Alchemy.AlchemyError, R]
+
+pub fn[R] postgres_credentials_uri(credentials? : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] postgres_database_url_secret() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] postgres_default_postgres_plan() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] postgres_default_volume_gb() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] postgres_direct_database_url_secret() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] postgres_direct_uri(cluster? : @json.Json, credentials? : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] postgres_get_cluster_response(cluster_id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] postgres_get_live_cluster(cluster_id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] postgres_is_live_cluster(cluster? : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn postgres_is_postgres_attachment_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn postgres_is_postgres_create_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] postgres_json(String, @json.Json) -> @Effect.Effect[Postgres, @Effect.NoError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] postgres_migrations_run_imports(connection_uri~ : @json.Json, import_files~ : ArrayView[String], root_dir~ : String, previous~ : Map[String, String]) -> @Effect.Effect[Map[String, String], @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] postgres_migrations_run_pg_migrations(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] postgres_migrations_run_sql(connection_uri~ : @json.Json, sql~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] postgres_migrations_strip_ssl_query_params(uri~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] postgres_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Postgres]], @Effect.NoError, RIn]
+
+pub fn[R] postgres_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Postgres, @Effect.NoError, R]
+
+pub fn[R] postgres_strip_ssl_query_params(uri~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] postgres_unwrap_sensitive(value? : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Alchemy.HasArtifacts + @Auth.HasAuthProviders + @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom + @Alchemy.HasStack + @Alchemy.HasStage] providers() -> @Effect.Layer[Providers, @Effect.NoError, RIn]
+
+pub fn[A, R] put_object(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] put_object_http() -> @Effect.Layer[@Effect.Provided[PutObjectService], @Effect.NoError, RIn]
+
+pub fn[A, R] read_redis(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] read_redis_http() -> @Effect.Layer[@Effect.Provided[ReadRedisService], @Effect.NoError, RIn]
+
+pub fn[A, R] read_write_redis(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] read_write_redis_http() -> @Effect.Layer[@Effect.Provided[ReadWriteRedisService], @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] redis(String, name? : &@Alchemy.StringInput, primary_region? : &@Alchemy.StringInput, org_slug? : &@Alchemy.StringInput, plan? : &@Alchemy.StringInput, read_regions? : &@Alchemy.StringListInput, eviction? : &@Alchemy.BoolInput, auto_upgrade? : &@Alchemy.BoolInput, prod_pack? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[RedisHandle, @Effect.NoError, R]
+
+pub fn[R] redis_addon_type() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] redis_attach_redis_secrets(app_name~ : String, attached? : @json.Json) -> @Effect.Effect[Double?, @Alchemy.AlchemyError, R]
+
+pub fn[R] redis_binding_make_redis_binding(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] redis_default_redis_region() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] redis_find_redis_add_on(input? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] redis_http_make_read_redis_client(url~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] redis_http_make_read_write_redis_client(url~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] redis_http_make_write_redis_client(url~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] redis_is_fixed_redis_plan(plan~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn redis_is_redis_command_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn redis_is_redis_plan_not_found(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] redis_json(String, @json.Json) -> @Effect.Effect[RedisHandle, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] redis_list_redis_add_ons() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] redis_list_redis_plans() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] redis_provider() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] redis_provider_2() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RedisHandle]], @Effect.NoError, RIn]
+
+pub fn[R] redis_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RedisHandle, @Effect.NoError, R]
+
+pub fn[R] redis_url_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] region_list(region? : @json.Json, fallback~ : String) -> @Effect.Effect[Array[String], @Alchemy.AlchemyError, R]
+
+pub fn[R] region_of_replica(regions~ : ArrayView[String], index~ : Double) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_alchemy_id_of(machine~ : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_autostop_mode(value? : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_checks_passing(machine~ : @json.Json, config? : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_configured_check_names(config? : @json.Json) -> @Effect.Effect[Array[String], @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] replicas_delete_machine(app_name~ : String, machine_id~ : String, existing_leases? : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] replicas_delete_replica_set(input? : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] replicas_ensure_started(app_name~ : String, machine~ : @json.Json, skip_launch~ : Bool, health_timeout_ms? : Double, expected_config? : @json.Json, existing_leases? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] replicas_get_machine_by_id(app_name~ : String, machine_id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_gone(machine? : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_group_generations(machines~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_has_published_service(services? : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_is_owned_type(machine~ : @json.Json, type_~ : String) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] replicas_lease_snapshot(app_name~ : String, snapshot~ : @json.Json, leases? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] replicas_list_machines_by_app(app_name~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] replicas_list_replica_sets(type_~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] replicas_list_replicas(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] replicas_lookup_replica_set(input? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_normalized_services(services? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] replicas_observe_replica_set(input? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_owned_replicas(listed~ : @json.Json, input? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_predecessor_shutdown(machine~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient + @Alchemy.HasResourceContext + @Alchemy.HasStack + @Alchemy.HasStage] replicas_reconcile_replicas(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_replica_index_of(machine~ : @json.Json) -> @Effect.Effect[Double, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_replica_machine_name(base~ : String, index~ : Double, count~ : Double) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_resolve_count(count? : Double) -> @Effect.Effect[Double, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] replicas_retire_machine(app_name~ : String, machine_id~ : String, snapshot? : @json.Json, existing_leases? : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] replicas_retire_machines(app_name~ : String, snapshot~ : @json.Json, replacement_ready? : Bool, existing_leases? : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_same_checks(observed? : @json.Json, desired? : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_same_services(observed? : @json.Json, desired? : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_same_stop_config(observed? : @json.Json, desired? : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_to_fly_service(service~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_to_fly_service_check(check~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_to_guest_attrs(guest? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_to_image_ref(ref_? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_to_replica(machine~ : @json.Json, volumes_by_id~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_to_replica_set(replicas~ : @json.Json, app_name~ : String, base_name~ : String, services? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] replicas_volume_ids_of(set? : @json.Json) -> @Effect.Effect[Array[String], @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] replicas_wait_destroyed(app_name~ : String, machine_id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] replicas_wait_healthy(app_name~ : String, machine~ : @json.Json, health_timeout_ms~ : @json.Json, config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] replicas_wait_started(app_name~ : String, machine_id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rpc_binding_port_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rpc_callers_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rpc_default_binding_port() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rpc_methods_of(shape? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rpc_org_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rpc_serve_fly_rpc(shape~ : @json.Json, fallback~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem] rpc_verify_fly_src(headers? : Map[String, String], org~ : String) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] secret(String, app~ : &@Alchemy.JsonInput, value~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Secret, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] secret_http_make_http_app_binding(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] secret_http_make_http_secret_binding(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] secret_http_make_kms_auth(ambient~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] secret_http_make_secret_auth(ambient~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] secret_http_unwrap_secret_value(value~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] secret_json(String, @json.Json) -> @Effect.Effect[Secret, @Effect.NoError, R]
+
+pub fn[R : HasProviders] secret_key(String, app~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, type_? : &@Alchemy.StringInput, value? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[SecretKey, @Effect.NoError, R]
+
+pub fn[R] secret_key_http_base64_to_bytes(value? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] secret_key_http_bytes_to_base64(bytes~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] secret_key_http_make_http_secret_key_binding(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] secret_key_json(String, @json.Json) -> @Effect.Effect[SecretKey, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] secret_key_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecretKey]], @Effect.NoError, RIn]
+
+pub fn[R] secret_key_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecretKey, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] secret_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Secret]], @Effect.NoError, RIn]
+
+pub fn[R] secret_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Secret, @Effect.NoError, R]
+
+pub fn[R] service() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] service_is_service(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Process.HasChildProcessSpawner + HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] service_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] service_stack_network() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] sign(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] sign_http() -> @Effect.Layer[@Effect.Provided[SignService], @Effect.NoError, RIn]
+
+pub fn[R] sprite() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] sprite_http_make_http_sprite_binding(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sprite_http_make_sprite_auth(ambient~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sprite_is_sprite(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn sprite_is_sprite_exec_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[RIn : HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] sprite_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[A, R] verify(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] verify_http() -> @Effect.Layer[@Effect.Provided[VerifyService], @Effect.NoError, RIn]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] volume_create_volume(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] volume_default_volume_region() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] volume_delete_volume(app_name~ : String, volume_id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] volume_destroying(state? : String) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] volume_ensure_volume_group(input? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] volume_get_volume_by_id(app_name~ : String, volume_id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Alchemy.HasResourceContext + @Alchemy.HasStack + @Alchemy.HasStage] volume_group_name(id~ : String, disk~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] volume_list_owned_volumes() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] volume_list_volume_group(app_name~ : String, name~ : String, region~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] volume_list_volumes_by_app(app_name~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] volume_min_size_gb() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] volume_path_key(path~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] volume_snapshot(String, app~ : &@Alchemy.JsonInput, volume_id~ : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[VolumeSnapshot, @Effect.NoError, R]
+
+pub fn[R : HasProviders] volume_snapshot_json(String, @json.Json) -> @Effect.Effect[VolumeSnapshot, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] volume_snapshot_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VolumeSnapshot]], @Effect.NoError, RIn]
+
+pub fn[R] volume_snapshot_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VolumeSnapshot, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] volume_sync_volume(app_name~ : String, volume~ : @json.Json, disk~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] volume_wait_until_volume_gone(app_name~ : String, volume_id~ : String) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] volume_wait_until_volume_ready(app_name~ : String, volume_id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] website_asset_deployment(String, bucket~ : &@Alchemy.JsonInput, source_path~ : &@Alchemy.StringInput, prefix? : &@Alchemy.StringInput, purge? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[WebsiteAssetDeployment, @Effect.NoError, R]
+
+pub fn[R : HasProviders] website_asset_deployment_json(String, @json.Json) -> @Effect.Effect[WebsiteAssetDeployment, @Effect.NoError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath] website_asset_deployment_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[WebsiteAssetDeployment]], @Effect.NoError, RIn]
+
+pub fn[R] website_asset_deployment_ref(String, stack? : String, stage? : String) -> @Effect.Effect[WebsiteAssetDeployment, @Effect.NoError, R]
+
+pub fn[R] website_astro(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_astro_framework_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_astro_node_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_domain_name(domain? : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_foldkit(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_framework_site(id~ : String, props~ : @json.Json, config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn website_is_framework_site_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] website_make_framework_site(id~ : String, props~ : @json.Json, config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_nextjs(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_nextjs_node_framework_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_nuxt(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_nuxt_framework_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_nuxt_node_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_octane(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_octane_framework_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_octane_node_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_publish_website_domain_dns(args~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_react_router(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_react_router_framework_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_react_router_node_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_solid_start(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_solidstart_framework_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_solidstart_node_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_static_config_from_assets(assets? : @json.Json, defaults? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_static_site(id~ : String, props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_svelte_kit(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_sveltekit_framework_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_sveltekit_node_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_tan_stack_start(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_tanstack_start_framework_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_tanstack_start_node_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_vinext(id~ : String, props_in? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_vinext_node_framework_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_vite(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_vite_framework_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_vite_node_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_vocs(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_vocs_framework_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_vocs_node_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_waku(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_waku_framework_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_waku_node_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] write_certificates(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] write_certificates_http() -> @Effect.Layer[@Effect.Provided[WriteCertificatesService], @Effect.NoError, RIn]
+
+pub fn[R] write_certificates_http_certificates_write_client(auth~ : @json.Json, app_name~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] write_redis(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] write_redis_http() -> @Effect.Layer[@Effect.Provided[WriteRedisService], @Effect.NoError, RIn]
+
+pub fn[A, R] write_secret(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] write_secret_http() -> @Effect.Layer[@Effect.Provided[WriteSecretService], @Effect.NoError, RIn]
+
+pub fn[R] write_secret_http_secret_write_client(auth~ : @json.Json, app_name~ : @json.Json, secret_name~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type App
+pub fn App::app_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn App::app_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn App::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn App::fqn(Self) -> String
+pub fn App::internal_numeric_id(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn App::logical_id(Self) -> String
+pub fn App::machine_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn App::network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn App::org_slug(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn App::props_json(Self) -> @json.Json
+pub fn App::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn App::url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn App::volume_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+
+#external
+pub type Bucket
+pub fn Bucket::accelerate(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Bucket::access_key_id(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Bucket::add_on_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Bucket::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Bucket::bucket_name(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Bucket::created_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Bucket::domain_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Bucket::endpoint(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Bucket::fqn(Self) -> String
+pub fn Bucket::logical_id(Self) -> String
+pub fn Bucket::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Bucket::org_slug(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Bucket::props_json(Self) -> @json.Json
+pub fn Bucket::public_(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Bucket::region(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Bucket::secret_access_key(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Bucket::sso_link(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Bucket::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type Certificate
+pub fn Certificate::acme_requested(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn Certificate::app_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Certificate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Certificate::configured(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn Certificate::dns_requirements(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Certificate::fqn(Self) -> String
+pub fn Certificate::hostname(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Certificate::logical_id(Self) -> String
+pub fn Certificate::props_json(Self) -> @json.Json
+pub fn Certificate::source(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Certificate::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Certificate::validation(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type CheckpointService
+
+#external
+pub type ConnectPostgresService
+
+#external
+pub type CredentialsService
+
+#external
+pub type DecryptService
+
+#external
+pub type DeleteObjectService
+
+#external
+pub type EncryptService
+
+#external
+pub type ExecService
+
+#external
+pub type FlyEnvironmentService
+
+#external
+pub type GetObjectService
+
+#external
+pub type GetSecretService
+
+#external
+pub type HeadObjectService
+
+#external
+pub type IpAssignment
+pub fn IpAssignment::app_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IpAssignment::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn IpAssignment::created_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IpAssignment::fqn(Self) -> String
+pub fn IpAssignment::ip(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IpAssignment::logical_id(Self) -> String
+pub fn IpAssignment::network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IpAssignment::props_json(Self) -> @json.Json
+pub fn IpAssignment::region(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IpAssignment::service_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IpAssignment::shared(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn IpAssignment::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ListObjectsV2Service
+
+#external
+pub type ListSecretsService
+
+#external
+pub type Machine
+pub fn Machine::app_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Machine::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Machine::base_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Machine::count(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Machine::fqn(Self) -> String
+pub fn Machine::guest(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Machine::image_ref(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Machine::instance_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Machine::logical_id(Self) -> String
+pub fn Machine::machine_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Machine::machine_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn Machine::mounts(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Machine::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Machine::private_ip(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Machine::props_json(Self) -> @json.Json
+pub fn Machine::region(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Machine::replicas(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Machine::rollout_pending(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn Machine::state(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type MountVolumeService
+
+#external
+pub type Postgres
+pub fn Postgres::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Postgres::cluster_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Postgres::connection_uri(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Postgres::disk(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Postgres::engine(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Postgres::fqn(Self) -> String
+pub fn Postgres::import_hashes(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn Postgres::logical_id(Self) -> String
+pub fn Postgres::migrations_dir(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Postgres::migrations_hashes(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn Postgres::migrations_table(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Postgres::mpgd_cluster_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Postgres::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Postgres::org_slug(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Postgres::plan(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Postgres::pooled_connection_uri(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Postgres::postgis_enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn Postgres::props_json(Self) -> @json.Json
+pub fn Postgres::region(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Postgres::replicas(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Postgres::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type Providers
+pub fn[ROut, E, RIn] Providers::unsafe_from_layer(@Effect.Layer[ROut, E, RIn]) -> @Effect.Layer[Self, E, RIn]
+pub impl @Auth.HasCredentialsStore for Providers
+pub impl @Auth.HasProfileStore for Providers
+pub impl HasCheckpoint for Providers
+pub impl HasConnectPostgres for Providers
+pub impl HasCredentials for Providers
+pub impl HasDecrypt for Providers
+pub impl HasDeleteObject for Providers
+pub impl HasEncrypt for Providers
+pub impl HasExec for Providers
+pub impl HasFlyEnvironment for Providers
+pub impl HasGetObject for Providers
+pub impl HasGetSecret for Providers
+pub impl HasHeadObject for Providers
+pub impl HasListObjectsV2 for Providers
+pub impl HasListSecrets for Providers
+pub impl HasMountVolume for Providers
+pub impl HasProviders for Providers
+pub impl HasPutObject for Providers
+pub impl HasReadRedis for Providers
+pub impl HasReadWriteRedis for Providers
+pub impl HasSign for Providers
+pub impl HasVerify for Providers
+pub impl HasWriteCertificates for Providers
+pub impl HasWriteRedis for Providers
+pub impl HasWriteSecret for Providers
+pub impl @Http.HasHttpClient for Providers
+
+#external
+pub type PutObjectService
+
+#external
+pub type ReadRedisService
+
+#external
+pub type ReadWriteRedisService
+
+#external
+pub type RedisHandle
+pub fn RedisHandle::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RedisHandle::eviction(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn RedisHandle::fqn(Self) -> String
+pub fn RedisHandle::logical_id(Self) -> String
+pub fn RedisHandle::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedisHandle::org_slug(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisHandle::plan_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisHandle::plan_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisHandle::primary_region(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedisHandle::private_ip(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisHandle::props_json(Self) -> @json.Json
+pub fn RedisHandle::read_regions(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn RedisHandle::redis_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RedisHandle::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RedisHandle::url(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type Secret
+pub fn Secret::app_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Secret::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Secret::created_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Secret::digest(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Secret::fqn(Self) -> String
+pub fn Secret::logical_id(Self) -> String
+pub fn Secret::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Secret::props_json(Self) -> @json.Json
+pub fn Secret::updated_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SecretKey
+pub fn SecretKey::app_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecretKey::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecretKey::created_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecretKey::fqn(Self) -> String
+pub fn SecretKey::logical_id(Self) -> String
+pub fn SecretKey::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecretKey::props_json(Self) -> @json.Json
+pub fn SecretKey::public_key(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecretKey::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecretKey::updated_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SignService
+
+#external
+pub type VerifyService
+
+#external
+pub type VolumeSnapshot
+pub fn VolumeSnapshot::app_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VolumeSnapshot::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VolumeSnapshot::created_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VolumeSnapshot::digest(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VolumeSnapshot::fqn(Self) -> String
+pub fn VolumeSnapshot::logical_id(Self) -> String
+pub fn VolumeSnapshot::props_json(Self) -> @json.Json
+pub fn VolumeSnapshot::retention_days(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn VolumeSnapshot::size(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn VolumeSnapshot::snapshot_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VolumeSnapshot::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VolumeSnapshot::volume_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VolumeSnapshot::volume_size(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+
+#external
+pub type WebsiteAssetDeployment
+pub fn WebsiteAssetDeployment::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn WebsiteAssetDeployment::bucket_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WebsiteAssetDeployment::file_count(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn WebsiteAssetDeployment::files(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn WebsiteAssetDeployment::fqn(Self) -> String
+pub fn WebsiteAssetDeployment::logical_id(Self) -> String
+pub fn WebsiteAssetDeployment::prefix(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WebsiteAssetDeployment::props_json(Self) -> @json.Json
+pub fn WebsiteAssetDeployment::version(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type WriteCertificatesService
+
+#external
+pub type WriteRedisService
+
+#external
+pub type WriteSecretService
+
+// Type aliases
+
+// Traits
+pub(open) trait HasCheckpoint {
+  fn checkpoint_cap(Self) -> @Effect.Provided[CheckpointService]
+}
+pub impl[P : HasCheckpoint] HasCheckpoint for @Alchemy.StackEnv[P]
+pub impl[A : HasCheckpoint, R] HasCheckpoint for @Alchemy.With[A, R]
+pub impl HasCheckpoint for @Effect.Provided[CheckpointService]
+
+pub(open) trait HasConnectPostgres {
+  fn connect_postgres_cap(Self) -> @Effect.Provided[ConnectPostgresService]
+}
+pub impl[P : HasConnectPostgres] HasConnectPostgres for @Alchemy.StackEnv[P]
+pub impl[A : HasConnectPostgres, R] HasConnectPostgres for @Alchemy.With[A, R]
+pub impl HasConnectPostgres for @Effect.Provided[ConnectPostgresService]
+
+pub(open) trait HasCredentials {
+  fn credentials_cap(Self) -> @Effect.Provided[CredentialsService]
+}
+pub impl[P : HasCredentials] HasCredentials for @Alchemy.StackEnv[P]
+pub impl[A : HasCredentials, R] HasCredentials for @Alchemy.With[A, R]
+pub impl HasCredentials for @Effect.Provided[CredentialsService]
+
+pub(open) trait HasDecrypt {
+  fn decrypt_cap(Self) -> @Effect.Provided[DecryptService]
+}
+pub impl[P : HasDecrypt] HasDecrypt for @Alchemy.StackEnv[P]
+pub impl[A : HasDecrypt, R] HasDecrypt for @Alchemy.With[A, R]
+pub impl HasDecrypt for @Effect.Provided[DecryptService]
+
+pub(open) trait HasDeleteObject {
+  fn delete_object_cap(Self) -> @Effect.Provided[DeleteObjectService]
+}
+pub impl[P : HasDeleteObject] HasDeleteObject for @Alchemy.StackEnv[P]
+pub impl[A : HasDeleteObject, R] HasDeleteObject for @Alchemy.With[A, R]
+pub impl HasDeleteObject for @Effect.Provided[DeleteObjectService]
+
+pub(open) trait HasEncrypt {
+  fn encrypt_cap(Self) -> @Effect.Provided[EncryptService]
+}
+pub impl[P : HasEncrypt] HasEncrypt for @Alchemy.StackEnv[P]
+pub impl[A : HasEncrypt, R] HasEncrypt for @Alchemy.With[A, R]
+pub impl HasEncrypt for @Effect.Provided[EncryptService]
+
+pub(open) trait HasExec {
+  fn exec_cap(Self) -> @Effect.Provided[ExecService]
+}
+pub impl[P : HasExec] HasExec for @Alchemy.StackEnv[P]
+pub impl[A : HasExec, R] HasExec for @Alchemy.With[A, R]
+pub impl HasExec for @Effect.Provided[ExecService]
+
+pub(open) trait HasFlyEnvironment {
+  fn fly_environment_cap(Self) -> @Effect.Provided[FlyEnvironmentService]
+}
+pub impl[P : HasFlyEnvironment] HasFlyEnvironment for @Alchemy.StackEnv[P]
+pub impl[A : HasFlyEnvironment, R] HasFlyEnvironment for @Alchemy.With[A, R]
+pub impl HasFlyEnvironment for @Effect.Provided[FlyEnvironmentService]
+
+pub(open) trait HasGetObject {
+  fn get_object_cap(Self) -> @Effect.Provided[GetObjectService]
+}
+pub impl[P : HasGetObject] HasGetObject for @Alchemy.StackEnv[P]
+pub impl[A : HasGetObject, R] HasGetObject for @Alchemy.With[A, R]
+pub impl HasGetObject for @Effect.Provided[GetObjectService]
+
+pub(open) trait HasGetSecret {
+  fn get_secret_cap(Self) -> @Effect.Provided[GetSecretService]
+}
+pub impl[P : HasGetSecret] HasGetSecret for @Alchemy.StackEnv[P]
+pub impl[A : HasGetSecret, R] HasGetSecret for @Alchemy.With[A, R]
+pub impl HasGetSecret for @Effect.Provided[GetSecretService]
+
+pub(open) trait HasHeadObject {
+  fn head_object_cap(Self) -> @Effect.Provided[HeadObjectService]
+}
+pub impl[P : HasHeadObject] HasHeadObject for @Alchemy.StackEnv[P]
+pub impl[A : HasHeadObject, R] HasHeadObject for @Alchemy.With[A, R]
+pub impl HasHeadObject for @Effect.Provided[HeadObjectService]
+
+pub(open) trait HasListObjectsV2 {
+  fn list_objects_v2_cap(Self) -> @Effect.Provided[ListObjectsV2Service]
+}
+pub impl[P : HasListObjectsV2] HasListObjectsV2 for @Alchemy.StackEnv[P]
+pub impl[A : HasListObjectsV2, R] HasListObjectsV2 for @Alchemy.With[A, R]
+pub impl HasListObjectsV2 for @Effect.Provided[ListObjectsV2Service]
+
+pub(open) trait HasListSecrets {
+  fn list_secrets_cap(Self) -> @Effect.Provided[ListSecretsService]
+}
+pub impl[P : HasListSecrets] HasListSecrets for @Alchemy.StackEnv[P]
+pub impl[A : HasListSecrets, R] HasListSecrets for @Alchemy.With[A, R]
+pub impl HasListSecrets for @Effect.Provided[ListSecretsService]
+
+pub(open) trait HasMountVolume {
+  fn mount_volume_cap(Self) -> @Effect.Provided[MountVolumeService]
+}
+pub impl[P : HasMountVolume] HasMountVolume for @Alchemy.StackEnv[P]
+pub impl[A : HasMountVolume, R] HasMountVolume for @Alchemy.With[A, R]
+pub impl HasMountVolume for @Effect.Provided[MountVolumeService]
+
+pub(open) trait HasProviders {
+  fn fly_providers_cap(Self) -> @Effect.Provided[Providers]
+}
+pub impl[P : HasProviders] HasProviders for @Alchemy.StackEnv[P]
+pub impl[A : HasProviders, R] HasProviders for @Alchemy.With[A, R]
+pub impl HasProviders for @Effect.Provided[Providers]
+
+pub(open) trait HasPutObject {
+  fn put_object_cap(Self) -> @Effect.Provided[PutObjectService]
+}
+pub impl[P : HasPutObject] HasPutObject for @Alchemy.StackEnv[P]
+pub impl[A : HasPutObject, R] HasPutObject for @Alchemy.With[A, R]
+pub impl HasPutObject for @Effect.Provided[PutObjectService]
+
+pub(open) trait HasReadRedis {
+  fn read_redis_cap(Self) -> @Effect.Provided[ReadRedisService]
+}
+pub impl[P : HasReadRedis] HasReadRedis for @Alchemy.StackEnv[P]
+pub impl[A : HasReadRedis, R] HasReadRedis for @Alchemy.With[A, R]
+pub impl HasReadRedis for @Effect.Provided[ReadRedisService]
+
+pub(open) trait HasReadWriteRedis {
+  fn read_write_redis_cap(Self) -> @Effect.Provided[ReadWriteRedisService]
+}
+pub impl[P : HasReadWriteRedis] HasReadWriteRedis for @Alchemy.StackEnv[P]
+pub impl[A : HasReadWriteRedis, R] HasReadWriteRedis for @Alchemy.With[A, R]
+pub impl HasReadWriteRedis for @Effect.Provided[ReadWriteRedisService]
+
+pub(open) trait HasSign {
+  fn sign_cap(Self) -> @Effect.Provided[SignService]
+}
+pub impl[P : HasSign] HasSign for @Alchemy.StackEnv[P]
+pub impl[A : HasSign, R] HasSign for @Alchemy.With[A, R]
+pub impl HasSign for @Effect.Provided[SignService]
+
+pub(open) trait HasVerify {
+  fn verify_cap(Self) -> @Effect.Provided[VerifyService]
+}
+pub impl[P : HasVerify] HasVerify for @Alchemy.StackEnv[P]
+pub impl[A : HasVerify, R] HasVerify for @Alchemy.With[A, R]
+pub impl HasVerify for @Effect.Provided[VerifyService]
+
+pub(open) trait HasWriteCertificates {
+  fn write_certificates_cap(Self) -> @Effect.Provided[WriteCertificatesService]
+}
+pub impl[P : HasWriteCertificates] HasWriteCertificates for @Alchemy.StackEnv[P]
+pub impl[A : HasWriteCertificates, R] HasWriteCertificates for @Alchemy.With[A, R]
+pub impl HasWriteCertificates for @Effect.Provided[WriteCertificatesService]
+
+pub(open) trait HasWriteRedis {
+  fn write_redis_cap(Self) -> @Effect.Provided[WriteRedisService]
+}
+pub impl[P : HasWriteRedis] HasWriteRedis for @Alchemy.StackEnv[P]
+pub impl[A : HasWriteRedis, R] HasWriteRedis for @Alchemy.With[A, R]
+pub impl HasWriteRedis for @Effect.Provided[WriteRedisService]
+
+pub(open) trait HasWriteSecret {
+  fn write_secret_cap(Self) -> @Effect.Provided[WriteSecretService]
+}
+pub impl[P : HasWriteSecret] HasWriteSecret for @Alchemy.StackEnv[P]
+pub impl[A : HasWriteSecret, R] HasWriteSecret for @Alchemy.With[A, R]
+pub impl HasWriteSecret for @Effect.Provided[WriteSecretService]

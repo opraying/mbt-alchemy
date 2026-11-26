@@ -1,0 +1,47 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Floci"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/effect/Effect",
+}
+
+// Values
+pub fn[R] check_health(endpoint~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] default_cloudfront_edge_ports() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] default_container_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] default_elb_listener_ports() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] default_floci_image() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] default_floci_port() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] destroy_floci(container_name? : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] ensure_floci(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] floci_ca_path() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] floci_logs(container_name? : String, lines? : Double) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] floci_tls_dir() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn is_floci_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] is_serving(endpoint~ : String) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] resolve_image(config? : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] stop_floci(container_name? : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,786 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/FrontendFrameworks"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Path",
+  "opraying/effect/Process",
+}
+
+// Values
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] astro_aws_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_aws_distilled_aws(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_aws_server_entrypoint() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_cache_cache_cloudflare() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_cache_cache_provider_entrypoint() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_cache_uses_cloudflare_cache_provider(config~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_cloudflare_distilled_cloudflare(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_cloudflare_image_passthrough_endpoint() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_cloudflare_make_integration_plugin_options(vite_options? : @json.Json, p_1? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_cloudflare_server_entrypoint() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_cloudflare_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_cloudflare_uses_cloudflare_kv_session_driver(session~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_cloudflare_with_dev_session_kv(vite_options? : @json.Json, binding~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_cloudflare_with_prerender_session_kv(vite_options? : @json.Json, options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_config_read_config_output(options? : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_config_read_config_settings(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_default_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_entrypoints_aws_server_handler() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_entrypoints_node_server_handler(request~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_image_passthrough_endpoint_get() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_image_passthrough_endpoint_prerender() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_is_astro_target(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath] astro_layer(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[FrameworkService], @Effect.NoError, RIn]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] astro_make(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_make_astro_inline_config(inputs~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] astro_node_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_node_distilled_node(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_node_environments() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_node_make_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_node_server_entrypoint() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] astro_source_apply_worker_env_to_process(env? : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] astro_source_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn astro_source_is_source_provider_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] aws_lambda_to_buffered_lambda_handler(fetch_handler~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] aws_lambda_to_lambda_handler(fetch_handler~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] aws_lambda_to_request(event~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] core_apply_deploy_target_finish(target? : @json.Json, output~ : @json.Json, context~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem] core_collect_external_workspaces(directories~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_default_text_file_regex() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_find_ephemeral_port(host? : String) -> @Effect.Effect[Double, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] core_finish_neon_output(output~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn core_is_collector_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] core_is_deploy_target(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn core_is_deploy_target_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn core_is_framework_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] core_is_inside_dev_child() -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_is_json_serializable(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn core_is_module_load_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] core_load_project_module(root~ : String, specifier~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem] core_make_build_output_collector(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_make_deploy_target(target~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_make_neon_serve_entry_source(options~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_make_neon_target(node~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_make_node_serve_entry_source(options~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_neon_serve_entry_file_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_node_bundle_conditions() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_node_default_port() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_node_serve_entry_file_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_parse_build_output(content~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_pin_node_serve_module(output~ : @json.Json, serve_module~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem] core_read_build_output(path~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem] core_read_server_modules_from_disk(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_relative_client_dir_expression(from_file~ : String, client_directory~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_resolve_deploy_target(root~ : String, input~ : @json.Json, config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_resolve_deploy_target_entry(target? : @json.Json, context~ : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_resolve_installed_package_version(from_directory~ : String, package_name~ : String) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_resolve_project_package_directory(root~ : String, package_name~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_resolve_vite_dev_port(vite_version? : String, explicit_port? : Double) -> @Effect.Effect[Double, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Effect.HasScope] core_run_dev_child(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_select_entry_by_facade(entry_path~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_sort_server_modules(modules~ : @json.Json, entry? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_stringify_build_output(output~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_to_output_file(name~ : String, content~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] core_worker_entry_prefix() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] core_write_build_output(file_path~ : String, output~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] core_write_node_serve_entry(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] foldkit_aws_build_in_child(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] foldkit_aws_make_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] foldkit_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] foldkit_default_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath] foldkit_layer(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[FrameworkService], @Effect.NoError, RIn]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] foldkit_make(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] foldkit_metadata_reader(plugins~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] foldkit_node_build_in_child(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] foldkit_node_make_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] foldkit_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] foldkit_read_foldkit_output(root~ : String, client_directory~ : String, metadata? : @json.Json, output? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nextjs_aws_default_open_next_config() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nextjs_aws_derive_server_entry_name(origin? : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] nextjs_aws_make(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nextjs_aws_server_entry_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nextjs_bundle_worker(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nextjs_create_require_banner() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nextjs_default_compatibility_date() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nextjs_do_queue_binding() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nextjs_do_queue_class() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nextjs_has_do_queue_class(entry? : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn nextjs_is_bundle_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn nextjs_is_runner_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath] nextjs_make(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[FrameworkService], @Effect.NoError, RIn]
+
+pub fn[R] nextjs_make_runner_config(root~ : String, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nextjs_make_wrangler_externals_plugin() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] nextjs_node_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] nextjs_node_make(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nextjs_node_make_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nextjs_node_next_node_serve_handler() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nextjs_node_next_production_app_source() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nextjs_node_server_entry_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nextjs_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath] nextjs_run_open_next_build(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nextjs_runner_path() -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] nextjs_self_reference_binding() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] nextjs_source_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn nextjs_source_is_source_provider_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] nextjs_to_runtime_modules(server_modules~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nextjs_worker_entry_module() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nextjs_worker_entry_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] nuxt_aws_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_aws_make_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_aws_nitro_handler_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_aws_nitro_preset() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_cloudflare_make_cloudflare_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_cloudflare_nitro_handler_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_cloudflare_nitro_preset() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_cloudflare_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_default_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_enforce_nitro_config(nitro_config~ : @json.Json, options~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_find_preset_conflict(layers? : @json.Json, target_preset~ : String) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_from_harness_options(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_is_same_preset(a~ : String, b~ : String) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_kit_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath] nuxt_layer(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[FrameworkService], @Effect.NoError, RIn]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] nuxt_make(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_make_nuxt_overrides(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] nuxt_node_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_node_make_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_node_nitro_handler_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_node_nitro_preset() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_normalize_preset_name(name~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_preset_conflict_message(user_preset~ : String, target_preset~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem] nuxt_read_nitro_output(dirs~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] nuxt_server_entry_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] nuxt_source_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn nuxt_source_is_source_provider_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] nuxt_source_make_nuxt_source(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_aws_adapter_adapter_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_aws_adapter_aws() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_aws_adapter_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_aws_adapter_package() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] octane_aws_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_aws_lambda_adapter_file_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_aws_lambda_entry_file_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_aws_make_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_aws_server_entry_file_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_cloudflare_adapter_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_cloudflare_adapter_package() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_cloudflare_make_cloudflare_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_cloudflare_server_entry_file_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_cloudflare_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_default_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_from_harness_options(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath] octane_layer(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[FrameworkService], @Effect.NoError, RIn]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] octane_make(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_node_adapter_adapter_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_node_adapter_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_node_adapter_node() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_node_adapter_package() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] octane_node_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_node_make_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_node_server_entry_file_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem] octane_read_octane_output(dirs~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] octane_source_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn octane_source_is_source_provider_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] octane_source_make_octane_source(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] octane_vite_plugin_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] react_router_aws_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_aws_generate_lambda_entry(options~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_aws_lambda_adapter_file_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_aws_lambda_entry_file_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_aws_make_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_aws_server_entry_file_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_capture_out_dir_plugin(capture~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_default_build_directory() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_default_server_build_file() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_default_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_from_harness_options(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_inline_client_build_config(root~ : String, plugins~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_inline_server_build_config(root~ : String, plugins~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath] react_router_layer(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[FrameworkService], @Effect.NoError, RIn]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] react_router_make(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] react_router_node_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_node_make_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_node_server_entry_file_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_plugin_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem] react_router_read_react_router_output(dirs~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_select_server_entry_name(module_names~ : ArrayView[String], expected~ : String) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_server_build_id() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_server_entry_id() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_server_entry_plugin(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] react_router_server_entry_source(mode? : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] solidstart_aws_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_aws_make_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_aws_nitro_handler_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_aws_nitro_preset() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_default_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_find_preset_conflict(nitro? : @json.Json, target_preset~ : String) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_from_harness_options(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_has_foreign_nitro_plugin(plugins~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_is_same_preset(a~ : String, b~ : String) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath] solidstart_layer(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[FrameworkService], @Effect.NoError, RIn]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] solidstart_make(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_mark_injected_plugins(plugins~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_nitro_plugin_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_nitro_plugin_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] solidstart_node_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_node_make_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_node_nitro_handler_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_node_nitro_preset() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_normalize_preset_name(name~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_plugin_conflict_message() -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_preset_conflict_message(user_preset~ : String, target_preset~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem] solidstart_read_nitro_output(dirs~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_resolve_nitro_config(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_resolve_nitro_output_dirs(config~ : @json.Json, root~ : String, resolve~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] solidstart_server_entry_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] sveltekit_aws_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_aws_make_aws_adapter(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_aws_make_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_aws_server_entry_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_cloudflare_append_headers(url~ : String, rules~ : ArrayView[String], content~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_cloudflare_generate_assets_ignore() -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_cloudflare_generate_headers(app_dir~ : String, content? : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_cloudflare_generate_redirects(redirects~ : @json.Json, content? : String) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_cloudflare_generate_worker_shim(options~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_cloudflare_make_cloudflare_adapter(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_cloudflare_make_cloudflare_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_cloudflare_make_dev_platform_emulator(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_cloudflare_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_config_plugin_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_default_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_default_vite_config_files() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_flatten_plugin_option(option~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_from_harness_options(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath] sveltekit_layer(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[FrameworkService], @Effect.NoError, RIn]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] sveltekit_make(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_make_svelte_kit_config_plugin(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_merge_kit_options(target~ : @json.Json, overrides~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] sveltekit_node_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_node_make_node_adapter() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_node_make_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_node_server_entry_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_resolve_export_target(entry~ : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] sveltekit_setup_plugin_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] sveltekit_source_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn sveltekit_source_is_source_provider_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] sveltekit_source_make_svelte_kit_source(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] tanstack_start_aws_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] tanstack_start_aws_generate_lambda_entry(options~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] tanstack_start_aws_lambda_adapter_file_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] tanstack_start_aws_lambda_entry_file_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] tanstack_start_aws_make_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] tanstack_start_aws_server_entry_file_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] tanstack_start_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] tanstack_start_default_out_dir() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] tanstack_start_default_server_entry_file_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] tanstack_start_default_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] tanstack_start_from_harness_options(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] tanstack_start_inline_build_config(root~ : String, out_dir? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath] tanstack_start_layer(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[FrameworkService], @Effect.NoError, RIn]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] tanstack_start_make(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] tanstack_start_node_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] tanstack_start_node_make_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] tanstack_start_node_server_entry_file_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] tanstack_start_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] tanstack_start_plugin_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem] tanstack_start_read_tan_stack_start_output(dirs~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] tanstack_start_select_server_entry_name(module_names~ : ArrayView[String], expected~ : String) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] vinext_aws_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_aws_lambda_adapter_file_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] vinext_aws_make(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_aws_make_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_aws_make_lambda_entry_source(streaming~ : Bool) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_aws_make_web_entry_source() -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_aws_serve_entry_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_aws_web_serve_entry_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_build_vinext_prerender_kv_pairs(vinext_root~ : String, server_dir~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cache_binding() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cache_default_cache_bucket_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cache_default_cache_prefix() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cache_default_kv_binding() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cache_default_redis_url_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cache_kv_adapter(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cache_kv_default_kv_binding() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cache_kv_kv_adapter(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cache_namespace_from_env(env~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cache_redis_adapter(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cache_redis_default_redis_url_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cache_redis_redis_adapter(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cache_s3_adapter(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cache_s3_default_cache_bucket_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cache_s3_default_cache_prefix() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cache_s3_s3_adapter(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cloudflare_alchemy_cloudflare_vite_injected() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cloudflare_default_worker_entry() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cloudflare_make_vinext_plugin_options(inputs~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_cloudflare_vinext_vite_environments() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_kv_cache_binding() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] vinext_node_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_node_install() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] vinext_node_make(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_node_make_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_node_make_vinext_serve_entry_source() -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_node_server_entry_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vinext_resolve_vinext_root(root~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] vinext_run_vinext_prerender_if_configured(root_dir~ : String, cache? : String, build_config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] vinext_source_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn vinext_source_is_source_provider_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] vinext_source_make_vinext_source_provider(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] vite_aws_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vite_aws_make_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vite_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vite_default_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath] vite_layer(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[FrameworkService], @Effect.NoError, RIn]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] vite_make(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] vite_node_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vite_node_make_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vite_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem] vite_read_vite_output(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vocs_cloudflare_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vocs_default_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vocs_is_vocs_target(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath] vocs_layer(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[FrameworkService], @Effect.NoError, RIn]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath] vocs_make(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[FrameworkService], @Effect.NoError, RIn]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] vocs_node_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Path.HasPath] vocs_node_make(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vocs_node_make_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vocs_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vocs_select_vocs_target_input(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] vocs_source_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] vocs_source_make_vocs_source_provider(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] waku_aws_adapter_aws_lambda_handle_global() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] waku_aws_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] waku_aws_make_serve_entry_source(streaming~ : Bool) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] waku_aws_make_waku_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] waku_aws_serve_entry_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] waku_aws_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] waku_cloudflare_make_waku_cloudflare_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] waku_cloudflare_make_waku_plugin_options(inputs~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] waku_config_files() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] waku_default_target_specifier() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath] waku_layer(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[FrameworkService], @Effect.NoError, RIn]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] waku_make(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] waku_make_waku_config_input(inputs~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] waku_make_waku_server_entry_plugin(waku_directory~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] waku_merge_user_waku_config(inputs~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] waku_node_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] waku_node_make_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] waku_node_target(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] waku_select_waku_target_input(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] waku_server_entry_id() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] waku_server_entry_module() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] waku_server_entry_path() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] waku_source_build_in_child(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn waku_source_is_source_provider_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] waku_source_make_waku_source_provider(options~ : @json.Json, integration? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type FrameworkService
+
+// Type aliases
+
+// Traits
+pub(open) trait HasFramework {
+  fn framework_cap(Self) -> @Effect.Provided[FrameworkService]
+}
+pub impl[P : HasFramework] HasFramework for @Alchemy.StackEnv[P]
+pub impl[A : HasFramework, R] HasFramework for @Alchemy.With[A, R]
+pub impl HasFramework for @Effect.Provided[FrameworkService]

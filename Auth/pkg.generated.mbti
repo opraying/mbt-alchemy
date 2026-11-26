@@ -1,0 +1,82 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Auth"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/effect/Effect",
+}
+
+// Values
+pub fn[E, R : HasAuthProviders] auth_providers() -> @Effect.Effect[AuthProviders, E, R]
+
+pub fn auth_providers_live() -> @Effect.Layer[@Effect.Provided[AuthProviders], AuthError, @Effect.NoEnv]
+
+pub fn credentials_dir_path() -> String
+
+pub fn[E, R : HasCredentialsStore] credentials_store() -> @Effect.Effect[CredentialsStore, E, R]
+
+pub fn credentials_store_live() -> @Effect.Layer[@Effect.Provided[CredentialsStore], AuthError, @Effect.NoEnv]
+
+pub fn profile_credentials_dir_path(String) -> String
+
+pub fn profile_dir_path(String) -> String
+
+pub fn profile_provider_file_path(String, String) -> String
+
+pub fn[E, R : HasProfileStore] profile_store() -> @Effect.Effect[ProfileStore, E, R]
+
+pub fn profile_store_live() -> @Effect.Layer[@Effect.Provided[ProfileStore], AuthError, @Effect.NoEnv]
+
+pub fn profiles_dir_path() -> String
+
+pub fn root_dir() -> String
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror AuthError {
+  AuthError(message~ : String)
+  NeedsReauth(provider~ : String, profile~ : String, message~ : String)
+}
+pub fn AuthError::equal(Self, Self) -> Bool
+pub fn AuthError::from_raw(@Effect.RawError) -> Self
+pub fn AuthError::message(Self) -> String
+pub fn AuthError::not_equal(Self, Self) -> Bool
+pub fn AuthError::output(Self, &Logger) -> Unit
+pub fn AuthError::to_repr(Self) -> @debug.Repr
+pub fn AuthError::to_string(Self) -> String
+pub impl Show for AuthError
+
+// Types and methods
+#external
+pub type AuthProviders
+pub fn AuthProviders::provider_names(Self) -> Array[String]
+pub fn AuthProviders::service_id() -> String
+pub impl @Effect.ServiceTag for AuthProviders
+
+#external
+pub type CredentialsStore
+pub fn CredentialsStore::service_id() -> String
+pub impl @Effect.ServiceTag for CredentialsStore
+
+#external
+pub type ProfileStore
+pub fn ProfileStore::service_id() -> String
+pub impl @Effect.ServiceTag for ProfileStore
+
+// Type aliases
+
+// Traits
+pub(open) trait HasAuthProviders {
+  fn auth_providers_cap(Self) -> @Effect.Provided[AuthProviders]
+}
+pub impl HasAuthProviders for @Effect.Provided[AuthProviders]
+
+pub(open) trait HasCredentialsStore {
+  fn credentials_store_cap(Self) -> @Effect.Provided[CredentialsStore]
+}
+pub impl HasCredentialsStore for @Effect.Provided[CredentialsStore]
+
+pub(open) trait HasProfileStore {
+  fn profile_store_cap(Self) -> @Effect.Provided[ProfileStore]
+}
+pub impl HasProfileStore for @Effect.Provided[ProfileStore]

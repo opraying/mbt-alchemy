@@ -1,0 +1,1368 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/GcpCompute"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Docker",
+  "opraying/alchemy/Gcp",
+  "opraying/alchemy/Kubernetes",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
+  "opraying/effect/Process",
+}
+
+// Values
+pub fn[R : @Gcp.HasProviders] app_engine_applications_authorized_certificate(String, project? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, applications_id? : &@Alchemy.StringInput, certificate_id? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, public_certificate? : &@Alchemy.StringInput, private_key? : &@Alchemy.StringInput, certificate_raw_data? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[AppEngineApplicationsAuthorizedCertificate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] app_engine_applications_authorized_certificate_json(String, @json.Json) -> @Effect.Effect[AppEngineApplicationsAuthorizedCertificate, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] app_engine_applications_authorized_certificate_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AppEngineApplicationsAuthorizedCertificate]], @Effect.NoError, RIn]
+
+pub fn[R] app_engine_applications_authorized_certificate_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AppEngineApplicationsAuthorizedCertificate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] app_engine_applications_domain_mapping(String, domain~ : &@Alchemy.StringInput, project? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, applications_id? : &@Alchemy.StringInput, ssl_settings? : &@Alchemy.JsonInput, override_strategy? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[AppEngineApplicationsDomainMapping, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] app_engine_applications_domain_mapping_json(String, @json.Json) -> @Effect.Effect[AppEngineApplicationsDomainMapping, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient] app_engine_applications_domain_mapping_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AppEngineApplicationsDomainMapping]], @Effect.NoError, RIn]
+
+pub fn[R] app_engine_applications_domain_mapping_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AppEngineApplicationsDomainMapping, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] app_engine_apps_authorized_certificate(String, apps_id? : &@Alchemy.StringInput, certificate_id? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, public_certificate? : &@Alchemy.StringInput, private_key? : &@Alchemy.StringInput, certificate_raw_data? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[AppEngineAppsAuthorizedCertificate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] app_engine_apps_authorized_certificate_json(String, @json.Json) -> @Effect.Effect[AppEngineAppsAuthorizedCertificate, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] app_engine_apps_authorized_certificate_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AppEngineAppsAuthorizedCertificate]], @Effect.NoError, RIn]
+
+pub fn[R] app_engine_apps_authorized_certificate_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AppEngineAppsAuthorizedCertificate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] app_engine_apps_domain_mapping(String, domain~ : &@Alchemy.StringInput, apps_id? : &@Alchemy.StringInput, ssl_settings? : &@Alchemy.JsonInput, override_strategy? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[AppEngineAppsDomainMapping, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] app_engine_apps_domain_mapping_json(String, @json.Json) -> @Effect.Effect[AppEngineAppsDomainMapping, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient] app_engine_apps_domain_mapping_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AppEngineAppsDomainMapping]], @Effect.NoError, RIn]
+
+pub fn[R] app_engine_apps_domain_mapping_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AppEngineAppsDomainMapping, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] app_engine_apps_firewall_ingress_rule(String, apps_id? : &@Alchemy.StringInput, priority? : &@Alchemy.NumberInput, action? : &@Alchemy.JsonInput, source_range? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[AppEngineAppsFirewallIngressRule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] app_engine_apps_firewall_ingress_rule_json(String, @json.Json) -> @Effect.Effect[AppEngineAppsFirewallIngressRule, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] app_engine_apps_firewall_ingress_rule_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AppEngineAppsFirewallIngressRule]], @Effect.NoError, RIn]
+
+pub fn[R] app_engine_apps_firewall_ingress_rule_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AppEngineAppsFirewallIngressRule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] app_engine_apps_services_version(String, apps_id? : &@Alchemy.StringInput, service_id? : &@Alchemy.StringInput, version_id? : &@Alchemy.StringInput, runtime? : &@Alchemy.StringInput, env? : &@Alchemy.StringInput, serving_status? : &@Alchemy.JsonInput, instance_class? : &@Alchemy.StringInput, env_variables? : &@Alchemy.StringMapInput, deployment? : &@Alchemy.JsonInput, entrypoint? : &@Alchemy.JsonInput, automatic_scaling? : &@Alchemy.JsonInput, basic_scaling? : &@Alchemy.JsonInput, manual_scaling? : &@Alchemy.JsonInput, handlers? : &@Alchemy.JsonInput, threadsafe? : &@Alchemy.BoolInput, service_account? : &@Alchemy.StringInput, inbound_services? : &@Alchemy.JsonInput, vpc_access_connector? : &@Alchemy.JsonInput, app_engine_apis? : &@Alchemy.BoolInput, runtime_api_version? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[AppEngineAppsServicesVersion, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] app_engine_apps_services_version_json(String, @json.Json) -> @Effect.Effect[AppEngineAppsServicesVersion, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] app_engine_apps_services_version_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AppEngineAppsServicesVersion]], @Effect.NoError, RIn]
+
+pub fn[R] app_engine_apps_services_version_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AppEngineAppsServicesVersion, @Effect.NoError, R]
+
+pub fn[A, R] cloud_build_access_read_token(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Http.HasHttpClient] cloud_build_access_read_token_http() -> @Effect.Layer[@Effect.Provided[@Gcp.AccessReadTokenService], @Effect.NoError, RIn]
+
+pub fn[A, R] cloud_build_access_read_write_token(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Http.HasHttpClient] cloud_build_access_read_write_token_http() -> @Effect.Layer[@Effect.Provided[@Gcp.AccessReadWriteTokenService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] cloud_build_connection(String, connection_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, disabled? : &@Alchemy.BoolInput, annotations? : &@Alchemy.StringMapInput, github_config? : &@Alchemy.JsonInput, github_enterprise_config? : &@Alchemy.JsonInput, gitlab_config? : &@Alchemy.JsonInput, bitbucket_data_center_config? : &@Alchemy.JsonInput, bitbucket_cloud_config? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[CloudBuildConnection, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_build_connection_json(String, @json.Json) -> @Effect.Effect[CloudBuildConnection, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] cloud_build_connection_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudBuildConnection]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_build_connection_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudBuildConnection, @Effect.NoError, R]
+
+pub fn[A, R] cloud_build_fetch_git_refs(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Http.HasHttpClient] cloud_build_fetch_git_refs_http() -> @Effect.Layer[@Effect.Provided[@Gcp.FetchGitRefsService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] cloud_build_repository(String, connection~ : &@Alchemy.StringInput, remote_uri~ : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, repository_id? : &@Alchemy.StringInput, annotations? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[CloudBuildRepository, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_build_repository_json(String, @json.Json) -> @Effect.Effect[CloudBuildRepository, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] cloud_build_repository_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudBuildRepository]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_build_repository_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudBuildRepository, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_deploy_custom_target_type(String, custom_target_type_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, custom_actions? : &@Alchemy.JsonInput, tasks? : &@Alchemy.JsonInput, annotations? : &@Alchemy.StringMapInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[CloudDeployCustomTargetType, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_deploy_custom_target_type_json(String, @json.Json) -> @Effect.Effect[CloudDeployCustomTargetType, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] cloud_deploy_custom_target_type_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudDeployCustomTargetType]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_deploy_custom_target_type_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudDeployCustomTargetType, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_deploy_delivery_pipeline(String, delivery_pipeline_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, serial_pipeline? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, suspended? : &@Alchemy.BoolInput, annotations? : &@Alchemy.StringMapInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[CloudDeployDeliveryPipeline, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_deploy_delivery_pipeline_json(String, @json.Json) -> @Effect.Effect[CloudDeployDeliveryPipeline, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] cloud_deploy_delivery_pipeline_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudDeployDeliveryPipeline]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_deploy_delivery_pipeline_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudDeployDeliveryPipeline, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_deploy_delivery_pipelines_automation(String, delivery_pipeline~ : &@Alchemy.StringInput, service_account~ : &@Alchemy.StringInput, selector~ : &@Alchemy.JsonInput, rules~ : &@Alchemy.JsonInput, location? : &@Alchemy.StringInput, automation_id? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, suspended? : &@Alchemy.BoolInput, annotations? : &@Alchemy.StringMapInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[CloudDeployDeliveryPipelinesAutomation, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_deploy_delivery_pipelines_automation_json(String, @json.Json) -> @Effect.Effect[CloudDeployDeliveryPipelinesAutomation, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] cloud_deploy_delivery_pipelines_automation_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudDeployDeliveryPipelinesAutomation]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_deploy_delivery_pipelines_automation_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudDeployDeliveryPipelinesAutomation, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_deploy_deploy_policy(String, selectors~ : &@Alchemy.JsonInput, rules~ : &@Alchemy.JsonInput, deploy_policy_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, suspended? : &@Alchemy.BoolInput, annotations? : &@Alchemy.StringMapInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[CloudDeployDeployPolicy, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_deploy_deploy_policy_json(String, @json.Json) -> @Effect.Effect[CloudDeployDeployPolicy, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] cloud_deploy_deploy_policy_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudDeployDeployPolicy]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_deploy_deploy_policy_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudDeployDeployPolicy, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_deploy_target(String, target_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, gke? : &@Alchemy.JsonInput, run? : &@Alchemy.JsonInput, anthos_cluster? : &@Alchemy.JsonInput, custom_target? : &@Alchemy.JsonInput, multi_target? : &@Alchemy.JsonInput, require_approval? : &@Alchemy.BoolInput, execution_configs? : &@Alchemy.JsonInput, deploy_parameters? : &@Alchemy.StringMapInput, associated_entities? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, annotations? : &@Alchemy.StringMapInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[CloudDeployTarget, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_deploy_target_json(String, @json.Json) -> @Effect.Effect[CloudDeployTarget, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] cloud_deploy_target_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudDeployTarget]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_deploy_target_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudDeployTarget, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasScheduleEventSource] cloud_scheduler_consume_schedule(id~ : String, props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn cloud_scheduler_is_job_state_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : @Gcp.HasProviders] cloud_scheduler_job(String, schedule~ : &@Alchemy.StringInput, job_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, time_zone? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, attempt_deadline? : &@Alchemy.StringInput, retry_config? : &@Alchemy.JsonInput, http_target? : &@Alchemy.JsonInput, pubsub_target? : &@Alchemy.JsonInput, app_engine_http_target? : &@Alchemy.JsonInput, paused? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[CloudSchedulerJob, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_scheduler_job_json(String, @json.Json) -> @Effect.Effect[CloudSchedulerJob, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] cloud_scheduler_job_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudSchedulerJob]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_scheduler_job_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudSchedulerJob, @Effect.NoError, R]
+
+pub fn[A, R] cloud_scheduler_pause_job(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Http.HasHttpClient] cloud_scheduler_pause_job_http() -> @Effect.Layer[@Effect.Provided[@Gcp.PauseJobService], @Effect.NoError, RIn]
+
+pub fn[A, R] cloud_scheduler_resume_job(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Http.HasHttpClient] cloud_scheduler_resume_job_http() -> @Effect.Layer[@Effect.Provided[@Gcp.ResumeJobService], @Effect.NoError, RIn]
+
+pub fn[A, R] cloud_scheduler_run_job(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Http.HasHttpClient] cloud_scheduler_run_job_http() -> @Effect.Layer[@Effect.Provided[@Gcp.RunJobService], @Effect.NoError, RIn]
+
+pub fn[A, R] cloud_scheduler_schedule_event_source(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] cloud_tasks_create_task(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] cloud_tasks_create_task_http() -> @Effect.Layer[@Effect.Provided[@Gcp.CreateTaskService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] cloud_tasks_queue(String, queue_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, retry_config? : &@Alchemy.JsonInput, rate_limits? : &@Alchemy.JsonInput, stackdriver_logging_config? : &@Alchemy.JsonInput, http_target? : &@Alchemy.JsonInput, app_engine_routing_override? : &@Alchemy.JsonInput, state? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[CloudTasksQueue, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_tasks_queue_json(String, @json.Json) -> @Effect.Effect[CloudTasksQueue, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] cloud_tasks_queue_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudTasksQueue]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_tasks_queue_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudTasksQueue, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] composer_environment(String, environment_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, config? : &@Alchemy.JsonInput, storage_config? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[ComposerEnvironment, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] composer_environment_json(String, @json.Json) -> @Effect.Effect[ComposerEnvironment, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] composer_environment_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ComposerEnvironment]], @Effect.NoError, RIn]
+
+pub fn[R] composer_environment_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ComposerEnvironment, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] composer_environments_user_workloads_config_map(String, environment_name~ : &@Alchemy.StringInput, config_map_id? : &@Alchemy.StringInput, data? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ComposerEnvironmentsUserWorkloadsConfigMap, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] composer_environments_user_workloads_config_map_json(String, @json.Json) -> @Effect.Effect[ComposerEnvironmentsUserWorkloadsConfigMap, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] composer_environments_user_workloads_config_map_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ComposerEnvironmentsUserWorkloadsConfigMap]], @Effect.NoError, RIn]
+
+pub fn[R] composer_environments_user_workloads_config_map_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ComposerEnvironmentsUserWorkloadsConfigMap, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] composer_environments_user_workloads_secret(String, environment_name~ : &@Alchemy.StringInput, secret_id? : &@Alchemy.StringInput, data? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ComposerEnvironmentsUserWorkloadsSecret, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] composer_environments_user_workloads_secret_json(String, @json.Json) -> @Effect.Effect[ComposerEnvironmentsUserWorkloadsSecret, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] composer_environments_user_workloads_secret_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ComposerEnvironmentsUserWorkloadsSecret]], @Effect.NoError, RIn]
+
+pub fn[R] composer_environments_user_workloads_secret_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ComposerEnvironmentsUserWorkloadsSecret, @Effect.NoError, R]
+
+pub fn[A, R] composer_execute_airflow_command(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] composer_execute_airflow_command_http() -> @Effect.Layer[@Effect.Provided[@Gcp.ExecuteAirflowCommandService], @Effect.NoError, RIn]
+
+pub fn[A, R] composer_get_environment(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] composer_get_environment_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetEnvironmentService], @Effect.NoError, RIn]
+
+pub fn[A, R] composer_get_user_workloads_config_map(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] composer_get_user_workloads_config_map_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetUserWorkloadsConfigMapService], @Effect.NoError, RIn]
+
+pub fn[A, R] composer_get_user_workloads_secret(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] composer_get_user_workloads_secret_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetUserWorkloadsSecretService], @Effect.NoError, RIn]
+
+pub fn composer_is_environment_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[A, R] container_analysis_get_note(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] container_analysis_get_note_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetNoteService], @Effect.NoError, RIn]
+
+pub fn[A, R] container_analysis_get_occurrence(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] container_analysis_get_occurrence_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetOccurrenceService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] container_analysis_locations_note(String, note_id? : &@Alchemy.StringInput, short_description? : &@Alchemy.StringInput, long_description? : &@Alchemy.StringInput, expiration_time? : &@Alchemy.StringInput, related_url? : &@Alchemy.JsonInput, related_note_names? : &@Alchemy.StringListInput, attestation? : &@Alchemy.JsonInput, build? : &@Alchemy.JsonInput, discovery? : &@Alchemy.JsonInput, image? : &@Alchemy.JsonInput, package_? : &@Alchemy.JsonInput, vulnerability? : &@Alchemy.JsonInput, compliance? : &@Alchemy.JsonInput, deployment? : &@Alchemy.JsonInput, upgrade? : &@Alchemy.JsonInput, vulnerability_assessment? : &@Alchemy.JsonInput, secret? : &@Alchemy.JsonInput, dsse_attestation? : &@Alchemy.JsonInput, sbom_reference? : &@Alchemy.JsonInput, ai_skill_analysis? : &@Alchemy.JsonInput, location? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[ContainerAnalysisLocationsNote, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] container_analysis_locations_note_json(String, @json.Json) -> @Effect.Effect[ContainerAnalysisLocationsNote, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] container_analysis_locations_note_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ContainerAnalysisLocationsNote]], @Effect.NoError, RIn]
+
+pub fn[R] container_analysis_locations_note_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ContainerAnalysisLocationsNote, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] container_analysis_locations_occurrence(String, note_name~ : &@Alchemy.StringInput, resource_uri~ : &@Alchemy.StringInput, remediation? : &@Alchemy.StringInput, envelope? : &@Alchemy.JsonInput, attestation? : &@Alchemy.JsonInput, build? : &@Alchemy.JsonInput, discovery? : &@Alchemy.JsonInput, image? : &@Alchemy.JsonInput, package_? : &@Alchemy.JsonInput, vulnerability? : &@Alchemy.JsonInput, compliance? : &@Alchemy.JsonInput, deployment? : &@Alchemy.JsonInput, upgrade? : &@Alchemy.JsonInput, dsse_attestation? : &@Alchemy.JsonInput, sbom_reference? : &@Alchemy.JsonInput, secret? : &@Alchemy.JsonInput, ai_skill_analysis? : &@Alchemy.JsonInput, location? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[ContainerAnalysisLocationsOccurrence, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] container_analysis_locations_occurrence_json(String, @json.Json) -> @Effect.Effect[ContainerAnalysisLocationsOccurrence, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] container_analysis_locations_occurrence_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ContainerAnalysisLocationsOccurrence]], @Effect.NoError, RIn]
+
+pub fn[R] container_analysis_locations_occurrence_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ContainerAnalysisLocationsOccurrence, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] container_analysis_note(String, note_id? : &@Alchemy.StringInput, short_description? : &@Alchemy.StringInput, long_description? : &@Alchemy.StringInput, expiration_time? : &@Alchemy.StringInput, related_url? : &@Alchemy.JsonInput, related_note_names? : &@Alchemy.StringListInput, attestation? : &@Alchemy.JsonInput, build? : &@Alchemy.JsonInput, discovery? : &@Alchemy.JsonInput, image? : &@Alchemy.JsonInput, package_? : &@Alchemy.JsonInput, vulnerability? : &@Alchemy.JsonInput, compliance? : &@Alchemy.JsonInput, deployment? : &@Alchemy.JsonInput, upgrade? : &@Alchemy.JsonInput, vulnerability_assessment? : &@Alchemy.JsonInput, secret? : &@Alchemy.JsonInput, dsse_attestation? : &@Alchemy.JsonInput, sbom_reference? : &@Alchemy.JsonInput, ai_skill_analysis? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[ContainerAnalysisNote, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] container_analysis_note_json(String, @json.Json) -> @Effect.Effect[ContainerAnalysisNote, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] container_analysis_note_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ContainerAnalysisNote]], @Effect.NoError, RIn]
+
+pub fn[R] container_analysis_note_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ContainerAnalysisNote, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] container_analysis_occurrence(String, note_name~ : &@Alchemy.StringInput, resource_uri~ : &@Alchemy.StringInput, remediation? : &@Alchemy.StringInput, envelope? : &@Alchemy.JsonInput, attestation? : &@Alchemy.JsonInput, build? : &@Alchemy.JsonInput, discovery? : &@Alchemy.JsonInput, image? : &@Alchemy.JsonInput, package_? : &@Alchemy.JsonInput, vulnerability? : &@Alchemy.JsonInput, compliance? : &@Alchemy.JsonInput, deployment? : &@Alchemy.JsonInput, upgrade? : &@Alchemy.JsonInput, dsse_attestation? : &@Alchemy.JsonInput, sbom_reference? : &@Alchemy.JsonInput, secret? : &@Alchemy.JsonInput, ai_skill_analysis? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[ContainerAnalysisOccurrence, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] container_analysis_occurrence_json(String, @json.Json) -> @Effect.Effect[ContainerAnalysisOccurrence, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] container_analysis_occurrence_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ContainerAnalysisOccurrence]], @Effect.NoError, RIn]
+
+pub fn[R] container_analysis_occurrence_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ContainerAnalysisOccurrence, @Effect.NoError, R]
+
+pub fn[R] container_api_server_endpoint(endpoint? : String) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Gcp.HasProviders] container_cluster(String, cluster_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, network? : &@Alchemy.StringInput, subnetwork? : &@Alchemy.StringInput, ip_allocation_policy? : &@Alchemy.JsonInput, private_cluster_config? : &@Alchemy.JsonInput, master_authorized_networks_config? : &@Alchemy.JsonInput, datapath_provider? : &@Alchemy.StringInput, enable_shielded_nodes? : &@Alchemy.BoolInput, addons_config? : &@Alchemy.JsonInput, cost_management_config? : &@Alchemy.JsonInput, autopilot? : &@Alchemy.BoolInput, initial_cluster_version? : &@Alchemy.StringInput, logging_service? : &@Alchemy.StringInput, logging_config? : &@Alchemy.JsonInput, monitoring_service? : &@Alchemy.StringInput, monitoring_config? : &@Alchemy.JsonInput, enable_kubernetes_alpha? : &@Alchemy.BoolInput, release_channel? : &@Alchemy.JsonInput, node_locations? : &@Alchemy.StringListInput, initial_node_count? : &@Alchemy.NumberInput, machine_type? : &@Alchemy.StringInput, disk_size_gb? : &@Alchemy.NumberInput, disk_type? : &@Alchemy.StringInput, spot? : &@Alchemy.BoolInput, preemptible? : &@Alchemy.BoolInput, service_account? : &@Alchemy.StringInput, oauth_scopes? : &@Alchemy.StringListInput, remove_default_node_pool? : &@Alchemy.BoolInput, deletion_protection? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[ContainerCluster, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] container_cluster_json(String, @json.Json) -> @Effect.Effect[ContainerCluster, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] container_cluster_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ContainerCluster]], @Effect.NoError, RIn]
+
+pub fn[R] container_cluster_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ContainerCluster, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] container_clusters_node_pool(String, cluster~ : &@Alchemy.StringInput, zone? : &@Alchemy.StringInput, node_pool_id? : &@Alchemy.StringInput, node_count? : &@Alchemy.NumberInput, labels? : &@Alchemy.StringMapInput, machine_type? : &@Alchemy.StringInput, disk_size_gb? : &@Alchemy.NumberInput, disk_type? : &@Alchemy.StringInput, image_type? : &@Alchemy.StringInput, version? : &@Alchemy.StringInput, spot? : &@Alchemy.BoolInput, preemptible? : &@Alchemy.BoolInput, node_locations? : &@Alchemy.StringListInput, node_labels? : &@Alchemy.StringMapInput, metadata? : &@Alchemy.StringMapInput, workload_metadata_config? : &@Alchemy.JsonInput, shielded_instance_config? : &@Alchemy.JsonInput, advanced_machine_features? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringListInput, taints? : &@Alchemy.JsonInput, oauth_scopes? : &@Alchemy.StringListInput, service_account? : &@Alchemy.StringInput, local_ssd_count? : &@Alchemy.NumberInput, boot_disk_kms_key? : &@Alchemy.StringInput, max_pods_per_node? : &@Alchemy.NumberInput, autoscaling? : &@Alchemy.JsonInput, management? : &@Alchemy.JsonInput, upgrade_settings? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[ContainerClustersNodePool, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] container_clusters_node_pool_json(String, @json.Json) -> @Effect.Effect[ContainerClustersNodePool, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] container_clusters_node_pool_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ContainerClustersNodePool]], @Effect.NoError, RIn]
+
+pub fn[R] container_clusters_node_pool_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ContainerClustersNodePool, @Effect.NoError, R]
+
+pub fn[A, R] container_get_cluster(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] container_get_cluster_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetClusterService], @Effect.NoError, RIn]
+
+pub fn[A, R] container_get_clusters_node_pool(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] container_get_clusters_node_pool_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetClustersNodePoolService], @Effect.NoError, RIn]
+
+pub fn[A, R] container_get_node_pool(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] container_get_node_pool_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetNodePoolService], @Effect.NoError, RIn]
+
+pub fn[R] container_gke_connection_of(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Process.HasChildProcessSpawner + @Gcp.HasCredentials + @Docker.HasDocker + @FileSystem.HasFileSystem + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Path.HasPath] container_gke_kubernetes_adapter() -> @Effect.Layer[@Effect.Provided[@Kubernetes.ClusterAdapterService], @Effect.NoError, RIn]
+
+pub fn container_is_cluster_operation_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn container_is_clusters_node_pool_operation_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn container_is_kubernetes_adapter_operation_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn container_is_node_pool_operation_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] container_make_gke_job_bootstrap(handler~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] container_make_gke_server_bootstrap(handler~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Gcp.HasCredentials] container_make_gke_transport(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Gcp.HasProviders] container_node_pool(String, cluster~ : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, node_pool_id? : &@Alchemy.StringInput, node_count? : &@Alchemy.NumberInput, labels? : &@Alchemy.StringMapInput, machine_type? : &@Alchemy.StringInput, disk_size_gb? : &@Alchemy.NumberInput, disk_type? : &@Alchemy.StringInput, image_type? : &@Alchemy.StringInput, version? : &@Alchemy.StringInput, spot? : &@Alchemy.BoolInput, preemptible? : &@Alchemy.BoolInput, node_locations? : &@Alchemy.StringListInput, node_labels? : &@Alchemy.StringMapInput, metadata? : &@Alchemy.StringMapInput, workload_metadata_config? : &@Alchemy.JsonInput, shielded_instance_config? : &@Alchemy.JsonInput, advanced_machine_features? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringListInput, taints? : &@Alchemy.JsonInput, oauth_scopes? : &@Alchemy.StringListInput, service_account? : &@Alchemy.StringInput, local_ssd_count? : &@Alchemy.NumberInput, boot_disk_kms_key? : &@Alchemy.StringInput, max_pods_per_node? : &@Alchemy.NumberInput, autoscaling? : &@Alchemy.JsonInput, management? : &@Alchemy.JsonInput, upgrade_settings? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[ContainerNodePool, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] container_node_pool_json(String, @json.Json) -> @Effect.Effect[ContainerNodePool, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] container_node_pool_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ContainerNodePool]], @Effect.NoError, RIn]
+
+pub fn[R] container_node_pool_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ContainerNodePool, @Effect.NoError, R]
+
+pub fn[R] container_region_of_location(location~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] container_workload_identity_principal(options~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] container_workload_pool_of(project~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_datastore(String, nfs_datastore~ : &@Alchemy.JsonInput, datastore_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[VMwareEngineDatastore, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_datastore_json(String, @json.Json) -> @Effect.Effect[VMwareEngineDatastore, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] v_mware_engine_datastore_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VMwareEngineDatastore]], @Effect.NoError, RIn]
+
+pub fn[R] v_mware_engine_datastore_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VMwareEngineDatastore, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_network_peering(String, peer_network~ : &@Alchemy.StringInput, peer_network_type~ : &@Alchemy.JsonInput, vmware_engine_network~ : &@Alchemy.StringInput, network_peering_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, export_custom_routes? : &@Alchemy.BoolInput, import_custom_routes? : &@Alchemy.BoolInput, export_custom_routes_with_public_ip? : &@Alchemy.BoolInput, import_custom_routes_with_public_ip? : &@Alchemy.BoolInput, exchange_subnet_routes? : &@Alchemy.BoolInput, peer_mtu? : &@Alchemy.NumberInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[VMwareEngineNetworkPeering, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_network_peering_json(String, @json.Json) -> @Effect.Effect[VMwareEngineNetworkPeering, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] v_mware_engine_network_peering_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VMwareEngineNetworkPeering]], @Effect.NoError, RIn]
+
+pub fn[R] v_mware_engine_network_peering_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VMwareEngineNetworkPeering, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_network_policies_external_access_rule(String, network_policy~ : &@Alchemy.StringInput, external_access_rule_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, priority? : &@Alchemy.NumberInput, action? : &@Alchemy.JsonInput, ip_protocol? : &@Alchemy.StringInput, source_ip_ranges? : &@Alchemy.JsonInput, source_ports? : &@Alchemy.StringListInput, destination_ip_ranges? : &@Alchemy.JsonInput, destination_ports? : &@Alchemy.StringListInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[VMwareEngineNetworkPoliciesExternalAccessRule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_network_policies_external_access_rule_json(String, @json.Json) -> @Effect.Effect[VMwareEngineNetworkPoliciesExternalAccessRule, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] v_mware_engine_network_policies_external_access_rule_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VMwareEngineNetworkPoliciesExternalAccessRule]], @Effect.NoError, RIn]
+
+pub fn[R] v_mware_engine_network_policies_external_access_rule_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VMwareEngineNetworkPoliciesExternalAccessRule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_network_policy(String, network_policy_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, edge_services_cidr? : &@Alchemy.StringInput, vmware_engine_network? : &@Alchemy.StringInput, internet_access? : &@Alchemy.JsonInput, external_ip? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[VMwareEngineNetworkPolicy, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_network_policy_json(String, @json.Json) -> @Effect.Effect[VMwareEngineNetworkPolicy, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] v_mware_engine_network_policy_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VMwareEngineNetworkPolicy]], @Effect.NoError, RIn]
+
+pub fn[R] v_mware_engine_network_policy_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VMwareEngineNetworkPolicy, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_private_cloud(String, private_cloud_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, type_? : &@Alchemy.JsonInput, management_cluster? : &@Alchemy.JsonInput, network_config? : &@Alchemy.JsonInput, encryption_config? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[VMwareEnginePrivateCloud, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_private_cloud_json(String, @json.Json) -> @Effect.Effect[VMwareEnginePrivateCloud, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] v_mware_engine_private_cloud_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VMwareEnginePrivateCloud]], @Effect.NoError, RIn]
+
+pub fn[R] v_mware_engine_private_cloud_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VMwareEnginePrivateCloud, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_private_clouds_cluster(String, private_cloud~ : &@Alchemy.StringInput, cluster_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, node_type_configs? : &@Alchemy.JsonInput, autoscaling_settings? : &@Alchemy.JsonInput, stretched_cluster_config? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[VMwareEnginePrivateCloudsCluster, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_private_clouds_cluster_json(String, @json.Json) -> @Effect.Effect[VMwareEnginePrivateCloudsCluster, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] v_mware_engine_private_clouds_cluster_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VMwareEnginePrivateCloudsCluster]], @Effect.NoError, RIn]
+
+pub fn[R] v_mware_engine_private_clouds_cluster_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VMwareEnginePrivateCloudsCluster, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_private_clouds_external_address(String, private_cloud~ : &@Alchemy.StringInput, internal_ip~ : &@Alchemy.StringInput, external_address_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[VMwareEnginePrivateCloudsExternalAddress, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_private_clouds_external_address_json(String, @json.Json) -> @Effect.Effect[VMwareEnginePrivateCloudsExternalAddress, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] v_mware_engine_private_clouds_external_address_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VMwareEnginePrivateCloudsExternalAddress]], @Effect.NoError, RIn]
+
+pub fn[R] v_mware_engine_private_clouds_external_address_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VMwareEnginePrivateCloudsExternalAddress, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_private_clouds_logging_server(String, private_cloud~ : &@Alchemy.StringInput, hostname~ : &@Alchemy.StringInput, logging_server_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, protocol? : &@Alchemy.JsonInput, source_type? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[VMwareEnginePrivateCloudsLoggingServer, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_private_clouds_logging_server_json(String, @json.Json) -> @Effect.Effect[VMwareEnginePrivateCloudsLoggingServer, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] v_mware_engine_private_clouds_logging_server_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VMwareEnginePrivateCloudsLoggingServer]], @Effect.NoError, RIn]
+
+pub fn[R] v_mware_engine_private_clouds_logging_server_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VMwareEnginePrivateCloudsLoggingServer, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_private_clouds_management_dns_zone_binding(String, private_cloud~ : &@Alchemy.StringInput, management_dns_zone_binding_id? : &@Alchemy.StringInput, vpc_network? : &@Alchemy.StringInput, vmware_engine_network? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[VMwareEnginePrivateCloudsManagementDnsZoneBinding, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_private_clouds_management_dns_zone_binding_json(String, @json.Json) -> @Effect.Effect[VMwareEnginePrivateCloudsManagementDnsZoneBinding, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] v_mware_engine_private_clouds_management_dns_zone_binding_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VMwareEnginePrivateCloudsManagementDnsZoneBinding]], @Effect.NoError, RIn]
+
+pub fn[R] v_mware_engine_private_clouds_management_dns_zone_binding_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VMwareEnginePrivateCloudsManagementDnsZoneBinding, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_private_connection(String, type_~ : &@Alchemy.JsonInput, vmware_engine_network~ : &@Alchemy.StringInput, service_network~ : &@Alchemy.StringInput, private_connection_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, routing_mode? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[VMwareEnginePrivateConnection, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_private_connection_json(String, @json.Json) -> @Effect.Effect[VMwareEnginePrivateConnection, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] v_mware_engine_private_connection_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VMwareEnginePrivateConnection]], @Effect.NoError, RIn]
+
+pub fn[R] v_mware_engine_private_connection_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VMwareEnginePrivateConnection, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_vmware_engine_network(String, vmware_engine_network_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, type_? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[VmwareEngineNetwork, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] v_mware_engine_vmware_engine_network_json(String, @json.Json) -> @Effect.Effect[VmwareEngineNetwork, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] v_mware_engine_vmware_engine_network_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VmwareEngineNetwork]], @Effect.NoError, RIn]
+
+pub fn[R] v_mware_engine_vmware_engine_network_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VmwareEngineNetwork, @Effect.NoError, R]
+
+pub fn[A, R] workstations_generate_access_token(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] workstations_generate_access_token_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GenerateAccessTokenService], @Effect.NoError, RIn]
+
+pub fn[A, R] workstations_get_workstation(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] workstations_get_workstation_cluster(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] workstations_get_workstation_cluster_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetWorkstationClusterService], @Effect.NoError, RIn]
+
+pub fn[A, R] workstations_get_workstation_config(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] workstations_get_workstation_config_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetWorkstationConfigService], @Effect.NoError, RIn]
+
+pub fn[RIn] workstations_get_workstation_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetWorkstationService], @Effect.NoError, RIn]
+
+pub fn[A, R] workstations_start_workstation(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] workstations_start_workstation_http() -> @Effect.Layer[@Effect.Provided[@Gcp.StartWorkstationService], @Effect.NoError, RIn]
+
+pub fn[A, R] workstations_stop_workstation(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] workstations_stop_workstation_http() -> @Effect.Layer[@Effect.Provided[@Gcp.StopWorkstationService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] workstations_workstation_cluster(String, workstation_cluster_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, network? : &@Alchemy.StringInput, subnetwork? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, annotations? : &@Alchemy.StringMapInput, tags? : &@Alchemy.StringMapInput, workstation_launch_url? : &@Alchemy.StringInput, workstation_authorization_url? : &@Alchemy.StringInput, domain_config? : &@Alchemy.JsonInput, gateway_config? : &@Alchemy.JsonInput, private_cluster_config? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[WorkstationsWorkstationCluster, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] workstations_workstation_cluster_json(String, @json.Json) -> @Effect.Effect[WorkstationsWorkstationCluster, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] workstations_workstation_cluster_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[WorkstationsWorkstationCluster]], @Effect.NoError, RIn]
+
+pub fn[R] workstations_workstation_cluster_ref(String, stack? : String, stage? : String) -> @Effect.Effect[WorkstationsWorkstationCluster, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] workstations_workstation_clusters_workstation_config(String, workstation_cluster~ : &@Alchemy.StringInput, workstation_config_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, annotations? : &@Alchemy.StringMapInput, container? : &@Alchemy.JsonInput, host? : &@Alchemy.JsonInput, readiness_checks? : &@Alchemy.JsonInput, idle_timeout? : &@Alchemy.StringInput, running_timeout? : &@Alchemy.StringInput, persistent_directories? : &@Alchemy.JsonInput, ephemeral_directories? : &@Alchemy.JsonInput, encryption_key? : &@Alchemy.JsonInput, replica_zones? : &@Alchemy.StringListInput, max_usable_workstations? : &@Alchemy.NumberInput, enable_audit_agent? : &@Alchemy.BoolInput, disable_tcp_connections? : &@Alchemy.BoolInput, allowed_ports? : &@Alchemy.JsonInput, grant_workstation_admin_role_on_create? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[WorkstationsWorkstationClustersWorkstationConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] workstations_workstation_clusters_workstation_config_json(String, @json.Json) -> @Effect.Effect[WorkstationsWorkstationClustersWorkstationConfig, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] workstations_workstation_clusters_workstation_config_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[WorkstationsWorkstationClustersWorkstationConfig]], @Effect.NoError, RIn]
+
+pub fn[R] workstations_workstation_clusters_workstation_config_ref(String, stack? : String, stage? : String) -> @Effect.Effect[WorkstationsWorkstationClustersWorkstationConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] workstations_workstation_clusters_workstation_configs_workstation(String, workstation_config~ : &@Alchemy.StringInput, workstation_cluster? : &@Alchemy.StringInput, workstation_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, annotations? : &@Alchemy.StringMapInput, env? : &@Alchemy.StringMapInput, persistent_directories? : &@Alchemy.JsonInput, source_workstation? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[WorkstationsWorkstationClustersWorkstationConfigsWorkstation, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] workstations_workstation_clusters_workstation_configs_workstation_json(String, @json.Json) -> @Effect.Effect[WorkstationsWorkstationClustersWorkstationConfigsWorkstation, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] workstations_workstation_clusters_workstation_configs_workstation_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[WorkstationsWorkstationClustersWorkstationConfigsWorkstation]], @Effect.NoError, RIn]
+
+pub fn[R] workstations_workstation_clusters_workstation_configs_workstation_ref(String, stack? : String, stage? : String) -> @Effect.Effect[WorkstationsWorkstationClustersWorkstationConfigsWorkstation, @Effect.NoError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type AppEngineApplicationsAuthorizedCertificate
+pub fn AppEngineApplicationsAuthorizedCertificate::applications_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineApplicationsAuthorizedCertificate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AppEngineApplicationsAuthorizedCertificate::certificate_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineApplicationsAuthorizedCertificate::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineApplicationsAuthorizedCertificate::domain_mappings_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn AppEngineApplicationsAuthorizedCertificate::domain_names(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn AppEngineApplicationsAuthorizedCertificate::expire_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineApplicationsAuthorizedCertificate::fqn(Self) -> String
+pub fn AppEngineApplicationsAuthorizedCertificate::last_renewal_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineApplicationsAuthorizedCertificate::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineApplicationsAuthorizedCertificate::logical_id(Self) -> String
+pub fn AppEngineApplicationsAuthorizedCertificate::managed_status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineApplicationsAuthorizedCertificate::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineApplicationsAuthorizedCertificate::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineApplicationsAuthorizedCertificate::props_json(Self) -> @json.Json
+pub fn AppEngineApplicationsAuthorizedCertificate::visible_domain_mappings(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+
+#external
+pub type AppEngineApplicationsDomainMapping
+pub fn AppEngineApplicationsDomainMapping::applications_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineApplicationsDomainMapping::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AppEngineApplicationsDomainMapping::certificate_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineApplicationsDomainMapping::domain(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineApplicationsDomainMapping::fqn(Self) -> String
+pub fn AppEngineApplicationsDomainMapping::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineApplicationsDomainMapping::logical_id(Self) -> String
+pub fn AppEngineApplicationsDomainMapping::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineApplicationsDomainMapping::pending_managed_certificate_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineApplicationsDomainMapping::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineApplicationsDomainMapping::props_json(Self) -> @json.Json
+pub fn AppEngineApplicationsDomainMapping::resource_records(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AppEngineApplicationsDomainMapping::ssl_management_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type AppEngineAppsAuthorizedCertificate
+pub fn AppEngineAppsAuthorizedCertificate::apps_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineAppsAuthorizedCertificate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AppEngineAppsAuthorizedCertificate::certificate_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineAppsAuthorizedCertificate::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineAppsAuthorizedCertificate::domain_mappings_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn AppEngineAppsAuthorizedCertificate::domain_names(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn AppEngineAppsAuthorizedCertificate::expire_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineAppsAuthorizedCertificate::fqn(Self) -> String
+pub fn AppEngineAppsAuthorizedCertificate::last_renewal_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineAppsAuthorizedCertificate::logical_id(Self) -> String
+pub fn AppEngineAppsAuthorizedCertificate::managed_status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineAppsAuthorizedCertificate::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineAppsAuthorizedCertificate::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineAppsAuthorizedCertificate::props_json(Self) -> @json.Json
+pub fn AppEngineAppsAuthorizedCertificate::visible_domain_mappings(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+
+#external
+pub type AppEngineAppsDomainMapping
+pub fn AppEngineAppsDomainMapping::apps_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineAppsDomainMapping::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AppEngineAppsDomainMapping::certificate_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineAppsDomainMapping::domain(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineAppsDomainMapping::fqn(Self) -> String
+pub fn AppEngineAppsDomainMapping::logical_id(Self) -> String
+pub fn AppEngineAppsDomainMapping::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineAppsDomainMapping::pending_managed_certificate_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineAppsDomainMapping::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineAppsDomainMapping::props_json(Self) -> @json.Json
+pub fn AppEngineAppsDomainMapping::resource_records(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AppEngineAppsDomainMapping::ssl_management_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type AppEngineAppsFirewallIngressRule
+pub fn AppEngineAppsFirewallIngressRule::action(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineAppsFirewallIngressRule::apps_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineAppsFirewallIngressRule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AppEngineAppsFirewallIngressRule::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineAppsFirewallIngressRule::fqn(Self) -> String
+pub fn AppEngineAppsFirewallIngressRule::logical_id(Self) -> String
+pub fn AppEngineAppsFirewallIngressRule::priority(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn AppEngineAppsFirewallIngressRule::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineAppsFirewallIngressRule::props_json(Self) -> @json.Json
+pub fn AppEngineAppsFirewallIngressRule::source_range(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type AppEngineAppsServicesVersion
+pub fn AppEngineAppsServicesVersion::apps_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineAppsServicesVersion::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AppEngineAppsServicesVersion::automatic_scaling(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AppEngineAppsServicesVersion::basic_scaling(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AppEngineAppsServicesVersion::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineAppsServicesVersion::created_by(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineAppsServicesVersion::disk_usage_bytes(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineAppsServicesVersion::env(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineAppsServicesVersion::env_variables(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn AppEngineAppsServicesVersion::fqn(Self) -> String
+pub fn AppEngineAppsServicesVersion::instance_class(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineAppsServicesVersion::logical_id(Self) -> String
+pub fn AppEngineAppsServicesVersion::manual_scaling(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AppEngineAppsServicesVersion::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineAppsServicesVersion::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineAppsServicesVersion::props_json(Self) -> @json.Json
+pub fn AppEngineAppsServicesVersion::runtime(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineAppsServicesVersion::service_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineAppsServicesVersion::serving_status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppEngineAppsServicesVersion::version_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppEngineAppsServicesVersion::version_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type CloudBuildConnection
+pub fn CloudBuildConnection::annotations(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn CloudBuildConnection::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudBuildConnection::bitbucket_cloud_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudBuildConnection::bitbucket_data_center_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudBuildConnection::connection_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudBuildConnection::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudBuildConnection::disabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn CloudBuildConnection::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudBuildConnection::fqn(Self) -> String
+pub fn CloudBuildConnection::github_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudBuildConnection::github_enterprise_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudBuildConnection::gitlab_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudBuildConnection::installation_state(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudBuildConnection::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudBuildConnection::logical_id(Self) -> String
+pub fn CloudBuildConnection::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudBuildConnection::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudBuildConnection::props_json(Self) -> @json.Json
+pub fn CloudBuildConnection::reconciling(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn CloudBuildConnection::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type CloudBuildRepository
+pub fn CloudBuildRepository::annotations(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn CloudBuildRepository::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudBuildRepository::connection(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudBuildRepository::connection_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudBuildRepository::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudBuildRepository::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudBuildRepository::fqn(Self) -> String
+pub fn CloudBuildRepository::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudBuildRepository::logical_id(Self) -> String
+pub fn CloudBuildRepository::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudBuildRepository::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudBuildRepository::props_json(Self) -> @json.Json
+pub fn CloudBuildRepository::remote_uri(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudBuildRepository::repository_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudBuildRepository::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudBuildRepository::webhook_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type CloudDeployCustomTargetType
+pub fn CloudDeployCustomTargetType::annotations(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn CloudDeployCustomTargetType::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudDeployCustomTargetType::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployCustomTargetType::custom_actions(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudDeployCustomTargetType::custom_target_type_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployCustomTargetType::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployCustomTargetType::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployCustomTargetType::fqn(Self) -> String
+pub fn CloudDeployCustomTargetType::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn CloudDeployCustomTargetType::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployCustomTargetType::logical_id(Self) -> String
+pub fn CloudDeployCustomTargetType::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployCustomTargetType::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployCustomTargetType::props_json(Self) -> @json.Json
+pub fn CloudDeployCustomTargetType::tasks(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudDeployCustomTargetType::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployCustomTargetType::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type CloudDeployDeliveryPipeline
+pub fn CloudDeployDeliveryPipeline::annotations(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipeline::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudDeployDeliveryPipeline::condition(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipeline::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipeline::delivery_pipeline_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipeline::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipeline::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipeline::fqn(Self) -> String
+pub fn CloudDeployDeliveryPipeline::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipeline::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipeline::logical_id(Self) -> String
+pub fn CloudDeployDeliveryPipeline::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipeline::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipeline::props_json(Self) -> @json.Json
+pub fn CloudDeployDeliveryPipeline::serial_pipeline(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipeline::suspended(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipeline::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipeline::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type CloudDeployDeliveryPipelinesAutomation
+pub fn CloudDeployDeliveryPipelinesAutomation::annotations(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipelinesAutomation::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudDeployDeliveryPipelinesAutomation::automation_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipelinesAutomation::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipelinesAutomation::delivery_pipeline(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipelinesAutomation::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipelinesAutomation::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipelinesAutomation::fqn(Self) -> String
+pub fn CloudDeployDeliveryPipelinesAutomation::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipelinesAutomation::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipelinesAutomation::logical_id(Self) -> String
+pub fn CloudDeployDeliveryPipelinesAutomation::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipelinesAutomation::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipelinesAutomation::props_json(Self) -> @json.Json
+pub fn CloudDeployDeliveryPipelinesAutomation::rules(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipelinesAutomation::selector(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipelinesAutomation::service_account(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipelinesAutomation::suspended(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipelinesAutomation::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployDeliveryPipelinesAutomation::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type CloudDeployDeployPolicy
+pub fn CloudDeployDeployPolicy::annotations(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn CloudDeployDeployPolicy::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudDeployDeployPolicy::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployDeployPolicy::deploy_policy_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployDeployPolicy::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployDeployPolicy::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployDeployPolicy::fqn(Self) -> String
+pub fn CloudDeployDeployPolicy::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn CloudDeployDeployPolicy::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployDeployPolicy::logical_id(Self) -> String
+pub fn CloudDeployDeployPolicy::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployDeployPolicy::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployDeployPolicy::props_json(Self) -> @json.Json
+pub fn CloudDeployDeployPolicy::rules(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudDeployDeployPolicy::selectors(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudDeployDeployPolicy::suspended(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn CloudDeployDeployPolicy::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployDeployPolicy::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type CloudDeployTarget
+pub fn CloudDeployTarget::annotations(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn CloudDeployTarget::anthos_cluster(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudDeployTarget::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudDeployTarget::associated_entities(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudDeployTarget::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployTarget::custom_target(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudDeployTarget::deploy_parameters(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn CloudDeployTarget::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployTarget::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployTarget::execution_configs(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudDeployTarget::fqn(Self) -> String
+pub fn CloudDeployTarget::gke(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudDeployTarget::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn CloudDeployTarget::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployTarget::logical_id(Self) -> String
+pub fn CloudDeployTarget::multi_target(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudDeployTarget::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployTarget::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployTarget::props_json(Self) -> @json.Json
+pub fn CloudDeployTarget::require_approval(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn CloudDeployTarget::run(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudDeployTarget::target_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudDeployTarget::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudDeployTarget::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type CloudSchedulerJob
+pub fn CloudSchedulerJob::app_engine_http_target(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudSchedulerJob::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudSchedulerJob::attempt_deadline(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudSchedulerJob::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudSchedulerJob::fqn(Self) -> String
+pub fn CloudSchedulerJob::http_target(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudSchedulerJob::job_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudSchedulerJob::last_attempt_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudSchedulerJob::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudSchedulerJob::logical_id(Self) -> String
+pub fn CloudSchedulerJob::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudSchedulerJob::paused(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn CloudSchedulerJob::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudSchedulerJob::props_json(Self) -> @json.Json
+pub fn CloudSchedulerJob::pubsub_target(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudSchedulerJob::retry_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudSchedulerJob::satisfies_pzs(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn CloudSchedulerJob::schedule(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudSchedulerJob::schedule_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudSchedulerJob::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudSchedulerJob::status(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudSchedulerJob::time_zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudSchedulerJob::user_update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type CloudTasksQueue
+pub fn CloudTasksQueue::app_engine_routing_override(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudTasksQueue::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudTasksQueue::fqn(Self) -> String
+pub fn CloudTasksQueue::http_target(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudTasksQueue::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudTasksQueue::logical_id(Self) -> String
+pub fn CloudTasksQueue::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudTasksQueue::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudTasksQueue::props_json(Self) -> @json.Json
+pub fn CloudTasksQueue::purge_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudTasksQueue::queue_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudTasksQueue::rate_limits(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudTasksQueue::retry_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudTasksQueue::stackdriver_logging_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudTasksQueue::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type ComposerEnvironment
+pub fn ComposerEnvironment::airflow_byoid_uri(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ComposerEnvironment::airflow_uri(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ComposerEnvironment::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ComposerEnvironment::config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ComposerEnvironment::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ComposerEnvironment::dag_gcs_prefix(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ComposerEnvironment::environment_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ComposerEnvironment::fqn(Self) -> String
+pub fn ComposerEnvironment::gke_cluster(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ComposerEnvironment::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ComposerEnvironment::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ComposerEnvironment::logical_id(Self) -> String
+pub fn ComposerEnvironment::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ComposerEnvironment::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ComposerEnvironment::props_json(Self) -> @json.Json
+pub fn ComposerEnvironment::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ComposerEnvironment::storage_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ComposerEnvironment::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ComposerEnvironment::uuid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type ComposerEnvironmentsUserWorkloadsConfigMap
+pub fn ComposerEnvironmentsUserWorkloadsConfigMap::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ComposerEnvironmentsUserWorkloadsConfigMap::config_map_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ComposerEnvironmentsUserWorkloadsConfigMap::data(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ComposerEnvironmentsUserWorkloadsConfigMap::environment_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ComposerEnvironmentsUserWorkloadsConfigMap::environment_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ComposerEnvironmentsUserWorkloadsConfigMap::fqn(Self) -> String
+pub fn ComposerEnvironmentsUserWorkloadsConfigMap::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ComposerEnvironmentsUserWorkloadsConfigMap::logical_id(Self) -> String
+pub fn ComposerEnvironmentsUserWorkloadsConfigMap::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ComposerEnvironmentsUserWorkloadsConfigMap::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ComposerEnvironmentsUserWorkloadsConfigMap::props_json(Self) -> @json.Json
+
+#external
+pub type ComposerEnvironmentsUserWorkloadsSecret
+pub fn ComposerEnvironmentsUserWorkloadsSecret::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ComposerEnvironmentsUserWorkloadsSecret::data(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ComposerEnvironmentsUserWorkloadsSecret::environment_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ComposerEnvironmentsUserWorkloadsSecret::environment_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ComposerEnvironmentsUserWorkloadsSecret::fqn(Self) -> String
+pub fn ComposerEnvironmentsUserWorkloadsSecret::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ComposerEnvironmentsUserWorkloadsSecret::logical_id(Self) -> String
+pub fn ComposerEnvironmentsUserWorkloadsSecret::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ComposerEnvironmentsUserWorkloadsSecret::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ComposerEnvironmentsUserWorkloadsSecret::props_json(Self) -> @json.Json
+pub fn ComposerEnvironmentsUserWorkloadsSecret::secret_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ContainerAnalysisLocationsNote
+pub fn ContainerAnalysisLocationsNote::ai_skill_analysis(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ContainerAnalysisLocationsNote::attestation(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::build(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::compliance(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::deployment(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::discovery(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::dsse_attestation(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::expiration_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::fqn(Self) -> String
+pub fn ContainerAnalysisLocationsNote::image(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::kind(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::logical_id(Self) -> String
+pub fn ContainerAnalysisLocationsNote::long_description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::note_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::package_(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::props_json(Self) -> @json.Json
+pub fn ContainerAnalysisLocationsNote::related_note_names(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::related_url(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::sbom_reference(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::secret(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::short_description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::upgrade(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::vulnerability(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsNote::vulnerability_assessment(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type ContainerAnalysisLocationsOccurrence
+pub fn ContainerAnalysisLocationsOccurrence::ai_skill_analysis(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ContainerAnalysisLocationsOccurrence::attestation(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::build(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::compliance(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::deployment(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::discovery(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::dsse_attestation(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::envelope(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::fqn(Self) -> String
+pub fn ContainerAnalysisLocationsOccurrence::image(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::kind(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::logical_id(Self) -> String
+pub fn ContainerAnalysisLocationsOccurrence::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::note_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::occurrence_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::package_(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::props_json(Self) -> @json.Json
+pub fn ContainerAnalysisLocationsOccurrence::remediation(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::resource_uri(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::sbom_reference(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::secret(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::upgrade(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisLocationsOccurrence::vulnerability(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type ContainerAnalysisNote
+pub fn ContainerAnalysisNote::ai_skill_analysis(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ContainerAnalysisNote::attestation(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::build(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::compliance(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::deployment(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::discovery(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::dsse_attestation(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::expiration_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::fqn(Self) -> String
+pub fn ContainerAnalysisNote::image(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::kind(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::logical_id(Self) -> String
+pub fn ContainerAnalysisNote::long_description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::note_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::package_(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::props_json(Self) -> @json.Json
+pub fn ContainerAnalysisNote::related_note_names(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn ContainerAnalysisNote::related_url(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::sbom_reference(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::secret(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::short_description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::upgrade(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::vulnerability(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisNote::vulnerability_assessment(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type ContainerAnalysisOccurrence
+pub fn ContainerAnalysisOccurrence::ai_skill_analysis(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ContainerAnalysisOccurrence::attestation(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::build(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::compliance(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::deployment(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::discovery(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::dsse_attestation(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::envelope(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::fqn(Self) -> String
+pub fn ContainerAnalysisOccurrence::image(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::kind(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::logical_id(Self) -> String
+pub fn ContainerAnalysisOccurrence::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::note_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::occurrence_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::package_(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::props_json(Self) -> @json.Json
+pub fn ContainerAnalysisOccurrence::remediation(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::resource_uri(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::sbom_reference(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::secret(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::upgrade(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerAnalysisOccurrence::vulnerability(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type ContainerCluster
+pub fn ContainerCluster::addons_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerCluster::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ContainerCluster::autopilot(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn ContainerCluster::certificate_authority_data(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerCluster::cluster_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerCluster::cluster_uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerCluster::connection(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerCluster::cost_management_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerCluster::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerCluster::current_master_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerCluster::datapath_provider(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerCluster::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerCluster::enable_kubernetes_alpha(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn ContainerCluster::enable_shielded_nodes(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn ContainerCluster::endpoint(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerCluster::fqn(Self) -> String
+pub fn ContainerCluster::ip_allocation_policy(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerCluster::kubernetes_objects(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerCluster::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ContainerCluster::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerCluster::logging_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerCluster::logging_service(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerCluster::logical_id(Self) -> String
+pub fn ContainerCluster::master_authorized_networks_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerCluster::monitoring_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerCluster::monitoring_service(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerCluster::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerCluster::network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerCluster::node_locations(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn ContainerCluster::private_cluster_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerCluster::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerCluster::props_json(Self) -> @json.Json
+pub fn ContainerCluster::release_channel(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerCluster::self_link(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerCluster::services_ipv4_cidr(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerCluster::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerCluster::subnetwork(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerCluster::workload_pool(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type ContainerClustersNodePool
+pub fn ContainerClustersNodePool::advanced_machine_features(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ContainerClustersNodePool::autoscaling(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::cluster_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::cluster_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::disk_size_gb(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::disk_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::fqn(Self) -> String
+pub fn ContainerClustersNodePool::image_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::instance_group_urls(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn ContainerClustersNodePool::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ContainerClustersNodePool::logical_id(Self) -> String
+pub fn ContainerClustersNodePool::machine_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::management(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ContainerClustersNodePool::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::node_count(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::node_labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ContainerClustersNodePool::node_locations(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn ContainerClustersNodePool::node_pool_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::preemptible(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::props_json(Self) -> @json.Json
+pub fn ContainerClustersNodePool::self_link(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::shielded_instance_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::spot(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::tags(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn ContainerClustersNodePool::version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::workload_metadata_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerClustersNodePool::zone(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ContainerNodePool
+pub fn ContainerNodePool::advanced_machine_features(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerNodePool::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ContainerNodePool::autoscaling(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerNodePool::cluster_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerNodePool::cluster_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerNodePool::disk_size_gb(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn ContainerNodePool::disk_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerNodePool::fqn(Self) -> String
+pub fn ContainerNodePool::image_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerNodePool::instance_group_urls(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn ContainerNodePool::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ContainerNodePool::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerNodePool::logical_id(Self) -> String
+pub fn ContainerNodePool::machine_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerNodePool::management(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerNodePool::metadata(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ContainerNodePool::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerNodePool::node_count(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn ContainerNodePool::node_labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ContainerNodePool::node_locations(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn ContainerNodePool::node_pool_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerNodePool::preemptible(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn ContainerNodePool::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ContainerNodePool::props_json(Self) -> @json.Json
+pub fn ContainerNodePool::self_link(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerNodePool::shielded_instance_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ContainerNodePool::spot(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn ContainerNodePool::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerNodePool::tags(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn ContainerNodePool::version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ContainerNodePool::workload_metadata_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type VMwareEngineDatastore
+pub fn VMwareEngineDatastore::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VMwareEngineDatastore::clusters(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn VMwareEngineDatastore::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineDatastore::datastore_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEngineDatastore::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineDatastore::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineDatastore::fqn(Self) -> String
+pub fn VMwareEngineDatastore::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEngineDatastore::logical_id(Self) -> String
+pub fn VMwareEngineDatastore::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEngineDatastore::nfs_datastore(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VMwareEngineDatastore::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEngineDatastore::props_json(Self) -> @json.Json
+pub fn VMwareEngineDatastore::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineDatastore::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineDatastore::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type VMwareEngineNetworkPeering
+pub fn VMwareEngineNetworkPeering::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VMwareEngineNetworkPeering::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPeering::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPeering::exchange_subnet_routes(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPeering::export_custom_routes(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPeering::export_custom_routes_with_public_ip(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPeering::fqn(Self) -> String
+pub fn VMwareEngineNetworkPeering::import_custom_routes(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPeering::import_custom_routes_with_public_ip(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPeering::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPeering::logical_id(Self) -> String
+pub fn VMwareEngineNetworkPeering::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPeering::network_peering_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPeering::peer_mtu(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPeering::peer_network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPeering::peer_network_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPeering::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPeering::props_json(Self) -> @json.Json
+pub fn VMwareEngineNetworkPeering::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPeering::state_details(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPeering::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPeering::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPeering::vmware_engine_network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type VMwareEngineNetworkPoliciesExternalAccessRule
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::action(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::destination_ip_ranges(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::destination_ports(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::external_access_rule_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::fqn(Self) -> String
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::ip_protocol(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::logical_id(Self) -> String
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::network_policy(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::priority(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::props_json(Self) -> @json.Json
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::source_ip_ranges(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::source_ports(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPoliciesExternalAccessRule::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type VMwareEngineNetworkPolicy
+pub fn VMwareEngineNetworkPolicy::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VMwareEngineNetworkPolicy::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPolicy::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPolicy::edge_services_cidr(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPolicy::external_ip(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPolicy::fqn(Self) -> String
+pub fn VMwareEngineNetworkPolicy::internet_access(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPolicy::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPolicy::logical_id(Self) -> String
+pub fn VMwareEngineNetworkPolicy::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPolicy::network_policy_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPolicy::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPolicy::props_json(Self) -> @json.Json
+pub fn VMwareEngineNetworkPolicy::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPolicy::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPolicy::vmware_engine_network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEngineNetworkPolicy::vmware_engine_network_canonical(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type VMwareEnginePrivateCloud
+pub fn VMwareEnginePrivateCloud::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VMwareEnginePrivateCloud::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloud::delete_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloud::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloud::encryption_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloud::expire_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloud::fqn(Self) -> String
+pub fn VMwareEnginePrivateCloud::hcx(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloud::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloud::logical_id(Self) -> String
+pub fn VMwareEnginePrivateCloud::management_cluster(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloud::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloud::network_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloud::nsx(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloud::private_cloud_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloud::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloud::props_json(Self) -> @json.Json
+pub fn VMwareEnginePrivateCloud::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloud::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloud::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloud::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloud::vcenter(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type VMwareEnginePrivateCloudsCluster
+pub fn VMwareEnginePrivateCloudsCluster::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VMwareEnginePrivateCloudsCluster::autoscaling_settings(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsCluster::cluster_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsCluster::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsCluster::datastore_mount_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsCluster::fqn(Self) -> String
+pub fn VMwareEnginePrivateCloudsCluster::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsCluster::logical_id(Self) -> String
+pub fn VMwareEnginePrivateCloudsCluster::management(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsCluster::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsCluster::node_type_configs(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsCluster::private_cloud(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsCluster::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsCluster::props_json(Self) -> @json.Json
+pub fn VMwareEnginePrivateCloudsCluster::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsCluster::stretched_cluster_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsCluster::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsCluster::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type VMwareEnginePrivateCloudsExternalAddress
+pub fn VMwareEnginePrivateCloudsExternalAddress::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VMwareEnginePrivateCloudsExternalAddress::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsExternalAddress::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsExternalAddress::external_address_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsExternalAddress::external_ip(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsExternalAddress::fqn(Self) -> String
+pub fn VMwareEnginePrivateCloudsExternalAddress::internal_ip(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsExternalAddress::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsExternalAddress::logical_id(Self) -> String
+pub fn VMwareEnginePrivateCloudsExternalAddress::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsExternalAddress::private_cloud(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsExternalAddress::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsExternalAddress::props_json(Self) -> @json.Json
+pub fn VMwareEnginePrivateCloudsExternalAddress::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsExternalAddress::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsExternalAddress::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type VMwareEnginePrivateCloudsLoggingServer
+pub fn VMwareEnginePrivateCloudsLoggingServer::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VMwareEnginePrivateCloudsLoggingServer::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsLoggingServer::fqn(Self) -> String
+pub fn VMwareEnginePrivateCloudsLoggingServer::hostname(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsLoggingServer::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsLoggingServer::logging_server_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsLoggingServer::logical_id(Self) -> String
+pub fn VMwareEnginePrivateCloudsLoggingServer::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsLoggingServer::port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsLoggingServer::private_cloud(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsLoggingServer::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsLoggingServer::props_json(Self) -> @json.Json
+pub fn VMwareEnginePrivateCloudsLoggingServer::protocol(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsLoggingServer::source_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsLoggingServer::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsLoggingServer::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type VMwareEnginePrivateCloudsManagementDnsZoneBinding
+pub fn VMwareEnginePrivateCloudsManagementDnsZoneBinding::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VMwareEnginePrivateCloudsManagementDnsZoneBinding::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsManagementDnsZoneBinding::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsManagementDnsZoneBinding::fqn(Self) -> String
+pub fn VMwareEnginePrivateCloudsManagementDnsZoneBinding::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsManagementDnsZoneBinding::logical_id(Self) -> String
+pub fn VMwareEnginePrivateCloudsManagementDnsZoneBinding::management_dns_zone_binding_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsManagementDnsZoneBinding::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsManagementDnsZoneBinding::private_cloud(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsManagementDnsZoneBinding::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsManagementDnsZoneBinding::props_json(Self) -> @json.Json
+pub fn VMwareEnginePrivateCloudsManagementDnsZoneBinding::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsManagementDnsZoneBinding::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsManagementDnsZoneBinding::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsManagementDnsZoneBinding::vmware_engine_network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateCloudsManagementDnsZoneBinding::vpc_network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type VMwareEnginePrivateConnection
+pub fn VMwareEnginePrivateConnection::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VMwareEnginePrivateConnection::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateConnection::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateConnection::fqn(Self) -> String
+pub fn VMwareEnginePrivateConnection::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateConnection::logical_id(Self) -> String
+pub fn VMwareEnginePrivateConnection::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateConnection::peering_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateConnection::peering_state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateConnection::private_connection_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateConnection::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateConnection::props_json(Self) -> @json.Json
+pub fn VMwareEnginePrivateConnection::routing_mode(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateConnection::service_network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateConnection::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateConnection::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VMwareEnginePrivateConnection::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateConnection::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateConnection::vmware_engine_network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VMwareEnginePrivateConnection::vmware_engine_network_canonical(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type VmwareEngineNetwork
+pub fn VmwareEngineNetwork::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VmwareEngineNetwork::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VmwareEngineNetwork::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VmwareEngineNetwork::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VmwareEngineNetwork::fqn(Self) -> String
+pub fn VmwareEngineNetwork::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VmwareEngineNetwork::logical_id(Self) -> String
+pub fn VmwareEngineNetwork::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VmwareEngineNetwork::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VmwareEngineNetwork::props_json(Self) -> @json.Json
+pub fn VmwareEngineNetwork::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VmwareEngineNetwork::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VmwareEngineNetwork::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VmwareEngineNetwork::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VmwareEngineNetwork::vmware_engine_network_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VmwareEngineNetwork::vpc_networks(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type WorkstationsWorkstationCluster
+pub fn WorkstationsWorkstationCluster::annotations(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn WorkstationsWorkstationCluster::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn WorkstationsWorkstationCluster::control_plane_ip(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationCluster::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationCluster::degraded(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn WorkstationsWorkstationCluster::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationCluster::domain_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn WorkstationsWorkstationCluster::fqn(Self) -> String
+pub fn WorkstationsWorkstationCluster::gateway_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn WorkstationsWorkstationCluster::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn WorkstationsWorkstationCluster::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WorkstationsWorkstationCluster::logical_id(Self) -> String
+pub fn WorkstationsWorkstationCluster::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WorkstationsWorkstationCluster::network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationCluster::private_cluster_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn WorkstationsWorkstationCluster::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WorkstationsWorkstationCluster::props_json(Self) -> @json.Json
+pub fn WorkstationsWorkstationCluster::reconciling(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn WorkstationsWorkstationCluster::subnetwork(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationCluster::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationCluster::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationCluster::workstation_authorization_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationCluster::workstation_cluster_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WorkstationsWorkstationCluster::workstation_launch_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type WorkstationsWorkstationClustersWorkstationConfig
+pub fn WorkstationsWorkstationClustersWorkstationConfig::allowed_ports(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::annotations(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::container(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::degraded(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::disable_tcp_connections(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::enable_audit_agent(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::encryption_key(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::ephemeral_directories(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::fqn(Self) -> String
+pub fn WorkstationsWorkstationClustersWorkstationConfig::grant_workstation_admin_role_on_create(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::host(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::idle_timeout(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::logical_id(Self) -> String
+pub fn WorkstationsWorkstationClustersWorkstationConfig::max_usable_workstations(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::persistent_directories(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::props_json(Self) -> @json.Json
+pub fn WorkstationsWorkstationClustersWorkstationConfig::readiness_checks(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::reconciling(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::replica_zones(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::running_timeout(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::workstation_cluster(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfig::workstation_config_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type WorkstationsWorkstationClustersWorkstationConfigsWorkstation
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::annotations(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::env(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::fqn(Self) -> String
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::host(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::kms_key(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::logical_id(Self) -> String
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::persistent_directories(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::props_json(Self) -> @json.Json
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::reconciling(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::runtime_host(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::source_workstation(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::start_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::workstation_cluster(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::workstation_config(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WorkstationsWorkstationClustersWorkstationConfigsWorkstation::workstation_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+// Type aliases
+
+// Traits

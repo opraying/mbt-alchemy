@@ -9,15 +9,11 @@ node_modules/
 scratchpad/
 reference/
 
-# moon-written interfaces (`moon info`); scripts/gen-dts.mjs reads them.
-**/pkg.generated.mbti
-
-# Translator output, same policy as opraying/js, opraying/linux, and opraying/jni: git tracks
-# neither the generated bindings (`<Pkg>/*.generated.mbt`, derive outputs under tests/) nor the
-# moon-written interfaces. `./scripts/alchemy-build.sh generate` recreates them (write-if-changed);
-# `moon package` uses .moonignore (which replaces this file) and ships them. Per-package
-# `moon.pkg` files stay tracked. The public-API review copy lives outside the repo
-# (scripts/api-snapshot.sh -> mbt-platforms/api-baselines/alchemy/<version>).
+# `pkg.generated.mbti` is tracked: `moon check` writes the public interface, and
+# the diff is the API review. Do not edit those files by hand.
+# Generated bindings (`*.generated.mbt`) stay out of git. `./scripts/alchemy-build.sh
+# generate` recreates them. `moon package` uses .moonignore and ships them.
+# The baseline copy also lives in mbt-platforms/api-baselines/alchemy/<version>.
 **/*.generated.mbt
 
 # Example bundles for TypeScript (`./scripts/alchemy-build.sh example`).

@@ -1,0 +1,83 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Command"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/effect/Effect",
+}
+
+// Values
+pub fn[R] build(String, command~ : String, outdir~ : String, cwd? : String, shell? : Bool, env? : Map[String, String], memo? : Bool) -> @Effect.Effect[@Alchemy.Resource[@json.Json], @Effect.NoError, R]
+
+pub fn build_resource() -> @Alchemy.ResourceClass[@json.Json]
+
+pub fn[R] dev(String, command~ : String, cwd? : String, shell? : Bool, env? : Map[String, String], wait_for_url? : Bool, port? : Int32) -> @Effect.Effect[@Alchemy.Resource[@json.Json], @Effect.NoError, R]
+
+pub fn dev_resource() -> @Alchemy.ResourceClass[@json.Json]
+
+pub fn[R] exec(String, command~ : String, cwd? : String, shell? : Bool, env? : Map[String, String], memo? : Bool) -> @Effect.Effect[@Alchemy.Resource[@json.Json], @Effect.NoError, R]
+
+pub fn exec_resource() -> @Alchemy.ResourceClass[@json.Json]
+
+pub fn[E, R : HasCommandExecutor] executor() -> @Effect.Effect[CommandExecutor, E, R]
+
+pub fn executor_live() -> @Effect.Layer[@Effect.Provided[CommandExecutor], CommandError, @Effect.NoEnv]
+
+pub fn providers() -> @Effect.Layer[@Effect.NoEnv, CommandError, @Effect.NoEnv]
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror CommandError {
+  UnexpectedExit(command~ : String, exit_code~ : Int32, stderr~ : String)
+  CommandTimedOut(command~ : String, timeout~ : String)
+  OutputNotFound(command~ : String, outdir~ : String)
+  RawCommandError(command~ : String, message~ : String)
+}
+pub fn CommandError::equal(Self, Self) -> Bool
+pub fn CommandError::from_raw(@Effect.RawError) -> Self
+pub fn CommandError::message(Self) -> String
+pub fn CommandError::not_equal(Self, Self) -> Bool
+pub fn CommandError::output(Self, &Logger) -> Unit
+pub fn CommandError::to_repr(Self) -> @debug.Repr
+pub fn CommandError::to_string(Self) -> String
+pub impl Show for CommandError
+
+// Types and methods
+#external
+pub type CommandExecutor
+pub fn[R] CommandExecutor::run(Self, CommandProps, session? : @Alchemy.ScopedPlanStatusSession) -> @Effect.Effect[CommandOutput, CommandError, R]
+pub fn CommandExecutor::service_id() -> String
+pub impl @Effect.ServiceTag for CommandExecutor
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CommandOutput {
+  exit_code : Int32
+  stdout : String
+  stderr : String
+}
+pub fn CommandOutput::equal(Self, Self) -> Bool
+pub fn CommandOutput::not_equal(Self, Self) -> Bool
+pub fn CommandOutput::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CommandProps {
+  command : String
+  cwd : String?
+  shell : Bool
+  env : Map[String, String]
+  timeout : String?
+}
+pub fn CommandProps::equal(Self, Self) -> Bool
+pub fn CommandProps::new(String, cwd? : String, shell? : Bool, env? : Map[String, String], timeout? : String) -> Self
+pub fn CommandProps::not_equal(Self, Self) -> Bool
+pub fn CommandProps::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits
+pub(open) trait HasCommandExecutor {
+  fn command_executor_cap(Self) -> @Effect.Provided[CommandExecutor]
+}
+pub impl HasCommandExecutor for @Effect.Provided[CommandExecutor]

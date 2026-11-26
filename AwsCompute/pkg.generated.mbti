@@ -1,0 +1,1348 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/AwsCompute"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Aws",
+  "opraying/alchemy/Docker",
+  "opraying/effect/Crypto",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
+}
+
+// Values
+pub fn[R : @Aws.HasProviders] amp_alert_manager_definition(String, workspace_id~ : &@Alchemy.StringInput, definition~ : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[AMPAlertManagerDefinition, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] amp_alert_manager_definition_json(String, @json.Json) -> @Effect.Effect[AMPAlertManagerDefinition, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] amp_alert_manager_definition_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AMPAlertManagerDefinition]], @Effect.NoError, RIn]
+
+pub fn[R] amp_alert_manager_definition_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AMPAlertManagerDefinition, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] amp_anomaly_detector(String, workspace_id~ : &@Alchemy.StringInput, alias_~ : &@Alchemy.StringInput, query~ : &@Alchemy.StringInput, shingle_size? : &@Alchemy.NumberInput, sample_size? : &@Alchemy.NumberInput, ignore_near_expected_from_above? : &@Alchemy.JsonInput, ignore_near_expected_from_below? : &@Alchemy.JsonInput, evaluation_interval? : &@Alchemy.JsonInput, missing_data_action? : &@Alchemy.JsonInput, labels? : &@Alchemy.StringMapInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[AMPAnomalyDetector, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] amp_anomaly_detector_json(String, @json.Json) -> @Effect.Effect[AMPAnomalyDetector, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] amp_anomaly_detector_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AMPAnomalyDetector]], @Effect.NoError, RIn]
+
+pub fn[R] amp_anomaly_detector_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AMPAnomalyDetector, @Effect.NoError, R]
+
+pub fn[A, R] amp_describe_workspace(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] amp_describe_workspace_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeWorkspaceService], @Effect.NoError, RIn]
+
+pub fn[A, R] amp_get_default_scraper_configuration(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] amp_get_default_scraper_configuration_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetDefaultScraperConfigurationService], @Effect.NoError, RIn]
+
+pub fn[A, R] amp_get_labels(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] amp_get_labels_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetLabelsService], @Effect.NoError, RIn]
+
+pub fn[A, R] amp_get_metric_metadata(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] amp_get_metric_metadata_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetMetricMetadataService], @Effect.NoError, RIn]
+
+pub fn[A, R] amp_get_series(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] amp_get_series_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetSeriesService], @Effect.NoError, RIn]
+
+pub fn amp_is_prometheus_api_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[A, R] amp_list_workspaces(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] amp_list_workspaces_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListWorkspacesService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] amp_logging_configuration(String, workspace_id~ : &@Alchemy.StringInput, log_group_arn~ : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[AMPLoggingConfiguration, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] amp_logging_configuration_json(String, @json.Json) -> @Effect.Effect[AMPLoggingConfiguration, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] amp_logging_configuration_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AMPLoggingConfiguration]], @Effect.NoError, RIn]
+
+pub fn[R] amp_logging_configuration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AMPLoggingConfiguration, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] amp_query_logging_configuration(String, workspace_id~ : &@Alchemy.StringInput, destinations~ : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[AMPQueryLoggingConfiguration, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] amp_query_logging_configuration_json(String, @json.Json) -> @Effect.Effect[AMPQueryLoggingConfiguration, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] amp_query_logging_configuration_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AMPQueryLoggingConfiguration]], @Effect.NoError, RIn]
+
+pub fn[R] amp_query_logging_configuration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AMPQueryLoggingConfiguration, @Effect.NoError, R]
+
+pub fn[A, R] amp_query_metrics(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] amp_query_metrics_http() -> @Effect.Layer[@Effect.Provided[@Aws.QueryMetricsService], @Effect.NoError, RIn]
+
+pub fn[A, R] amp_remote_write(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] amp_remote_write_http() -> @Effect.Layer[@Effect.Provided[@Aws.RemoteWriteService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] amp_resource_policy(String, workspace_id~ : &@Alchemy.StringInput, policy_document~ : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[AMPResourcePolicy, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] amp_resource_policy_json(String, @json.Json) -> @Effect.Effect[AMPResourcePolicy, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] amp_resource_policy_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AMPResourcePolicy]], @Effect.NoError, RIn]
+
+pub fn[R] amp_resource_policy_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AMPResourcePolicy, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] amp_rule_groups_namespace(String, workspace_id~ : &@Alchemy.StringInput, name~ : &@Alchemy.StringInput, definition~ : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[AMPRuleGroupsNamespace, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] amp_rule_groups_namespace_json(String, @json.Json) -> @Effect.Effect[AMPRuleGroupsNamespace, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] amp_rule_groups_namespace_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AMPRuleGroupsNamespace]], @Effect.NoError, RIn]
+
+pub fn[R] amp_rule_groups_namespace_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AMPRuleGroupsNamespace, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] amp_scraper(String, scrape_configuration~ : &@Alchemy.StringInput, source~ : &@Alchemy.JsonInput, destination_workspace_arn~ : &@Alchemy.StringInput, alias_? : &@Alchemy.StringInput, role_configuration? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[AMPScraper, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] amp_scraper_json(String, @json.Json) -> @Effect.Effect[AMPScraper, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] amp_scraper_logging_configuration(String, scraper_id~ : &@Alchemy.StringInput, log_group_arn~ : &@Alchemy.StringInput, components? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[AMPScraperLoggingConfiguration, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] amp_scraper_logging_configuration_json(String, @json.Json) -> @Effect.Effect[AMPScraperLoggingConfiguration, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] amp_scraper_logging_configuration_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AMPScraperLoggingConfiguration]], @Effect.NoError, RIn]
+
+pub fn[R] amp_scraper_logging_configuration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AMPScraperLoggingConfiguration, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] amp_scraper_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AMPScraper]], @Effect.NoError, RIn]
+
+pub fn[R] amp_scraper_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AMPScraper, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] amp_workspace(String, alias_? : &@Alchemy.StringInput, kms_key_arn? : &@Alchemy.StringInput, retention_period? : &@Alchemy.JsonInput, limits_per_label_set? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[AMPWorkspace, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] amp_workspace_json(String, @json.Json) -> @Effect.Effect[AMPWorkspace, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] amp_workspace_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AMPWorkspace]], @Effect.NoError, RIn]
+
+pub fn[R] amp_workspace_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AMPWorkspace, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] amplify_app(String, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, platform? : &@Alchemy.StringInput, environment_variables? : &@Alchemy.StringMapInput, build_spec? : &@Alchemy.StringInput, custom_rules? : &@Alchemy.JsonInput, enable_basic_auth? : &@Alchemy.BoolInput, basic_auth_credentials? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[AmplifyApp, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] amplify_app_json(String, @json.Json) -> @Effect.Effect[AmplifyApp, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] amplify_app_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AmplifyApp]], @Effect.NoError, RIn]
+
+pub fn[R] amplify_app_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AmplifyApp, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] amplify_branch(String, app_id~ : &@Alchemy.StringInput, branch_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, stage? : &@Alchemy.StringInput, framework? : &@Alchemy.StringInput, enable_auto_build? : &@Alchemy.BoolInput, enable_skew_protection? : &@Alchemy.BoolInput, enable_performance_mode? : &@Alchemy.BoolInput, environment_variables? : &@Alchemy.StringMapInput, enable_basic_auth? : &@Alchemy.BoolInput, basic_auth_credentials? : &@Alchemy.JsonInput, build_spec? : &@Alchemy.StringInput, ttl? : &@Alchemy.JsonInput, enable_pull_request_preview? : &@Alchemy.BoolInput, pull_request_environment_name? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[AmplifyBranch, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] amplify_branch_json(String, @json.Json) -> @Effect.Effect[AmplifyBranch, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] amplify_branch_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AmplifyBranch]], @Effect.NoError, RIn]
+
+pub fn[R] amplify_branch_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AmplifyBranch, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasEventSource] amplify_consume_deployment_status_changes(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] amplify_create_deployment(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] amplify_create_deployment_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateDeploymentService], @Effect.NoError, RIn]
+
+pub fn[A, R] amplify_delete_job(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] amplify_delete_job_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteJobService], @Effect.NoError, RIn]
+
+pub fn[A, R] amplify_generate_access_logs(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] amplify_generate_access_logs_http() -> @Effect.Layer[@Effect.Provided[@Aws.GenerateAccessLogsService], @Effect.NoError, RIn]
+
+pub fn[A, R] amplify_get_artifact_url(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] amplify_get_artifact_url_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetArtifactUrlService], @Effect.NoError, RIn]
+
+pub fn[A, R] amplify_get_job(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] amplify_get_job_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetJobService], @Effect.NoError, RIn]
+
+pub fn[A, R] amplify_list_artifacts(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] amplify_list_artifacts_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListArtifactsService], @Effect.NoError, RIn]
+
+pub fn[A, R] amplify_list_jobs(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] amplify_list_jobs_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListJobsService], @Effect.NoError, RIn]
+
+pub fn[A, R] amplify_start_deployment(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] amplify_start_deployment_http() -> @Effect.Layer[@Effect.Provided[@Aws.StartDeploymentService], @Effect.NoError, RIn]
+
+pub fn[A, R] amplify_start_job(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] amplify_start_job_http() -> @Effect.Layer[@Effect.Provided[@Aws.StartJobService], @Effect.NoError, RIn]
+
+pub fn[A, R] amplify_stop_job(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] amplify_stop_job_http() -> @Effect.Layer[@Effect.Provided[@Aws.StopJobService], @Effect.NoError, RIn]
+
+pub fn[A, R] app_runner_associate_custom_domain(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] app_runner_associate_custom_domain_http() -> @Effect.Layer[@Effect.Provided[@Aws.AssociateCustomDomainService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] app_runner_auto_scaling_configuration(String, auto_scaling_configuration_name? : &@Alchemy.StringInput, max_concurrency? : &@Alchemy.NumberInput, min_size? : &@Alchemy.NumberInput, max_size? : &@Alchemy.NumberInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[AppRunnerAutoScalingConfiguration, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] app_runner_auto_scaling_configuration_json(String, @json.Json) -> @Effect.Effect[AppRunnerAutoScalingConfiguration, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] app_runner_auto_scaling_configuration_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AppRunnerAutoScalingConfiguration]], @Effect.NoError, RIn]
+
+pub fn[R] app_runner_auto_scaling_configuration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AppRunnerAutoScalingConfiguration, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasEventSource] app_runner_consume_operation_status_changes(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Aws.HasEventSource] app_runner_consume_service_status_changes(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] app_runner_describe_custom_domains(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] app_runner_describe_custom_domains_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeCustomDomainsService], @Effect.NoError, RIn]
+
+pub fn[A, R] app_runner_disassociate_custom_domain(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] app_runner_disassociate_custom_domain_http() -> @Effect.Layer[@Effect.Provided[@Aws.DisassociateCustomDomainService], @Effect.NoError, RIn]
+
+pub fn app_runner_is_service_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn app_runner_is_service_operation_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[A, R] app_runner_list_operations(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] app_runner_list_operations_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListOperationsService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] app_runner_observability_configuration(String, observability_configuration_name? : &@Alchemy.StringInput, trace_configuration? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[AppRunnerObservabilityConfiguration, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] app_runner_observability_configuration_json(String, @json.Json) -> @Effect.Effect[AppRunnerObservabilityConfiguration, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] app_runner_observability_configuration_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AppRunnerObservabilityConfiguration]], @Effect.NoError, RIn]
+
+pub fn[R] app_runner_observability_configuration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AppRunnerObservabilityConfiguration, @Effect.NoError, R]
+
+pub fn[A, R] app_runner_pause_service(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] app_runner_pause_service_http() -> @Effect.Layer[@Effect.Provided[@Aws.PauseService], @Effect.NoError, RIn]
+
+pub fn[A, R] app_runner_resume_service(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] app_runner_resume_service_http() -> @Effect.Layer[@Effect.Provided[@Aws.ResumeService], @Effect.NoError, RIn]
+
+pub fn[R] app_runner_service() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Aws.HasCredentials + @Docker.HasDocker + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] app_runner_service_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[A, R] app_runner_start_deployment(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] app_runner_start_deployment_http() -> @Effect.Layer[@Effect.Provided[@Aws.StartDeploymentService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] app_runner_vpc_connector(String, subnets~ : &@Alchemy.StringListInput, vpc_connector_name? : &@Alchemy.StringInput, security_groups? : &@Alchemy.StringListInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[AppRunnerVpcConnector, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] app_runner_vpc_connector_json(String, @json.Json) -> @Effect.Effect[AppRunnerVpcConnector, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] app_runner_vpc_connector_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AppRunnerVpcConnector]], @Effect.NoError, RIn]
+
+pub fn[R] app_runner_vpc_connector_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AppRunnerVpcConnector, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasEventSource] application_auto_scaling_consume_scaling_activity_events(target~ : @json.Json, props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] application_auto_scaling_describe_scaling_activities(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] application_auto_scaling_describe_scaling_activities_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeScalingActivitiesService], @Effect.NoError, RIn]
+
+pub fn[A, R] application_auto_scaling_get_predictive_scaling_forecast(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] application_auto_scaling_get_predictive_scaling_forecast_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetPredictiveScalingForecastService], @Effect.NoError, RIn]
+
+pub fn application_auto_scaling_is_scaling_policy_configuration_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : @Aws.HasProviders] application_auto_scaling_scalable_target(String, service_namespace~ : &@Alchemy.JsonInput, resource_id~ : &@Alchemy.StringInput, scalable_dimension~ : &@Alchemy.JsonInput, min_capacity~ : &@Alchemy.NumberInput, max_capacity~ : &@Alchemy.NumberInput, role_arn? : &@Alchemy.StringInput, suspended_state? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ApplicationAutoScalingScalableTarget, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] application_auto_scaling_scalable_target_json(String, @json.Json) -> @Effect.Effect[ApplicationAutoScalingScalableTarget, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] application_auto_scaling_scalable_target_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ApplicationAutoScalingScalableTarget]], @Effect.NoError, RIn]
+
+pub fn[R] application_auto_scaling_scalable_target_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ApplicationAutoScalingScalableTarget, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] application_auto_scaling_scaling_policy(String, service_namespace~ : &@Alchemy.JsonInput, resource_id~ : &@Alchemy.StringInput, scalable_dimension~ : &@Alchemy.JsonInput, policy_name? : &@Alchemy.StringInput, target_tracking? : &@Alchemy.JsonInput, step_scaling? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[ApplicationAutoScalingScalingPolicy, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] application_auto_scaling_scaling_policy_json(String, @json.Json) -> @Effect.Effect[ApplicationAutoScalingScalingPolicy, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] application_auto_scaling_scaling_policy_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ApplicationAutoScalingScalingPolicy]], @Effect.NoError, RIn]
+
+pub fn[R] application_auto_scaling_scaling_policy_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ApplicationAutoScalingScalingPolicy, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] application_auto_scaling_scheduled_action(String, service_namespace~ : &@Alchemy.JsonInput, resource_id~ : &@Alchemy.StringInput, scalable_dimension~ : &@Alchemy.JsonInput, schedule~ : &@Alchemy.StringInput, scalable_target_action~ : &@Alchemy.JsonInput, scheduled_action_name? : &@Alchemy.StringInput, timezone? : &@Alchemy.StringInput, start_time? : &@Alchemy.StringInput, end_time? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[ApplicationAutoScalingScheduledAction, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] application_auto_scaling_scheduled_action_json(String, @json.Json) -> @Effect.Effect[ApplicationAutoScalingScheduledAction, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] application_auto_scaling_scheduled_action_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ApplicationAutoScalingScheduledAction]], @Effect.NoError, RIn]
+
+pub fn[R] application_auto_scaling_scheduled_action_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ApplicationAutoScalingScheduledAction, @Effect.NoError, R]
+
+pub fn[A, R] auto_scaling_complete_lifecycle_action(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] auto_scaling_complete_lifecycle_action_http() -> @Effect.Layer[@Effect.Provided[@Aws.CompleteLifecycleActionService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasEventSource] auto_scaling_consume_instance_events(group~ : @json.Json, props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Aws.HasEventSource + @Aws.HasProviders] auto_scaling_consume_lifecycle_actions(group~ : @json.Json, props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] auto_scaling_describe_auto_scaling_group(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] auto_scaling_describe_auto_scaling_group_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeAutoScalingGroupService], @Effect.NoError, RIn]
+
+pub fn[A, R] auto_scaling_describe_scaling_activities(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] auto_scaling_describe_scaling_activities_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeScalingActivitiesService], @Effect.NoError, RIn]
+
+pub fn[A, R] auto_scaling_execute_policy(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] auto_scaling_execute_policy_http() -> @Effect.Layer[@Effect.Provided[@Aws.ExecutePolicyService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] auto_scaling_group(String, launch_template~ : &@Alchemy.JsonInput, subnet_ids~ : &@Alchemy.JsonInput, min_size~ : &@Alchemy.NumberInput, max_size~ : &@Alchemy.NumberInput, auto_scaling_group_name? : &@Alchemy.StringInput, desired_capacity? : &@Alchemy.NumberInput, target_group_arns? : &@Alchemy.StringListInput, health_check_type? : &@Alchemy.StringInput, health_check_grace_period? : &@Alchemy.JsonInput, default_cooldown? : &@Alchemy.JsonInput, termination_policies? : &@Alchemy.StringListInput, instance_requirements? : &@Alchemy.JsonInput, availability_zone_distribution? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[AutoScalingGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] auto_scaling_group_json(String, @json.Json) -> @Effect.Effect[AutoScalingGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] auto_scaling_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AutoScalingGroup]], @Effect.NoError, RIn]
+
+pub fn[R] auto_scaling_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AutoScalingGroup, @Effect.NoError, R]
+
+pub fn[A, R] auto_scaling_instance_refresh(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] auto_scaling_instance_refresh_http() -> @Effect.Layer[@Effect.Provided[@Aws.InstanceRefreshService], @Effect.NoError, RIn]
+
+pub fn auto_scaling_is_launch_template_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] auto_scaling_launch_template() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasAssets + @Aws.HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Aws.HasRegion + @Alchemy.HasStack + @Alchemy.HasStage] auto_scaling_launch_template_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] auto_scaling_lifecycle_hook(String, auto_scaling_group~ : &@Alchemy.JsonInput, lifecycle_transition~ : &@Alchemy.StringInput, lifecycle_hook_name? : &@Alchemy.StringInput, heartbeat_timeout? : &@Alchemy.JsonInput, default_result? : &@Alchemy.StringInput, notification_target_arn? : &@Alchemy.StringInput, role_arn? : &@Alchemy.StringInput, notification_metadata? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[AutoScalingLifecycleHook, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] auto_scaling_lifecycle_hook_json(String, @json.Json) -> @Effect.Effect[AutoScalingLifecycleHook, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] auto_scaling_lifecycle_hook_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AutoScalingLifecycleHook]], @Effect.NoError, RIn]
+
+pub fn[R] auto_scaling_lifecycle_hook_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AutoScalingLifecycleHook, @Effect.NoError, R]
+
+pub fn[R] auto_scaling_normalize_transition(transition~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Aws.HasProviders] auto_scaling_scaling_policy(String, auto_scaling_group~ : &@Alchemy.JsonInput, predefined_metric_type~ : &@Alchemy.StringInput, target_value~ : &@Alchemy.NumberInput, policy_name? : &@Alchemy.StringInput, policy_type? : &@Alchemy.StringInput, disable_scale_in? : &@Alchemy.BoolInput, estimated_instance_warmup? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[AutoScalingScalingPolicy, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] auto_scaling_scaling_policy_json(String, @json.Json) -> @Effect.Effect[AutoScalingScalingPolicy, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] auto_scaling_scaling_policy_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AutoScalingScalingPolicy]], @Effect.NoError, RIn]
+
+pub fn[R] auto_scaling_scaling_policy_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AutoScalingScalingPolicy, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] auto_scaling_scheduled_action(String, auto_scaling_group~ : &@Alchemy.JsonInput, scheduled_action_name? : &@Alchemy.StringInput, recurrence? : &@Alchemy.StringInput, start_time? : &@Alchemy.StringInput, end_time? : &@Alchemy.StringInput, time_zone? : &@Alchemy.StringInput, min_size? : &@Alchemy.NumberInput, max_size? : &@Alchemy.NumberInput, desired_capacity? : &@Alchemy.NumberInput, extra? : @json.Json) -> @Effect.Effect[AutoScalingScheduledAction, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] auto_scaling_scheduled_action_json(String, @json.Json) -> @Effect.Effect[AutoScalingScheduledAction, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] auto_scaling_scheduled_action_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AutoScalingScheduledAction]], @Effect.NoError, RIn]
+
+pub fn[R] auto_scaling_scheduled_action_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AutoScalingScheduledAction, @Effect.NoError, R]
+
+pub fn[A, R] auto_scaling_set_desired_capacity(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] auto_scaling_set_desired_capacity_http() -> @Effect.Layer[@Effect.Provided[@Aws.SetDesiredCapacityService], @Effect.NoError, RIn]
+
+pub fn[A, R] auto_scaling_set_instance_health(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] auto_scaling_set_instance_health_http() -> @Effect.Layer[@Effect.Provided[@Aws.SetInstanceHealthService], @Effect.NoError, RIn]
+
+pub fn[A, R] auto_scaling_set_instance_protection(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] auto_scaling_set_instance_protection_http() -> @Effect.Layer[@Effect.Provided[@Aws.SetInstanceProtectionService], @Effect.NoError, RIn]
+
+pub fn[A, R] auto_scaling_standby(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] auto_scaling_standby_http() -> @Effect.Layer[@Effect.Provided[@Aws.StandbyService], @Effect.NoError, RIn]
+
+pub fn[A, R] auto_scaling_terminate_instance_in_auto_scaling_group(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] auto_scaling_terminate_instance_in_auto_scaling_group_http() -> @Effect.Layer[@Effect.Provided[@Aws.TerminateInstanceInAutoScalingGroupService], @Effect.NoError, RIn]
+
+pub fn[A, R] batch_cancel_job(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] batch_cancel_job_http() -> @Effect.Layer[@Effect.Provided[@Aws.CancelJobService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] batch_compute_environment(String, compute_environment_name? : &@Alchemy.StringInput, management_type? : &@Alchemy.StringInput, type_? : &@Alchemy.StringInput, maxv_cpus? : &@Alchemy.NumberInput, unmanagedv_cpus? : &@Alchemy.NumberInput, subnets? : &@Alchemy.StringListInput, security_group_ids? : &@Alchemy.StringListInput, state? : &@Alchemy.StringInput, service_role? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[BatchComputeEnvironment, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] batch_compute_environment_json(String, @json.Json) -> @Effect.Effect[BatchComputeEnvironment, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] batch_compute_environment_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BatchComputeEnvironment]], @Effect.NoError, RIn]
+
+pub fn[R] batch_compute_environment_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BatchComputeEnvironment, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasEventSource] batch_consume_job_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] batch_describe_jobs(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] batch_describe_jobs_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeJobsService], @Effect.NoError, RIn]
+
+pub fn[A, R] batch_get_job_queue_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] batch_get_job_queue_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetJobQueueSnapshotService], @Effect.NoError, RIn]
+
+pub fn batch_is_compute_environment_invalid_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn batch_is_job_definition_config_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn batch_is_job_definition_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn batch_is_job_definition_operation_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn batch_is_job_queue_delete_timeout_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn batch_is_no_default_vpc_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] batch_job_definition() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Alchemy.HasAlchemyContext + @Aws.HasCredentials + @Docker.HasDocker + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] batch_job_definition_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] batch_job_queue(String, compute_environments~ : &@Alchemy.StringListInput, job_queue_name? : &@Alchemy.StringInput, priority? : &@Alchemy.NumberInput, state? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[BatchJobQueue, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] batch_job_queue_json(String, @json.Json) -> @Effect.Effect[BatchJobQueue, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] batch_job_queue_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BatchJobQueue]], @Effect.NoError, RIn]
+
+pub fn[R] batch_job_queue_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BatchJobQueue, @Effect.NoError, R]
+
+pub fn[A, R] batch_list_jobs(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] batch_list_jobs_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListJobsService], @Effect.NoError, RIn]
+
+pub fn[A, R] batch_submit_job(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] batch_submit_job_http() -> @Effect.Layer[@Effect.Provided[@Aws.SubmitJobService], @Effect.NoError, RIn]
+
+pub fn[A, R] batch_terminate_job(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] batch_terminate_job_http() -> @Effect.Layer[@Effect.Provided[@Aws.TerminateJobService], @Effect.NoError, RIn]
+
+pub fn[A, R] ecr_public_batch_check_layer_availability(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] ecr_public_batch_check_layer_availability_http() -> @Effect.Layer[@Effect.Provided[@Aws.BatchCheckLayerAvailabilityService], @Effect.NoError, RIn]
+
+pub fn[A, R] ecr_public_batch_delete_image(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] ecr_public_batch_delete_image_http() -> @Effect.Layer[@Effect.Provided[@Aws.BatchDeleteImageService], @Effect.NoError, RIn]
+
+pub fn[A, R] ecr_public_complete_layer_upload(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] ecr_public_complete_layer_upload_http() -> @Effect.Layer[@Effect.Provided[@Aws.CompleteLayerUploadService], @Effect.NoError, RIn]
+
+pub fn[A, R] ecr_public_describe_image_tags(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] ecr_public_describe_image_tags_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeImageTagsService], @Effect.NoError, RIn]
+
+pub fn[A, R] ecr_public_describe_images(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] ecr_public_describe_images_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeImagesService], @Effect.NoError, RIn]
+
+pub fn[A, R] ecr_public_describe_registries(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] ecr_public_describe_registries_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeRegistriesService], @Effect.NoError, RIn]
+
+pub fn[A, R] ecr_public_get_authorization_token(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] ecr_public_get_authorization_token_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetAuthorizationTokenService], @Effect.NoError, RIn]
+
+pub fn[A, R] ecr_public_get_registry_catalog_data(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] ecr_public_get_registry_catalog_data_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetRegistryCatalogDataService], @Effect.NoError, RIn]
+
+pub fn[A, R] ecr_public_get_repository_catalog_data(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] ecr_public_get_repository_catalog_data_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetRepositoryCatalogDataService], @Effect.NoError, RIn]
+
+pub fn[A, R] ecr_public_initiate_layer_upload(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] ecr_public_initiate_layer_upload_http() -> @Effect.Layer[@Effect.Provided[@Aws.InitiateLayerUploadService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] ecr_public_public_repository(String, repository_name? : &@Alchemy.StringInput, catalog_data? : &@Alchemy.JsonInput, policy_text? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ECRPublicPublicRepository, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] ecr_public_public_repository_json(String, @json.Json) -> @Effect.Effect[ECRPublicPublicRepository, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] ecr_public_public_repository_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ECRPublicPublicRepository]], @Effect.NoError, RIn]
+
+pub fn[R] ecr_public_public_repository_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ECRPublicPublicRepository, @Effect.NoError, R]
+
+pub fn[A, R] ecr_public_put_image(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] ecr_public_put_image_http() -> @Effect.Layer[@Effect.Provided[@Aws.PutImageService], @Effect.NoError, RIn]
+
+pub fn[A, R] ecr_public_upload_layer_part(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] ecr_public_upload_layer_part_http() -> @Effect.Layer[@Effect.Provided[@Aws.UploadLayerPartService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] efs_access_point(String, file_system_id~ : &@Alchemy.StringInput, posix_user? : &@Alchemy.JsonInput, root_directory? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[EFSAccessPoint, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] efs_access_point_json(String, @json.Json) -> @Effect.Effect[EFSAccessPoint, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] efs_access_point_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[EFSAccessPoint]], @Effect.NoError, RIn]
+
+pub fn[R] efs_access_point_ref(String, stack? : String, stage? : String) -> @Effect.Effect[EFSAccessPoint, @Effect.NoError, R]
+
+pub fn[A, R] efs_create_access_point(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] efs_create_access_point_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateAccessPointService], @Effect.NoError, RIn]
+
+pub fn[A, R] efs_delete_access_point(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] efs_delete_access_point_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteAccessPointService], @Effect.NoError, RIn]
+
+pub fn[A, R] efs_describe_access_points(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] efs_describe_access_points_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeAccessPointsService], @Effect.NoError, RIn]
+
+pub fn[A, R] efs_describe_backup_policy(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] efs_describe_backup_policy_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeBackupPolicyService], @Effect.NoError, RIn]
+
+pub fn[A, R] efs_describe_file_system(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] efs_describe_file_system_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeFileSystemService], @Effect.NoError, RIn]
+
+pub fn[A, R] efs_describe_lifecycle_configuration(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] efs_describe_lifecycle_configuration_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeLifecycleConfigurationService], @Effect.NoError, RIn]
+
+pub fn[A, R] efs_describe_mount_targets(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] efs_describe_mount_targets_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeMountTargetsService], @Effect.NoError, RIn]
+
+pub fn[A, R] efs_describe_replication_configurations(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] efs_describe_replication_configurations_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeReplicationConfigurationsService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] efs_file_system(String, performance_mode? : &@Alchemy.StringInput, encrypted? : &@Alchemy.BoolInput, kms_key_id? : &@Alchemy.StringInput, throughput_mode? : &@Alchemy.StringInput, provisioned_throughput_in_mibps? : &@Alchemy.NumberInput, availability_zone_name? : &@Alchemy.StringInput, lifecycle_policies? : &@Alchemy.JsonInput, backup? : &@Alchemy.BoolInput, replication_overwrite_protection? : &@Alchemy.StringInput, policy? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[EFSFileSystem, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] efs_file_system_json(String, @json.Json) -> @Effect.Effect[EFSFileSystem, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] efs_file_system_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[EFSFileSystem]], @Effect.NoError, RIn]
+
+pub fn[R] efs_file_system_ref(String, stack? : String, stage? : String) -> @Effect.Effect[EFSFileSystem, @Effect.NoError, R]
+
+pub fn[A, R] efs_mount(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] efs_mount_live() -> @Effect.Layer[@Effect.Provided[@Aws.MountService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] efs_mount_target(String, file_system_id~ : &@Alchemy.StringInput, subnet_id~ : &@Alchemy.StringInput, ip_address? : &@Alchemy.StringInput, security_groups? : &@Alchemy.StringListInput, extra? : @json.Json) -> @Effect.Effect[EFSMountTarget, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] efs_mount_target_json(String, @json.Json) -> @Effect.Effect[EFSMountTarget, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] efs_mount_target_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[EFSMountTarget]], @Effect.NoError, RIn]
+
+pub fn[R] efs_mount_target_ref(String, stack? : String, stage? : String) -> @Effect.Effect[EFSMountTarget, @Effect.NoError, R]
+
+pub fn[A, R] efs_put_backup_policy(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] efs_put_backup_policy_http() -> @Effect.Layer[@Effect.Provided[@Aws.PutBackupPolicyService], @Effect.NoError, RIn]
+
+pub fn[A, R] efs_put_lifecycle_configuration(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] efs_put_lifecycle_configuration_http() -> @Effect.Layer[@Effect.Provided[@Aws.PutLifecycleConfigurationService], @Effect.NoError, RIn]
+
+pub fn[R] el_bv2_attribute_delta(declared? : Map[String, String], observed? : Map[String, String]) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] el_bv2_deregister_targets(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] el_bv2_deregister_targets_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeregisterTargetsService], @Effect.NoError, RIn]
+
+pub fn[A, R] el_bv2_describe_capacity_reservation(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] el_bv2_describe_capacity_reservation_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeCapacityReservationService], @Effect.NoError, RIn]
+
+pub fn[A, R] el_bv2_describe_target_health(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] el_bv2_describe_target_health_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeTargetHealthService], @Effect.NoError, RIn]
+
+pub fn[A, R] el_bv2_get_trust_store_ca_certificates_bundle(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] el_bv2_get_trust_store_ca_certificates_bundle_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetTrustStoreCaCertificatesBundleService], @Effect.NoError, RIn]
+
+pub fn[A, R] el_bv2_get_trust_store_revocation_content(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] el_bv2_get_trust_store_revocation_content_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetTrustStoreRevocationContentService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] el_bv2_listener(String, load_balancer_arn~ : &@Alchemy.JsonInput, port~ : &@Alchemy.NumberInput, target_group_arn? : &@Alchemy.JsonInput, default_actions? : &@Alchemy.JsonInput, protocol? : &@Alchemy.StringInput, certificates? : &@Alchemy.StringListInput, certificate_arn? : &@Alchemy.StringInput, ssl_policy? : &@Alchemy.StringInput, alpn_policy? : &@Alchemy.StringListInput, mutual_authentication? : &@Alchemy.JsonInput, attributes? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ELBv2Listener, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] el_bv2_listener_certificate(String, listener_arn~ : &@Alchemy.JsonInput, certificate_arn~ : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[ELBv2ListenerCertificate, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] el_bv2_listener_certificate_json(String, @json.Json) -> @Effect.Effect[ELBv2ListenerCertificate, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] el_bv2_listener_certificate_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ELBv2ListenerCertificate]], @Effect.NoError, RIn]
+
+pub fn[R] el_bv2_listener_certificate_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ELBv2ListenerCertificate, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] el_bv2_listener_json(String, @json.Json) -> @Effect.Effect[ELBv2Listener, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] el_bv2_listener_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ELBv2Listener]], @Effect.NoError, RIn]
+
+pub fn[R] el_bv2_listener_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ELBv2Listener, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] el_bv2_listener_rule(String, listener_arn~ : &@Alchemy.JsonInput, priority~ : &@Alchemy.NumberInput, conditions~ : &@Alchemy.JsonInput, actions~ : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ELBv2ListenerRule, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] el_bv2_listener_rule_json(String, @json.Json) -> @Effect.Effect[ELBv2ListenerRule, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] el_bv2_listener_rule_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ELBv2ListenerRule]], @Effect.NoError, RIn]
+
+pub fn[R] el_bv2_listener_rule_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ELBv2ListenerRule, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] el_bv2_load_balancer(String, name? : &@Alchemy.StringInput, scheme? : &@Alchemy.StringInput, type_? : &@Alchemy.StringInput, subnets? : &@Alchemy.JsonInput, subnet_mappings? : &@Alchemy.JsonInput, security_groups? : &@Alchemy.JsonInput, ip_address_type? : &@Alchemy.StringInput, customer_owned_ipv4_pool? : &@Alchemy.StringInput, enable_prefix_for_ipv6_source_nat? : &@Alchemy.StringInput, enforce_security_group_inbound_rules_on_private_link_traffic? : &@Alchemy.StringInput, attributes? : &@Alchemy.StringMapInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ELBv2LoadBalancer, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] el_bv2_load_balancer_json(String, @json.Json) -> @Effect.Effect[ELBv2LoadBalancer, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] el_bv2_load_balancer_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ELBv2LoadBalancer]], @Effect.NoError, RIn]
+
+pub fn[R] el_bv2_load_balancer_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ELBv2LoadBalancer, @Effect.NoError, R]
+
+pub fn[A, R] el_bv2_modify_capacity_reservation(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] el_bv2_modify_capacity_reservation_http() -> @Effect.Layer[@Effect.Provided[@Aws.ModifyCapacityReservationService], @Effect.NoError, RIn]
+
+pub fn[R] el_bv2_observed_attributes(declared? : Map[String, String], observed? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] el_bv2_register_targets(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] el_bv2_register_targets_http() -> @Effect.Layer[@Effect.Provided[@Aws.RegisterTargetsService], @Effect.NoError, RIn]
+
+pub fn[R] el_bv2_serialize_actions(actions~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] el_bv2_serialize_conditions(conditions~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Aws.HasProviders] el_bv2_target_group(String, name? : &@Alchemy.StringInput, vpc_id? : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, protocol? : &@Alchemy.StringInput, protocol_version? : &@Alchemy.StringInput, target_type? : &@Alchemy.StringInput, ip_address_type? : &@Alchemy.StringInput, health_check_path? : &@Alchemy.StringInput, health_check_port? : &@Alchemy.StringInput, health_check_protocol? : &@Alchemy.StringInput, health_check_enabled? : &@Alchemy.BoolInput, health_check_interval? : &@Alchemy.JsonInput, health_check_timeout? : &@Alchemy.JsonInput, healthy_threshold_count? : &@Alchemy.NumberInput, unhealthy_threshold_count? : &@Alchemy.NumberInput, matcher? : &@Alchemy.JsonInput, attributes? : &@Alchemy.StringMapInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ELBv2TargetGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] el_bv2_target_group_attachment(String, target_group_arn~ : &@Alchemy.JsonInput, target_id~ : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, availability_zone? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[ELBv2TargetGroupAttachment, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] el_bv2_target_group_attachment_json(String, @json.Json) -> @Effect.Effect[ELBv2TargetGroupAttachment, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] el_bv2_target_group_attachment_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ELBv2TargetGroupAttachment]], @Effect.NoError, RIn]
+
+pub fn[R] el_bv2_target_group_attachment_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ELBv2TargetGroupAttachment, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] el_bv2_target_group_json(String, @json.Json) -> @Effect.Effect[ELBv2TargetGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] el_bv2_target_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ELBv2TargetGroup]], @Effect.NoError, RIn]
+
+pub fn[R] el_bv2_target_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ELBv2TargetGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] el_bv2_trust_store(String, ca_certificates_bundle_s3_bucket~ : &@Alchemy.StringInput, ca_certificates_bundle_s3_key~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, ca_certificates_bundle_s3_object_version? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ELBv2TrustStore, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] el_bv2_trust_store_json(String, @json.Json) -> @Effect.Effect[ELBv2TrustStore, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] el_bv2_trust_store_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ELBv2TrustStore]], @Effect.NoError, RIn]
+
+pub fn[R] el_bv2_trust_store_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ELBv2TrustStore, @Effect.NoError, R]
+
+pub fn[A, R] image_builder_cancel_image_creation(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] image_builder_cancel_image_creation_http() -> @Effect.Layer[@Effect.Provided[@Aws.CancelImageCreationService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] image_builder_component(String, platform~ : &@Alchemy.StringInput, component_name? : &@Alchemy.StringInput, semantic_version? : &@Alchemy.StringInput, data? : &@Alchemy.StringInput, uri? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, change_description? : &@Alchemy.StringInput, supported_os_versions? : &@Alchemy.StringListInput, kms_key_id? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ImageBuilderComponent, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] image_builder_component_json(String, @json.Json) -> @Effect.Effect[ImageBuilderComponent, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient + @Crypto.HasSecureRandom + @Alchemy.HasStack + @Alchemy.HasStage] image_builder_component_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ImageBuilderComponent]], @Effect.NoError, RIn]
+
+pub fn[R] image_builder_component_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ImageBuilderComponent, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasEventSource] image_builder_consume_image_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] image_builder_delete_image(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] image_builder_delete_image_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteImageService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] image_builder_distribution_configuration(String, distributions~ : &@Alchemy.JsonInput, distribution_configuration_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ImageBuilderDistributionConfiguration, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] image_builder_distribution_configuration_json(String, @json.Json) -> @Effect.Effect[ImageBuilderDistributionConfiguration, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient + @Crypto.HasSecureRandom + @Alchemy.HasStack + @Alchemy.HasStage] image_builder_distribution_configuration_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ImageBuilderDistributionConfiguration]], @Effect.NoError, RIn]
+
+pub fn[R] image_builder_distribution_configuration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ImageBuilderDistributionConfiguration, @Effect.NoError, R]
+
+pub fn[A, R] image_builder_get_image(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] image_builder_get_image_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetImageService], @Effect.NoError, RIn]
+
+pub fn[A, R] image_builder_get_image_pipeline(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] image_builder_get_image_pipeline_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetImagePipelineService], @Effect.NoError, RIn]
+
+pub fn[A, R] image_builder_get_workflow_execution(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] image_builder_get_workflow_execution_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetWorkflowExecutionService], @Effect.NoError, RIn]
+
+pub fn[A, R] image_builder_get_workflow_step_execution(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] image_builder_get_workflow_step_execution_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetWorkflowStepExecutionService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] image_builder_image_pipeline(String, infrastructure_configuration_arn~ : &@Alchemy.StringInput, image_pipeline_name? : &@Alchemy.StringInput, image_recipe_arn? : &@Alchemy.StringInput, container_recipe_arn? : &@Alchemy.StringInput, distribution_configuration_arn? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, image_tests_configuration? : &@Alchemy.JsonInput, enhanced_image_metadata_enabled? : &@Alchemy.BoolInput, schedule? : &@Alchemy.JsonInput, status? : &@Alchemy.StringInput, image_scanning_configuration? : &@Alchemy.JsonInput, workflows? : &@Alchemy.JsonInput, execution_role? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ImageBuilderImagePipeline, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] image_builder_image_pipeline_json(String, @json.Json) -> @Effect.Effect[ImageBuilderImagePipeline, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient + @Crypto.HasSecureRandom + @Alchemy.HasStack + @Alchemy.HasStage] image_builder_image_pipeline_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ImageBuilderImagePipeline]], @Effect.NoError, RIn]
+
+pub fn[R] image_builder_image_pipeline_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ImageBuilderImagePipeline, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] image_builder_image_recipe(String, parent_image~ : &@Alchemy.StringInput, components~ : &@Alchemy.JsonInput, image_recipe_name? : &@Alchemy.StringInput, semantic_version? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, block_device_mappings? : &@Alchemy.JsonInput, working_directory? : &@Alchemy.StringInput, additional_instance_configuration? : &@Alchemy.JsonInput, ami_tags? : &@Alchemy.StringMapInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ImageBuilderImageRecipe, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] image_builder_image_recipe_json(String, @json.Json) -> @Effect.Effect[ImageBuilderImageRecipe, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient + @Crypto.HasSecureRandom + @Alchemy.HasStack + @Alchemy.HasStage] image_builder_image_recipe_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ImageBuilderImageRecipe]], @Effect.NoError, RIn]
+
+pub fn[R] image_builder_image_recipe_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ImageBuilderImageRecipe, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] image_builder_infrastructure_configuration(String, instance_profile_name~ : &@Alchemy.StringInput, infrastructure_configuration_name? : &@Alchemy.StringInput, instance_types? : &@Alchemy.StringListInput, security_group_ids? : &@Alchemy.StringListInput, subnet_id? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, logging? : &@Alchemy.JsonInput, key_pair? : &@Alchemy.StringInput, terminate_instance_on_failure? : &@Alchemy.BoolInput, sns_topic_arn? : &@Alchemy.StringInput, resource_tags? : &@Alchemy.StringMapInput, instance_metadata_options? : &@Alchemy.JsonInput, placement? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ImageBuilderInfrastructureConfiguration, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] image_builder_infrastructure_configuration_json(String, @json.Json) -> @Effect.Effect[ImageBuilderInfrastructureConfiguration, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient + @Crypto.HasSecureRandom + @Alchemy.HasStack + @Alchemy.HasStage] image_builder_infrastructure_configuration_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ImageBuilderInfrastructureConfiguration]], @Effect.NoError, RIn]
+
+pub fn[R] image_builder_infrastructure_configuration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ImageBuilderInfrastructureConfiguration, @Effect.NoError, R]
+
+pub fn[A, R] image_builder_list_image_build_versions(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] image_builder_list_image_build_versions_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListImageBuildVersionsService], @Effect.NoError, RIn]
+
+pub fn[A, R] image_builder_list_image_packages(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] image_builder_list_image_packages_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListImagePackagesService], @Effect.NoError, RIn]
+
+pub fn[A, R] image_builder_list_image_pipeline_images(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] image_builder_list_image_pipeline_images_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListImagePipelineImagesService], @Effect.NoError, RIn]
+
+pub fn[A, R] image_builder_list_image_scan_finding_aggregations(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] image_builder_list_image_scan_finding_aggregations_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListImageScanFindingAggregationsService], @Effect.NoError, RIn]
+
+pub fn[A, R] image_builder_list_image_scan_findings(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] image_builder_list_image_scan_findings_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListImageScanFindingsService], @Effect.NoError, RIn]
+
+pub fn[A, R] image_builder_list_images(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] image_builder_list_images_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListImagesService], @Effect.NoError, RIn]
+
+pub fn[A, R] image_builder_list_waiting_workflow_steps(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] image_builder_list_waiting_workflow_steps_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListWaitingWorkflowStepsService], @Effect.NoError, RIn]
+
+pub fn[A, R] image_builder_list_workflow_executions(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] image_builder_list_workflow_executions_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListWorkflowExecutionsService], @Effect.NoError, RIn]
+
+pub fn[A, R] image_builder_list_workflow_step_executions(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] image_builder_list_workflow_step_executions_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListWorkflowStepExecutionsService], @Effect.NoError, RIn]
+
+pub fn[A, R] image_builder_retry_image(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] image_builder_retry_image_http() -> @Effect.Layer[@Effect.Provided[@Aws.RetryImageService], @Effect.NoError, RIn]
+
+pub fn[A, R] image_builder_send_workflow_step_action(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] image_builder_send_workflow_step_action_http() -> @Effect.Layer[@Effect.Provided[@Aws.SendWorkflowStepActionService], @Effect.NoError, RIn]
+
+pub fn[A, R] image_builder_start_image_pipeline_execution(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] image_builder_start_image_pipeline_execution_http() -> @Effect.Layer[@Effect.Provided[@Aws.StartImagePipelineExecutionService], @Effect.NoError, RIn]
+
+pub fn[R] scheduler_at(date~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] scheduler_consume_schedule(builder~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] scheduler_create_schedule(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] scheduler_create_schedule_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateScheduleService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] scheduler_create_schedule_route(route_id~ : String, descriptor~ : @json.Json, fn_~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] scheduler_create_schedule_route_id(descriptor~ : @json.Json, fn_~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] scheduler_cron(expression~ : String, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] scheduler_delete_schedule(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] scheduler_delete_schedule_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteScheduleService], @Effect.NoError, RIn]
+
+pub fn[R] scheduler_every(value~ : String, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] scheduler_get_schedule(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] scheduler_get_schedule_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetScheduleService], @Effect.NoError, RIn]
+
+pub fn[R] scheduler_is_schedule_event(event~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn scheduler_is_schedule_group_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn[A, R] scheduler_list_schedules(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] scheduler_list_schedules_http() -> @Effect.Layer[@Effect.Provided[@Aws.ListSchedulesService], @Effect.NoError, RIn]
+
+pub fn[R : @Aws.HasProviders] scheduler_schedule(String, schedule_expression~ : &@Alchemy.StringInput, target~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, group_name? : &@Alchemy.StringInput, start_date? : &@Alchemy.JsonInput, end_date? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, schedule_expression_timezone? : &@Alchemy.StringInput, state? : &@Alchemy.StringInput, kms_key_arn? : &@Alchemy.StringInput, flexible_time_window? : &@Alchemy.JsonInput, action_after_completion? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[SchedulerSchedule, @Effect.NoError, R]
+
+pub fn[A, R] scheduler_schedule_event_source(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Aws.HasProviders] scheduler_schedule_group(String, name? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[SchedulerScheduleGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] scheduler_schedule_group_json(String, @json.Json) -> @Effect.Effect[SchedulerScheduleGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] scheduler_schedule_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SchedulerScheduleGroup]], @Effect.NoError, RIn]
+
+pub fn[R] scheduler_schedule_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SchedulerScheduleGroup, @Effect.NoError, R]
+
+pub fn[R : @Aws.HasProviders] scheduler_schedule_json(String, @json.Json) -> @Effect.Effect[SchedulerSchedule, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] scheduler_schedule_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SchedulerSchedule]], @Effect.NoError, RIn]
+
+pub fn[R] scheduler_schedule_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SchedulerSchedule, @Effect.NoError, R]
+
+pub fn[A, R] scheduler_update_schedule(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] scheduler_update_schedule_http() -> @Effect.Layer[@Effect.Provided[@Aws.UpdateScheduleService], @Effect.NoError, RIn]
+
+pub fn[RIn] server_s3_bucket_event_source() -> @Effect.Layer[ServerS3BucketEventSourceOut, @Effect.NoError, RIn]
+
+pub fn[RIn] server_sqs_queue_event_source() -> @Effect.Layer[@Effect.Provided[@Aws.QueueEventSourceService], @Effect.NoError, RIn]
+
+// Errors
+
+// Types and methods
+#external
+pub type AMPAlertManagerDefinition
+pub fn AMPAlertManagerDefinition::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AMPAlertManagerDefinition::fqn(Self) -> String
+pub fn AMPAlertManagerDefinition::logical_id(Self) -> String
+pub fn AMPAlertManagerDefinition::props_json(Self) -> @json.Json
+pub fn AMPAlertManagerDefinition::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPAlertManagerDefinition::workspace_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type AMPAnomalyDetector
+pub fn AMPAnomalyDetector::alias_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPAnomalyDetector::anomaly_detector_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPAnomalyDetector::anomaly_detector_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPAnomalyDetector::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AMPAnomalyDetector::fqn(Self) -> String
+pub fn AMPAnomalyDetector::logical_id(Self) -> String
+pub fn AMPAnomalyDetector::props_json(Self) -> @json.Json
+pub fn AMPAnomalyDetector::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPAnomalyDetector::workspace_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type AMPLoggingConfiguration
+pub fn AMPLoggingConfiguration::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AMPLoggingConfiguration::fqn(Self) -> String
+pub fn AMPLoggingConfiguration::log_group_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPLoggingConfiguration::logical_id(Self) -> String
+pub fn AMPLoggingConfiguration::props_json(Self) -> @json.Json
+pub fn AMPLoggingConfiguration::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPLoggingConfiguration::workspace_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type AMPQueryLoggingConfiguration
+pub fn AMPQueryLoggingConfiguration::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AMPQueryLoggingConfiguration::destinations(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AMPQueryLoggingConfiguration::fqn(Self) -> String
+pub fn AMPQueryLoggingConfiguration::logical_id(Self) -> String
+pub fn AMPQueryLoggingConfiguration::props_json(Self) -> @json.Json
+pub fn AMPQueryLoggingConfiguration::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPQueryLoggingConfiguration::workspace_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type AMPResourcePolicy
+pub fn AMPResourcePolicy::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AMPResourcePolicy::fqn(Self) -> String
+pub fn AMPResourcePolicy::logical_id(Self) -> String
+pub fn AMPResourcePolicy::policy_status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPResourcePolicy::props_json(Self) -> @json.Json
+pub fn AMPResourcePolicy::revision_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPResourcePolicy::workspace_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type AMPRuleGroupsNamespace
+pub fn AMPRuleGroupsNamespace::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AMPRuleGroupsNamespace::fqn(Self) -> String
+pub fn AMPRuleGroupsNamespace::logical_id(Self) -> String
+pub fn AMPRuleGroupsNamespace::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPRuleGroupsNamespace::props_json(Self) -> @json.Json
+pub fn AMPRuleGroupsNamespace::rule_groups_namespace_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPRuleGroupsNamespace::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPRuleGroupsNamespace::workspace_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type AMPScraper
+pub fn AMPScraper::alias_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AMPScraper::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AMPScraper::fqn(Self) -> String
+pub fn AMPScraper::logical_id(Self) -> String
+pub fn AMPScraper::props_json(Self) -> @json.Json
+pub fn AMPScraper::role_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPScraper::scraper_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPScraper::scraper_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPScraper::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type AMPScraperLoggingConfiguration
+pub fn AMPScraperLoggingConfiguration::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AMPScraperLoggingConfiguration::fqn(Self) -> String
+pub fn AMPScraperLoggingConfiguration::log_group_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPScraperLoggingConfiguration::logical_id(Self) -> String
+pub fn AMPScraperLoggingConfiguration::props_json(Self) -> @json.Json
+pub fn AMPScraperLoggingConfiguration::scraper_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPScraperLoggingConfiguration::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type AMPWorkspace
+pub fn AMPWorkspace::alias_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AMPWorkspace::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AMPWorkspace::fqn(Self) -> String
+pub fn AMPWorkspace::logical_id(Self) -> String
+pub fn AMPWorkspace::prometheus_endpoint(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AMPWorkspace::props_json(Self) -> @json.Json
+pub fn AMPWorkspace::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPWorkspace::workspace_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AMPWorkspace::workspace_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type AmplifyApp
+pub fn AmplifyApp::app_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AmplifyApp::app_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AmplifyApp::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AmplifyApp::default_domain(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AmplifyApp::fqn(Self) -> String
+pub fn AmplifyApp::logical_id(Self) -> String
+pub fn AmplifyApp::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AmplifyApp::platform(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AmplifyApp::props_json(Self) -> @json.Json
+pub fn AmplifyApp::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type AmplifyBranch
+pub fn AmplifyBranch::app_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AmplifyBranch::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AmplifyBranch::branch_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AmplifyBranch::branch_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AmplifyBranch::fqn(Self) -> String
+pub fn AmplifyBranch::logical_id(Self) -> String
+pub fn AmplifyBranch::props_json(Self) -> @json.Json
+pub fn AmplifyBranch::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type AppRunnerAutoScalingConfiguration
+pub fn AppRunnerAutoScalingConfiguration::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AppRunnerAutoScalingConfiguration::auto_scaling_configuration_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppRunnerAutoScalingConfiguration::auto_scaling_configuration_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppRunnerAutoScalingConfiguration::auto_scaling_configuration_revision(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn AppRunnerAutoScalingConfiguration::fqn(Self) -> String
+pub fn AppRunnerAutoScalingConfiguration::logical_id(Self) -> String
+pub fn AppRunnerAutoScalingConfiguration::max_concurrency(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn AppRunnerAutoScalingConfiguration::max_size(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn AppRunnerAutoScalingConfiguration::min_size(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn AppRunnerAutoScalingConfiguration::props_json(Self) -> @json.Json
+
+#external
+pub type AppRunnerObservabilityConfiguration
+pub fn AppRunnerObservabilityConfiguration::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AppRunnerObservabilityConfiguration::fqn(Self) -> String
+pub fn AppRunnerObservabilityConfiguration::logical_id(Self) -> String
+pub fn AppRunnerObservabilityConfiguration::observability_configuration_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppRunnerObservabilityConfiguration::observability_configuration_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppRunnerObservabilityConfiguration::observability_configuration_revision(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn AppRunnerObservabilityConfiguration::props_json(Self) -> @json.Json
+pub fn AppRunnerObservabilityConfiguration::trace_vendor(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type AppRunnerVpcConnector
+pub fn AppRunnerVpcConnector::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AppRunnerVpcConnector::fqn(Self) -> String
+pub fn AppRunnerVpcConnector::logical_id(Self) -> String
+pub fn AppRunnerVpcConnector::props_json(Self) -> @json.Json
+pub fn AppRunnerVpcConnector::security_groups(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn AppRunnerVpcConnector::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppRunnerVpcConnector::subnets(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn AppRunnerVpcConnector::vpc_connector_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppRunnerVpcConnector::vpc_connector_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppRunnerVpcConnector::vpc_connector_revision(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+
+#external
+pub type ApplicationAutoScalingScalableTarget
+pub fn ApplicationAutoScalingScalableTarget::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ApplicationAutoScalingScalableTarget::fqn(Self) -> String
+pub fn ApplicationAutoScalingScalableTarget::logical_id(Self) -> String
+pub fn ApplicationAutoScalingScalableTarget::max_capacity(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScalableTarget::min_capacity(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScalableTarget::props_json(Self) -> @json.Json
+pub fn ApplicationAutoScalingScalableTarget::resource_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScalableTarget::role_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScalableTarget::scalable_dimension(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScalableTarget::scalable_target_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScalableTarget::service_namespace(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScalableTarget::suspended_state(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScalableTarget::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type ApplicationAutoScalingScalingPolicy
+pub fn ApplicationAutoScalingScalingPolicy::alarms(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScalingPolicy::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ApplicationAutoScalingScalingPolicy::fqn(Self) -> String
+pub fn ApplicationAutoScalingScalingPolicy::logical_id(Self) -> String
+pub fn ApplicationAutoScalingScalingPolicy::policy_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScalingPolicy::policy_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScalingPolicy::policy_type(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScalingPolicy::props_json(Self) -> @json.Json
+pub fn ApplicationAutoScalingScalingPolicy::resource_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScalingPolicy::scalable_dimension(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScalingPolicy::service_namespace(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScalingPolicy::step_scaling(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScalingPolicy::target_tracking(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type ApplicationAutoScalingScheduledAction
+pub fn ApplicationAutoScalingScheduledAction::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ApplicationAutoScalingScheduledAction::fqn(Self) -> String
+pub fn ApplicationAutoScalingScheduledAction::logical_id(Self) -> String
+pub fn ApplicationAutoScalingScheduledAction::props_json(Self) -> @json.Json
+pub fn ApplicationAutoScalingScheduledAction::resource_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScheduledAction::scalable_dimension(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScheduledAction::scalable_target_action(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScheduledAction::schedule(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScheduledAction::scheduled_action_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScheduledAction::scheduled_action_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScheduledAction::service_namespace(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ApplicationAutoScalingScheduledAction::timezone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type AutoScalingGroup
+pub fn AutoScalingGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AutoScalingGroup::auto_scaling_group_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AutoScalingGroup::auto_scaling_group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AutoScalingGroup::availability_zone_distribution(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AutoScalingGroup::default_cooldown(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn AutoScalingGroup::desired_capacity(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn AutoScalingGroup::fqn(Self) -> String
+pub fn AutoScalingGroup::health_check_grace_period(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn AutoScalingGroup::health_check_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AutoScalingGroup::instance_requirements(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AutoScalingGroup::launch_template_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AutoScalingGroup::launch_template_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AutoScalingGroup::launch_template_version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AutoScalingGroup::logical_id(Self) -> String
+pub fn AutoScalingGroup::max_size(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn AutoScalingGroup::min_size(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn AutoScalingGroup::props_json(Self) -> @json.Json
+pub fn AutoScalingGroup::subnet_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn AutoScalingGroup::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn AutoScalingGroup::target_group_arns(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn AutoScalingGroup::termination_policies(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+
+#external
+pub type AutoScalingLifecycleHook
+pub fn AutoScalingLifecycleHook::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AutoScalingLifecycleHook::auto_scaling_group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AutoScalingLifecycleHook::default_result(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AutoScalingLifecycleHook::fqn(Self) -> String
+pub fn AutoScalingLifecycleHook::global_timeout(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn AutoScalingLifecycleHook::heartbeat_timeout(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn AutoScalingLifecycleHook::lifecycle_hook_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AutoScalingLifecycleHook::lifecycle_transition(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AutoScalingLifecycleHook::logical_id(Self) -> String
+pub fn AutoScalingLifecycleHook::notification_metadata(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AutoScalingLifecycleHook::notification_target_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AutoScalingLifecycleHook::props_json(Self) -> @json.Json
+pub fn AutoScalingLifecycleHook::role_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type AutoScalingScalingPolicy
+pub fn AutoScalingScalingPolicy::alarms(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn AutoScalingScalingPolicy::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AutoScalingScalingPolicy::auto_scaling_group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AutoScalingScalingPolicy::fqn(Self) -> String
+pub fn AutoScalingScalingPolicy::logical_id(Self) -> String
+pub fn AutoScalingScalingPolicy::policy_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AutoScalingScalingPolicy::policy_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AutoScalingScalingPolicy::policy_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AutoScalingScalingPolicy::predefined_metric_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AutoScalingScalingPolicy::props_json(Self) -> @json.Json
+pub fn AutoScalingScalingPolicy::target_value(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+
+#external
+pub type AutoScalingScheduledAction
+pub fn AutoScalingScheduledAction::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AutoScalingScheduledAction::auto_scaling_group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AutoScalingScheduledAction::desired_capacity(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn AutoScalingScheduledAction::end_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AutoScalingScheduledAction::fqn(Self) -> String
+pub fn AutoScalingScheduledAction::logical_id(Self) -> String
+pub fn AutoScalingScheduledAction::max_size(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn AutoScalingScheduledAction::min_size(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn AutoScalingScheduledAction::props_json(Self) -> @json.Json
+pub fn AutoScalingScheduledAction::recurrence(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AutoScalingScheduledAction::scheduled_action_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AutoScalingScheduledAction::scheduled_action_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AutoScalingScheduledAction::start_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AutoScalingScheduledAction::time_zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type BatchComputeEnvironment
+pub fn BatchComputeEnvironment::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BatchComputeEnvironment::compute_environment_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BatchComputeEnvironment::compute_environment_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BatchComputeEnvironment::ecs_cluster_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BatchComputeEnvironment::fqn(Self) -> String
+pub fn BatchComputeEnvironment::logical_id(Self) -> String
+pub fn BatchComputeEnvironment::management_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BatchComputeEnvironment::maxv_cpus(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn BatchComputeEnvironment::props_json(Self) -> @json.Json
+pub fn BatchComputeEnvironment::security_group_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn BatchComputeEnvironment::state(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BatchComputeEnvironment::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BatchComputeEnvironment::subnets(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn BatchComputeEnvironment::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn BatchComputeEnvironment::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BatchComputeEnvironment::unmanagedv_cpus(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+
+#external
+pub type BatchJobQueue
+pub fn BatchJobQueue::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BatchJobQueue::compute_environments(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn BatchJobQueue::fqn(Self) -> String
+pub fn BatchJobQueue::job_queue_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BatchJobQueue::job_queue_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BatchJobQueue::logical_id(Self) -> String
+pub fn BatchJobQueue::priority(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn BatchJobQueue::props_json(Self) -> @json.Json
+pub fn BatchJobQueue::state(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BatchJobQueue::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BatchJobQueue::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type ECRPublicPublicRepository
+pub fn ECRPublicPublicRepository::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ECRPublicPublicRepository::fqn(Self) -> String
+pub fn ECRPublicPublicRepository::logical_id(Self) -> String
+pub fn ECRPublicPublicRepository::policy_text(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ECRPublicPublicRepository::props_json(Self) -> @json.Json
+pub fn ECRPublicPublicRepository::registry_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ECRPublicPublicRepository::repository_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ECRPublicPublicRepository::repository_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ECRPublicPublicRepository::repository_uri(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ECRPublicPublicRepository::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type EFSAccessPoint
+pub fn EFSAccessPoint::access_point_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn EFSAccessPoint::access_point_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn EFSAccessPoint::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn EFSAccessPoint::file_system_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn EFSAccessPoint::fqn(Self) -> String
+pub fn EFSAccessPoint::logical_id(Self) -> String
+pub fn EFSAccessPoint::props_json(Self) -> @json.Json
+
+#external
+pub type EFSFileSystem
+pub fn EFSFileSystem::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn EFSFileSystem::file_system_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn EFSFileSystem::file_system_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn EFSFileSystem::fqn(Self) -> String
+pub fn EFSFileSystem::logical_id(Self) -> String
+pub fn EFSFileSystem::props_json(Self) -> @json.Json
+
+#external
+pub type EFSMountTarget
+pub fn EFSMountTarget::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn EFSMountTarget::availability_zone_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn EFSMountTarget::file_system_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn EFSMountTarget::fqn(Self) -> String
+pub fn EFSMountTarget::ip_address(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn EFSMountTarget::logical_id(Self) -> String
+pub fn EFSMountTarget::mount_target_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn EFSMountTarget::network_interface_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn EFSMountTarget::props_json(Self) -> @json.Json
+pub fn EFSMountTarget::subnet_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ELBv2Listener
+pub fn ELBv2Listener::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ELBv2Listener::attributes(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ELBv2Listener::configuration(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ELBv2Listener::fqn(Self) -> String
+pub fn ELBv2Listener::listener_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ELBv2Listener::load_balancer_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ELBv2Listener::logical_id(Self) -> String
+pub fn ELBv2Listener::port(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn ELBv2Listener::props_json(Self) -> @json.Json
+pub fn ELBv2Listener::protocol(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ELBv2Listener::target_group_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type ELBv2ListenerCertificate
+pub fn ELBv2ListenerCertificate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ELBv2ListenerCertificate::certificate_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ELBv2ListenerCertificate::fqn(Self) -> String
+pub fn ELBv2ListenerCertificate::listener_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ELBv2ListenerCertificate::logical_id(Self) -> String
+pub fn ELBv2ListenerCertificate::props_json(Self) -> @json.Json
+
+#external
+pub type ELBv2ListenerRule
+pub fn ELBv2ListenerRule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ELBv2ListenerRule::configuration(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ELBv2ListenerRule::fqn(Self) -> String
+pub fn ELBv2ListenerRule::is_default(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn ELBv2ListenerRule::listener_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ELBv2ListenerRule::logical_id(Self) -> String
+pub fn ELBv2ListenerRule::priority(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn ELBv2ListenerRule::props_json(Self) -> @json.Json
+pub fn ELBv2ListenerRule::rule_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ELBv2LoadBalancer
+pub fn ELBv2LoadBalancer::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ELBv2LoadBalancer::attributes(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ELBv2LoadBalancer::canonical_hosted_zone_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ELBv2LoadBalancer::dns_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ELBv2LoadBalancer::fqn(Self) -> String
+pub fn ELBv2LoadBalancer::load_balancer_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ELBv2LoadBalancer::load_balancer_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ELBv2LoadBalancer::logical_id(Self) -> String
+pub fn ELBv2LoadBalancer::props_json(Self) -> @json.Json
+pub fn ELBv2LoadBalancer::scheme(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ELBv2LoadBalancer::security_groups(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn ELBv2LoadBalancer::subnets(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn ELBv2LoadBalancer::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ELBv2LoadBalancer::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ELBv2LoadBalancer::vpc_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ELBv2TargetGroup
+pub fn ELBv2TargetGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ELBv2TargetGroup::attributes(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ELBv2TargetGroup::fqn(Self) -> String
+pub fn ELBv2TargetGroup::health_check(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ELBv2TargetGroup::logical_id(Self) -> String
+pub fn ELBv2TargetGroup::port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn ELBv2TargetGroup::props_json(Self) -> @json.Json
+pub fn ELBv2TargetGroup::protocol(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ELBv2TargetGroup::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ELBv2TargetGroup::target_group_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ELBv2TargetGroup::target_group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ELBv2TargetGroup::target_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ELBv2TargetGroup::vpc_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type ELBv2TargetGroupAttachment
+pub fn ELBv2TargetGroupAttachment::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ELBv2TargetGroupAttachment::availability_zone(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ELBv2TargetGroupAttachment::fqn(Self) -> String
+pub fn ELBv2TargetGroupAttachment::logical_id(Self) -> String
+pub fn ELBv2TargetGroupAttachment::port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn ELBv2TargetGroupAttachment::props_json(Self) -> @json.Json
+pub fn ELBv2TargetGroupAttachment::target_group_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ELBv2TargetGroupAttachment::target_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ELBv2TrustStore
+pub fn ELBv2TrustStore::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ELBv2TrustStore::fqn(Self) -> String
+pub fn ELBv2TrustStore::logical_id(Self) -> String
+pub fn ELBv2TrustStore::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ELBv2TrustStore::number_of_ca_certificates(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn ELBv2TrustStore::props_json(Self) -> @json.Json
+pub fn ELBv2TrustStore::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ELBv2TrustStore::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ELBv2TrustStore::trust_store_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ImageBuilderComponent
+pub fn ImageBuilderComponent::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ImageBuilderComponent::component_build_version_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ImageBuilderComponent::component_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ImageBuilderComponent::date_created(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ImageBuilderComponent::fqn(Self) -> String
+pub fn ImageBuilderComponent::logical_id(Self) -> String
+pub fn ImageBuilderComponent::platform(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ImageBuilderComponent::props_json(Self) -> @json.Json
+pub fn ImageBuilderComponent::semantic_version(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ImageBuilderComponent::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type ImageBuilderDistributionConfiguration
+pub fn ImageBuilderDistributionConfiguration::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ImageBuilderDistributionConfiguration::date_created(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ImageBuilderDistributionConfiguration::distribution_configuration_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ImageBuilderDistributionConfiguration::distribution_configuration_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ImageBuilderDistributionConfiguration::fqn(Self) -> String
+pub fn ImageBuilderDistributionConfiguration::logical_id(Self) -> String
+pub fn ImageBuilderDistributionConfiguration::props_json(Self) -> @json.Json
+
+#external
+pub type ImageBuilderImagePipeline
+pub fn ImageBuilderImagePipeline::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ImageBuilderImagePipeline::date_created(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ImageBuilderImagePipeline::fqn(Self) -> String
+pub fn ImageBuilderImagePipeline::image_pipeline_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ImageBuilderImagePipeline::image_pipeline_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ImageBuilderImagePipeline::logical_id(Self) -> String
+pub fn ImageBuilderImagePipeline::platform(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ImageBuilderImagePipeline::props_json(Self) -> @json.Json
+pub fn ImageBuilderImagePipeline::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type ImageBuilderImageRecipe
+pub fn ImageBuilderImageRecipe::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ImageBuilderImageRecipe::date_created(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ImageBuilderImageRecipe::fqn(Self) -> String
+pub fn ImageBuilderImageRecipe::image_recipe_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ImageBuilderImageRecipe::image_recipe_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ImageBuilderImageRecipe::logical_id(Self) -> String
+pub fn ImageBuilderImageRecipe::parent_image(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ImageBuilderImageRecipe::platform(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ImageBuilderImageRecipe::props_json(Self) -> @json.Json
+pub fn ImageBuilderImageRecipe::semantic_version(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ImageBuilderInfrastructureConfiguration
+pub fn ImageBuilderInfrastructureConfiguration::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ImageBuilderInfrastructureConfiguration::date_created(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ImageBuilderInfrastructureConfiguration::fqn(Self) -> String
+pub fn ImageBuilderInfrastructureConfiguration::infrastructure_configuration_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ImageBuilderInfrastructureConfiguration::infrastructure_configuration_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ImageBuilderInfrastructureConfiguration::instance_profile_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ImageBuilderInfrastructureConfiguration::logical_id(Self) -> String
+pub fn ImageBuilderInfrastructureConfiguration::props_json(Self) -> @json.Json
+
+#external
+pub type SchedulerSchedule
+pub fn SchedulerSchedule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SchedulerSchedule::configuration(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn SchedulerSchedule::fqn(Self) -> String
+pub fn SchedulerSchedule::group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SchedulerSchedule::logical_id(Self) -> String
+pub fn SchedulerSchedule::props_json(Self) -> @json.Json
+pub fn SchedulerSchedule::schedule_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SchedulerSchedule::schedule_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SchedulerSchedule::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SchedulerScheduleGroup
+pub fn SchedulerScheduleGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SchedulerScheduleGroup::fqn(Self) -> String
+pub fn SchedulerScheduleGroup::logical_id(Self) -> String
+pub fn SchedulerScheduleGroup::props_json(Self) -> @json.Json
+pub fn SchedulerScheduleGroup::schedule_group_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SchedulerScheduleGroup::schedule_group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SchedulerScheduleGroup::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SchedulerScheduleGroup::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
+pub type ServerS3BucketEventSourceOut
+pub impl @Aws.HasBucketEventSource for ServerS3BucketEventSourceOut
+pub impl @Aws.HasQueueEventSource for ServerS3BucketEventSourceOut
+
+// Type aliases
+
+// Traits

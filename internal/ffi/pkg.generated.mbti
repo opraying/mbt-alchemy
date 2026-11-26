@@ -1,0 +1,268 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/internal/ffi"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn ffi_array_from_fixed(FixedArray[Js]) -> Js
+
+pub fn ffi_array_len(Js) -> Int32
+
+pub fn ffi_array_length_raw(Js) -> Js
+
+pub fn ffi_call0(Js) -> Js
+
+pub fn ffi_call1(Js, Js) -> Js
+
+pub fn ffi_call2(Js, Js, Js) -> Js
+
+pub fn ffi_call3(Js, Js, Js, Js) -> Js
+
+pub fn ffi_catch(Js, (Js) -> Js) -> Js
+
+pub fn ffi_context_get(Js, Js) -> Js
+
+pub fn ffi_context_get_option(Js, Js) -> Js
+
+pub fn ffi_date_from_utc(Js) -> Js
+
+pub fn ffi_die(Js) -> Js
+
+pub fn ffi_effect_cached(Js) -> Js
+
+pub fn ffi_effect_context() -> Js
+
+pub fn ffi_effect_provide_service_effect(Js, Js, Js) -> Js
+
+pub fn ffi_effect_scoped(Js) -> Js
+
+pub fn ffi_error_message(Js) -> String
+
+pub fn ffi_error_tag(Js) -> String?
+
+pub fn ffi_fail(Js) -> Js
+
+pub fn ffi_flat_map(Js, (Js) -> Js) -> Js
+
+pub fn ffi_get(Js, String) -> Js
+
+pub fn ffi_has_key(Js, String) -> Bool
+
+pub fn ffi_i64_out(Int64) -> Js
+
+pub fn ffi_is_array(Js) -> Bool
+
+pub fn ffi_is_mbt_error(Js) -> Bool
+
+pub fn ffi_is_nullish(Js) -> Bool
+
+pub fn ffi_is_undefined(Js) -> Bool
+
+pub fn ffi_js_to_json(Js) -> @json.Json
+
+pub fn ffi_js_to_str_array(Js) -> Array[String]
+
+pub fn ffi_js_value_kind(Js) -> String
+
+pub fn ffi_json_parse_safe(String) -> Js
+
+pub fn ffi_json_stringify(Js) -> String
+
+pub fn ffi_json_to_js(@json.Json) -> Js
+
+pub fn ffi_layer_catch(Js, (Js) -> Js) -> Js
+
+pub fn ffi_layer_effect(Js, Js) -> Js
+
+pub fn ffi_layer_empty() -> Js
+
+pub fn ffi_layer_fresh(Js) -> Js
+
+pub fn ffi_layer_merge2(Js, Js) -> Js
+
+pub fn ffi_layer_merge3(Js, Js, Js) -> Js
+
+pub fn ffi_layer_merge4(Js, Js, Js, Js) -> Js
+
+pub fn ffi_layer_merge5(Js, Js, Js, Js, Js) -> Js
+
+pub fn ffi_layer_provide(Js, Js) -> Js
+
+pub fn ffi_layer_provide_merge(Js, Js) -> Js
+
+pub fn ffi_layer_succeed(Js, Js) -> Js
+
+pub fn ffi_layer_unwrap(Js) -> Js
+
+pub fn ffi_lazy_binding_call(Js, String, Js, @json.Json?) -> Js
+
+pub fn ffi_lazy_const_get(Js, String) -> Js
+
+pub fn ffi_lazy_effect(() -> Js) -> Js
+
+pub fn ffi_lazy_fn_call(Js, String, FixedArray[Js], Bool, Int32) -> Js
+
+pub fn ffi_lazy_layer_call_promise(Js, String, FixedArray[Js], Bool) -> () -> Js
+
+pub fn ffi_lazy_layer_const_promise(Js, String) -> () -> Js
+
+pub fn ffi_lazy_resource_create(Js, String, String, Js) -> Js
+
+pub fn ffi_lazy_resource_ref(Js, String, String, String?, String?) -> Js
+
+pub fn ffi_map(Js, (Js) -> Js) -> Js
+
+pub fn ffi_map_error(Js, (Js) -> Js) -> Js
+
+pub fn[V] ffi_map_to_record(Map[String, V], (V) -> Js) -> Js
+
+pub fn ffi_method0(Js, String) -> Js
+
+pub fn ffi_method1(Js, String, Js) -> Js
+
+pub fn ffi_method2(Js, String, Js, Js) -> Js
+
+pub fn ffi_new_error(String) -> Js
+
+pub fn ffi_null() -> Js
+
+pub fn ffi_obj_merge_json(Js, @json.Json) -> Unit
+
+pub fn ffi_obj_new() -> Js
+
+pub fn ffi_obj_set(Js, String, Js) -> Unit
+
+pub fn ffi_option_is_some(Js) -> Bool
+
+pub fn ffi_option_none() -> Js
+
+pub fn ffi_option_some(Js) -> Js
+
+pub fn ffi_option_value(Js) -> Js
+
+pub fn ffi_pair(Js, Js) -> Js
+
+pub fn ffi_promise(() -> Js) -> Js
+
+pub fn ffi_provide_layer(Js, Js) -> Js
+
+pub fn ffi_provide_service(Js, Js, Js) -> Js
+
+pub fn ffi_raw_cause(Js) -> Js
+
+pub fn ffi_raw_get(Js, String) -> Js
+
+pub fn ffi_reason_tag(Js) -> String?
+
+pub fn ffi_reason_value(Js) -> Js
+
+pub fn ffi_record_from_entries(FixedArray[String], FixedArray[Js]) -> Js
+
+pub fn ffi_record_get(Js, String) -> Js
+
+pub fn ffi_record_keys(Js) -> FixedArray[String]
+
+pub fn[V] ffi_record_to_map(Js, (Js) -> V) -> Map[String, V]
+
+pub fn ffi_reference_key(String, Js) -> Js
+
+pub fn ffi_reference_key_cache(String, () -> Js, (String, Js) -> Js, (() -> Js) -> Js) -> Js
+
+pub fn ffi_reference_key_cached(String, () -> Js) -> Js
+
+pub fn ffi_reference_options(() -> Js) -> Js
+
+pub fn ffi_result_err(Js) -> Js
+
+pub fn ffi_result_fail(Js) -> Js
+
+pub fn ffi_result_is_ok(Js) -> Bool
+
+pub fn ffi_result_ok(Js) -> Js
+
+pub fn ffi_result_succeed(Js) -> Js
+
+pub fn ffi_run_promise_exit(Js, Js) -> Js
+
+pub fn ffi_same(Js, Js) -> Bool
+
+pub fn ffi_service(Js) -> Js
+
+pub fn ffi_service_key(String) -> Js
+
+pub fn ffi_service_key_cache(String, (String) -> Js) -> Js
+
+pub fn ffi_service_key_cached(String) -> Js
+
+pub fn ffi_signal_options(Js) -> Js
+
+pub fn ffi_sink_map_error(Js, (Js) -> Js) -> Js
+
+pub fn ffi_sink_unwrap(Js) -> Js
+
+pub fn ffi_str_array_to_js(ArrayView[String]) -> Js
+
+pub fn ffi_str_map_to_js(Map[String, String]) -> Js
+
+pub fn ffi_stream_map_error(Js, (Js) -> Js) -> Js
+
+pub fn ffi_stream_unwrap(Js) -> Js
+
+pub fn ffi_succeed(Js) -> Js
+
+pub fn ffi_suspend(() -> Js) -> Js
+
+pub fn ffi_sync(() -> Js) -> Js
+
+pub fn ffi_then(Js, (Js) -> Unit, (Js) -> Unit) -> Unit
+
+pub fn ffi_to_bool(Js) -> Bool
+
+pub fn ffi_to_double(Js) -> Double
+
+pub fn ffi_to_fixed_array(Js) -> FixedArray[Js]
+
+pub fn ffi_to_int32(Js) -> Int32
+
+pub fn ffi_to_opt_bool(Js) -> Bool?
+
+pub fn ffi_to_opt_double(Js) -> Double?
+
+pub fn ffi_to_opt_string(Js) -> String?
+
+pub fn ffi_to_str_map(Js) -> Map[String, String]
+
+pub fn ffi_to_string(Js) -> String
+
+pub fn ffi_to_u32(Js) -> UInt32
+
+pub fn ffi_to_unit(Js) -> Unit
+
+pub fn ffi_tuple_at(Js, Int32) -> Js
+
+pub fn ffi_typeof(Js) -> String
+
+pub fn ffi_u32_out(UInt32) -> Js
+
+pub fn ffi_undefined() -> Js
+
+pub fn ffi_url_from_string(String) -> Js
+
+pub fn ffi_url_to_string(Js) -> String
+
+pub fn ffi_utc_from_date(Js) -> Js
+
+pub fn[A] js(A) -> Js
+
+// Errors
+
+// Types and methods
+#external
+pub type Js
+pub fn[A] Js::cast(Self) -> A
+
+// Type aliases
+
+// Traits

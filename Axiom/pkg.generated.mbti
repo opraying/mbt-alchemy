@@ -1,0 +1,285 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Axiom"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Auth",
+  "opraying/effect/Crypto",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
+}
+
+// Values
+pub fn[R : HasProviders] annotation(String, datasets~ : &@Alchemy.JsonInput, type_~ : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, end_time? : &@Alchemy.StringInput, time? : &@Alchemy.StringInput, title? : &@Alchemy.StringInput, url? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Annotation, @Effect.NoError, R]
+
+pub fn[R : HasProviders] annotation_json(String, @json.Json) -> @Effect.Effect[Annotation, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] annotation_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Annotation]], @Effect.NoError, RIn]
+
+pub fn[R] annotation_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Annotation, @Effect.NoError, R]
+
+pub fn[R : HasProviders] api_token(String, name~ : &@Alchemy.StringInput, dataset_capabilities? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, expires_at? : &@Alchemy.StringInput, org_capabilities? : &@Alchemy.JsonInput, view_capabilities? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[ApiToken, @Effect.NoError, R]
+
+pub fn[R : HasProviders] api_token_json(String, @json.Json) -> @Effect.Effect[ApiToken, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] api_token_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ApiToken]], @Effect.NoError, RIn]
+
+pub fn[R] api_token_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ApiToken, @Effect.NoError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom] axiom_auth() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] axiom_auth_provider_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] credentials_from_env() -> @Effect.Layer[@Effect.Provided[CredentialsService], @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] dashboard(String, dashboard~ : &@Alchemy.JsonInput, label_ids? : &@Alchemy.JsonInput, message? : &@Alchemy.StringInput, overwrite? : &@Alchemy.BoolInput, uid? : &@Alchemy.StringInput, version? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[Dashboard, @Effect.NoError, R]
+
+pub fn[R : HasProviders] dashboard_json(String, @json.Json) -> @Effect.Effect[Dashboard, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] dashboard_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Dashboard]], @Effect.NoError, RIn]
+
+pub fn[R] dashboard_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Dashboard, @Effect.NoError, R]
+
+pub fn[R : HasProviders] dataset(String, name~ : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, edge_deployment? : &@Alchemy.StringInput, kind? : &@Alchemy.JsonInput, retention_days? : &@Alchemy.NumberInput, use_retention_period? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[Dataset, @Effect.NoError, R]
+
+pub fn[R : HasProviders] dataset_json(String, @json.Json) -> @Effect.Effect[Dataset, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dataset_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Dataset]], @Effect.NoError, RIn]
+
+pub fn[R] dataset_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Dataset, @Effect.NoError, R]
+
+pub fn[R] default_api_base_url() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @Auth.HasProfileStore] from_auth_provider() -> @Effect.Layer[@Effect.Provided[CredentialsService], @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] monitor(String, name~ : &@Alchemy.StringInput, type_~ : &@Alchemy.JsonInput, alert_on_no_data? : &@Alchemy.BoolInput, apl_query? : &@Alchemy.StringInput, column_name? : &@Alchemy.StringInput, compare_days? : &@Alchemy.NumberInput, description? : &@Alchemy.StringInput, disabled? : &@Alchemy.BoolInput, disabled_until? : &@Alchemy.StringInput, include_chart? : &@Alchemy.BoolInput, interval_minutes? : &@Alchemy.NumberInput, mpl_query? : &@Alchemy.StringInput, notifier_ids? : &@Alchemy.JsonInput, notify_by_group? : &@Alchemy.BoolInput, notify_every_run? : &@Alchemy.BoolInput, operator_? : &@Alchemy.JsonInput, range_minutes? : &@Alchemy.NumberInput, resolvable? : &@Alchemy.BoolInput, second_delay? : &@Alchemy.NumberInput, skip_resolved? : &@Alchemy.BoolInput, threshold? : &@Alchemy.NumberInput, tolerance? : &@Alchemy.NumberInput, trigger_after_n_positive_results? : &@Alchemy.NumberInput, trigger_from_n_runs? : &@Alchemy.NumberInput, label_ids? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[Monitor, @Effect.NoError, R]
+
+pub fn[R : HasProviders] monitor_json(String, @json.Json) -> @Effect.Effect[Monitor, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] monitor_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Monitor]], @Effect.NoError, RIn]
+
+pub fn[R] monitor_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Monitor, @Effect.NoError, R]
+
+pub fn[R : HasProviders] notifier(String, name~ : &@Alchemy.StringInput, properties~ : &@Alchemy.JsonInput, created_by_agent? : &@Alchemy.BoolInput, disabled? : &@Alchemy.BoolInput, disabled_until? : &@Alchemy.StringInput, last_error? : &@Alchemy.StringInput, label_ids? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[Notifier, @Effect.NoError, R]
+
+pub fn[R : HasProviders] notifier_json(String, @json.Json) -> @Effect.Effect[Notifier, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] notifier_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Notifier]], @Effect.NoError, RIn]
+
+pub fn[R] notifier_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Notifier, @Effect.NoError, R]
+
+pub fn[R] otel_dataset_header(metrics~ : Bool) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom + @Alchemy.HasStack + @Alchemy.HasStage] providers() -> @Effect.Layer[Providers, @Effect.NoError, RIn]
+
+pub fn[RIn] telemetry(props~ : @json.Json) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] view_(String, apl_query~ : &@Alchemy.StringInput, name~ : &@Alchemy.StringInput, datasets? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, edge_deployment? : &@Alchemy.StringInput, edge_deployment_url? : &@Alchemy.StringInput, shared_by_org? : &@Alchemy.StringInput, shared_by_org_name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[View, @Effect.NoError, R]
+
+pub fn[R : HasProviders] view__json(String, @json.Json) -> @Effect.Effect[View, @Effect.NoError, R]
+
+pub fn[R] view__ref(String, stack? : String, stage? : String) -> @Effect.Effect[View, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] view_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[View]], @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] virtual_field(String, dataset~ : &@Alchemy.StringInput, expression~ : &@Alchemy.StringInput, name~ : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, type_? : &@Alchemy.StringInput, unit? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[VirtualField, @Effect.NoError, R]
+
+pub fn[R : HasProviders] virtual_field_json(String, @json.Json) -> @Effect.Effect[VirtualField, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] virtual_field_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VirtualField]], @Effect.NoError, RIn]
+
+pub fn[R] virtual_field_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VirtualField, @Effect.NoError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type Annotation
+pub fn Annotation::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Annotation::datasets(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Annotation::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Annotation::end_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Annotation::fqn(Self) -> String
+pub fn Annotation::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Annotation::logical_id(Self) -> String
+pub fn Annotation::props_json(Self) -> @json.Json
+pub fn Annotation::time(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Annotation::title(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Annotation::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Annotation::url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type ApiToken
+pub fn ApiToken::api_last_used(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ApiToken::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ApiToken::audit_identity(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ApiToken::dataset_capabilities(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ApiToken::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ApiToken::expires_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ApiToken::fqn(Self) -> String
+pub fn ApiToken::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiToken::ingest_last_used(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ApiToken::logical_id(Self) -> String
+pub fn ApiToken::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ApiToken::org_capabilities(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ApiToken::props_json(Self) -> @json.Json
+pub fn ApiToken::saml_authenticated(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn ApiToken::token(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ApiToken::view_capabilities(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type CredentialsService
+
+#external
+pub type Dashboard
+pub fn Dashboard::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Dashboard::created_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Dashboard::created_by(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Dashboard::dashboard(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Dashboard::fqn(Self) -> String
+pub fn Dashboard::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Dashboard::logical_id(Self) -> String
+pub fn Dashboard::props_json(Self) -> @json.Json
+pub fn Dashboard::uid(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Dashboard::updated_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Dashboard::updated_by(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type Dataset
+pub fn Dataset::api_base_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Dataset::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Dataset::created(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Dataset::description(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Dataset::edge_deployment(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Dataset::edge_deployment_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Dataset::fqn(Self) -> String
+pub fn Dataset::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Dataset::kind(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Dataset::logical_id(Self) -> String
+pub fn Dataset::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Dataset::otel_endpoint(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Dataset::otel_headers(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn Dataset::otel_logs_endpoint(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Dataset::otel_metrics_endpoint(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Dataset::otel_traces_endpoint(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Dataset::props_json(Self) -> @json.Json
+
+#external
+pub type Monitor
+pub fn Monitor::alert_on_no_data(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn Monitor::apl_query(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Monitor::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Monitor::column_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Monitor::compare_days(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Monitor::created_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Monitor::created_by(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Monitor::created_by_agent(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn Monitor::datasets(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Monitor::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Monitor::disabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn Monitor::disabled_until(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Monitor::fqn(Self) -> String
+pub fn Monitor::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Monitor::include_chart(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn Monitor::interval_minutes(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Monitor::label_ids(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Monitor::label_names(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Monitor::labels(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Monitor::last_error(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Monitor::logical_id(Self) -> String
+pub fn Monitor::mpl_query(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Monitor::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Monitor::notifier_ids(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Monitor::notify_by_group(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn Monitor::notify_every_run(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn Monitor::operator_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Monitor::props_json(Self) -> @json.Json
+pub fn Monitor::range_minutes(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Monitor::resolvable(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn Monitor::second_delay(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Monitor::skip_resolved(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn Monitor::threshold(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Monitor::tolerance(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Monitor::trigger_after_n_positive_results(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Monitor::trigger_from_n_runs(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Monitor::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Monitor::updated_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type Notifier
+pub fn Notifier::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Notifier::created_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Notifier::created_by(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Notifier::created_by_agent(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn Notifier::disabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn Notifier::disabled_until(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Notifier::fqn(Self) -> String
+pub fn Notifier::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Notifier::label_ids(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Notifier::label_names(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Notifier::labels(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Notifier::last_error(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Notifier::logical_id(Self) -> String
+pub fn Notifier::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Notifier::properties(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Notifier::props_json(Self) -> @json.Json
+pub fn Notifier::updated_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type Providers
+pub fn[ROut, E, RIn] Providers::unsafe_from_layer(@Effect.Layer[ROut, E, RIn]) -> @Effect.Layer[Self, E, RIn]
+pub impl @Auth.HasCredentialsStore for Providers
+pub impl @Auth.HasProfileStore for Providers
+pub impl HasCredentials for Providers
+pub impl HasProviders for Providers
+pub impl @Http.HasHttpClient for Providers
+
+#external
+pub type View
+pub fn View::apl_query(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn View::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn View::datasets(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn View::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn View::edge_deployment(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn View::edge_deployment_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn View::fqn(Self) -> String
+pub fn View::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn View::logical_id(Self) -> String
+pub fn View::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn View::props_json(Self) -> @json.Json
+pub fn View::shared_by_org(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn View::shared_by_org_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type VirtualField
+pub fn VirtualField::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VirtualField::dataset(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VirtualField::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VirtualField::expression(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VirtualField::fqn(Self) -> String
+pub fn VirtualField::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VirtualField::logical_id(Self) -> String
+pub fn VirtualField::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VirtualField::props_json(Self) -> @json.Json
+pub fn VirtualField::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VirtualField::unit(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+// Type aliases
+
+// Traits
+pub(open) trait HasCredentials {
+  fn credentials_cap(Self) -> @Effect.Provided[CredentialsService]
+}
+pub impl[P : HasCredentials] HasCredentials for @Alchemy.StackEnv[P]
+pub impl[A : HasCredentials, R] HasCredentials for @Alchemy.With[A, R]
+pub impl HasCredentials for @Effect.Provided[CredentialsService]
+
+pub(open) trait HasProviders {
+  fn axiom_providers_cap(Self) -> @Effect.Provided[Providers]
+}
+pub impl[P : HasProviders] HasProviders for @Alchemy.StackEnv[P]
+pub impl[A : HasProviders, R] HasProviders for @Alchemy.With[A, R]
+pub impl HasProviders for @Effect.Provided[Providers]

@@ -1,0 +1,1595 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/GcpSecurity"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Gcp",
+  "opraying/effect/Effect",
+  "opraying/effect/Http",
+}
+
+// Values
+pub fn[R : @Gcp.HasProviders] assured_workloads_workload(String, compliance_regime~ : &@Alchemy.JsonInput, organization? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, billing_account? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, violation_notifications_enabled? : &@Alchemy.BoolInput, partner? : &@Alchemy.JsonInput, partner_services_billing_account? : &@Alchemy.StringInput, partner_permissions? : &@Alchemy.JsonInput, enable_sovereign_controls? : &@Alchemy.BoolInput, provisioned_resources_parent? : &@Alchemy.StringInput, resource_settings? : &@Alchemy.JsonInput, kms_settings? : &@Alchemy.JsonInput, workload_options? : &@Alchemy.JsonInput, external_id? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[AssuredWorkloadsWorkload, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] assured_workloads_workload_json(String, @json.Json) -> @Effect.Effect[AssuredWorkloadsWorkload, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] assured_workloads_workload_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AssuredWorkloadsWorkload]], @Effect.NoError, RIn]
+
+pub fn[R] assured_workloads_workload_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AssuredWorkloadsWorkload, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] binary_authorization_attestor(String, note_reference~ : &@Alchemy.StringInput, attestor_id? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, public_keys? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[BinaryAuthorizationAttestor, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] binary_authorization_attestor_json(String, @json.Json) -> @Effect.Effect[BinaryAuthorizationAttestor, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] binary_authorization_attestor_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BinaryAuthorizationAttestor]], @Effect.NoError, RIn]
+
+pub fn[R] binary_authorization_attestor_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BinaryAuthorizationAttestor, @Effect.NoError, R]
+
+pub fn[A, R] binary_authorization_evaluate_gke_policy(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] binary_authorization_evaluate_gke_policy_http() -> @Effect.Layer[@Effect.Provided[@Gcp.EvaluateGkePolicyService], @Effect.NoError, RIn]
+
+pub fn[A, R] binary_authorization_get_attestor(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] binary_authorization_get_attestor_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetAttestorService], @Effect.NoError, RIn]
+
+pub fn[A, R] binary_authorization_get_platforms_policy(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] binary_authorization_get_platforms_policy_http() -> @Effect.Layer[@Effect.Provided[@Gcp.GetPlatformsPolicyService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] binary_authorization_platforms_policy(String, policy_id? : &@Alchemy.StringInput, platform? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, gke_policy? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[BinaryAuthorizationPlatformsPolicy, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] binary_authorization_platforms_policy_json(String, @json.Json) -> @Effect.Effect[BinaryAuthorizationPlatformsPolicy, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] binary_authorization_platforms_policy_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BinaryAuthorizationPlatformsPolicy]], @Effect.NoError, RIn]
+
+pub fn[R] binary_authorization_platforms_policy_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BinaryAuthorizationPlatformsPolicy, @Effect.NoError, R]
+
+pub fn[A, R] binary_authorization_validate_attestation(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] binary_authorization_validate_attestation_http() -> @Effect.Layer[@Effect.Provided[@Gcp.ValidateAttestationService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] cloud_identity_device(String, customer? : &@Alchemy.StringInput, serial_number? : &@Alchemy.StringInput, device_type? : &@Alchemy.JsonInput, asset_tag? : &@Alchemy.StringInput, hostname? : &@Alchemy.StringInput, wifi_mac_addresses? : &@Alchemy.StringListInput, device_id? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[CloudIdentityDevice, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_identity_device_json(String, @json.Json) -> @Effect.Effect[CloudIdentityDevice, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] cloud_identity_device_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudIdentityDevice]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_identity_device_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudIdentityDevice, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_identity_group(String, parent? : &@Alchemy.StringInput, group_key_id? : &@Alchemy.StringInput, group_key_namespace? : &@Alchemy.StringInput, domain? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, initial_group_config? : &@Alchemy.JsonInput, dynamic_group_metadata? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[CloudIdentityGroup, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_identity_group_json(String, @json.Json) -> @Effect.Effect[CloudIdentityGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] cloud_identity_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudIdentityGroup]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_identity_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudIdentityGroup, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_identity_groups_membership(String, parent~ : &@Alchemy.StringInput, member_key_id~ : &@Alchemy.StringInput, member_key_namespace? : &@Alchemy.StringInput, roles? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[CloudIdentityGroupsMembership, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_identity_groups_membership_json(String, @json.Json) -> @Effect.Effect[CloudIdentityGroupsMembership, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Http.HasHttpClient] cloud_identity_groups_membership_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudIdentityGroupsMembership]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_identity_groups_membership_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudIdentityGroupsMembership, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_identity_inbound_oidc_sso_profile(String, customer? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, idp_config? : &@Alchemy.JsonInput, rp_config? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[CloudIdentityInboundOidcSsoProfile, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_identity_inbound_oidc_sso_profile_json(String, @json.Json) -> @Effect.Effect[CloudIdentityInboundOidcSsoProfile, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] cloud_identity_inbound_oidc_sso_profile_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudIdentityInboundOidcSsoProfile]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_identity_inbound_oidc_sso_profile_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudIdentityInboundOidcSsoProfile, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_identity_inbound_saml_sso_profile(String, customer? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, idp_config? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[CloudIdentityInboundSamlSsoProfile, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_identity_inbound_saml_sso_profile_json(String, @json.Json) -> @Effect.Effect[CloudIdentityInboundSamlSsoProfile, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] cloud_identity_inbound_saml_sso_profile_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudIdentityInboundSamlSsoProfile]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_identity_inbound_saml_sso_profile_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudIdentityInboundSamlSsoProfile, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_identity_inbound_sso_assignment(String, customer? : &@Alchemy.StringInput, target_group? : &@Alchemy.StringInput, target_org_unit? : &@Alchemy.StringInput, sso_mode? : &@Alchemy.JsonInput, rank? : &@Alchemy.NumberInput, saml_sso_info? : &@Alchemy.JsonInput, oidc_sso_info? : &@Alchemy.JsonInput, sign_in_behavior? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[CloudIdentityInboundSsoAssignment, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] cloud_identity_inbound_sso_assignment_json(String, @json.Json) -> @Effect.Effect[CloudIdentityInboundSsoAssignment, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Http.HasHttpClient] cloud_identity_inbound_sso_assignment_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudIdentityInboundSsoAssignment]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_identity_inbound_sso_assignment_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudIdentityInboundSsoAssignment, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_content_policy(String, content_policy_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, inspect_config? : &@Alchemy.JsonInput, rules? : &@Alchemy.JsonInput, default_action? : &@Alchemy.JsonInput, unsupported_file_type? : &@Alchemy.JsonInput, input_too_large? : &@Alchemy.JsonInput, failed_to_scan_supported_file_type? : &@Alchemy.JsonInput, logging_configs? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[DLPContentPolicy, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_content_policy_json(String, @json.Json) -> @Effect.Effect[DLPContentPolicy, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_content_policy_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPContentPolicy]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_content_policy_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPContentPolicy, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_deidentify_template(String, template_id? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, deidentify_config? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[DLPDeidentifyTemplate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_deidentify_template_json(String, @json.Json) -> @Effect.Effect[DLPDeidentifyTemplate, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_deidentify_template_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPDeidentifyTemplate]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_deidentify_template_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPDeidentifyTemplate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_discovery_config(String, config_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, status? : &@Alchemy.JsonInput, targets? : &@Alchemy.JsonInput, inspect_templates? : &@Alchemy.StringListInput, actions? : &@Alchemy.JsonInput, processing_location? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[DLPDiscoveryConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_discovery_config_json(String, @json.Json) -> @Effect.Effect[DLPDiscoveryConfig, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_discovery_config_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPDiscoveryConfig]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_discovery_config_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPDiscoveryConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_inspect_template(String, template_id? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, inspect_config? : &@Alchemy.JsonInput, allow_limited_availability_info_types? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[DLPInspectTemplate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_inspect_template_json(String, @json.Json) -> @Effect.Effect[DLPInspectTemplate, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_inspect_template_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPInspectTemplate]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_inspect_template_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPInspectTemplate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_job(String, job_id? : &@Alchemy.StringInput, inspect_job? : &@Alchemy.JsonInput, risk_job? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[DlpJob, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_job_json(String, @json.Json) -> @Effect.Effect[DlpJob, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_job_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DlpJob]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_job_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DlpJob, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_job_trigger(String, trigger_id? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, status? : &@Alchemy.JsonInput, inspect_job? : &@Alchemy.JsonInput, triggers? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[DLPJobTrigger, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_job_trigger_json(String, @json.Json) -> @Effect.Effect[DLPJobTrigger, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_job_trigger_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPJobTrigger]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_job_trigger_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPJobTrigger, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_locations_deidentify_template(String, template_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, deidentify_config? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[DLPLocationsDeidentifyTemplate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_locations_deidentify_template_json(String, @json.Json) -> @Effect.Effect[DLPLocationsDeidentifyTemplate, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_locations_deidentify_template_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPLocationsDeidentifyTemplate]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_locations_deidentify_template_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPLocationsDeidentifyTemplate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_locations_dlp_job(String, job_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, inspect_job? : &@Alchemy.JsonInput, risk_job? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[DLPLocationsDlpJob, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_locations_dlp_job_json(String, @json.Json) -> @Effect.Effect[DLPLocationsDlpJob, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_locations_dlp_job_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPLocationsDlpJob]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_locations_dlp_job_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPLocationsDlpJob, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_locations_inspect_template(String, template_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, inspect_config? : &@Alchemy.JsonInput, allow_limited_availability_info_types? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[DLPLocationsInspectTemplate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_locations_inspect_template_json(String, @json.Json) -> @Effect.Effect[DLPLocationsInspectTemplate, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_locations_inspect_template_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPLocationsInspectTemplate]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_locations_inspect_template_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPLocationsInspectTemplate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_locations_job_trigger(String, trigger_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, status? : &@Alchemy.JsonInput, inspect_job? : &@Alchemy.JsonInput, triggers? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[DLPLocationsJobTrigger, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_locations_job_trigger_json(String, @json.Json) -> @Effect.Effect[DLPLocationsJobTrigger, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_locations_job_trigger_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPLocationsJobTrigger]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_locations_job_trigger_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPLocationsJobTrigger, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_locations_stored_info_type(String, stored_info_type_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, regex? : &@Alchemy.JsonInput, dictionary? : &@Alchemy.JsonInput, large_custom_dictionary? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[DLPLocationsStoredInfoType, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_locations_stored_info_type_json(String, @json.Json) -> @Effect.Effect[DLPLocationsStoredInfoType, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_locations_stored_info_type_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPLocationsStoredInfoType]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_locations_stored_info_type_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPLocationsStoredInfoType, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_organization_stored_info_type(String, stored_info_type_id? : &@Alchemy.StringInput, organization? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, regex? : &@Alchemy.JsonInput, dictionary? : &@Alchemy.JsonInput, large_custom_dictionary? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[DLPOrganizationStoredInfoType, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_organization_stored_info_type_json(String, @json.Json) -> @Effect.Effect[DLPOrganizationStoredInfoType, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_organization_stored_info_type_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPOrganizationStoredInfoType]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_organization_stored_info_type_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPOrganizationStoredInfoType, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_organizations_deidentify_template(String, deidentify_config~ : &@Alchemy.JsonInput, template_id? : &@Alchemy.StringInput, organization? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[DLPOrganizationsDeidentifyTemplate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_organizations_deidentify_template_json(String, @json.Json) -> @Effect.Effect[DLPOrganizationsDeidentifyTemplate, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_organizations_deidentify_template_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPOrganizationsDeidentifyTemplate]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_organizations_deidentify_template_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPOrganizationsDeidentifyTemplate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_organizations_inspect_template(String, inspect_config~ : &@Alchemy.JsonInput, template_id? : &@Alchemy.StringInput, organization? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, allow_limited_availability_info_types? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[DLPOrganizationsInspectTemplate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_organizations_inspect_template_json(String, @json.Json) -> @Effect.Effect[DLPOrganizationsInspectTemplate, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_organizations_inspect_template_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPOrganizationsInspectTemplate]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_organizations_inspect_template_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPOrganizationsInspectTemplate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_organizations_locations_connection(String, cloud_sql~ : &@Alchemy.JsonInput, organization? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, state? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[DLPOrganizationsLocationsConnection, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_organizations_locations_connection_json(String, @json.Json) -> @Effect.Effect[DLPOrganizationsLocationsConnection, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient] dlp_organizations_locations_connection_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPOrganizationsLocationsConnection]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_organizations_locations_connection_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPOrganizationsLocationsConnection, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_organizations_locations_deidentify_template(String, deidentify_config~ : &@Alchemy.JsonInput, template_id? : &@Alchemy.StringInput, organization? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[DLPOrganizationsLocationsDeidentifyTemplate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_organizations_locations_deidentify_template_json(String, @json.Json) -> @Effect.Effect[DLPOrganizationsLocationsDeidentifyTemplate, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_organizations_locations_deidentify_template_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPOrganizationsLocationsDeidentifyTemplate]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_organizations_locations_deidentify_template_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPOrganizationsLocationsDeidentifyTemplate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_organizations_locations_discovery_config(String, org_config~ : &@Alchemy.JsonInput, targets~ : &@Alchemy.JsonInput, config_id? : &@Alchemy.StringInput, organization? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, status? : &@Alchemy.JsonInput, inspect_templates? : &@Alchemy.StringListInput, processing_location? : &@Alchemy.JsonInput, other_cloud_starting_location? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[DLPOrganizationsLocationsDiscoveryConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_organizations_locations_discovery_config_json(String, @json.Json) -> @Effect.Effect[DLPOrganizationsLocationsDiscoveryConfig, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_organizations_locations_discovery_config_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPOrganizationsLocationsDiscoveryConfig]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_organizations_locations_discovery_config_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPOrganizationsLocationsDiscoveryConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_organizations_locations_inspect_template(String, inspect_config~ : &@Alchemy.JsonInput, template_id? : &@Alchemy.StringInput, organization? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, allow_limited_availability_info_types? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[DLPOrganizationsLocationsInspectTemplate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_organizations_locations_inspect_template_json(String, @json.Json) -> @Effect.Effect[DLPOrganizationsLocationsInspectTemplate, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_organizations_locations_inspect_template_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPOrganizationsLocationsInspectTemplate]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_organizations_locations_inspect_template_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPOrganizationsLocationsInspectTemplate, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_organizations_locations_job_trigger(String, triggers~ : &@Alchemy.JsonInput, inspect_job~ : &@Alchemy.JsonInput, trigger_id? : &@Alchemy.StringInput, organization? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, status? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[DLPOrganizationsLocationsJobTrigger, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_organizations_locations_job_trigger_json(String, @json.Json) -> @Effect.Effect[DLPOrganizationsLocationsJobTrigger, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_organizations_locations_job_trigger_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPOrganizationsLocationsJobTrigger]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_organizations_locations_job_trigger_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPOrganizationsLocationsJobTrigger, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_organizations_locations_stored_info_type(String, config~ : &@Alchemy.JsonInput, stored_info_type_id? : &@Alchemy.StringInput, organization? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[DLPOrganizationsLocationsStoredInfoType, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_organizations_locations_stored_info_type_json(String, @json.Json) -> @Effect.Effect[DLPOrganizationsLocationsStoredInfoType, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_organizations_locations_stored_info_type_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPOrganizationsLocationsStoredInfoType]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_organizations_locations_stored_info_type_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPOrganizationsLocationsStoredInfoType, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_stored_info_type(String, stored_info_type_id? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, regex? : &@Alchemy.JsonInput, dictionary? : &@Alchemy.JsonInput, large_custom_dictionary? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[DLPStoredInfoType, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] dlp_stored_info_type_json(String, @json.Json) -> @Effect.Effect[DLPStoredInfoType, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] dlp_stored_info_type_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DLPStoredInfoType]], @Effect.NoError, RIn]
+
+pub fn[R] dlp_stored_info_type_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DLPStoredInfoType, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] iap_brands_identity_aware_proxy_client(String, brand~ : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, identity_aware_proxy_client_id? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[IAPBrandsIdentityAwareProxyClient, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] iap_brands_identity_aware_proxy_client_json(String, @json.Json) -> @Effect.Effect[IAPBrandsIdentityAwareProxyClient, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] iap_brands_identity_aware_proxy_client_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[IAPBrandsIdentityAwareProxyClient]], @Effect.NoError, RIn]
+
+pub fn[R] iap_brands_identity_aware_proxy_client_ref(String, stack? : String, stage? : String) -> @Effect.Effect[IAPBrandsIdentityAwareProxyClient, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] iap_dest_group(String, dest_group_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, cidrs? : &@Alchemy.StringListInput, fqdns? : &@Alchemy.StringListInput, extra? : @json.Json) -> @Effect.Effect[IapDestGroup, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] iap_dest_group_json(String, @json.Json) -> @Effect.Effect[IapDestGroup, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] iap_dest_group_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[IapDestGroup]], @Effect.NoError, RIn]
+
+pub fn[R] iap_dest_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[IapDestGroup, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] managed_identities_domain(String, reserved_ip_range~ : &@Alchemy.StringInput, domain_name? : &@Alchemy.StringInput, locations? : &@Alchemy.StringListInput, authorized_networks? : &@Alchemy.StringListInput, admin? : &@Alchemy.StringInput, audit_logs_enabled? : &@Alchemy.BoolInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ManagedIdentitiesDomain, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] managed_identities_domain_json(String, @json.Json) -> @Effect.Effect[ManagedIdentitiesDomain, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] managed_identities_domain_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ManagedIdentitiesDomain]], @Effect.NoError, RIn]
+
+pub fn[R] managed_identities_domain_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ManagedIdentitiesDomain, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] managed_identities_domains_backup(String, domain~ : &@Alchemy.StringInput, backup_id? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ManagedIdentitiesDomainsBackup, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] managed_identities_domains_backup_json(String, @json.Json) -> @Effect.Effect[ManagedIdentitiesDomainsBackup, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] managed_identities_domains_backup_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ManagedIdentitiesDomainsBackup]], @Effect.NoError, RIn]
+
+pub fn[R] managed_identities_domains_backup_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ManagedIdentitiesDomainsBackup, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] managed_identities_peering(String, domain_resource~ : &@Alchemy.StringInput, authorized_network~ : &@Alchemy.StringInput, peering_id? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ManagedIdentitiesPeering, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] managed_identities_peering_json(String, @json.Json) -> @Effect.Effect[ManagedIdentitiesPeering, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] managed_identities_peering_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ManagedIdentitiesPeering]], @Effect.NoError, RIn]
+
+pub fn[R] managed_identities_peering_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ManagedIdentitiesPeering, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] org_policy_custom_constraint(String, resource_types~ : &@Alchemy.StringListInput, method_types~ : &@Alchemy.JsonInput, condition~ : &@Alchemy.StringInput, action_type~ : &@Alchemy.StringInput, constraint_id? : &@Alchemy.StringInput, organization? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[OrgPolicyCustomConstraint, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] org_policy_custom_constraint_json(String, @json.Json) -> @Effect.Effect[OrgPolicyCustomConstraint, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] org_policy_custom_constraint_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[OrgPolicyCustomConstraint]], @Effect.NoError, RIn]
+
+pub fn[R] org_policy_custom_constraint_ref(String, stack? : String, stage? : String) -> @Effect.Effect[OrgPolicyCustomConstraint, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] org_policy_policy(String, constraint~ : &@Alchemy.StringInput, parent? : &@Alchemy.StringInput, spec? : &@Alchemy.JsonInput, dry_run_spec? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[OrgPolicyPolicy, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] org_policy_policy_json(String, @json.Json) -> @Effect.Effect[OrgPolicyPolicy, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient] org_policy_policy_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[OrgPolicyPolicy]], @Effect.NoError, RIn]
+
+pub fn[R] org_policy_policy_ref(String, stack? : String, stage? : String) -> @Effect.Effect[OrgPolicyPolicy, @Effect.NoError, R]
+
+pub fn[A, R] recaptcha_enterprise_create_assessment(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] recaptcha_enterprise_create_assessment_http() -> @Effect.Layer[@Effect.Provided[@Gcp.CreateAssessmentService], @Effect.NoError, RIn]
+
+pub fn[R : @Gcp.HasProviders] recaptcha_enterprise_firewallpolicy(String, firewallpolicy_id? : &@Alchemy.StringInput, path? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, condition? : &@Alchemy.StringInput, actions? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[RecaptchaEnterpriseFirewallpolicy, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] recaptcha_enterprise_firewallpolicy_json(String, @json.Json) -> @Effect.Effect[RecaptchaEnterpriseFirewallpolicy, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] recaptcha_enterprise_firewallpolicy_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RecaptchaEnterpriseFirewallpolicy]], @Effect.NoError, RIn]
+
+pub fn[R] recaptcha_enterprise_firewallpolicy_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RecaptchaEnterpriseFirewallpolicy, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] recaptcha_enterprise_key(String, key_id? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, testing_options? : &@Alchemy.JsonInput, web_settings? : &@Alchemy.JsonInput, android_settings? : &@Alchemy.JsonInput, ios_settings? : &@Alchemy.JsonInput, express_settings? : &@Alchemy.JsonInput, waf_settings? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[RecaptchaEnterpriseKey, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] recaptcha_enterprise_key_json(String, @json.Json) -> @Effect.Effect[RecaptchaEnterpriseKey, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] recaptcha_enterprise_key_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RecaptchaEnterpriseKey]], @Effect.NoError, RIn]
+
+pub fn[R] recaptcha_enterprise_key_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RecaptchaEnterpriseKey, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_big_query_export(String, dataset~ : &@Alchemy.StringInput, export_id? : &@Alchemy.StringInput, filter? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[SecurityCenterBigQueryExport, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_big_query_export_json(String, @json.Json) -> @Effect.Effect[SecurityCenterBigQueryExport, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] security_center_big_query_export_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecurityCenterBigQueryExport]], @Effect.NoError, RIn]
+
+pub fn[R] security_center_big_query_export_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecurityCenterBigQueryExport, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_event_threat_detection_settings_custom_module(String, type_~ : &@Alchemy.StringInput, module_id? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, enablement_state? : &@Alchemy.StringInput, config? : &@Alchemy.JsonInput, cloud_provider? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[SecurityCenterEventThreatDetectionSettingsCustomModule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_event_threat_detection_settings_custom_module_json(String, @json.Json) -> @Effect.Effect[SecurityCenterEventThreatDetectionSettingsCustomModule, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] security_center_event_threat_detection_settings_custom_module_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecurityCenterEventThreatDetectionSettingsCustomModule]], @Effect.NoError, RIn]
+
+pub fn[R] security_center_event_threat_detection_settings_custom_module_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecurityCenterEventThreatDetectionSettingsCustomModule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_folder_big_query_export(String, dataset~ : &@Alchemy.StringInput, export_id? : &@Alchemy.StringInput, folder? : &@Alchemy.StringInput, filter? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[SecurityCenterFolderBigQueryExport, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_folder_big_query_export_json(String, @json.Json) -> @Effect.Effect[SecurityCenterFolderBigQueryExport, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] security_center_folder_big_query_export_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecurityCenterFolderBigQueryExport]], @Effect.NoError, RIn]
+
+pub fn[R] security_center_folder_big_query_export_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecurityCenterFolderBigQueryExport, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_folder_event_threat_detection_settings_custom_module(String, folder? : &@Alchemy.StringInput, type_? : &@Alchemy.StringInput, config? : &@Alchemy.JsonInput, enablement_state? : &@Alchemy.JsonInput, cloud_provider? : &@Alchemy.JsonInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[SecurityCenterFolderEventThreatDetectionSettingsCustomModule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_folder_event_threat_detection_settings_custom_module_json(String, @json.Json) -> @Effect.Effect[SecurityCenterFolderEventThreatDetectionSettingsCustomModule, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] security_center_folder_event_threat_detection_settings_custom_module_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecurityCenterFolderEventThreatDetectionSettingsCustomModule]], @Effect.NoError, RIn]
+
+pub fn[R] security_center_folder_event_threat_detection_settings_custom_module_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecurityCenterFolderEventThreatDetectionSettingsCustomModule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_folder_mute_config(String, filter~ : &@Alchemy.StringInput, mute_config_id? : &@Alchemy.StringInput, folder? : &@Alchemy.StringInput, type_? : &@Alchemy.JsonInput, expiry_time? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[SecurityCenterFolderMuteConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_folder_mute_config_json(String, @json.Json) -> @Effect.Effect[SecurityCenterFolderMuteConfig, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] security_center_folder_mute_config_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecurityCenterFolderMuteConfig]], @Effect.NoError, RIn]
+
+pub fn[R] security_center_folder_mute_config_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecurityCenterFolderMuteConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_folder_notification_config(String, pubsub_topic~ : &@Alchemy.StringInput, config_id? : &@Alchemy.StringInput, folder? : &@Alchemy.StringInput, filter? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[SecurityCenterFolderNotificationConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_folder_notification_config_json(String, @json.Json) -> @Effect.Effect[SecurityCenterFolderNotificationConfig, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] security_center_folder_notification_config_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecurityCenterFolderNotificationConfig]], @Effect.NoError, RIn]
+
+pub fn[R] security_center_folder_notification_config_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecurityCenterFolderNotificationConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_folder_security_health_analytics_settings_custom_module(String, folder? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, custom_config? : &@Alchemy.JsonInput, enablement_state? : &@Alchemy.JsonInput, cloud_provider? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_folder_security_health_analytics_settings_custom_module_json(String, @json.Json) -> @Effect.Effect[SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] security_center_folder_security_health_analytics_settings_custom_module_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule]], @Effect.NoError, RIn]
+
+pub fn[R] security_center_folder_security_health_analytics_settings_custom_module_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_mute_config(String, filter~ : &@Alchemy.StringInput, mute_config_id? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, type_? : &@Alchemy.StringInput, expiry_time? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[SecurityCenterMuteConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_mute_config_json(String, @json.Json) -> @Effect.Effect[SecurityCenterMuteConfig, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] security_center_mute_config_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecurityCenterMuteConfig]], @Effect.NoError, RIn]
+
+pub fn[R] security_center_mute_config_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecurityCenterMuteConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_notification_config(String, pubsub_topic~ : &@Alchemy.StringInput, config_id? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, streaming_config? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[SecurityCenterNotificationConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_notification_config_json(String, @json.Json) -> @Effect.Effect[SecurityCenterNotificationConfig, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] security_center_notification_config_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecurityCenterNotificationConfig]], @Effect.NoError, RIn]
+
+pub fn[R] security_center_notification_config_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecurityCenterNotificationConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_organization_big_query_export(String, dataset~ : &@Alchemy.StringInput, export_id? : &@Alchemy.StringInput, organization? : &@Alchemy.StringInput, filter? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[SecurityCenterOrganizationBigQueryExport, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_organization_big_query_export_json(String, @json.Json) -> @Effect.Effect[SecurityCenterOrganizationBigQueryExport, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] security_center_organization_big_query_export_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecurityCenterOrganizationBigQueryExport]], @Effect.NoError, RIn]
+
+pub fn[R] security_center_organization_big_query_export_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecurityCenterOrganizationBigQueryExport, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_organization_event_threat_detection_settings_custom_module(String, organization? : &@Alchemy.StringInput, type_? : &@Alchemy.StringInput, config? : &@Alchemy.JsonInput, enablement_state? : &@Alchemy.JsonInput, cloud_provider? : &@Alchemy.JsonInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_organization_event_threat_detection_settings_custom_module_json(String, @json.Json) -> @Effect.Effect[SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] security_center_organization_event_threat_detection_settings_custom_module_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule]], @Effect.NoError, RIn]
+
+pub fn[R] security_center_organization_event_threat_detection_settings_custom_module_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_organization_mute_config(String, filter~ : &@Alchemy.StringInput, mute_config_id? : &@Alchemy.StringInput, organization? : &@Alchemy.StringInput, type_? : &@Alchemy.JsonInput, expiry_time? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[SecurityCenterOrganizationMuteConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_organization_mute_config_json(String, @json.Json) -> @Effect.Effect[SecurityCenterOrganizationMuteConfig, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] security_center_organization_mute_config_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecurityCenterOrganizationMuteConfig]], @Effect.NoError, RIn]
+
+pub fn[R] security_center_organization_mute_config_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecurityCenterOrganizationMuteConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_organizations_notification_config(String, pubsub_topic~ : &@Alchemy.StringInput, config_id? : &@Alchemy.StringInput, organization? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, streaming_config? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[SecurityCenterOrganizationsNotificationConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_organizations_notification_config_json(String, @json.Json) -> @Effect.Effect[SecurityCenterOrganizationsNotificationConfig, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] security_center_organizations_notification_config_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecurityCenterOrganizationsNotificationConfig]], @Effect.NoError, RIn]
+
+pub fn[R] security_center_organizations_notification_config_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecurityCenterOrganizationsNotificationConfig, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_organizations_security_health_analytics_settings_custom_module(String, custom_config~ : &@Alchemy.JsonInput, module_id? : &@Alchemy.StringInput, organization? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, enablement_state? : &@Alchemy.StringInput, cloud_provider? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_organizations_security_health_analytics_settings_custom_module_json(String, @json.Json) -> @Effect.Effect[SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] security_center_organizations_security_health_analytics_settings_custom_module_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule]], @Effect.NoError, RIn]
+
+pub fn[R] security_center_organizations_security_health_analytics_settings_custom_module_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_security_health_analytics_settings_custom_module(String, custom_config~ : &@Alchemy.JsonInput, module_id? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, enablement_state? : &@Alchemy.StringInput, cloud_provider? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[SecurityCenterSecurityHealthAnalyticsSettingsCustomModule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_center_security_health_analytics_settings_custom_module_json(String, @json.Json) -> @Effect.Effect[SecurityCenterSecurityHealthAnalyticsSettingsCustomModule, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] security_center_security_health_analytics_settings_custom_module_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecurityCenterSecurityHealthAnalyticsSettingsCustomModule]], @Effect.NoError, RIn]
+
+pub fn[R] security_center_security_health_analytics_settings_custom_module_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecurityCenterSecurityHealthAnalyticsSettingsCustomModule, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_posture_posture(String, posture_id? : &@Alchemy.StringInput, organization? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, state? : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, annotations? : &@Alchemy.StringMapInput, policy_sets? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[SecurityPosturePosture, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_posture_posture_deployment(String, posture_id~ : &@Alchemy.StringInput, posture_revision_id~ : &@Alchemy.StringInput, posture_deployment_id? : &@Alchemy.StringInput, organization? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, target_resource? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, annotations? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[SecurityPosturePostureDeployment, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_posture_posture_deployment_json(String, @json.Json) -> @Effect.Effect[SecurityPosturePostureDeployment, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] security_posture_posture_deployment_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecurityPosturePostureDeployment]], @Effect.NoError, RIn]
+
+pub fn[R] security_posture_posture_deployment_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecurityPosturePostureDeployment, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] security_posture_posture_json(String, @json.Json) -> @Effect.Effect[SecurityPosturePosture, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] security_posture_posture_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SecurityPosturePosture]], @Effect.NoError, RIn]
+
+pub fn[R] security_posture_posture_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecurityPosturePosture, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] vault_matter(String, matter_id? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, matter_region? : &@Alchemy.JsonInput, state? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[VaultMatter, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] vault_matter_json(String, @json.Json) -> @Effect.Effect[VaultMatter, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] vault_matter_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VaultMatter]], @Effect.NoError, RIn]
+
+pub fn[R] vault_matter_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VaultMatter, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] vault_matters_export(String, matter_id~ : &@Alchemy.StringInput, query~ : &@Alchemy.JsonInput, export_id? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, export_options? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[VaultMattersExport, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] vault_matters_export_json(String, @json.Json) -> @Effect.Effect[VaultMattersExport, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] vault_matters_export_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VaultMattersExport]], @Effect.NoError, RIn]
+
+pub fn[R] vault_matters_export_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VaultMattersExport, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] vault_matters_hold(String, matter_id~ : &@Alchemy.StringInput, corpus~ : &@Alchemy.JsonInput, hold_id? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, accounts? : &@Alchemy.JsonInput, org_unit? : &@Alchemy.JsonInput, query? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[VaultMattersHold, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] vault_matters_hold_json(String, @json.Json) -> @Effect.Effect[VaultMattersHold, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] vault_matters_hold_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VaultMattersHold]], @Effect.NoError, RIn]
+
+pub fn[R] vault_matters_hold_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VaultMattersHold, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] vault_matters_saved_query(String, matter_id~ : &@Alchemy.StringInput, query~ : &@Alchemy.JsonInput, saved_query_id? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[VaultMattersSavedQuery, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] vault_matters_saved_query_json(String, @json.Json) -> @Effect.Effect[VaultMattersSavedQuery, @Effect.NoError, R]
+
+pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] vault_matters_saved_query_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[VaultMattersSavedQuery]], @Effect.NoError, RIn]
+
+pub fn[R] vault_matters_saved_query_ref(String, stack? : String, stage? : String) -> @Effect.Effect[VaultMattersSavedQuery, @Effect.NoError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type AssuredWorkloadsWorkload
+pub fn AssuredWorkloadsWorkload::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AssuredWorkloadsWorkload::billing_account(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AssuredWorkloadsWorkload::compliance_regime(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AssuredWorkloadsWorkload::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AssuredWorkloadsWorkload::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AssuredWorkloadsWorkload::enable_sovereign_controls(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn AssuredWorkloadsWorkload::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AssuredWorkloadsWorkload::fqn(Self) -> String
+pub fn AssuredWorkloadsWorkload::kaj_enrollment_state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AssuredWorkloadsWorkload::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn AssuredWorkloadsWorkload::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AssuredWorkloadsWorkload::logical_id(Self) -> String
+pub fn AssuredWorkloadsWorkload::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AssuredWorkloadsWorkload::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AssuredWorkloadsWorkload::organization_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AssuredWorkloadsWorkload::partner(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AssuredWorkloadsWorkload::partner_permissions(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AssuredWorkloadsWorkload::partner_services_billing_account(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AssuredWorkloadsWorkload::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AssuredWorkloadsWorkload::props_json(Self) -> @json.Json
+pub fn AssuredWorkloadsWorkload::resource_monitoring_enabled(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn AssuredWorkloadsWorkload::resources(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AssuredWorkloadsWorkload::violation_notifications_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn AssuredWorkloadsWorkload::workload_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type BinaryAuthorizationAttestor
+pub fn BinaryAuthorizationAttestor::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BinaryAuthorizationAttestor::attestor_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BinaryAuthorizationAttestor::delegation_service_account_email(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BinaryAuthorizationAttestor::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BinaryAuthorizationAttestor::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BinaryAuthorizationAttestor::fqn(Self) -> String
+pub fn BinaryAuthorizationAttestor::logical_id(Self) -> String
+pub fn BinaryAuthorizationAttestor::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BinaryAuthorizationAttestor::note_reference(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BinaryAuthorizationAttestor::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BinaryAuthorizationAttestor::props_json(Self) -> @json.Json
+pub fn BinaryAuthorizationAttestor::public_keys(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BinaryAuthorizationAttestor::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type BinaryAuthorizationPlatformsPolicy
+pub fn BinaryAuthorizationPlatformsPolicy::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BinaryAuthorizationPlatformsPolicy::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BinaryAuthorizationPlatformsPolicy::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BinaryAuthorizationPlatformsPolicy::fqn(Self) -> String
+pub fn BinaryAuthorizationPlatformsPolicy::gke_policy(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn BinaryAuthorizationPlatformsPolicy::logical_id(Self) -> String
+pub fn BinaryAuthorizationPlatformsPolicy::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BinaryAuthorizationPlatformsPolicy::platform(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BinaryAuthorizationPlatformsPolicy::policy_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BinaryAuthorizationPlatformsPolicy::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BinaryAuthorizationPlatformsPolicy::props_json(Self) -> @json.Json
+pub fn BinaryAuthorizationPlatformsPolicy::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type CloudIdentityDevice
+pub fn CloudIdentityDevice::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudIdentityDevice::asset_tag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityDevice::compromised_state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityDevice::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityDevice::customer(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudIdentityDevice::device_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityDevice::device_resource_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudIdentityDevice::device_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityDevice::encryption_state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityDevice::fqn(Self) -> String
+pub fn CloudIdentityDevice::hostname(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityDevice::last_sync_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityDevice::logical_id(Self) -> String
+pub fn CloudIdentityDevice::management_state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityDevice::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudIdentityDevice::owner_type(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityDevice::props_json(Self) -> @json.Json
+pub fn CloudIdentityDevice::serial_number(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityDevice::wifi_mac_addresses(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+
+#external
+pub type CloudIdentityGroup
+pub fn CloudIdentityGroup::additional_group_keys(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudIdentityGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudIdentityGroup::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityGroup::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityGroup::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityGroup::fqn(Self) -> String
+pub fn CloudIdentityGroup::group_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudIdentityGroup::group_key_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudIdentityGroup::group_key_namespace(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityGroup::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn CloudIdentityGroup::logical_id(Self) -> String
+pub fn CloudIdentityGroup::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudIdentityGroup::parent(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudIdentityGroup::props_json(Self) -> @json.Json
+pub fn CloudIdentityGroup::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type CloudIdentityGroupsMembership
+pub fn CloudIdentityGroupsMembership::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudIdentityGroupsMembership::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityGroupsMembership::delivery_setting(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityGroupsMembership::fqn(Self) -> String
+pub fn CloudIdentityGroupsMembership::logical_id(Self) -> String
+pub fn CloudIdentityGroupsMembership::member_key_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudIdentityGroupsMembership::member_key_namespace(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityGroupsMembership::membership_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudIdentityGroupsMembership::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudIdentityGroupsMembership::parent(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudIdentityGroupsMembership::props_json(Self) -> @json.Json
+pub fn CloudIdentityGroupsMembership::roles(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudIdentityGroupsMembership::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityGroupsMembership::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type CloudIdentityInboundOidcSsoProfile
+pub fn CloudIdentityInboundOidcSsoProfile::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudIdentityInboundOidcSsoProfile::customer(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityInboundOidcSsoProfile::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityInboundOidcSsoProfile::fqn(Self) -> String
+pub fn CloudIdentityInboundOidcSsoProfile::idp_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudIdentityInboundOidcSsoProfile::logical_id(Self) -> String
+pub fn CloudIdentityInboundOidcSsoProfile::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudIdentityInboundOidcSsoProfile::profile_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudIdentityInboundOidcSsoProfile::props_json(Self) -> @json.Json
+pub fn CloudIdentityInboundOidcSsoProfile::rp_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type CloudIdentityInboundSamlSsoProfile
+pub fn CloudIdentityInboundSamlSsoProfile::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudIdentityInboundSamlSsoProfile::assertion_consumer_service_uri(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityInboundSamlSsoProfile::customer(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityInboundSamlSsoProfile::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityInboundSamlSsoProfile::fqn(Self) -> String
+pub fn CloudIdentityInboundSamlSsoProfile::idp_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudIdentityInboundSamlSsoProfile::logical_id(Self) -> String
+pub fn CloudIdentityInboundSamlSsoProfile::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudIdentityInboundSamlSsoProfile::profile_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudIdentityInboundSamlSsoProfile::props_json(Self) -> @json.Json
+pub fn CloudIdentityInboundSamlSsoProfile::sp_entity_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type CloudIdentityInboundSsoAssignment
+pub fn CloudIdentityInboundSsoAssignment::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudIdentityInboundSsoAssignment::assignment_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudIdentityInboundSsoAssignment::customer(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityInboundSsoAssignment::fqn(Self) -> String
+pub fn CloudIdentityInboundSsoAssignment::logical_id(Self) -> String
+pub fn CloudIdentityInboundSsoAssignment::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudIdentityInboundSsoAssignment::oidc_sso_info(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudIdentityInboundSsoAssignment::props_json(Self) -> @json.Json
+pub fn CloudIdentityInboundSsoAssignment::rank(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn CloudIdentityInboundSsoAssignment::saml_sso_info(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudIdentityInboundSsoAssignment::sign_in_behavior(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudIdentityInboundSsoAssignment::sso_mode(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityInboundSsoAssignment::target_group(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn CloudIdentityInboundSsoAssignment::target_org_unit(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DLPContentPolicy
+pub fn DLPContentPolicy::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPContentPolicy::content_policy_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPContentPolicy::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPContentPolicy::default_action(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPContentPolicy::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPContentPolicy::failed_to_scan_supported_file_type(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPContentPolicy::fqn(Self) -> String
+pub fn DLPContentPolicy::input_too_large(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPContentPolicy::inspect_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPContentPolicy::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPContentPolicy::logging_configs(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPContentPolicy::logical_id(Self) -> String
+pub fn DLPContentPolicy::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPContentPolicy::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPContentPolicy::props_json(Self) -> @json.Json
+pub fn DLPContentPolicy::rules(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPContentPolicy::unsupported_file_type(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPContentPolicy::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DLPDeidentifyTemplate
+pub fn DLPDeidentifyTemplate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPDeidentifyTemplate::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPDeidentifyTemplate::deidentify_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPDeidentifyTemplate::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPDeidentifyTemplate::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPDeidentifyTemplate::fqn(Self) -> String
+pub fn DLPDeidentifyTemplate::logical_id(Self) -> String
+pub fn DLPDeidentifyTemplate::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPDeidentifyTemplate::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPDeidentifyTemplate::props_json(Self) -> @json.Json
+pub fn DLPDeidentifyTemplate::template_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPDeidentifyTemplate::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DLPDiscoveryConfig
+pub fn DLPDiscoveryConfig::actions(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPDiscoveryConfig::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPDiscoveryConfig::config_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPDiscoveryConfig::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPDiscoveryConfig::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPDiscoveryConfig::fqn(Self) -> String
+pub fn DLPDiscoveryConfig::inspect_templates(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn DLPDiscoveryConfig::last_run_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPDiscoveryConfig::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPDiscoveryConfig::logical_id(Self) -> String
+pub fn DLPDiscoveryConfig::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPDiscoveryConfig::processing_location(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPDiscoveryConfig::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPDiscoveryConfig::props_json(Self) -> @json.Json
+pub fn DLPDiscoveryConfig::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPDiscoveryConfig::targets(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPDiscoveryConfig::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DLPInspectTemplate
+pub fn DLPInspectTemplate::allow_limited_availability_info_types(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn DLPInspectTemplate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPInspectTemplate::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPInspectTemplate::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPInspectTemplate::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPInspectTemplate::fqn(Self) -> String
+pub fn DLPInspectTemplate::inspect_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPInspectTemplate::logical_id(Self) -> String
+pub fn DLPInspectTemplate::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPInspectTemplate::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPInspectTemplate::props_json(Self) -> @json.Json
+pub fn DLPInspectTemplate::template_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPInspectTemplate::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DLPJobTrigger
+pub fn DLPJobTrigger::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPJobTrigger::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPJobTrigger::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPJobTrigger::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPJobTrigger::fqn(Self) -> String
+pub fn DLPJobTrigger::inspect_job(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPJobTrigger::last_run_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPJobTrigger::logical_id(Self) -> String
+pub fn DLPJobTrigger::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPJobTrigger::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPJobTrigger::props_json(Self) -> @json.Json
+pub fn DLPJobTrigger::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPJobTrigger::trigger_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPJobTrigger::triggers(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPJobTrigger::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DLPLocationsDeidentifyTemplate
+pub fn DLPLocationsDeidentifyTemplate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPLocationsDeidentifyTemplate::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsDeidentifyTemplate::deidentify_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPLocationsDeidentifyTemplate::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsDeidentifyTemplate::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsDeidentifyTemplate::fqn(Self) -> String
+pub fn DLPLocationsDeidentifyTemplate::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPLocationsDeidentifyTemplate::logical_id(Self) -> String
+pub fn DLPLocationsDeidentifyTemplate::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPLocationsDeidentifyTemplate::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPLocationsDeidentifyTemplate::props_json(Self) -> @json.Json
+pub fn DLPLocationsDeidentifyTemplate::template_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPLocationsDeidentifyTemplate::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DLPLocationsDlpJob
+pub fn DLPLocationsDlpJob::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPLocationsDlpJob::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsDlpJob::end_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsDlpJob::fqn(Self) -> String
+pub fn DLPLocationsDlpJob::inspect_job(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPLocationsDlpJob::job_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPLocationsDlpJob::job_trigger_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsDlpJob::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPLocationsDlpJob::logical_id(Self) -> String
+pub fn DLPLocationsDlpJob::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPLocationsDlpJob::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPLocationsDlpJob::props_json(Self) -> @json.Json
+pub fn DLPLocationsDlpJob::risk_job(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPLocationsDlpJob::start_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsDlpJob::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsDlpJob::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DLPLocationsInspectTemplate
+pub fn DLPLocationsInspectTemplate::allow_limited_availability_info_types(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn DLPLocationsInspectTemplate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPLocationsInspectTemplate::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsInspectTemplate::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsInspectTemplate::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsInspectTemplate::fqn(Self) -> String
+pub fn DLPLocationsInspectTemplate::inspect_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPLocationsInspectTemplate::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPLocationsInspectTemplate::logical_id(Self) -> String
+pub fn DLPLocationsInspectTemplate::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPLocationsInspectTemplate::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPLocationsInspectTemplate::props_json(Self) -> @json.Json
+pub fn DLPLocationsInspectTemplate::template_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPLocationsInspectTemplate::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DLPLocationsJobTrigger
+pub fn DLPLocationsJobTrigger::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPLocationsJobTrigger::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsJobTrigger::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsJobTrigger::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsJobTrigger::fqn(Self) -> String
+pub fn DLPLocationsJobTrigger::inspect_job(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPLocationsJobTrigger::last_run_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsJobTrigger::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPLocationsJobTrigger::logical_id(Self) -> String
+pub fn DLPLocationsJobTrigger::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPLocationsJobTrigger::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPLocationsJobTrigger::props_json(Self) -> @json.Json
+pub fn DLPLocationsJobTrigger::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsJobTrigger::trigger_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPLocationsJobTrigger::triggers(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPLocationsJobTrigger::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DLPLocationsStoredInfoType
+pub fn DLPLocationsStoredInfoType::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPLocationsStoredInfoType::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsStoredInfoType::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsStoredInfoType::dictionary(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPLocationsStoredInfoType::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsStoredInfoType::fqn(Self) -> String
+pub fn DLPLocationsStoredInfoType::large_custom_dictionary(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPLocationsStoredInfoType::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPLocationsStoredInfoType::logical_id(Self) -> String
+pub fn DLPLocationsStoredInfoType::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPLocationsStoredInfoType::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPLocationsStoredInfoType::props_json(Self) -> @json.Json
+pub fn DLPLocationsStoredInfoType::regex(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPLocationsStoredInfoType::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPLocationsStoredInfoType::stored_info_type_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type DLPOrganizationStoredInfoType
+pub fn DLPOrganizationStoredInfoType::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPOrganizationStoredInfoType::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationStoredInfoType::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationStoredInfoType::dictionary(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPOrganizationStoredInfoType::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationStoredInfoType::fqn(Self) -> String
+pub fn DLPOrganizationStoredInfoType::large_custom_dictionary(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPOrganizationStoredInfoType::logical_id(Self) -> String
+pub fn DLPOrganizationStoredInfoType::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationStoredInfoType::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationStoredInfoType::organization_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationStoredInfoType::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationStoredInfoType::props_json(Self) -> @json.Json
+pub fn DLPOrganizationStoredInfoType::regex(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPOrganizationStoredInfoType::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationStoredInfoType::stored_info_type_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type DLPOrganizationsDeidentifyTemplate
+pub fn DLPOrganizationsDeidentifyTemplate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPOrganizationsDeidentifyTemplate::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsDeidentifyTemplate::deidentify_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPOrganizationsDeidentifyTemplate::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsDeidentifyTemplate::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsDeidentifyTemplate::fqn(Self) -> String
+pub fn DLPOrganizationsDeidentifyTemplate::logical_id(Self) -> String
+pub fn DLPOrganizationsDeidentifyTemplate::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsDeidentifyTemplate::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsDeidentifyTemplate::organization_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsDeidentifyTemplate::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsDeidentifyTemplate::props_json(Self) -> @json.Json
+pub fn DLPOrganizationsDeidentifyTemplate::template_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsDeidentifyTemplate::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DLPOrganizationsInspectTemplate
+pub fn DLPOrganizationsInspectTemplate::allow_limited_availability_info_types(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn DLPOrganizationsInspectTemplate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPOrganizationsInspectTemplate::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsInspectTemplate::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsInspectTemplate::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsInspectTemplate::fqn(Self) -> String
+pub fn DLPOrganizationsInspectTemplate::inspect_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPOrganizationsInspectTemplate::logical_id(Self) -> String
+pub fn DLPOrganizationsInspectTemplate::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsInspectTemplate::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsInspectTemplate::organization_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsInspectTemplate::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsInspectTemplate::props_json(Self) -> @json.Json
+pub fn DLPOrganizationsInspectTemplate::template_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsInspectTemplate::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DLPOrganizationsLocationsConnection
+pub fn DLPOrganizationsLocationsConnection::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPOrganizationsLocationsConnection::cloud_sql(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsConnection::connection_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsConnection::errors(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsConnection::fqn(Self) -> String
+pub fn DLPOrganizationsLocationsConnection::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsConnection::logical_id(Self) -> String
+pub fn DLPOrganizationsLocationsConnection::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsConnection::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsConnection::organization_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsConnection::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsConnection::props_json(Self) -> @json.Json
+pub fn DLPOrganizationsLocationsConnection::state(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type DLPOrganizationsLocationsDeidentifyTemplate
+pub fn DLPOrganizationsLocationsDeidentifyTemplate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPOrganizationsLocationsDeidentifyTemplate::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDeidentifyTemplate::deidentify_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDeidentifyTemplate::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDeidentifyTemplate::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDeidentifyTemplate::fqn(Self) -> String
+pub fn DLPOrganizationsLocationsDeidentifyTemplate::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDeidentifyTemplate::logical_id(Self) -> String
+pub fn DLPOrganizationsLocationsDeidentifyTemplate::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDeidentifyTemplate::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDeidentifyTemplate::organization_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDeidentifyTemplate::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDeidentifyTemplate::props_json(Self) -> @json.Json
+pub fn DLPOrganizationsLocationsDeidentifyTemplate::template_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDeidentifyTemplate::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DLPOrganizationsLocationsDiscoveryConfig
+pub fn DLPOrganizationsLocationsDiscoveryConfig::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPOrganizationsLocationsDiscoveryConfig::config_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDiscoveryConfig::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDiscoveryConfig::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDiscoveryConfig::fqn(Self) -> String
+pub fn DLPOrganizationsLocationsDiscoveryConfig::inspect_templates(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDiscoveryConfig::last_run_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDiscoveryConfig::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDiscoveryConfig::logical_id(Self) -> String
+pub fn DLPOrganizationsLocationsDiscoveryConfig::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDiscoveryConfig::org_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDiscoveryConfig::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDiscoveryConfig::organization_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDiscoveryConfig::other_cloud_starting_location(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDiscoveryConfig::processing_location(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDiscoveryConfig::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDiscoveryConfig::props_json(Self) -> @json.Json
+pub fn DLPOrganizationsLocationsDiscoveryConfig::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDiscoveryConfig::targets(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsDiscoveryConfig::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DLPOrganizationsLocationsInspectTemplate
+pub fn DLPOrganizationsLocationsInspectTemplate::allow_limited_availability_info_types(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsInspectTemplate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPOrganizationsLocationsInspectTemplate::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsInspectTemplate::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsInspectTemplate::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsInspectTemplate::fqn(Self) -> String
+pub fn DLPOrganizationsLocationsInspectTemplate::inspect_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsInspectTemplate::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsInspectTemplate::logical_id(Self) -> String
+pub fn DLPOrganizationsLocationsInspectTemplate::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsInspectTemplate::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsInspectTemplate::organization_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsInspectTemplate::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsInspectTemplate::props_json(Self) -> @json.Json
+pub fn DLPOrganizationsLocationsInspectTemplate::template_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsInspectTemplate::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DLPOrganizationsLocationsJobTrigger
+pub fn DLPOrganizationsLocationsJobTrigger::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPOrganizationsLocationsJobTrigger::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsJobTrigger::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsJobTrigger::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsJobTrigger::fqn(Self) -> String
+pub fn DLPOrganizationsLocationsJobTrigger::inspect_job(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsJobTrigger::last_run_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsJobTrigger::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsJobTrigger::logical_id(Self) -> String
+pub fn DLPOrganizationsLocationsJobTrigger::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsJobTrigger::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsJobTrigger::organization_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsJobTrigger::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsJobTrigger::props_json(Self) -> @json.Json
+pub fn DLPOrganizationsLocationsJobTrigger::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsJobTrigger::trigger_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsJobTrigger::triggers(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsJobTrigger::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type DLPOrganizationsLocationsStoredInfoType
+pub fn DLPOrganizationsLocationsStoredInfoType::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPOrganizationsLocationsStoredInfoType::config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsStoredInfoType::current_version(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsStoredInfoType::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsStoredInfoType::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsStoredInfoType::fqn(Self) -> String
+pub fn DLPOrganizationsLocationsStoredInfoType::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsStoredInfoType::logical_id(Self) -> String
+pub fn DLPOrganizationsLocationsStoredInfoType::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsStoredInfoType::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsStoredInfoType::organization_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsStoredInfoType::pending_versions(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsStoredInfoType::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsStoredInfoType::props_json(Self) -> @json.Json
+pub fn DLPOrganizationsLocationsStoredInfoType::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPOrganizationsLocationsStoredInfoType::stored_info_type_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type DLPStoredInfoType
+pub fn DLPStoredInfoType::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DLPStoredInfoType::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPStoredInfoType::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPStoredInfoType::dictionary(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPStoredInfoType::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPStoredInfoType::fqn(Self) -> String
+pub fn DLPStoredInfoType::large_custom_dictionary(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPStoredInfoType::logical_id(Self) -> String
+pub fn DLPStoredInfoType::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPStoredInfoType::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DLPStoredInfoType::props_json(Self) -> @json.Json
+pub fn DLPStoredInfoType::regex(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DLPStoredInfoType::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DLPStoredInfoType::stored_info_type_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type DlpJob
+pub fn DlpJob::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DlpJob::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DlpJob::end_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DlpJob::fqn(Self) -> String
+pub fn DlpJob::inspect_job(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn DlpJob::job_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DlpJob::job_trigger_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DlpJob::logical_id(Self) -> String
+pub fn DlpJob::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DlpJob::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DlpJob::props_json(Self) -> @json.Json
+pub fn DlpJob::start_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DlpJob::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DlpJob::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type IAPBrandsIdentityAwareProxyClient
+pub fn IAPBrandsIdentityAwareProxyClient::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn IAPBrandsIdentityAwareProxyClient::brand(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IAPBrandsIdentityAwareProxyClient::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IAPBrandsIdentityAwareProxyClient::fqn(Self) -> String
+pub fn IAPBrandsIdentityAwareProxyClient::identity_aware_proxy_client_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IAPBrandsIdentityAwareProxyClient::logical_id(Self) -> String
+pub fn IAPBrandsIdentityAwareProxyClient::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IAPBrandsIdentityAwareProxyClient::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IAPBrandsIdentityAwareProxyClient::props_json(Self) -> @json.Json
+pub fn IAPBrandsIdentityAwareProxyClient::secret(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type IapDestGroup
+pub fn IapDestGroup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn IapDestGroup::cidrs(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn IapDestGroup::dest_group_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IapDestGroup::fqdns(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn IapDestGroup::fqn(Self) -> String
+pub fn IapDestGroup::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IapDestGroup::logical_id(Self) -> String
+pub fn IapDestGroup::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IapDestGroup::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IapDestGroup::props_json(Self) -> @json.Json
+
+#external
+pub type ManagedIdentitiesDomain
+pub fn ManagedIdentitiesDomain::admin(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomain::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ManagedIdentitiesDomain::audit_logs_enabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomain::authorized_networks(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn ManagedIdentitiesDomain::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomain::domain_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomain::fqdn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomain::fqn(Self) -> String
+pub fn ManagedIdentitiesDomain::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ManagedIdentitiesDomain::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomain::locations(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn ManagedIdentitiesDomain::logical_id(Self) -> String
+pub fn ManagedIdentitiesDomain::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomain::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomain::props_json(Self) -> @json.Json
+pub fn ManagedIdentitiesDomain::reserved_ip_range(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomain::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomain::status_message(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomain::trusts(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomain::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type ManagedIdentitiesDomainsBackup
+pub fn ManagedIdentitiesDomainsBackup::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ManagedIdentitiesDomainsBackup::backup_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomainsBackup::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomainsBackup::domain(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomainsBackup::fqn(Self) -> String
+pub fn ManagedIdentitiesDomainsBackup::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ManagedIdentitiesDomainsBackup::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomainsBackup::logical_id(Self) -> String
+pub fn ManagedIdentitiesDomainsBackup::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomainsBackup::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomainsBackup::props_json(Self) -> @json.Json
+pub fn ManagedIdentitiesDomainsBackup::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomainsBackup::status_message(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomainsBackup::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ManagedIdentitiesDomainsBackup::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type ManagedIdentitiesPeering
+pub fn ManagedIdentitiesPeering::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ManagedIdentitiesPeering::authorized_network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ManagedIdentitiesPeering::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ManagedIdentitiesPeering::domain_resource(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ManagedIdentitiesPeering::fqn(Self) -> String
+pub fn ManagedIdentitiesPeering::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn ManagedIdentitiesPeering::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ManagedIdentitiesPeering::logical_id(Self) -> String
+pub fn ManagedIdentitiesPeering::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ManagedIdentitiesPeering::peering_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ManagedIdentitiesPeering::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ManagedIdentitiesPeering::props_json(Self) -> @json.Json
+pub fn ManagedIdentitiesPeering::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ManagedIdentitiesPeering::status_message(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn ManagedIdentitiesPeering::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type OrgPolicyCustomConstraint
+pub fn OrgPolicyCustomConstraint::action_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OrgPolicyCustomConstraint::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn OrgPolicyCustomConstraint::condition(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OrgPolicyCustomConstraint::constraint_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OrgPolicyCustomConstraint::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OrgPolicyCustomConstraint::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OrgPolicyCustomConstraint::fqn(Self) -> String
+pub fn OrgPolicyCustomConstraint::logical_id(Self) -> String
+pub fn OrgPolicyCustomConstraint::method_types(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn OrgPolicyCustomConstraint::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OrgPolicyCustomConstraint::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OrgPolicyCustomConstraint::organization_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OrgPolicyCustomConstraint::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OrgPolicyCustomConstraint::props_json(Self) -> @json.Json
+pub fn OrgPolicyCustomConstraint::resource_types(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn OrgPolicyCustomConstraint::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type OrgPolicyPolicy
+pub fn OrgPolicyPolicy::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn OrgPolicyPolicy::constraint(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OrgPolicyPolicy::dry_run_spec(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn OrgPolicyPolicy::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn OrgPolicyPolicy::fqn(Self) -> String
+pub fn OrgPolicyPolicy::logical_id(Self) -> String
+pub fn OrgPolicyPolicy::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OrgPolicyPolicy::parent(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OrgPolicyPolicy::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn OrgPolicyPolicy::props_json(Self) -> @json.Json
+pub fn OrgPolicyPolicy::spec(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn OrgPolicyPolicy::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type RecaptchaEnterpriseFirewallpolicy
+pub fn RecaptchaEnterpriseFirewallpolicy::actions(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn RecaptchaEnterpriseFirewallpolicy::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RecaptchaEnterpriseFirewallpolicy::condition(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RecaptchaEnterpriseFirewallpolicy::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RecaptchaEnterpriseFirewallpolicy::firewallpolicy_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RecaptchaEnterpriseFirewallpolicy::fqn(Self) -> String
+pub fn RecaptchaEnterpriseFirewallpolicy::logical_id(Self) -> String
+pub fn RecaptchaEnterpriseFirewallpolicy::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RecaptchaEnterpriseFirewallpolicy::path(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RecaptchaEnterpriseFirewallpolicy::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RecaptchaEnterpriseFirewallpolicy::props_json(Self) -> @json.Json
+
+#external
+pub type RecaptchaEnterpriseKey
+pub fn RecaptchaEnterpriseKey::android_settings(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn RecaptchaEnterpriseKey::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RecaptchaEnterpriseKey::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RecaptchaEnterpriseKey::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RecaptchaEnterpriseKey::express_settings(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn RecaptchaEnterpriseKey::fqn(Self) -> String
+pub fn RecaptchaEnterpriseKey::ios_settings(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn RecaptchaEnterpriseKey::key_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RecaptchaEnterpriseKey::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn RecaptchaEnterpriseKey::logical_id(Self) -> String
+pub fn RecaptchaEnterpriseKey::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RecaptchaEnterpriseKey::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RecaptchaEnterpriseKey::props_json(Self) -> @json.Json
+pub fn RecaptchaEnterpriseKey::testing_options(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn RecaptchaEnterpriseKey::waf_settings(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn RecaptchaEnterpriseKey::web_settings(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type SecurityCenterBigQueryExport
+pub fn SecurityCenterBigQueryExport::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecurityCenterBigQueryExport::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterBigQueryExport::dataset(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterBigQueryExport::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterBigQueryExport::export_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterBigQueryExport::filter(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterBigQueryExport::fqn(Self) -> String
+pub fn SecurityCenterBigQueryExport::logical_id(Self) -> String
+pub fn SecurityCenterBigQueryExport::most_recent_editor(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterBigQueryExport::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterBigQueryExport::principal(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterBigQueryExport::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterBigQueryExport::props_json(Self) -> @json.Json
+pub fn SecurityCenterBigQueryExport::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SecurityCenterEventThreatDetectionSettingsCustomModule
+pub fn SecurityCenterEventThreatDetectionSettingsCustomModule::ancestor_module(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterEventThreatDetectionSettingsCustomModule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecurityCenterEventThreatDetectionSettingsCustomModule::cloud_provider(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterEventThreatDetectionSettingsCustomModule::config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn SecurityCenterEventThreatDetectionSettingsCustomModule::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterEventThreatDetectionSettingsCustomModule::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterEventThreatDetectionSettingsCustomModule::enablement_state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterEventThreatDetectionSettingsCustomModule::fqn(Self) -> String
+pub fn SecurityCenterEventThreatDetectionSettingsCustomModule::last_editor(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterEventThreatDetectionSettingsCustomModule::logical_id(Self) -> String
+pub fn SecurityCenterEventThreatDetectionSettingsCustomModule::module_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterEventThreatDetectionSettingsCustomModule::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterEventThreatDetectionSettingsCustomModule::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterEventThreatDetectionSettingsCustomModule::props_json(Self) -> @json.Json
+pub fn SecurityCenterEventThreatDetectionSettingsCustomModule::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterEventThreatDetectionSettingsCustomModule::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SecurityCenterFolderBigQueryExport
+pub fn SecurityCenterFolderBigQueryExport::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecurityCenterFolderBigQueryExport::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderBigQueryExport::dataset(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderBigQueryExport::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderBigQueryExport::export_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderBigQueryExport::filter(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderBigQueryExport::folder(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderBigQueryExport::folder_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderBigQueryExport::fqn(Self) -> String
+pub fn SecurityCenterFolderBigQueryExport::logical_id(Self) -> String
+pub fn SecurityCenterFolderBigQueryExport::most_recent_editor(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderBigQueryExport::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderBigQueryExport::principal(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderBigQueryExport::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderBigQueryExport::props_json(Self) -> @json.Json
+pub fn SecurityCenterFolderBigQueryExport::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SecurityCenterFolderEventThreatDetectionSettingsCustomModule
+pub fn SecurityCenterFolderEventThreatDetectionSettingsCustomModule::ancestor_module(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderEventThreatDetectionSettingsCustomModule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecurityCenterFolderEventThreatDetectionSettingsCustomModule::cloud_provider(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderEventThreatDetectionSettingsCustomModule::config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn SecurityCenterFolderEventThreatDetectionSettingsCustomModule::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderEventThreatDetectionSettingsCustomModule::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderEventThreatDetectionSettingsCustomModule::enablement_state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderEventThreatDetectionSettingsCustomModule::folder(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderEventThreatDetectionSettingsCustomModule::folder_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderEventThreatDetectionSettingsCustomModule::fqn(Self) -> String
+pub fn SecurityCenterFolderEventThreatDetectionSettingsCustomModule::last_editor(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderEventThreatDetectionSettingsCustomModule::logical_id(Self) -> String
+pub fn SecurityCenterFolderEventThreatDetectionSettingsCustomModule::module_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderEventThreatDetectionSettingsCustomModule::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderEventThreatDetectionSettingsCustomModule::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderEventThreatDetectionSettingsCustomModule::props_json(Self) -> @json.Json
+pub fn SecurityCenterFolderEventThreatDetectionSettingsCustomModule::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderEventThreatDetectionSettingsCustomModule::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SecurityCenterFolderMuteConfig
+pub fn SecurityCenterFolderMuteConfig::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecurityCenterFolderMuteConfig::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderMuteConfig::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderMuteConfig::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderMuteConfig::expiry_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderMuteConfig::filter(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderMuteConfig::folder(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderMuteConfig::folder_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderMuteConfig::fqn(Self) -> String
+pub fn SecurityCenterFolderMuteConfig::logical_id(Self) -> String
+pub fn SecurityCenterFolderMuteConfig::most_recent_editor(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderMuteConfig::mute_config_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderMuteConfig::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderMuteConfig::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderMuteConfig::props_json(Self) -> @json.Json
+pub fn SecurityCenterFolderMuteConfig::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderMuteConfig::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SecurityCenterFolderNotificationConfig
+pub fn SecurityCenterFolderNotificationConfig::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecurityCenterFolderNotificationConfig::config_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderNotificationConfig::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderNotificationConfig::filter(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderNotificationConfig::folder(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderNotificationConfig::folder_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderNotificationConfig::fqn(Self) -> String
+pub fn SecurityCenterFolderNotificationConfig::logical_id(Self) -> String
+pub fn SecurityCenterFolderNotificationConfig::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderNotificationConfig::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderNotificationConfig::props_json(Self) -> @json.Json
+pub fn SecurityCenterFolderNotificationConfig::pubsub_topic(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderNotificationConfig::service_account(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule
+pub fn SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule::ancestor_module(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule::cloud_provider(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule::custom_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule::enablement_state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule::folder(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule::folder_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule::fqn(Self) -> String
+pub fn SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule::last_editor(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule::logical_id(Self) -> String
+pub fn SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule::module_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule::props_json(Self) -> @json.Json
+pub fn SecurityCenterFolderSecurityHealthAnalyticsSettingsCustomModule::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SecurityCenterMuteConfig
+pub fn SecurityCenterMuteConfig::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecurityCenterMuteConfig::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterMuteConfig::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterMuteConfig::expiry_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterMuteConfig::filter(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterMuteConfig::fqn(Self) -> String
+pub fn SecurityCenterMuteConfig::logical_id(Self) -> String
+pub fn SecurityCenterMuteConfig::most_recent_editor(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterMuteConfig::mute_config_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterMuteConfig::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterMuteConfig::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterMuteConfig::props_json(Self) -> @json.Json
+pub fn SecurityCenterMuteConfig::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterMuteConfig::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SecurityCenterNotificationConfig
+pub fn SecurityCenterNotificationConfig::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecurityCenterNotificationConfig::config_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterNotificationConfig::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterNotificationConfig::fqn(Self) -> String
+pub fn SecurityCenterNotificationConfig::logical_id(Self) -> String
+pub fn SecurityCenterNotificationConfig::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterNotificationConfig::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterNotificationConfig::props_json(Self) -> @json.Json
+pub fn SecurityCenterNotificationConfig::pubsub_topic(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterNotificationConfig::service_account(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterNotificationConfig::streaming_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type SecurityCenterOrganizationBigQueryExport
+pub fn SecurityCenterOrganizationBigQueryExport::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecurityCenterOrganizationBigQueryExport::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationBigQueryExport::dataset(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationBigQueryExport::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationBigQueryExport::export_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationBigQueryExport::filter(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationBigQueryExport::fqn(Self) -> String
+pub fn SecurityCenterOrganizationBigQueryExport::logical_id(Self) -> String
+pub fn SecurityCenterOrganizationBigQueryExport::most_recent_editor(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationBigQueryExport::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationBigQueryExport::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationBigQueryExport::organization_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationBigQueryExport::principal(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationBigQueryExport::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationBigQueryExport::props_json(Self) -> @json.Json
+pub fn SecurityCenterOrganizationBigQueryExport::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule
+pub fn SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule::ancestor_module(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule::cloud_provider(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule::config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule::enablement_state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule::fqn(Self) -> String
+pub fn SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule::last_editor(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule::logical_id(Self) -> String
+pub fn SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule::module_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule::organization_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule::props_json(Self) -> @json.Json
+pub fn SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationEventThreatDetectionSettingsCustomModule::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SecurityCenterOrganizationMuteConfig
+pub fn SecurityCenterOrganizationMuteConfig::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecurityCenterOrganizationMuteConfig::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationMuteConfig::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationMuteConfig::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationMuteConfig::expiry_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationMuteConfig::filter(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationMuteConfig::fqn(Self) -> String
+pub fn SecurityCenterOrganizationMuteConfig::logical_id(Self) -> String
+pub fn SecurityCenterOrganizationMuteConfig::most_recent_editor(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationMuteConfig::mute_config_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationMuteConfig::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationMuteConfig::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationMuteConfig::organization_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationMuteConfig::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationMuteConfig::props_json(Self) -> @json.Json
+pub fn SecurityCenterOrganizationMuteConfig::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationMuteConfig::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SecurityCenterOrganizationsNotificationConfig
+pub fn SecurityCenterOrganizationsNotificationConfig::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecurityCenterOrganizationsNotificationConfig::config_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationsNotificationConfig::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationsNotificationConfig::fqn(Self) -> String
+pub fn SecurityCenterOrganizationsNotificationConfig::logical_id(Self) -> String
+pub fn SecurityCenterOrganizationsNotificationConfig::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationsNotificationConfig::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationsNotificationConfig::organization_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationsNotificationConfig::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationsNotificationConfig::props_json(Self) -> @json.Json
+pub fn SecurityCenterOrganizationsNotificationConfig::pubsub_topic(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationsNotificationConfig::service_account(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationsNotificationConfig::streaming_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule
+pub fn SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule::ancestor_module(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule::cloud_provider(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule::custom_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule::enablement_state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule::fqn(Self) -> String
+pub fn SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule::last_editor(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule::logical_id(Self) -> String
+pub fn SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule::module_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule::organization_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule::props_json(Self) -> @json.Json
+pub fn SecurityCenterOrganizationsSecurityHealthAnalyticsSettingsCustomModule::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SecurityCenterSecurityHealthAnalyticsSettingsCustomModule
+pub fn SecurityCenterSecurityHealthAnalyticsSettingsCustomModule::ancestor_module(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterSecurityHealthAnalyticsSettingsCustomModule::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecurityCenterSecurityHealthAnalyticsSettingsCustomModule::cloud_provider(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterSecurityHealthAnalyticsSettingsCustomModule::custom_config(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn SecurityCenterSecurityHealthAnalyticsSettingsCustomModule::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterSecurityHealthAnalyticsSettingsCustomModule::enablement_state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterSecurityHealthAnalyticsSettingsCustomModule::fqn(Self) -> String
+pub fn SecurityCenterSecurityHealthAnalyticsSettingsCustomModule::last_editor(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityCenterSecurityHealthAnalyticsSettingsCustomModule::logical_id(Self) -> String
+pub fn SecurityCenterSecurityHealthAnalyticsSettingsCustomModule::module_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterSecurityHealthAnalyticsSettingsCustomModule::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterSecurityHealthAnalyticsSettingsCustomModule::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityCenterSecurityHealthAnalyticsSettingsCustomModule::props_json(Self) -> @json.Json
+pub fn SecurityCenterSecurityHealthAnalyticsSettingsCustomModule::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SecurityPosturePosture
+pub fn SecurityPosturePosture::annotations(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn SecurityPosturePosture::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecurityPosturePosture::categories(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn SecurityPosturePosture::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityPosturePosture::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityPosturePosture::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityPosturePosture::fqn(Self) -> String
+pub fn SecurityPosturePosture::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityPosturePosture::logical_id(Self) -> String
+pub fn SecurityPosturePosture::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityPosturePosture::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityPosturePosture::organization_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityPosturePosture::policy_sets(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn SecurityPosturePosture::posture_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityPosturePosture::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityPosturePosture::props_json(Self) -> @json.Json
+pub fn SecurityPosturePosture::reconciling(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn SecurityPosturePosture::revision_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityPosturePosture::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityPosturePosture::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SecurityPosturePostureDeployment
+pub fn SecurityPosturePostureDeployment::annotations(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn SecurityPosturePostureDeployment::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SecurityPosturePostureDeployment::categories(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn SecurityPosturePostureDeployment::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityPosturePostureDeployment::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityPosturePostureDeployment::etag(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityPosturePostureDeployment::failure_message(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityPosturePostureDeployment::fqn(Self) -> String
+pub fn SecurityPosturePostureDeployment::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityPosturePostureDeployment::logical_id(Self) -> String
+pub fn SecurityPosturePostureDeployment::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityPosturePostureDeployment::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityPosturePostureDeployment::organization_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityPosturePostureDeployment::posture_deployment_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityPosturePostureDeployment::posture_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityPosturePostureDeployment::posture_revision_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityPosturePostureDeployment::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SecurityPosturePostureDeployment::props_json(Self) -> @json.Json
+pub fn SecurityPosturePostureDeployment::reconciling(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn SecurityPosturePostureDeployment::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityPosturePostureDeployment::target_resource(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn SecurityPosturePostureDeployment::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type VaultMatter
+pub fn VaultMatter::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VaultMatter::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VaultMatter::fqn(Self) -> String
+pub fn VaultMatter::logical_id(Self) -> String
+pub fn VaultMatter::matter_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VaultMatter::matter_permissions(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VaultMatter::matter_region(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VaultMatter::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VaultMatter::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VaultMatter::props_json(Self) -> @json.Json
+pub fn VaultMatter::state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type VaultMattersExport
+pub fn VaultMattersExport::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VaultMattersExport::cloud_storage_sink(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VaultMattersExport::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VaultMattersExport::export_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VaultMattersExport::export_options(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VaultMattersExport::fqn(Self) -> String
+pub fn VaultMattersExport::logical_id(Self) -> String
+pub fn VaultMattersExport::matter_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VaultMattersExport::name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VaultMattersExport::parent_export_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VaultMattersExport::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VaultMattersExport::props_json(Self) -> @json.Json
+pub fn VaultMattersExport::query(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VaultMattersExport::stats(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VaultMattersExport::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type VaultMattersHold
+pub fn VaultMattersHold::accounts(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VaultMattersHold::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VaultMattersHold::corpus(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VaultMattersHold::fqn(Self) -> String
+pub fn VaultMattersHold::hold_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VaultMattersHold::logical_id(Self) -> String
+pub fn VaultMattersHold::matter_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VaultMattersHold::name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VaultMattersHold::org_unit(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VaultMattersHold::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VaultMattersHold::props_json(Self) -> @json.Json
+pub fn VaultMattersHold::query(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VaultMattersHold::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type VaultMattersSavedQuery
+pub fn VaultMattersSavedQuery::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn VaultMattersSavedQuery::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VaultMattersSavedQuery::display_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn VaultMattersSavedQuery::fqn(Self) -> String
+pub fn VaultMattersSavedQuery::logical_id(Self) -> String
+pub fn VaultMattersSavedQuery::matter_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VaultMattersSavedQuery::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn VaultMattersSavedQuery::props_json(Self) -> @json.Json
+pub fn VaultMattersSavedQuery::query(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn VaultMattersSavedQuery::saved_query_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+// Type aliases
+
+// Traits

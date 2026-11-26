@@ -1,0 +1,371 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Planetscale"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Auth",
+  "opraying/effect/Crypto",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
+  "opraying/effect/Process",
+}
+
+// Values
+pub fn[RIn : @Auth.HasAuthProviders + @Process.HasChildProcessSpawner + @Crypto.HasDigest + @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom] auth_provider_planetscale_auth() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] auth_provider_planetscale_auth_provider_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] branch_make_branch_provider(opts~ : @json.Json) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] credentials_default_api_base_url() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @Auth.HasProfileStore] credentials_from_auth_provider() -> @Effect.Layer[@Effect.Provided[CredentialsService], @Alchemy.AlchemyError, RIn]
+
+pub fn[RIn] credentials_from_env() -> @Effect.Layer[@Effect.Provided[CredentialsService], @Effect.NoError, RIn]
+
+pub fn[RIn] credentials_from_token(input? : @json.Json) -> @Effect.Layer[@Effect.Provided[CredentialsService], @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] my_sql_branch(String, is_production~ : &@Alchemy.BoolInput, database~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, backup_id? : &@Alchemy.StringInput, seed_data? : &@Alchemy.StringInput, cluster_size? : &@Alchemy.JsonInput, parent_branch? : &@Alchemy.JsonInput, safe_migrations? : &@Alchemy.BoolInput, region? : &@Alchemy.JsonInput, migrations? : &@Alchemy.JsonInput, import_files? : &@Alchemy.StringListInput, extra? : @json.Json) -> @Effect.Effect[MySQLBranch, @Effect.NoError, R]
+
+pub fn[R : HasProviders] my_sql_branch_json(String, @json.Json) -> @Effect.Effect[MySQLBranch, @Effect.NoError, R]
+
+pub fn[RIn] my_sql_branch_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[MySQLBranch]], @Effect.NoError, RIn]
+
+pub fn[R] my_sql_branch_ref(String, stack? : String, stage? : String) -> @Effect.Effect[MySQLBranch, @Effect.NoError, R]
+
+pub fn[R : HasProviders] my_sql_database(String, cluster_size~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, region? : &@Alchemy.JsonInput, require_approval_for_deploy? : &@Alchemy.BoolInput, restrict_branch_region? : &@Alchemy.BoolInput, replicas? : &@Alchemy.NumberInput, automatic_migrations? : &@Alchemy.BoolInput, migration_framework? : &@Alchemy.StringInput, migration_table_name? : &@Alchemy.StringInput, allow_data_branching? : &@Alchemy.BoolInput, allow_foreign_key_constraints? : &@Alchemy.BoolInput, insights_raw_queries? : &@Alchemy.BoolInput, production_branch_web_console? : &@Alchemy.BoolInput, deletion_protection? : &@Alchemy.BoolInput, default_branch? : &@Alchemy.StringInput, migrations? : &@Alchemy.JsonInput, import_files? : &@Alchemy.StringListInput, extra? : @json.Json) -> @Effect.Effect[MySQLDatabase, @Effect.NoError, R]
+
+pub fn[R : HasProviders] my_sql_database_json(String, @json.Json) -> @Effect.Effect[MySQLDatabase, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] my_sql_database_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[MySQLDatabase]], @Effect.NoError, RIn]
+
+pub fn[R] my_sql_database_ref(String, stack? : String, stage? : String) -> @Effect.Effect[MySQLDatabase, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] my_sql_ensure_my_sql_production_branch_cluster_size(organization~ : String, database~ : String, branch~ : String, expected_cluster_size~ : @json.Json, expected_replicas? : Double) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] my_sql_observe_default_keyspace_replicas(organization~ : String, database~ : String, branch~ : String) -> @Effect.Effect[Double?, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] my_sql_password(String, database~ : &@Alchemy.JsonInput, role~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, branch? : &@Alchemy.JsonInput, replica? : &@Alchemy.BoolInput, ttl? : &@Alchemy.NumberInput, cidrs? : &@Alchemy.StringListInput, extra? : @json.Json) -> @Effect.Effect[MySQLPassword, @Effect.NoError, R]
+
+pub fn[R : HasProviders] my_sql_password_json(String, @json.Json) -> @Effect.Effect[MySQLPassword, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] my_sql_password_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[MySQLPassword]], @Effect.NoError, RIn]
+
+pub fn[R] my_sql_password_ref(String, stack? : String, stage? : String) -> @Effect.Effect[MySQLPassword, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] my_sql_wait_for_keyspace_ready(organization~ : String, database~ : String, branch~ : String, keyspace~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Crypto.HasDigest + @Crypto.HasSecureRandom] o_auth_client_authorize(scopes? : ArrayView[String]) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] o_auth_client_callback(authorization~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] o_auth_client_exchange(code~ : String, authorization? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] o_auth_client_exchange_callback_input(input~ : String, authorization~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn o_auth_client_is_o_auth_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] o_auth_client_oauth_client_id() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] o_auth_client_oauth_client_secret() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] o_auth_client_oauth_endpoints() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] o_auth_client_oauth_local_callback_uri() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] o_auth_client_oauth_redirect_uri() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] o_auth_client_refresh(credentials? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] o_auth_client_uses_current_client(credentials~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] postgres_branch(String, database~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, backup_id? : &@Alchemy.StringInput, seed_data? : &@Alchemy.StringInput, safe_migrations? : &@Alchemy.BoolInput, region? : &@Alchemy.JsonInput, cluster_size? : &@Alchemy.JsonInput, replicas? : &@Alchemy.NumberInput, parent_branch? : &@Alchemy.JsonInput, migrations? : &@Alchemy.JsonInput, import_files? : &@Alchemy.StringListInput, extra? : @json.Json) -> @Effect.Effect[PostgresBranch, @Effect.NoError, R]
+
+pub fn[R : HasProviders] postgres_branch_json(String, @json.Json) -> @Effect.Effect[PostgresBranch, @Effect.NoError, R]
+
+pub fn[RIn] postgres_branch_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[PostgresBranch]], @Effect.NoError, RIn]
+
+pub fn[R] postgres_branch_ref(String, stack? : String, stage? : String) -> @Effect.Effect[PostgresBranch, @Effect.NoError, R]
+
+pub fn[R : HasProviders] postgres_database(String, cluster_size~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, region? : &@Alchemy.JsonInput, major_version? : &@Alchemy.StringInput, arch? : &@Alchemy.StringInput, replicas? : &@Alchemy.NumberInput, require_approval_for_deploy? : &@Alchemy.BoolInput, restrict_branch_region? : &@Alchemy.BoolInput, production_branch_web_console? : &@Alchemy.BoolInput, deletion_protection? : &@Alchemy.BoolInput, default_branch? : &@Alchemy.StringInput, migrations? : &@Alchemy.JsonInput, import_files? : &@Alchemy.StringListInput, extra? : @json.Json) -> @Effect.Effect[PostgresDatabase, @Effect.NoError, R]
+
+pub fn[R : HasProviders] postgres_database_json(String, @json.Json) -> @Effect.Effect[PostgresDatabase, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] postgres_database_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[PostgresDatabase]], @Effect.NoError, RIn]
+
+pub fn[R] postgres_database_ref(String, stack? : String, stage? : String) -> @Effect.Effect[PostgresDatabase, @Effect.NoError, R]
+
+pub fn[R : HasProviders] postgres_default_role(String, database~ : &@Alchemy.JsonInput, branch? : &@Alchemy.JsonInput, force_reset? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[PostgresDefaultRole, @Effect.NoError, R]
+
+pub fn[R : HasProviders] postgres_default_role_json(String, @json.Json) -> @Effect.Effect[PostgresDefaultRole, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] postgres_default_role_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[PostgresDefaultRole]], @Effect.NoError, RIn]
+
+pub fn[R] postgres_default_role_ref(String, stack? : String, stage? : String) -> @Effect.Effect[PostgresDefaultRole, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] postgres_ensure_postgres_production_branch_cluster_size(organization~ : String, database~ : String, branch~ : String, expected_cluster_size~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] postgres_role(String, database~ : &@Alchemy.JsonInput, inherited_roles~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, branch? : &@Alchemy.JsonInput, ttl? : &@Alchemy.NumberInput, with_replication? : &@Alchemy.BoolInput, successor? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[PostgresRole, @Effect.NoError, R]
+
+pub fn[R : HasProviders] postgres_role_json(String, @json.Json) -> @Effect.Effect[PostgresRole, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] postgres_role_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[PostgresRole]], @Effect.NoError, RIn]
+
+pub fn[R] postgres_role_ref(String, stack? : String, stage? : String) -> @Effect.Effect[PostgresRole, @Effect.NoError, R]
+
+pub fn[R] postgres_to_postgres_cluster_arch(architecture? : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] postgres_to_postgres_cluster_sku(input? : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] postgres_wait_for_pending_postgres_changes(organization~ : String, database~ : String, branch~ : String, change_id? : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @Process.HasChildProcessSpawner + @Crypto.HasDigest + @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom + @Alchemy.HasStack + @Alchemy.HasStage] providers() -> @Effect.Layer[Providers, @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] service_token(String, database~ : &@Alchemy.JsonInput, accesses~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, organization? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[ServiceToken, @Effect.NoError, R]
+
+pub fn service_token_is_service_token_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] service_token_json(String, @json.Json) -> @Effect.Effect[ServiceToken, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] service_token_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ServiceToken]], @Effect.NoError, RIn]
+
+pub fn[R] service_token_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ServiceToken, @Effect.NoError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] util_delete_unprotected_database(organization~ : String, database~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] util_is_known_error(tag~ : String, message~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn util_is_planetscale_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] util_poll_until(description~ : String, fn_~ : @json.Json, predicate~ : @json.Json, schedule? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] util_replace_database(news? : @json.Json, output? : @json.Json, change~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] util_wait_for_branch_ready(organization~ : String, database~ : String, branch~ : String, session? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] util_wait_for_database_ready(organization~ : String, database~ : String, session? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type CredentialsService
+
+#external
+pub type MySQLBranch
+pub fn MySQLBranch::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn MySQLBranch::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLBranch::database(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLBranch::desired_replicas(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn MySQLBranch::fqn(Self) -> String
+pub fn MySQLBranch::has_read_only_replicas(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn MySQLBranch::has_replicas(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn MySQLBranch::html_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLBranch::import_hashes(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn MySQLBranch::logical_id(Self) -> String
+pub fn MySQLBranch::migrations_dir(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MySQLBranch::migrations_hashes(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn MySQLBranch::migrations_table(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MySQLBranch::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLBranch::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLBranch::parent_branch(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLBranch::production(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn MySQLBranch::props_json(Self) -> @json.Json
+pub fn MySQLBranch::region(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn MySQLBranch::updated_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type MySQLDatabase
+pub fn MySQLDatabase::allow_data_branching(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn MySQLDatabase::allow_foreign_key_constraints(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn MySQLDatabase::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn MySQLDatabase::automatic_migrations(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn MySQLDatabase::cluster_size(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLDatabase::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLDatabase::default_branch(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLDatabase::deletion_protection(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn MySQLDatabase::fqn(Self) -> String
+pub fn MySQLDatabase::html_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLDatabase::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLDatabase::import_hashes(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn MySQLDatabase::insights_raw_queries(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn MySQLDatabase::logical_id(Self) -> String
+pub fn MySQLDatabase::migration_framework(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MySQLDatabase::migration_table_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MySQLDatabase::migrations_dir(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MySQLDatabase::migrations_hashes(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn MySQLDatabase::migrations_table(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn MySQLDatabase::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLDatabase::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLDatabase::plan(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLDatabase::production_branch_web_console(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn MySQLDatabase::props_json(Self) -> @json.Json
+pub fn MySQLDatabase::region(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn MySQLDatabase::replicas(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn MySQLDatabase::require_approval_for_deploy(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn MySQLDatabase::restrict_branch_region(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn MySQLDatabase::state(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLDatabase::updated_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type MySQLPassword
+pub fn MySQLPassword::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn MySQLPassword::branch(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLPassword::cidrs(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn MySQLPassword::database(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLPassword::expires_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLPassword::fqn(Self) -> String
+pub fn MySQLPassword::host(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLPassword::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLPassword::logical_id(Self) -> String
+pub fn MySQLPassword::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLPassword::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn MySQLPassword::origin(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn MySQLPassword::password(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn MySQLPassword::props_json(Self) -> @json.Json
+pub fn MySQLPassword::replica(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn MySQLPassword::role(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn MySQLPassword::ttl(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn MySQLPassword::username(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type PostgresBranch
+pub fn PostgresBranch::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn PostgresBranch::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresBranch::database(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresBranch::desired_replicas(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn PostgresBranch::fqn(Self) -> String
+pub fn PostgresBranch::has_read_only_replicas(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn PostgresBranch::has_replicas(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn PostgresBranch::html_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresBranch::import_hashes(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn PostgresBranch::logical_id(Self) -> String
+pub fn PostgresBranch::migrations_dir(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn PostgresBranch::migrations_hashes(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn PostgresBranch::migrations_table(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn PostgresBranch::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresBranch::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresBranch::parent_branch(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresBranch::production(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PostgresBranch::props_json(Self) -> @json.Json
+pub fn PostgresBranch::region(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PostgresBranch::updated_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type PostgresDatabase
+pub fn PostgresDatabase::arch(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDatabase::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn PostgresDatabase::cluster_size(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDatabase::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDatabase::default_branch(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDatabase::deletion_protection(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PostgresDatabase::fqn(Self) -> String
+pub fn PostgresDatabase::html_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDatabase::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDatabase::import_hashes(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn PostgresDatabase::logical_id(Self) -> String
+pub fn PostgresDatabase::migrations_dir(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn PostgresDatabase::migrations_hashes(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn PostgresDatabase::migrations_table(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn PostgresDatabase::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDatabase::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDatabase::plan(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDatabase::production_branch_web_console(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PostgresDatabase::props_json(Self) -> @json.Json
+pub fn PostgresDatabase::region(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PostgresDatabase::require_approval_for_deploy(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PostgresDatabase::restrict_branch_region(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PostgresDatabase::state(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDatabase::updated_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type PostgresDefaultRole
+pub fn PostgresDefaultRole::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn PostgresDefaultRole::branch(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDefaultRole::connection_url(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PostgresDefaultRole::connection_url_pooled(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PostgresDefaultRole::database(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDefaultRole::database_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDefaultRole::expires_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDefaultRole::fqn(Self) -> String
+pub fn PostgresDefaultRole::host(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDefaultRole::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDefaultRole::inherited_roles(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PostgresDefaultRole::logical_id(Self) -> String
+pub fn PostgresDefaultRole::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDefaultRole::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDefaultRole::password(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PostgresDefaultRole::private_connection_service_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDefaultRole::private_host(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresDefaultRole::props_json(Self) -> @json.Json
+pub fn PostgresDefaultRole::ttl(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn PostgresDefaultRole::username(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type PostgresRole
+pub fn PostgresRole::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn PostgresRole::branch(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresRole::connection_url(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PostgresRole::connection_url_pooled(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PostgresRole::database(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresRole::database_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresRole::expires_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresRole::fqn(Self) -> String
+pub fn PostgresRole::host(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresRole::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresRole::inherited_roles(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PostgresRole::logical_id(Self) -> String
+pub fn PostgresRole::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresRole::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresRole::origin(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PostgresRole::password(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PostgresRole::pooled_origin(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn PostgresRole::private_connection_service_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresRole::private_host(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresRole::props_json(Self) -> @json.Json
+pub fn PostgresRole::successor(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresRole::ttl(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn PostgresRole::username(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PostgresRole::with_replication(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+
+#external
+pub type Providers
+pub fn[ROut, E, RIn] Providers::unsafe_from_layer(@Effect.Layer[ROut, E, RIn]) -> @Effect.Layer[Self, E, RIn]
+pub impl @Auth.HasCredentialsStore for Providers
+pub impl @Auth.HasProfileStore for Providers
+pub impl HasCredentials for Providers
+pub impl HasProviders for Providers
+pub impl @Http.HasHttpClient for Providers
+
+#external
+pub type ServiceToken
+pub fn ServiceToken::accesses(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn ServiceToken::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ServiceToken::database(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ServiceToken::fqn(Self) -> String
+pub fn ServiceToken::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ServiceToken::logical_id(Self) -> String
+pub fn ServiceToken::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ServiceToken::organization(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ServiceToken::props_json(Self) -> @json.Json
+pub fn ServiceToken::token(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+// Type aliases
+
+// Traits
+pub(open) trait HasCredentials {
+  fn credentials_cap(Self) -> @Effect.Provided[CredentialsService]
+}
+pub impl[P : HasCredentials] HasCredentials for @Alchemy.StackEnv[P]
+pub impl[A : HasCredentials, R] HasCredentials for @Alchemy.With[A, R]
+pub impl HasCredentials for @Effect.Provided[CredentialsService]
+
+pub(open) trait HasProviders {
+  fn planetscale_providers_cap(Self) -> @Effect.Provided[Providers]
+}
+pub impl[P : HasProviders] HasProviders for @Alchemy.StackEnv[P]
+pub impl[A : HasProviders, R] HasProviders for @Alchemy.With[A, R]
+pub impl HasProviders for @Effect.Provided[Providers]

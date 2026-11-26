@@ -1,0 +1,73 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/BetterAuth"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/effect/Effect",
+}
+
+// Values
+pub fn[R] apply_migrations(support~ : @json.Json, options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] aurora_data_api(cluster~ : @json.Json, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[DatabaseService], @Effect.NoError, RIn]
+
+pub fn[R : HasDatabase] better_auth(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] cloudflare_d1(database~ : @json.Json) -> @Effect.Layer[@Effect.Provided[DatabaseService], @Effect.NoError, RIn]
+
+pub fn[RIn] cloudflare_hyperdrive(connection~ : @json.Json, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[DatabaseService], @Effect.NoError, RIn]
+
+pub fn[RIn] drizzle(db~ : @json.Json, config~ : @json.Json) -> @Effect.Layer[@Effect.Provided[DatabaseService], @Effect.NoError, RIn]
+
+pub fn[R] is_api_error_like(error~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn is_better_auth_api_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn is_better_auth_migration_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn is_better_auth_storage_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] make_api_proxy(make_auth~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] make_data_api_dialect(executor~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] make_migrate_support(migrate_source~ : @json.Json, open_~ : @json.Json, failure~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] make_my_sql_service(source~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] make_postgres_service(source~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] memory(db? : @json.Json) -> @Effect.Layer[@Effect.Provided[DatabaseService], @Effect.NoError, RIn]
+
+pub fn[R] merge_api_error_headers(error~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] my_sql(url~ : @json.Json, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[DatabaseService], @Effect.NoError, RIn]
+
+pub fn[RIn] neon(url~ : @json.Json, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[DatabaseService], @Effect.NoError, RIn]
+
+pub fn[RIn] postgres(url~ : @json.Json, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[DatabaseService], @Effect.NoError, RIn]
+
+pub fn[R] register_migration(p_0~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] schema_fingerprint(options~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] sq_lite(filename? : String) -> @Effect.Layer[@Effect.Provided[DatabaseService], @Effect.NoError, RIn]
+
+pub fn[R] to_promise_storage(storage~ : @json.Json, run_promise~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type DatabaseService
+
+// Type aliases
+
+// Traits
+pub(open) trait HasDatabase {
+  fn database_cap(Self) -> @Effect.Provided[DatabaseService]
+}
+pub impl[P : HasDatabase] HasDatabase for @Alchemy.StackEnv[P]
+pub impl[A : HasDatabase, R] HasDatabase for @Alchemy.With[A, R]
+pub impl HasDatabase for @Effect.Provided[DatabaseService]

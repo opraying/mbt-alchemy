@@ -1,0 +1,759 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/GitHub"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Auth",
+  "opraying/effect/Crypto",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
+  "opraying/effect/Process",
+}
+
+// Values
+pub fn[R : HasProviders] branch_protection(String, owner~ : &@Alchemy.StringInput, repository~ : &@Alchemy.StringInput, branch~ : &@Alchemy.StringInput, required_status_checks? : &@Alchemy.JsonInput, required_pull_request_reviews? : &@Alchemy.JsonInput, restrictions? : &@Alchemy.JsonInput, enforce_admins? : &@Alchemy.BoolInput, required_signatures? : &@Alchemy.BoolInput, required_linear_history? : &@Alchemy.BoolInput, allow_force_pushes? : &@Alchemy.BoolInput, allow_deletions? : &@Alchemy.BoolInput, block_creations? : &@Alchemy.BoolInput, required_conversation_resolution? : &@Alchemy.BoolInput, lock_branch? : &@Alchemy.BoolInput, allow_fork_syncing? : &@Alchemy.BoolInput, base_url? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[BranchProtection, @Effect.NoError, R]
+
+pub fn[R : HasProviders] branch_protection_json(String, @json.Json) -> @Effect.Effect[BranchProtection, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] branch_protection_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BranchProtection]], @Effect.NoError, RIn]
+
+pub fn[R] branch_protection_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BranchProtection, @Effect.NoError, R]
+
+pub fn[R : HasProviders] collaborator(String, owner~ : &@Alchemy.StringInput, repository~ : &@Alchemy.StringInput, username~ : &@Alchemy.StringInput, permission? : &@Alchemy.StringInput, base_url? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Collaborator, @Effect.NoError, R]
+
+pub fn[R : HasProviders] collaborator_json(String, @json.Json) -> @Effect.Effect[Collaborator, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] collaborator_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Collaborator]], @Effect.NoError, RIn]
+
+pub fn[R] collaborator_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Collaborator, @Effect.NoError, R]
+
+pub fn[R : HasProviders] comment(String, owner~ : &@Alchemy.StringInput, repository~ : &@Alchemy.StringInput, issue_number~ : &@Alchemy.NumberInput, body~ : &@Alchemy.StringInput, allow_delete? : &@Alchemy.BoolInput, base_url? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Comment, @Effect.NoError, R]
+
+pub fn[R : HasProviders] comment_json(String, @json.Json) -> @Effect.Effect[Comment, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] comment_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Comment]], @Effect.NoError, RIn]
+
+pub fn[R] comment_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Comment, @Effect.NoError, R]
+
+pub fn[R] config(token~ : @json.Json, api_base_url? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasRepositoryEventSource] consume_repository_events(process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] create_issue(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] create_issue_comment(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] create_issue_comment_http() -> @Effect.Layer[@Effect.Provided[CreateIssueCommentService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCredentials] create_issue_comment_local() -> @Effect.Layer[@Effect.Provided[CreateIssueCommentService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] create_issue_comment_operation() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] create_issue_http() -> @Effect.Layer[@Effect.Provided[CreateIssueService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCredentials] create_issue_local() -> @Effect.Layer[@Effect.Provided[CreateIssueService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] create_issue_operation() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] create_pull_request(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] create_pull_request_http() -> @Effect.Layer[@Effect.Provided[CreatePullRequestService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCredentials] create_pull_request_local() -> @Effect.Layer[@Effect.Provided[CreatePullRequestService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] create_pull_request_operation() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] create_pull_request_review(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] create_pull_request_review_http() -> @Effect.Layer[@Effect.Provided[CreatePullRequestReviewService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCredentials] create_pull_request_review_local() -> @Effect.Layer[@Effect.Provided[CreatePullRequestReviewService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] create_pull_request_review_operation() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath] delete_wiki_page(repository~ : @json.Json, props~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials] effective_git_hub_base_url(base_url? : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] environment(String, owner~ : &@Alchemy.StringInput, repository~ : &@Alchemy.StringInput, name~ : &@Alchemy.StringInput, wait_timer? : &@Alchemy.NumberInput, prevent_self_review? : &@Alchemy.BoolInput, reviewers? : &@Alchemy.JsonInput, deployment_branch_policy? : &@Alchemy.JsonInput, base_url? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Environment, @Effect.NoError, R]
+
+pub fn[R : HasProviders] environment_json(String, @json.Json) -> @Effect.Effect[Environment, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] environment_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Environment]], @Effect.NoError, RIn]
+
+pub fn[R] environment_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Environment, @Effect.NoError, R]
+
+pub fn[RIn] from_app(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[CredentialsService], @Effect.NoError, RIn]
+
+pub fn[RIn : @Auth.HasAuthProviders + @Auth.HasProfileStore] from_auth_provider(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[CredentialsService], @Effect.NoError, RIn]
+
+pub fn[RIn] from_env() -> @Effect.Layer[@Effect.Provided[CredentialsService], @Effect.NoError, RIn]
+
+pub fn[RIn] from_token(token~ : @json.Json, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[CredentialsService], @Effect.NoError, RIn]
+
+pub fn[A, R] get_issue(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] get_issue_http() -> @Effect.Layer[@Effect.Provided[GetIssueService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCredentials] get_issue_local() -> @Effect.Layer[@Effect.Provided[GetIssueService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] get_issue_operation() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] get_pull_request(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] get_pull_request_http() -> @Effect.Layer[@Effect.Provided[GetPullRequestService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCredentials] get_pull_request_local() -> @Effect.Layer[@Effect.Provided[GetPullRequestService], @Effect.NoError, RIn]
+
+pub fn[R] get_pull_request_operation() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom] git_hub_auth() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R : HasCredentials] git_hub_base_url_changed(olds? : @json.Json, news? : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] git_hub_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] github_auth_provider_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] github_hostname(base_url~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn is_issue_not_found(@Alchemy.AlchemyError) -> Bool
+
+pub fn is_repository_operation_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn is_wiki_git_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] issue(String, owner~ : &@Alchemy.StringInput, repository~ : &@Alchemy.StringInput, title~ : &@Alchemy.StringInput, body? : &@Alchemy.StringInput, state? : &@Alchemy.StringInput, labels? : &@Alchemy.StringListInput, assignees? : &@Alchemy.StringListInput, milestone? : &@Alchemy.NumberInput, base_url? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Issue, @Effect.NoError, R]
+
+pub fn[R : HasProviders] issue_json(String, @json.Json) -> @Effect.Effect[Issue, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] issue_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Issue]], @Effect.NoError, RIn]
+
+pub fn[R] issue_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Issue, @Effect.NoError, R]
+
+pub fn[R : HasProviders] label(String, owner~ : &@Alchemy.StringInput, repository~ : &@Alchemy.StringInput, name~ : &@Alchemy.StringInput, color? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, base_url? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Label, @Effect.NoError, R]
+
+pub fn[R : HasProviders] label_json(String, @json.Json) -> @Effect.Effect[Label, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] label_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Label]], @Effect.NoError, RIn]
+
+pub fn[R] label_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Label, @Effect.NoError, R]
+
+pub fn[A, R] list_issue_comments(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] list_issue_comments_http() -> @Effect.Layer[@Effect.Provided[ListIssueCommentsService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCredentials] list_issue_comments_local() -> @Effect.Layer[@Effect.Provided[ListIssueCommentsService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] list_issue_comments_operation() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] list_issues(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] list_issues_http() -> @Effect.Layer[@Effect.Provided[ListIssuesService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCredentials] list_issues_local() -> @Effect.Layer[@Effect.Provided[ListIssuesService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] list_issues_operation() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] list_pull_request_files(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] list_pull_request_files_http() -> @Effect.Layer[@Effect.Provided[ListPullRequestFilesService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCredentials] list_pull_request_files_local() -> @Effect.Layer[@Effect.Provided[ListPullRequestFilesService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] list_pull_request_files_operation() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] list_pull_request_review_comments(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] list_pull_request_review_comments_http() -> @Effect.Layer[@Effect.Provided[ListPullRequestReviewCommentsService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCredentials] list_pull_request_review_comments_local() -> @Effect.Layer[@Effect.Provided[ListPullRequestReviewCommentsService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] list_pull_request_review_comments_operation() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] list_pull_request_reviews(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] list_pull_request_reviews_http() -> @Effect.Layer[@Effect.Provided[ListPullRequestReviewsService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCredentials] list_pull_request_reviews_local() -> @Effect.Layer[@Effect.Provided[ListPullRequestReviewsService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] list_pull_request_reviews_operation() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] list_pull_requests(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] list_pull_requests_http() -> @Effect.Layer[@Effect.Provided[ListPullRequestsService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCredentials] list_pull_requests_local() -> @Effect.Layer[@Effect.Provided[ListPullRequestsService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] list_pull_requests_operation() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] make(op~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials] make_2(op~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom] make_git_hub_auth(auth_options? : @json.Json) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] make_operation_client(op~ : @json.Json, source~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] merge_pull_request(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] merge_pull_request_http() -> @Effect.Layer[@Effect.Provided[MergePullRequestService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCredentials] merge_pull_request_local() -> @Effect.Layer[@Effect.Provided[MergePullRequestService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] merge_pull_request_operation() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] milestone(String, owner~ : &@Alchemy.StringInput, repository~ : &@Alchemy.StringInput, title~ : &@Alchemy.StringInput, state? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, due_on? : &@Alchemy.StringInput, base_url? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Milestone, @Effect.NoError, R]
+
+pub fn[R : HasProviders] milestone_json(String, @json.Json) -> @Effect.Effect[Milestone, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] milestone_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Milestone]], @Effect.NoError, RIn]
+
+pub fn[R] milestone_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Milestone, @Effect.NoError, R]
+
+pub fn[R] normalize_git_hub_base_url(input~ : String) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] operation(name~ : String, call~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] personal_access_token(String, token? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[PersonalAccessToken, @Effect.NoError, R]
+
+pub fn[R : HasProviders] personal_access_token_json(String, @json.Json) -> @Effect.Effect[PersonalAccessToken, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] personal_access_token_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[PersonalAccessToken]], @Effect.NoError, RIn]
+
+pub fn[R] personal_access_token_ref(String, stack? : String, stage? : String) -> @Effect.Effect[PersonalAccessToken, @Effect.NoError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Crypto.HasSecureRandom] providers(options? : @json.Json) -> @Effect.Layer[Providers, @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] pull_request(String, owner~ : &@Alchemy.StringInput, repository~ : &@Alchemy.StringInput, title~ : &@Alchemy.StringInput, head~ : &@Alchemy.StringInput, base~ : &@Alchemy.StringInput, body? : &@Alchemy.StringInput, state? : &@Alchemy.StringInput, draft? : &@Alchemy.BoolInput, labels? : &@Alchemy.StringListInput, assignees? : &@Alchemy.StringListInput, reviewers? : &@Alchemy.StringListInput, team_reviewers? : &@Alchemy.StringListInput, milestone? : &@Alchemy.NumberInput, maintainer_can_modify? : &@Alchemy.BoolInput, base_url? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[PullRequest, @Effect.NoError, R]
+
+pub fn[R : HasProviders] pull_request_json(String, @json.Json) -> @Effect.Effect[PullRequest, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + HasGqlTransport + @Http.HasHttpClient] pull_request_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[PullRequest]], @Effect.NoError, RIn]
+
+pub fn[R] pull_request_ref(String, stack? : String, stage? : String) -> @Effect.Effect[PullRequest, @Effect.NoError, R]
+
+pub fn[R] read_env_credentials(config_base_url? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath] read_wiki_page(repository~ : @json.Json, props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] release(String, owner~ : &@Alchemy.StringInput, repository~ : &@Alchemy.StringInput, tag_name~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, body? : &@Alchemy.StringInput, draft? : &@Alchemy.BoolInput, prerelease? : &@Alchemy.BoolInput, target_commitish? : &@Alchemy.StringInput, generate_release_notes? : &@Alchemy.BoolInput, base_url? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Release, @Effect.NoError, R]
+
+pub fn[R : HasProviders] release_json(String, @json.Json) -> @Effect.Effect[Release, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] release_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Release]], @Effect.NoError, RIn]
+
+pub fn[R] release_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Release, @Effect.NoError, R]
+
+pub fn[R : HasProviders] repository(String, owner~ : &@Alchemy.StringInput, name~ : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, homepage? : &@Alchemy.StringInput, visibility? : &@Alchemy.StringInput, has_issues? : &@Alchemy.BoolInput, has_projects? : &@Alchemy.BoolInput, has_wiki? : &@Alchemy.BoolInput, has_discussions? : &@Alchemy.BoolInput, is_template? : &@Alchemy.BoolInput, archived? : &@Alchemy.BoolInput, default_branch? : &@Alchemy.StringInput, allow_squash_merge? : &@Alchemy.BoolInput, allow_merge_commit? : &@Alchemy.BoolInput, allow_rebase_merge? : &@Alchemy.BoolInput, allow_auto_merge? : &@Alchemy.BoolInput, delete_branch_on_merge? : &@Alchemy.BoolInput, topics? : &@Alchemy.StringListInput, auto_init? : &@Alchemy.BoolInput, gitignore_template? : &@Alchemy.StringInput, license_template? : &@Alchemy.StringInput, base_url? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Repository, @Effect.NoError, R]
+
+pub fn[RIn] repository_event_source_live() -> @Effect.Layer[@Effect.Provided[RepositoryEventSourceService], @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] repository_json(String, @json.Json) -> @Effect.Effect[Repository, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] repository_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Repository]], @Effect.NoError, RIn]
+
+pub fn[R] repository_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Repository, @Effect.NoError, R]
+
+pub fn[R] resolve_environment_name(environment? : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] resolve_git_hub_base_url_from_env() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] ruleset(String, owner~ : &@Alchemy.StringInput, repository~ : &@Alchemy.StringInput, name~ : &@Alchemy.StringInput, enforcement? : &@Alchemy.StringInput, target? : &@Alchemy.StringInput, conditions? : &@Alchemy.JsonInput, bypass_actors? : &@Alchemy.JsonInput, required_status_checks? : &@Alchemy.JsonInput, required_signatures? : &@Alchemy.BoolInput, pull_request? : &@Alchemy.JsonInput, creation? : &@Alchemy.BoolInput, update? : &@Alchemy.BoolInput, deletion? : &@Alchemy.BoolInput, required_linear_history? : &@Alchemy.BoolInput, non_fast_forward? : &@Alchemy.BoolInput, merge_queue? : &@Alchemy.JsonInput, base_url? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Ruleset, @Effect.NoError, R]
+
+pub fn[R : HasProviders] ruleset_json(String, @json.Json) -> @Effect.Effect[Ruleset, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] ruleset_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Ruleset]], @Effect.NoError, RIn]
+
+pub fn[R] ruleset_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Ruleset, @Effect.NoError, R]
+
+pub fn[A, R] search_issues(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] search_issues_http() -> @Effect.Layer[@Effect.Provided[SearchIssuesService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCredentials] search_issues_local() -> @Effect.Layer[@Effect.Provided[SearchIssuesService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] search_issues_operation() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] secret(String, owner~ : &@Alchemy.StringInput, repository~ : &@Alchemy.StringInput, name~ : &@Alchemy.StringInput, value~ : &@Alchemy.JsonInput, environment? : &@Alchemy.JsonInput, base_url? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Secret, @Effect.NoError, R]
+
+pub fn[R : HasProviders] secret_json(String, @json.Json) -> @Effect.Effect[Secret, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] secret_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Secret]], @Effect.NoError, RIn]
+
+pub fn[R] secret_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Secret, @Effect.NoError, R]
+
+pub fn[R : HasProviders] secrets(p_0~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath] sync_wiki_page(repository~ : @json.Json, props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] team_access(String, owner~ : &@Alchemy.StringInput, repository~ : &@Alchemy.StringInput, team_slug~ : &@Alchemy.StringInput, permission? : &@Alchemy.StringInput, base_url? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[TeamAccess, @Effect.NoError, R]
+
+pub fn[R : HasProviders] team_access_json(String, @json.Json) -> @Effect.Effect[TeamAccess, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] team_access_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[TeamAccess]], @Effect.NoError, RIn]
+
+pub fn[R] team_access_ref(String, stack? : String, stage? : String) -> @Effect.Effect[TeamAccess, @Effect.NoError, R]
+
+pub fn[A, R] update_issue(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] update_issue_http() -> @Effect.Layer[@Effect.Provided[UpdateIssueService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCredentials] update_issue_local() -> @Effect.Layer[@Effect.Provided[UpdateIssueService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] update_issue_operation() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] user_agent() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] variable(String, owner~ : &@Alchemy.StringInput, repository~ : &@Alchemy.StringInput, name~ : &@Alchemy.StringInput, value~ : &@Alchemy.StringInput, environment? : &@Alchemy.JsonInput, base_url? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Variable, @Effect.NoError, R]
+
+pub fn[R : HasProviders] variable_json(String, @json.Json) -> @Effect.Effect[Variable, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] variable_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Variable]], @Effect.NoError, RIn]
+
+pub fn[R] variable_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Variable, @Effect.NoError, R]
+
+pub fn[R : HasProviders] variables(p_0~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] webhook(String, owner~ : &@Alchemy.StringInput, repository~ : &@Alchemy.StringInput, url~ : &@Alchemy.StringInput, events? : &@Alchemy.JsonInput, secret? : &@Alchemy.JsonInput, content_type? : &@Alchemy.StringInput, active? : &@Alchemy.BoolInput, insecure_ssl? : &@Alchemy.BoolInput, base_url? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Webhook, @Effect.NoError, R]
+
+pub fn[R : HasProviders] webhook_json(String, @json.Json) -> @Effect.Effect[Webhook, @Effect.NoError, R]
+
+pub fn[R] webhook_path(props? : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] webhook_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Webhook]], @Effect.NoError, RIn]
+
+pub fn[R] webhook_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Webhook, @Effect.NoError, R]
+
+pub fn[R] webhook_secret_env_name(repository~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] wiki_page(String, owner~ : &@Alchemy.StringInput, repository~ : &@Alchemy.StringInput, title~ : &@Alchemy.StringInput, content~ : &@Alchemy.StringInput, message? : &@Alchemy.StringInput, format? : &@Alchemy.StringInput, allow_delete? : &@Alchemy.BoolInput, base_url? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[WikiPage, @Effect.NoError, R]
+
+pub fn[R : HasProviders] wiki_page_json(String, @json.Json) -> @Effect.Effect[WikiPage, @Effect.NoError, R]
+
+pub fn[RIn : @Process.HasChildProcessSpawner + HasCredentials + @FileSystem.HasFileSystem + @Path.HasPath] wiki_page_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[WikiPage]], @Effect.NoError, RIn]
+
+pub fn[R] wiki_page_ref(String, stack? : String, stage? : String) -> @Effect.Effect[WikiPage, @Effect.NoError, R]
+
+pub fn[R : HasCredentials] wiki_repository(props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] with_base_url(base_url? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type BranchProtection
+pub fn BranchProtection::allow_deletions(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn BranchProtection::allow_force_pushes(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn BranchProtection::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BranchProtection::branch(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BranchProtection::enforce_admins(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn BranchProtection::fqn(Self) -> String
+pub fn BranchProtection::lock_branch(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn BranchProtection::logical_id(Self) -> String
+pub fn BranchProtection::props_json(Self) -> @json.Json
+pub fn BranchProtection::required_conversation_resolution(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn BranchProtection::required_linear_history(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn BranchProtection::required_signatures(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn BranchProtection::url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Collaborator
+pub fn Collaborator::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Collaborator::fqn(Self) -> String
+pub fn Collaborator::logical_id(Self) -> String
+pub fn Collaborator::permission(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Collaborator::props_json(Self) -> @json.Json
+pub fn Collaborator::username(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Comment
+pub fn Comment::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Comment::comment_id(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Comment::fqn(Self) -> String
+pub fn Comment::html_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Comment::logical_id(Self) -> String
+pub fn Comment::props_json(Self) -> @json.Json
+pub fn Comment::updated_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type CreateIssueCommentService
+
+#external
+pub type CreateIssueService
+
+#external
+pub type CreatePullRequestReviewService
+
+#external
+pub type CreatePullRequestService
+
+#external
+pub type CredentialsService
+
+#external
+pub type Environment
+pub fn Environment::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Environment::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Environment::environment_id(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Environment::fqn(Self) -> String
+pub fn Environment::html_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Environment::logical_id(Self) -> String
+pub fn Environment::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Environment::node_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Environment::props_json(Self) -> @json.Json
+pub fn Environment::updated_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type GetIssueService
+
+#external
+pub type GetPullRequestService
+
+#external
+pub type GqlTransportService
+
+#external
+pub type Issue
+pub fn Issue::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Issue::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Issue::fqn(Self) -> String
+pub fn Issue::html_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Issue::issue_number(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Issue::logical_id(Self) -> String
+pub fn Issue::node_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Issue::props_json(Self) -> @json.Json
+pub fn Issue::state(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Issue::updated_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Label
+pub fn Label::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Label::color(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Label::default_(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Label::description(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Label::fqn(Self) -> String
+pub fn Label::label_id(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Label::logical_id(Self) -> String
+pub fn Label::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Label::node_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Label::props_json(Self) -> @json.Json
+pub fn Label::url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ListIssueCommentsService
+
+#external
+pub type ListIssuesService
+
+#external
+pub type ListPullRequestFilesService
+
+#external
+pub type ListPullRequestReviewCommentsService
+
+#external
+pub type ListPullRequestReviewsService
+
+#external
+pub type ListPullRequestsService
+
+#external
+pub type MergePullRequestService
+
+#external
+pub type Milestone
+pub fn Milestone::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Milestone::closed_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Milestone::closed_issues(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Milestone::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Milestone::description(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Milestone::due_on(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Milestone::fqn(Self) -> String
+pub fn Milestone::html_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Milestone::logical_id(Self) -> String
+pub fn Milestone::milestone_number(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Milestone::node_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Milestone::open_issues(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Milestone::props_json(Self) -> @json.Json
+pub fn Milestone::state(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Milestone::title(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Milestone::updated_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type PersonalAccessToken
+pub fn PersonalAccessToken::api_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PersonalAccessToken::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn PersonalAccessToken::fqn(Self) -> String
+pub fn PersonalAccessToken::logical_id(Self) -> String
+pub fn PersonalAccessToken::login(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PersonalAccessToken::props_json(Self) -> @json.Json
+pub fn PersonalAccessToken::value(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type Providers
+pub fn[ROut, E, RIn] Providers::unsafe_from_layer(@Effect.Layer[ROut, E, RIn]) -> @Effect.Layer[Self, E, RIn]
+pub impl @Auth.HasCredentialsStore for Providers
+pub impl @Auth.HasProfileStore for Providers
+pub impl HasCredentials for Providers
+pub impl HasGqlTransport for Providers
+pub impl HasProviders for Providers
+
+#external
+pub type PullRequest
+pub fn PullRequest::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn PullRequest::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PullRequest::draft(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PullRequest::fqn(Self) -> String
+pub fn PullRequest::html_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PullRequest::logical_id(Self) -> String
+pub fn PullRequest::merged(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn PullRequest::node_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PullRequest::pr_number(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn PullRequest::props_json(Self) -> @json.Json
+pub fn PullRequest::state(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn PullRequest::updated_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Release
+pub fn Release::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Release::body(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Release::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Release::draft(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Release::fqn(Self) -> String
+pub fn Release::html_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Release::logical_id(Self) -> String
+pub fn Release::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Release::node_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Release::prerelease(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Release::props_json(Self) -> @json.Json
+pub fn Release::published_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Release::release_id(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Release::tag_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Release::upload_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Repository
+pub fn Repository::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Repository::clone_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Repository::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Repository::default_branch(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Repository::fqn(Self) -> String
+pub fn Repository::full_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Repository::git_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Repository::html_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Repository::logical_id(Self) -> String
+pub fn Repository::node_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Repository::props_json(Self) -> @json.Json
+pub fn Repository::repo_id(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Repository::ssh_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Repository::updated_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type RepositoryEventSourceService
+
+#external
+pub type Ruleset
+pub fn Ruleset::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Ruleset::created_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Ruleset::fqn(Self) -> String
+pub fn Ruleset::logical_id(Self) -> String
+pub fn Ruleset::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Ruleset::node_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Ruleset::props_json(Self) -> @json.Json
+pub fn Ruleset::ruleset_id(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Ruleset::updated_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type SearchIssuesService
+
+#external
+pub type Secret
+pub fn Secret::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Secret::fqn(Self) -> String
+pub fn Secret::logical_id(Self) -> String
+pub fn Secret::props_json(Self) -> @json.Json
+pub fn Secret::updated_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type TeamAccess
+pub fn TeamAccess::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn TeamAccess::fqn(Self) -> String
+pub fn TeamAccess::logical_id(Self) -> String
+pub fn TeamAccess::permission(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn TeamAccess::props_json(Self) -> @json.Json
+pub fn TeamAccess::team_slug(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type UpdateIssueService
+
+#external
+pub type Variable
+pub fn Variable::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Variable::fqn(Self) -> String
+pub fn Variable::logical_id(Self) -> String
+pub fn Variable::props_json(Self) -> @json.Json
+pub fn Variable::updated_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Webhook
+pub fn Webhook::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Webhook::fqn(Self) -> String
+pub fn Webhook::logical_id(Self) -> String
+pub fn Webhook::ping_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Webhook::props_json(Self) -> @json.Json
+pub fn Webhook::test_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Webhook::updated_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Webhook::url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Webhook::webhook_id(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+
+#external
+pub type WikiPage
+pub fn WikiPage::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn WikiPage::fqn(Self) -> String
+pub fn WikiPage::html_url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WikiPage::logical_id(Self) -> String
+pub fn WikiPage::page_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WikiPage::props_json(Self) -> @json.Json
+pub fn WikiPage::sha(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn WikiPage::title(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+// Type aliases
+
+// Traits
+pub(open) trait HasCreateIssue {
+  fn create_issue_cap(Self) -> @Effect.Provided[CreateIssueService]
+}
+pub impl[P : HasCreateIssue] HasCreateIssue for @Alchemy.StackEnv[P]
+pub impl[A : HasCreateIssue, R] HasCreateIssue for @Alchemy.With[A, R]
+pub impl HasCreateIssue for @Effect.Provided[CreateIssueService]
+
+pub(open) trait HasCreateIssueComment {
+  fn create_issue_comment_cap(Self) -> @Effect.Provided[CreateIssueCommentService]
+}
+pub impl[P : HasCreateIssueComment] HasCreateIssueComment for @Alchemy.StackEnv[P]
+pub impl[A : HasCreateIssueComment, R] HasCreateIssueComment for @Alchemy.With[A, R]
+pub impl HasCreateIssueComment for @Effect.Provided[CreateIssueCommentService]
+
+pub(open) trait HasCreatePullRequest {
+  fn create_pull_request_cap(Self) -> @Effect.Provided[CreatePullRequestService]
+}
+pub impl[P : HasCreatePullRequest] HasCreatePullRequest for @Alchemy.StackEnv[P]
+pub impl[A : HasCreatePullRequest, R] HasCreatePullRequest for @Alchemy.With[A, R]
+pub impl HasCreatePullRequest for @Effect.Provided[CreatePullRequestService]
+
+pub(open) trait HasCreatePullRequestReview {
+  fn create_pull_request_review_cap(Self) -> @Effect.Provided[CreatePullRequestReviewService]
+}
+pub impl[P : HasCreatePullRequestReview] HasCreatePullRequestReview for @Alchemy.StackEnv[P]
+pub impl[A : HasCreatePullRequestReview, R] HasCreatePullRequestReview for @Alchemy.With[A, R]
+pub impl HasCreatePullRequestReview for @Effect.Provided[CreatePullRequestReviewService]
+
+pub(open) trait HasCredentials {
+  fn credentials_cap(Self) -> @Effect.Provided[CredentialsService]
+}
+pub impl[P : HasCredentials] HasCredentials for @Alchemy.StackEnv[P]
+pub impl[A : HasCredentials, R] HasCredentials for @Alchemy.With[A, R]
+pub impl HasCredentials for @Effect.Provided[CredentialsService]
+
+pub(open) trait HasGetIssue {
+  fn get_issue_cap(Self) -> @Effect.Provided[GetIssueService]
+}
+pub impl[P : HasGetIssue] HasGetIssue for @Alchemy.StackEnv[P]
+pub impl[A : HasGetIssue, R] HasGetIssue for @Alchemy.With[A, R]
+pub impl HasGetIssue for @Effect.Provided[GetIssueService]
+
+pub(open) trait HasGetPullRequest {
+  fn get_pull_request_cap(Self) -> @Effect.Provided[GetPullRequestService]
+}
+pub impl[P : HasGetPullRequest] HasGetPullRequest for @Alchemy.StackEnv[P]
+pub impl[A : HasGetPullRequest, R] HasGetPullRequest for @Alchemy.With[A, R]
+pub impl HasGetPullRequest for @Effect.Provided[GetPullRequestService]
+
+pub(open) trait HasGqlTransport {
+  fn gql_transport_cap(Self) -> @Effect.Provided[GqlTransportService]
+}
+pub impl[P : HasGqlTransport] HasGqlTransport for @Alchemy.StackEnv[P]
+pub impl[A : HasGqlTransport, R] HasGqlTransport for @Alchemy.With[A, R]
+pub impl HasGqlTransport for @Effect.Provided[GqlTransportService]
+
+pub(open) trait HasListIssueComments {
+  fn list_issue_comments_cap(Self) -> @Effect.Provided[ListIssueCommentsService]
+}
+pub impl[P : HasListIssueComments] HasListIssueComments for @Alchemy.StackEnv[P]
+pub impl[A : HasListIssueComments, R] HasListIssueComments for @Alchemy.With[A, R]
+pub impl HasListIssueComments for @Effect.Provided[ListIssueCommentsService]
+
+pub(open) trait HasListIssues {
+  fn list_issues_cap(Self) -> @Effect.Provided[ListIssuesService]
+}
+pub impl[P : HasListIssues] HasListIssues for @Alchemy.StackEnv[P]
+pub impl[A : HasListIssues, R] HasListIssues for @Alchemy.With[A, R]
+pub impl HasListIssues for @Effect.Provided[ListIssuesService]
+
+pub(open) trait HasListPullRequestFiles {
+  fn list_pull_request_files_cap(Self) -> @Effect.Provided[ListPullRequestFilesService]
+}
+pub impl[P : HasListPullRequestFiles] HasListPullRequestFiles for @Alchemy.StackEnv[P]
+pub impl[A : HasListPullRequestFiles, R] HasListPullRequestFiles for @Alchemy.With[A, R]
+pub impl HasListPullRequestFiles for @Effect.Provided[ListPullRequestFilesService]
+
+pub(open) trait HasListPullRequestReviewComments {
+  fn list_pull_request_review_comments_cap(Self) -> @Effect.Provided[ListPullRequestReviewCommentsService]
+}
+pub impl[P : HasListPullRequestReviewComments] HasListPullRequestReviewComments for @Alchemy.StackEnv[P]
+pub impl[A : HasListPullRequestReviewComments, R] HasListPullRequestReviewComments for @Alchemy.With[A, R]
+pub impl HasListPullRequestReviewComments for @Effect.Provided[ListPullRequestReviewCommentsService]
+
+pub(open) trait HasListPullRequestReviews {
+  fn list_pull_request_reviews_cap(Self) -> @Effect.Provided[ListPullRequestReviewsService]
+}
+pub impl[P : HasListPullRequestReviews] HasListPullRequestReviews for @Alchemy.StackEnv[P]
+pub impl[A : HasListPullRequestReviews, R] HasListPullRequestReviews for @Alchemy.With[A, R]
+pub impl HasListPullRequestReviews for @Effect.Provided[ListPullRequestReviewsService]
+
+pub(open) trait HasListPullRequests {
+  fn list_pull_requests_cap(Self) -> @Effect.Provided[ListPullRequestsService]
+}
+pub impl[P : HasListPullRequests] HasListPullRequests for @Alchemy.StackEnv[P]
+pub impl[A : HasListPullRequests, R] HasListPullRequests for @Alchemy.With[A, R]
+pub impl HasListPullRequests for @Effect.Provided[ListPullRequestsService]
+
+pub(open) trait HasMergePullRequest {
+  fn merge_pull_request_cap(Self) -> @Effect.Provided[MergePullRequestService]
+}
+pub impl[P : HasMergePullRequest] HasMergePullRequest for @Alchemy.StackEnv[P]
+pub impl[A : HasMergePullRequest, R] HasMergePullRequest for @Alchemy.With[A, R]
+pub impl HasMergePullRequest for @Effect.Provided[MergePullRequestService]
+
+pub(open) trait HasProviders {
+  fn github_providers_cap(Self) -> @Effect.Provided[Providers]
+}
+pub impl[P : HasProviders] HasProviders for @Alchemy.StackEnv[P]
+pub impl[A : HasProviders, R] HasProviders for @Alchemy.With[A, R]
+pub impl HasProviders for @Effect.Provided[Providers]
+
+pub(open) trait HasRepositoryEventSource {
+  fn repository_event_source_cap(Self) -> @Effect.Provided[RepositoryEventSourceService]
+}
+pub impl[P : HasRepositoryEventSource] HasRepositoryEventSource for @Alchemy.StackEnv[P]
+pub impl[A : HasRepositoryEventSource, R] HasRepositoryEventSource for @Alchemy.With[A, R]
+pub impl HasRepositoryEventSource for @Effect.Provided[RepositoryEventSourceService]
+
+pub(open) trait HasSearchIssues {
+  fn search_issues_cap(Self) -> @Effect.Provided[SearchIssuesService]
+}
+pub impl[P : HasSearchIssues] HasSearchIssues for @Alchemy.StackEnv[P]
+pub impl[A : HasSearchIssues, R] HasSearchIssues for @Alchemy.With[A, R]
+pub impl HasSearchIssues for @Effect.Provided[SearchIssuesService]
+
+pub(open) trait HasUpdateIssue {
+  fn update_issue_cap(Self) -> @Effect.Provided[UpdateIssueService]
+}
+pub impl[P : HasUpdateIssue] HasUpdateIssue for @Alchemy.StackEnv[P]
+pub impl[A : HasUpdateIssue, R] HasUpdateIssue for @Alchemy.With[A, R]
+pub impl HasUpdateIssue for @Effect.Provided[UpdateIssueService]

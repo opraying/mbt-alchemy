@@ -1,0 +1,67 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Drizzle"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Path",
+}
+
+// Values
+pub fn[R] d1(database~ : @json.Json, config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] durable_object(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn is_effect_drizzle_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn is_effect_drizzle_query_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn is_effect_transaction_rollback_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn is_migrator_init_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] lib_sql(source~ : @json.Json, config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] my_sql(connection_string~ : @json.Json, config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] postgres(connection_string~ : @json.Json, config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath] providers() -> @Effect.Layer[Providers, @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] schema(String, schema~ : &@Alchemy.StringInput, out? : &@Alchemy.StringInput, dialect? : &@Alchemy.StringInput, generate? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[Schema, @Effect.NoError, R]
+
+pub fn[R : HasProviders] schema_json(String, @json.Json) -> @Effect.Effect[Schema, @Effect.NoError, R]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath] schema_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Schema]], @Effect.NoError, RIn]
+
+pub fn[R] schema_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Schema, @Effect.NoError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type Providers
+pub fn[ROut, E, RIn] Providers::unsafe_from_layer(@Effect.Layer[ROut, E, RIn]) -> @Effect.Layer[Self, E, RIn]
+pub impl HasProviders for Providers
+
+#external
+pub type Schema
+pub fn Schema::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Schema::fqn(Self) -> String
+pub fn Schema::logical_id(Self) -> String
+pub fn Schema::migrations(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn Schema::out(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Schema::props_json(Self) -> @json.Json
+pub fn Schema::snapshot_hash(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+// Type aliases
+
+// Traits
+pub(open) trait HasProviders {
+  fn drizzle_providers_cap(Self) -> @Effect.Provided[Providers]
+}
+pub impl[P : HasProviders] HasProviders for @Alchemy.StackEnv[P]
+pub impl[A : HasProviders, R] HasProviders for @Alchemy.With[A, R]
+pub impl HasProviders for @Effect.Provided[Providers]

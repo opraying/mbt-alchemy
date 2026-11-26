@@ -1,0 +1,846 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Prisma"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Auth",
+  "opraying/effect/Crypto",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
+  "opraying/effect/Process",
+}
+
+// Values
+pub fn[R : HasProviders] app(String, project~ : &@Alchemy.JsonInput, display_name? : &@Alchemy.StringInput, region_id? : &@Alchemy.StringInput, branch_id? : &@Alchemy.StringInput, branch_git_name? : &@Alchemy.StringInput, logical_id? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[App, @Effect.NoError, R]
+
+pub fn app_is_app_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn app_is_app_operation_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] app_json(String, @json.Json) -> @Effect.Effect[App, @Effect.NoError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] app_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[App]], @Effect.NoError, RIn]
+
+pub fn[R] app_ref(String, stack? : String, stage? : String) -> @Effect.Effect[App, @Effect.NoError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom] auth_provider_prisma_auth() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] auth_provider_prisma_auth_provider_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] branch(String, project~ : &@Alchemy.JsonInput, git_name? : &@Alchemy.StringInput, is_default? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[Branch, @Effect.NoError, R]
+
+pub fn branch_is_branch_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn branch_is_branch_operation_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] branch_json(String, @json.Json) -> @Effect.Effect[Branch, @Effect.NoError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] branch_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Branch]], @Effect.NoError, RIn]
+
+pub fn[R] branch_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Branch, @Effect.NoError, R]
+
+pub fn[R : HasProviders] bucket(String, project~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, branch_id? : &@Alchemy.StringInput, logical_id? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Bucket, @Effect.NoError, R]
+
+pub fn[R : HasProviders] bucket_access_key(String, bucket~ : &@Alchemy.JsonInput, role~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[BucketAccessKey, @Effect.NoError, R]
+
+pub fn bucket_access_key_is_ambiguous_bucket_access_key_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] bucket_access_key_json(String, @json.Json) -> @Effect.Effect[BucketAccessKey, @Effect.NoError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + HasCredentials + @Http.HasHttpClient] bucket_access_key_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BucketAccessKey]], @Effect.NoError, RIn]
+
+pub fn[R] bucket_access_key_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BucketAccessKey, @Effect.NoError, R]
+
+pub fn[R] bucket_binding_bucket_access_key_logical_id(bucket~ : @json.Json, capability~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] bucket_binding_make_bucket_binding(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn bucket_is_bucket_project_mismatch_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] bucket_json(String, @json.Json) -> @Effect.Effect[Bucket, @Effect.NoError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + HasCredentials + @Http.HasHttpClient] bucket_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Bucket]], @Effect.NoError, RIn]
+
+pub fn[R] bucket_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Bucket, @Effect.NoError, R]
+
+pub fn bucket_types_is_bucket_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] cli_prisma_command() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] client_extract_connection_secrets(connection? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] client_is_conflict(error~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] client_is_not_found(error~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn client_is_prisma_api_decode_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn client_is_prisma_api_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[RIn : @Http.HasHttpClient + HasPrismaEnvironment] client_prisma_client_live() -> @Effect.Layer[@Effect.Provided[PrismaClientService], @Effect.NoError, RIn]
+
+pub fn[R] client_request_body(response~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] compute() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] compute_archive_compute_manifest_version() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] compute_archive_create_compute_archive(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn compute_archive_is_compute_archive_operation_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn compute_archive_is_compute_archive_options_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] compute_archive_normalize_entrypoint(entrypoint~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn compute_build_is_compute_build_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : @Process.HasChildProcessSpawner + @Path.HasPath] compute_build_run_build_command(args_0~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath + @Effect.HasScope] compute_build_run_compute_auto_build(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath] compute_build_run_compute_static_build(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Process.HasChildProcessSpawner + @Path.HasPath + @Effect.HasScope] compute_dev_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] compute_is_compute(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn compute_is_compute_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn compute_is_compute_deployment_recovery_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn compute_is_compute_environment_rollback_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn compute_is_compute_operation_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn compute_is_compute_package_json_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn compute_is_compute_url_timeout(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] compute_lifecycle_destroy_app(app_id~ : String, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] compute_lifecycle_destroy_deployment(deployment_id~ : String, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] compute_lifecycle_destroy_project_apps(project_id~ : String, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] compute_lifecycle_is_conflict(error~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn compute_lifecycle_is_prisma_deployment_delete_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn compute_lifecycle_is_prisma_deployment_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn compute_lifecycle_is_prisma_deployment_wait_timeout(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] compute_lifecycle_to_deployment_url(domain? : String) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] compute_lifecycle_wait_for_deployment_status(deployment_id~ : String, target_status~ : String, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Process.HasChildProcessSpawner + HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Effect.HasScope + @Alchemy.HasStack + @Alchemy.HasStage] compute_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R : HasCredentials + @Http.HasHttpClient] compute_sync_compute_environment(project_id~ : String, cls~ : String, env? : @json.Json, branch_id? : String, owned_ids? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] compute_wait_for_deployment_url(url? : String, props~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] connect(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] connect_binding() -> @Effect.Layer[@Effect.Provided[ConnectService], @Effect.NoError, RIn]
+
+pub fn[R] connect_env_keys(connection~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] connection(String, database~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, rotate? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[Connection, @Effect.NoError, R]
+
+pub fn connection_is_connection_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] connection_json(String, @json.Json) -> @Effect.Effect[Connection, @Effect.NoError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + HasCredentials + @Http.HasHttpClient] connection_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Connection]], @Effect.NoError, RIn]
+
+pub fn[R] connection_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Connection, @Effect.NoError, R]
+
+pub fn[R : HasProviders] custom_domain(String, app~ : &@Alchemy.JsonInput, hostname~ : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[CustomDomain, @Effect.NoError, R]
+
+pub fn custom_domain_is_custom_domain_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn custom_domain_is_custom_domain_operation_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] custom_domain_json(String, @json.Json) -> @Effect.Effect[CustomDomain, @Effect.NoError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + HasPrismaClient] custom_domain_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CustomDomain]], @Effect.NoError, RIn]
+
+pub fn[R] custom_domain_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CustomDomain, @Effect.NoError, R]
+
+pub fn[R : HasProviders] database(String, project~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, region? : &@Alchemy.StringInput, is_default? : &@Alchemy.BoolInput, source? : &@Alchemy.JsonInput, branch_id? : &@Alchemy.StringInput, branch_git_name? : &@Alchemy.StringInput, logical_id? : &@Alchemy.StringInput, dev? : &@Alchemy.JsonInput, rotate_credentials_on_adopt? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[Database, @Effect.NoError, R]
+
+pub fn database_is_database_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn database_is_database_operation_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] database_json(String, @json.Json) -> @Effect.Effect[Database, @Effect.NoError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Process.HasChildProcessSpawner + HasCredentials + @Http.HasHttpClient + @Path.HasPath + @Effect.HasScope + @Alchemy.HasStack + @Alchemy.HasStage] database_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Database]], @Effect.NoError, RIn]
+
+pub fn[R] database_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Database, @Effect.NoError, R]
+
+pub fn[R : HasProviders] deployment(String, app~ : &@Alchemy.JsonInput, port_mapping? : &@Alchemy.JsonInput, skip_code_upload? : &@Alchemy.BoolInput, artifact_path? : &@Alchemy.StringInput, artifact_content_type? : &@Alchemy.StringInput, start? : &@Alchemy.BoolInput, promote? : &@Alchemy.BoolInput, triggers? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[Deployment, @Effect.NoError, R]
+
+pub fn deployment_is_deployment_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn deployment_is_deployment_operation_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn deployment_is_invalid_artifact_upload_url_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] deployment_json(String, @json.Json) -> @Effect.Effect[Deployment, @Effect.NoError, R]
+
+pub fn[R] deployment_max_deployment_artifact_bytes() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + HasCredentials + @Http.HasHttpClient + @Path.HasPath] deployment_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Deployment]], @Effect.NoError, RIn]
+
+pub fn[R : @Path.HasPath] deployment_read_upload_artifact(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] deployment_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Deployment, @Effect.NoError, R]
+
+pub fn[R : @Http.HasHttpClient] deployment_upload_artifact(upload_url~ : String, artifact~ : @json.Json, content_type~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] deployment_validate_deployment_artifact_bytes(artifact~ : @json.Json, max_bytes? : Double) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] environment_variable(String, project~ : &@Alchemy.JsonInput, class_~ : &@Alchemy.StringInput, key~ : &@Alchemy.StringInput, value~ : &@Alchemy.JsonInput, branch_id? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[EnvironmentVariable, @Effect.NoError, R]
+
+pub fn environment_variable_is_environment_variable_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] environment_variable_json(String, @json.Json) -> @Effect.Effect[EnvironmentVariable, @Effect.NoError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + HasCredentials + @Http.HasHttpClient] environment_variable_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[EnvironmentVariable]], @Effect.NoError, RIn]
+
+pub fn[R] environment_variable_ref(String, stack? : String, stage? : String) -> @Effect.Effect[EnvironmentVariable, @Effect.NoError, R]
+
+pub fn[R : HasPrismaClient] operations_create_app(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_create_app_deployment(app_id~ : String, input? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_create_app_domain(app_id~ : String, input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_create_branch(project_id~ : String, input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_create_bucket(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_create_bucket_key(bucket_id~ : String, input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_create_connection(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_create_database(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_create_database_connection(database_id~ : String, input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_create_environment_variable(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_create_project(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_create_project_database(project_id~ : String, input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_create_scm_install_intent(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_create_source_repository(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_delete_app(id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_delete_branch(id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_delete_bucket(id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_delete_bucket_key(bucket_id~ : String, key_id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_delete_connection(id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_delete_custom_domain(id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_delete_database(id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_delete_deployment(id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_delete_environment_variable(id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_delete_integration(id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_delete_project(id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_delete_source_repository(id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_get_app(id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_get_branch(id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_get_bucket(id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials] operations_get_build_logs_request(build_id~ : String, query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_get_connection(id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_get_current_principal() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_get_custom_domain(id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_get_database(id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_get_database_usage(database_id~ : String, query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_get_deployment(id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCredentials] operations_get_deployment_logs_request(id~ : String, query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_get_environment_variable(id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_get_integration(id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_get_project(id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_get_source_repository(id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_get_workspace(id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_accelerate_regions() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_app_deployments(app_id~ : String, query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_app_domains(app_id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_apps(query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_backups(database_id~ : String, query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_branches(project_id~ : String, query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_bucket_keys(bucket_id~ : String, query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_buckets(query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_connections(query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_database_connections(database_id~ : String, query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_databases(query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_environment_variables(query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_integrations(query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_postgres_regions() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_project_databases(project_id~ : String, query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_projects(query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_regions(query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_scm_installation_repositories(installation_id~ : String, query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_scm_installations(query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_source_repositories(query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_workspace_integrations(workspace_id~ : String, query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_list_workspaces(query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_promote_app(id~ : String, target~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_restore_database(target_database_id~ : String, input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_retry_custom_domain(id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_revoke_workspace_integration(workspace_id~ : String, client_id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_rollback_app(id~ : String, target~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_rotate_connection(id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_start_deployment(id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_stop_deployment(id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_transfer_project(id~ : String, input~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_update_app(id~ : String, input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_update_branch(id~ : String, input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_update_database(id~ : String, input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_update_environment_variable(id~ : String, input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasPrismaClient] operations_update_project(id~ : String, input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] orm_contract(String, config? : &@Alchemy.StringInput, migrations_dir? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[ORMContract, @Effect.NoError, R]
+
+pub fn[R : HasProviders] orm_contract_json(String, @json.Json) -> @Effect.Effect[ORMContract, @Effect.NoError, R]
+
+pub fn[RIn : @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath] orm_contract_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ORMContract]], @Effect.NoError, RIn]
+
+pub fn[R] orm_contract_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ORMContract, @Effect.NoError, R]
+
+pub fn[R] orm_define_contract(definition? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] orm_descriptor_codec_input() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] orm_field() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn orm_is_check_violation_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn orm_is_cli_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn orm_is_connection_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn orm_is_foreign_key_violation_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn orm_is_not_null_violation_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn orm_is_orm_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn orm_is_query_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn orm_is_rollback_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn orm_is_runtime_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn orm_is_unique_violation_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn orm_is_unknown_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] orm_migrate(String, url~ : &@Alchemy.JsonInput, contract~ : &@Alchemy.JsonInput, config? : &@Alchemy.StringInput, to? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[ORMMigrate, @Effect.NoError, R]
+
+pub fn[R : HasProviders] orm_migrate_json(String, @json.Json) -> @Effect.Effect[ORMMigrate, @Effect.NoError, R]
+
+pub fn[RIn : @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath] orm_migrate_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ORMMigrate]], @Effect.NoError, RIn]
+
+pub fn[R] orm_migrate_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ORMMigrate, @Effect.NoError, R]
+
+pub fn[R] orm_model(name~ : @json.Json, input? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] orm_wrap_prisma_error(cause~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] postgres_origin_parse_postgres_origin(uri~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @Auth.HasProfileStore] prisma_environment_from_profile() -> @Effect.Layer[@Effect.Provided[PrismaEnvironmentService], @Alchemy.AlchemyError, RIn]
+
+pub fn prisma_logs_is_prisma_log_stream_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] prisma_logs_parse_deployment_log_record(message~ : String, timestamp~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] prisma_logs_tail_deployment_logs(deployment_id~ : String, query? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] project(String, name? : &@Alchemy.StringInput, create_database? : &@Alchemy.BoolInput, region? : &@Alchemy.StringInput, settings? : &@Alchemy.JsonInput, rotate_credentials_on_adopt? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[Project, @Effect.NoError, R]
+
+pub fn project_is_project_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] project_json(String, @json.Json) -> @Effect.Effect[Project, @Effect.NoError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] project_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Project]], @Effect.NoError, RIn]
+
+pub fn[R] project_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Project, @Effect.NoError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Alchemy.HasArtifacts + @Auth.HasAuthProviders + @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath + @Effect.HasScope + @Crypto.HasSecureRandom + @Alchemy.HasStack + @Alchemy.HasStage] providers() -> @Effect.Layer[Providers, @Effect.NoError, RIn]
+
+pub fn[RIn : @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom] providers_management_api() -> @Effect.Layer[ProvidersManagementApiOut, @Effect.NoError, RIn]
+
+pub fn[A, R] read_bucket(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] read_bucket_binding() -> @Effect.Layer[@Effect.Provided[ReadBucketService], @Effect.NoError, RIn]
+
+pub fn[R] read_bucket_make_read_bucket_client(credentials~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] read_bucket_operations(access~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] read_write_bucket(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] read_write_bucket_binding() -> @Effect.Layer[@Effect.Provided[ReadWriteBucketService], @Effect.NoError, RIn]
+
+pub fn[R] read_write_bucket_make_read_write_bucket_client(credentials~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] source_repository(String, project~ : &@Alchemy.JsonInput, provider_repository_id~ : &@Alchemy.NumberInput, provider? : &@Alchemy.StringInput, installation_id? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[SourceRepository, @Effect.NoError, R]
+
+pub fn source_repository_is_source_repository_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn source_repository_is_source_repository_operation_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] source_repository_json(String, @json.Json) -> @Effect.Effect[SourceRepository, @Effect.NoError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + HasCredentials + @Http.HasHttpClient] source_repository_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[SourceRepository]], @Effect.NoError, RIn]
+
+pub fn[R] source_repository_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SourceRepository, @Effect.NoError, R]
+
+pub fn[R] types_known_region_ids() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] types_regions() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_astro(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_foldkit(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_nextjs(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_nuxt(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_octane(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_react_router(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_solid_start(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_static_site(id~ : String, props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_svelte_kit(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_tan_stack_start(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_vinext(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_vite(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_vocs(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] website_waku(id~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[A, R] write_bucket(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] write_bucket_binding() -> @Effect.Layer[@Effect.Provided[WriteBucketService], @Effect.NoError, RIn]
+
+pub fn[R] write_bucket_make_write_bucket_client(credentials~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] write_bucket_operations(access~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type App
+pub fn App::app_endpoint_domain(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn App::app_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn App::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn App::branch_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn App::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn App::fqn(Self) -> String
+pub fn App::latest_deployment_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn App::logical_id(Self) -> String
+pub fn App::logical_id_2(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn App::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn App::project_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn App::props_json(Self) -> @json.Json
+pub fn App::region_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Branch
+pub fn Branch::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Branch::branch_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Branch::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Branch::fqn(Self) -> String
+pub fn Branch::git_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Branch::is_default(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Branch::logical_id(Self) -> String
+pub fn Branch::previous_default_branch_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Branch::project_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Branch::props_json(Self) -> @json.Json
+pub fn Branch::role(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Branch::updated_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Bucket
+pub fn Bucket::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Bucket::bucket_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Bucket::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Bucket::fqn(Self) -> String
+pub fn Bucket::logical_id(Self) -> String
+pub fn Bucket::logical_id_2(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Bucket::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Bucket::project_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Bucket::props_json(Self) -> @json.Json
+
+#external
+pub type BucketAccessKey
+pub fn BucketAccessKey::access_key_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BucketAccessKey::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BucketAccessKey::bucket_access_key_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BucketAccessKey::bucket_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BucketAccessKey::bucket_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BucketAccessKey::endpoint(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BucketAccessKey::fqn(Self) -> String
+pub fn BucketAccessKey::logical_id(Self) -> String
+pub fn BucketAccessKey::props_json(Self) -> @json.Json
+pub fn BucketAccessKey::secret_access_key(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type ConnectService
+
+#external
+pub type Connection
+pub fn Connection::accelerate_connection_string(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Connection::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Connection::connection_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Connection::connection_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Connection::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Connection::database_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Connection::database_url(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Connection::direct_connection_string(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Connection::fqn(Self) -> String
+pub fn Connection::host(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Connection::kind(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Connection::logical_id(Self) -> String
+pub fn Connection::origin(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Connection::password(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Connection::pooled_connection_string(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Connection::pooled_origin(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Connection::props_json(Self) -> @json.Json
+pub fn Connection::user(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type CredentialsService
+
+#external
+pub type CustomDomain
+pub fn CustomDomain::app_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CustomDomain::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CustomDomain::cert_expires_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CustomDomain::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CustomDomain::custom_domain_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CustomDomain::dns_records(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CustomDomain::failure_category(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CustomDomain::failure_reason(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CustomDomain::foundry_status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CustomDomain::fqn(Self) -> String
+pub fn CustomDomain::hostname(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CustomDomain::logical_id(Self) -> String
+pub fn CustomDomain::props_json(Self) -> @json.Json
+pub fn CustomDomain::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CustomDomain::updated_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Database
+pub fn Database::accelerate_connection_string(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Database::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Database::branch_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Database::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Database::database_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Database::database_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Database::default_connection_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Database::direct_connection_string(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Database::fqn(Self) -> String
+pub fn Database::host(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Database::is_default(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Database::logical_id(Self) -> String
+pub fn Database::logical_id_2(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Database::password(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Database::pooled_connection_string(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Database::project_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Database::props_json(Self) -> @json.Json
+pub fn Database::region(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Database::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Database::user(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type Deployment
+pub fn Deployment::app_endpoint_domain(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Deployment::app_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Deployment::artifact_hash(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Deployment::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Deployment::created_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Deployment::deployment_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Deployment::foundry_version_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Deployment::fqn(Self) -> String
+pub fn Deployment::logical_id(Self) -> String
+pub fn Deployment::preview_domain(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Deployment::props_json(Self) -> @json.Json
+pub fn Deployment::status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Deployment::triggers_hash(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type EnvironmentVariable
+pub fn EnvironmentVariable::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn EnvironmentVariable::branch_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn EnvironmentVariable::class_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn EnvironmentVariable::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn EnvironmentVariable::environment_variable_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn EnvironmentVariable::fqn(Self) -> String
+pub fn EnvironmentVariable::is_managed_by_system(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn EnvironmentVariable::key(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn EnvironmentVariable::logical_id(Self) -> String
+pub fn EnvironmentVariable::project_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn EnvironmentVariable::props_json(Self) -> @json.Json
+pub fn EnvironmentVariable::updated_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn EnvironmentVariable::value(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn EnvironmentVariable::value_kid(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ORMContract
+pub fn ORMContract::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ORMContract::config(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ORMContract::contract_hash(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ORMContract::contract_json(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ORMContract::contract_types(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ORMContract::fqn(Self) -> String
+pub fn ORMContract::logical_id(Self) -> String
+pub fn ORMContract::migrations(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn ORMContract::migrations_dir(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ORMContract::props_json(Self) -> @json.Json
+
+#external
+pub type ORMMigrate
+pub fn ORMMigrate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn ORMMigrate::fqn(Self) -> String
+pub fn ORMMigrate::logical_id(Self) -> String
+pub fn ORMMigrate::marker_hash(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn ORMMigrate::props_json(Self) -> @json.Json
+
+#external
+pub type PrismaClientService
+
+#external
+pub type PrismaEnvironmentService
+
+#external
+pub type PrismaUploadClientService
+
+#external
+pub type Project
+pub fn Project::accelerate_connection_string(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Project::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Project::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Project::database_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Project::default_connection_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Project::default_region(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Project::direct_connection_string(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Project::fqn(Self) -> String
+pub fn Project::host(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Project::logical_id(Self) -> String
+pub fn Project::password(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Project::pooled_connection_string(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Project::project_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Project::project_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Project::props_json(Self) -> @json.Json
+pub fn Project::user(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Project::workspace_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Providers
+pub fn[ROut, E, RIn] Providers::unsafe_from_layer(@Effect.Layer[ROut, E, RIn]) -> @Effect.Layer[Self, E, RIn]
+pub impl @Auth.HasCredentialsStore for Providers
+pub impl @Auth.HasProfileStore for Providers
+pub impl HasCredentials for Providers
+pub impl HasPrismaClient for Providers
+pub impl HasPrismaUploadClient for Providers
+pub impl HasProviders for Providers
+pub impl HasRetry for Providers
+
+#external
+pub type ProvidersManagementApiOut
+pub impl @Auth.HasAuthProviders for ProvidersManagementApiOut
+pub impl @Auth.HasCredentialsStore for ProvidersManagementApiOut
+pub impl @Auth.HasProfileStore for ProvidersManagementApiOut
+pub impl HasCredentials for ProvidersManagementApiOut
+pub impl HasPrismaClient for ProvidersManagementApiOut
+pub impl HasPrismaEnvironment for ProvidersManagementApiOut
+pub impl HasPrismaUploadClient for ProvidersManagementApiOut
+pub impl HasRetry for ProvidersManagementApiOut
+
+#external
+pub type ReadBucketService
+
+#external
+pub type ReadWriteBucketService
+
+#external
+pub type RetryService
+
+#external
+pub type SourceRepository
+pub fn SourceRepository::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn SourceRepository::created_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SourceRepository::default_branch(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SourceRepository::fqn(Self) -> String
+pub fn SourceRepository::installation_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SourceRepository::is_private(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn SourceRepository::logical_id(Self) -> String
+pub fn SourceRepository::project_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SourceRepository::props_json(Self) -> @json.Json
+pub fn SourceRepository::provider(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SourceRepository::repo_full_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SourceRepository::repo_id(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn SourceRepository::source_repository_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SourceRepository::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn SourceRepository::updated_at(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type WriteBucketService
+
+// Type aliases
+
+// Traits
+pub(open) trait HasConnect {
+  fn connect_cap(Self) -> @Effect.Provided[ConnectService]
+}
+pub impl[P : HasConnect] HasConnect for @Alchemy.StackEnv[P]
+pub impl[A : HasConnect, R] HasConnect for @Alchemy.With[A, R]
+pub impl HasConnect for @Effect.Provided[ConnectService]
+
+pub(open) trait HasCredentials {
+  fn credentials_cap(Self) -> @Effect.Provided[CredentialsService]
+}
+pub impl[P : HasCredentials] HasCredentials for @Alchemy.StackEnv[P]
+pub impl[A : HasCredentials, R] HasCredentials for @Alchemy.With[A, R]
+pub impl HasCredentials for @Effect.Provided[CredentialsService]
+
+pub(open) trait HasPrismaClient {
+  fn prisma_client_cap(Self) -> @Effect.Provided[PrismaClientService]
+}
+pub impl[P : HasPrismaClient] HasPrismaClient for @Alchemy.StackEnv[P]
+pub impl[A : HasPrismaClient, R] HasPrismaClient for @Alchemy.With[A, R]
+pub impl HasPrismaClient for @Effect.Provided[PrismaClientService]
+
+pub(open) trait HasPrismaEnvironment {
+  fn prisma_environment_cap(Self) -> @Effect.Provided[PrismaEnvironmentService]
+}
+pub impl[P : HasPrismaEnvironment] HasPrismaEnvironment for @Alchemy.StackEnv[P]
+pub impl[A : HasPrismaEnvironment, R] HasPrismaEnvironment for @Alchemy.With[A, R]
+pub impl HasPrismaEnvironment for @Effect.Provided[PrismaEnvironmentService]
+
+pub(open) trait HasPrismaUploadClient {
+  fn prisma_upload_client_cap(Self) -> @Effect.Provided[PrismaUploadClientService]
+}
+pub impl[P : HasPrismaUploadClient] HasPrismaUploadClient for @Alchemy.StackEnv[P]
+pub impl[A : HasPrismaUploadClient, R] HasPrismaUploadClient for @Alchemy.With[A, R]
+pub impl HasPrismaUploadClient for @Effect.Provided[PrismaUploadClientService]
+
+pub(open) trait HasProviders {
+  fn prisma_providers_cap(Self) -> @Effect.Provided[Providers]
+}
+pub impl[P : HasProviders] HasProviders for @Alchemy.StackEnv[P]
+pub impl[A : HasProviders, R] HasProviders for @Alchemy.With[A, R]
+pub impl HasProviders for @Effect.Provided[Providers]
+
+pub(open) trait HasReadBucket {
+  fn read_bucket_cap(Self) -> @Effect.Provided[ReadBucketService]
+}
+pub impl[P : HasReadBucket] HasReadBucket for @Alchemy.StackEnv[P]
+pub impl[A : HasReadBucket, R] HasReadBucket for @Alchemy.With[A, R]
+pub impl HasReadBucket for @Effect.Provided[ReadBucketService]
+
+pub(open) trait HasReadWriteBucket {
+  fn read_write_bucket_cap(Self) -> @Effect.Provided[ReadWriteBucketService]
+}
+pub impl[P : HasReadWriteBucket] HasReadWriteBucket for @Alchemy.StackEnv[P]
+pub impl[A : HasReadWriteBucket, R] HasReadWriteBucket for @Alchemy.With[A, R]
+pub impl HasReadWriteBucket for @Effect.Provided[ReadWriteBucketService]
+
+pub(open) trait HasRetry {
+  fn retry_cap(Self) -> @Effect.Provided[RetryService]
+}
+pub impl[P : HasRetry] HasRetry for @Alchemy.StackEnv[P]
+pub impl[A : HasRetry, R] HasRetry for @Alchemy.With[A, R]
+pub impl HasRetry for @Effect.Provided[RetryService]
+
+pub(open) trait HasWriteBucket {
+  fn write_bucket_cap(Self) -> @Effect.Provided[WriteBucketService]
+}
+pub impl[P : HasWriteBucket] HasWriteBucket for @Alchemy.StackEnv[P]
+pub impl[A : HasWriteBucket, R] HasWriteBucket for @Alchemy.With[A, R]
+pub impl HasWriteBucket for @Effect.Provided[WriteBucketService]

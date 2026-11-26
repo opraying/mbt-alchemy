@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Async"
+
+import {
+  "opraying/effect/Effect",
+}
+
+// Values
+pub async fn[R, ER] dispose(@Effect.ManagedRuntime[R, ER]) -> Unit
+
+pub fn[A, R] from_async(async () -> A) -> @Effect.Effect[A, Error, R]
+
+pub fn[A, E, R] from_async_map(async () -> A, (Error) -> E) -> @Effect.Effect[A, E, R]
+
+pub async fn[R, ER : Error] ready(@Effect.ManagedRuntime[R, ER]) -> @Effect.Runtime[R]
+
+pub async fn[A, E : Error] wait(@Effect.Effect[A, E, @Effect.NoEnv]) -> A
+
+pub async fn[A, E : Error, R] wait_on(@Effect.Effect[A, E, R], @Effect.Runtime[R]) -> A
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

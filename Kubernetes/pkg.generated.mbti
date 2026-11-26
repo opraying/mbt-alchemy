@@ -1,0 +1,192 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Kubernetes"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Docker",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Path",
+  "opraying/effect/Process",
+}
+
+// Values
+pub fn[R] apply_object(args_0? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] build_kubernetes_object_path(input~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] build_kubernetes_object_path_with_spec(input~ : @json.Json, spec~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath] builtin_adapters() -> @Effect.Layer[@Effect.Provided[ClusterAdapterService], @Effect.NoError, RIn]
+
+pub fn[R] chunk_by_apply_rank(objects~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] client_cert_adapter() -> @Effect.Layer[@Effect.Provided[ClusterAdapterService], @Effect.NoError, RIn]
+
+pub fn[R : HasClusterAdapterService] cluster_adapter(auth_kind~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] connect_cluster(connection~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] default_apply_rank() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] delete_object(args_0~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] delete_objects(args_0~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] deployment() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Docker.HasDocker + @FileSystem.HasFileSystem + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] deployment_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[RIn : @Process.HasChildProcessSpawner] exec_adapter() -> @Effect.Layer[@Effect.Provided[ClusterAdapterService], @Effect.NoError, RIn]
+
+pub fn[R] find_cluster_adapter(auth_kind~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] get_kubernetes_kind_spec(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] helm_chart(String, cluster~ : &@Alchemy.JsonInput, chart~ : &@Alchemy.StringInput, repo? : &@Alchemy.StringInput, version? : &@Alchemy.StringInput, release_name? : &@Alchemy.StringInput, namespace_? : &@Alchemy.StringInput, values? : &@Alchemy.JsonInput, include_crds? : &@Alchemy.BoolInput, create_namespace? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[HelmChart, @Effect.NoError, R]
+
+pub fn[R : HasProviders] helm_chart_json(String, @json.Json) -> @Effect.Effect[HelmChart, @Effect.NoError, R]
+
+pub fn[RIn : @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] helm_chart_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[HelmChart]], @Effect.NoError, RIn]
+
+pub fn[R] helm_chart_ref(String, stack? : String, stage? : String) -> @Effect.Effect[HelmChart, @Effect.NoError, R]
+
+pub fn[R] if_cluster_exists(effect~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn is_cluster_not_found_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] is_deployment(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] is_job(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn is_kubernetes_api_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn is_kubernetes_client_operation_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn is_kubernetes_not_found(@Alchemy.AlchemyError) -> Bool
+
+pub fn is_kubernetes_object_path_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn is_local_cluster_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] job() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Docker.HasDocker + @FileSystem.HasFileSystem + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] job_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] kube_config(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath] kube_config_adapter() -> @Effect.Layer[@Effect.Provided[ClusterAdapterService], @Effect.NoError, RIn]
+
+pub fn[R] kubernetes_object_key(input~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] local_cluster(String, name? : &@Alchemy.StringInput, registry_port? : &@Alchemy.NumberInput, node_image? : &@Alchemy.StringInput, kubeconfig? : &@Alchemy.StringInput, nodes? : &@Alchemy.JsonInput, networking? : &@Alchemy.JsonInput, feature_gates? : &@Alchemy.JsonInput, runtime_config? : &@Alchemy.StringMapInput, kubeadm_config_patches? : &@Alchemy.StringListInput, kubeadm_config_patches_json6902? : &@Alchemy.JsonInput, containerd_config_patches? : &@Alchemy.StringListInput, containerd_config_patches_json6902? : &@Alchemy.StringListInput, extra? : @json.Json) -> @Effect.Effect[LocalCluster, @Effect.NoError, R]
+
+pub fn[R : HasProviders] local_cluster_json(String, @json.Json) -> @Effect.Effect[LocalCluster, @Effect.NoError, R]
+
+pub fn[RIn : @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] local_cluster_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[LocalCluster]], @Effect.NoError, RIn]
+
+pub fn[R] local_cluster_ref(String, stack? : String, stage? : String) -> @Effect.Effect[LocalCluster, @Effect.NoError, R]
+
+pub fn[R] lookup_kubernetes_kind_spec(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] manifest(String, cluster~ : &@Alchemy.JsonInput, manifest~ : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[Manifest, @Effect.NoError, R]
+
+pub fn[R : HasProviders] manifest_json(String, @json.Json) -> @Effect.Effect[Manifest, @Effect.NoError, R]
+
+pub fn[RIn] manifest_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Manifest]], @Effect.NoError, RIn]
+
+pub fn[R] manifest_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Manifest, @Effect.NoError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] providers() -> @Effect.Layer[Providers, @Effect.NoError, RIn]
+
+pub fn[R] read_object(args_0~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] reconcile_objects(args_0? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] resolve_kind_spec(args_0~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sort_objects_for_apply(objects~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] sort_refs_for_delete(objects~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] to_connection(cluster~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] to_kubernetes_object_ref(object~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] token_adapter() -> @Effect.Layer[@Effect.Provided[ClusterAdapterService], @Effect.NoError, RIn]
+
+// Errors
+
+// Types and methods
+#external
+pub type ClusterAdapterService
+
+#external
+pub type HelmChart
+pub fn HelmChart::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn HelmChart::chart(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn HelmChart::code(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn HelmChart::connection(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn HelmChart::fqn(Self) -> String
+pub fn HelmChart::logical_id(Self) -> String
+pub fn HelmChart::namespace_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn HelmChart::objects(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn HelmChart::observed_hash(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn HelmChart::props_json(Self) -> @json.Json
+pub fn HelmChart::release_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn HelmChart::version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type LocalCluster
+pub fn LocalCluster::architecture(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn LocalCluster::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn LocalCluster::connection(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn LocalCluster::context(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn LocalCluster::fqn(Self) -> String
+pub fn LocalCluster::kubeconfig(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn LocalCluster::logical_id(Self) -> String
+pub fn LocalCluster::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn LocalCluster::props_json(Self) -> @json.Json
+pub fn LocalCluster::registry(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn LocalCluster::registry_container(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Manifest
+pub fn Manifest::api_version(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Manifest::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Manifest::baseline_hash(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Manifest::connection(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Manifest::drift_mask(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Manifest::fqn(Self) -> String
+pub fn Manifest::kind(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Manifest::logical_id(Self) -> String
+pub fn Manifest::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Manifest::namespace_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Manifest::observed_hash(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Manifest::props_json(Self) -> @json.Json
+pub fn Manifest::ref_(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Manifest::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type Providers
+pub fn[ROut, E, RIn] Providers::unsafe_from_layer(@Effect.Layer[ROut, E, RIn]) -> @Effect.Layer[Self, E, RIn]
+pub impl HasClusterAdapterService for Providers
+pub impl HasProviders for Providers
+
+// Type aliases
+
+// Traits
+pub(open) trait HasClusterAdapterService {
+  fn cluster_adapter_service_cap(Self) -> @Effect.Provided[ClusterAdapterService]
+}
+pub impl[P : HasClusterAdapterService] HasClusterAdapterService for @Alchemy.StackEnv[P]
+pub impl[A : HasClusterAdapterService, R] HasClusterAdapterService for @Alchemy.With[A, R]
+pub impl HasClusterAdapterService for @Effect.Provided[ClusterAdapterService]
+
+pub(open) trait HasProviders {
+  fn kubernetes_providers_cap(Self) -> @Effect.Provided[Providers]
+}
+pub impl[P : HasProviders] HasProviders for @Alchemy.StackEnv[P]
+pub impl[A : HasProviders, R] HasProviders for @Alchemy.With[A, R]
+pub impl HasProviders for @Effect.Provided[Providers]

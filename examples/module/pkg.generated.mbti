@@ -1,0 +1,20 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/examples/module"
+
+import {
+  "opraying/alchemy/Engine",
+  "opraying/effect/Effect",
+}
+
+// Values
+pub fn deploy_plan(String, String) -> @Effect.Effect[String, @Engine.EngineError, @Effect.NoEnv]
+
+pub fn describe_stack(String, Int32) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

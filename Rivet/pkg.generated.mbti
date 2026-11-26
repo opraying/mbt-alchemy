@@ -1,0 +1,354 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Rivet"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Auth",
+  "opraying/alchemy/Aws",
+  "opraying/alchemy/Docker",
+  "opraying/alchemy/Fly",
+  "opraying/alchemy/Gcp",
+  "opraying/alchemy/Hetzner",
+  "opraying/alchemy/Railway",
+  "opraying/effect/Crypto",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
+  "opraying/effect/Process",
+}
+
+// Values
+pub fn[R] aws_default_engine_image() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasCredentialsS3 + @Http.HasHttpClient + HasProviders + @Aws.HasProviders + HasRegion] aws_ec2_control_plane(id~ : String, props? : @json.Json) -> @Effect.Layer[@Effect.Provided[ClusterService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCluster + HasCredentialsS3 + @Http.HasHttpClient + HasProviders + @Aws.HasProviders + HasRegion + @Alchemy.HasStack] aws_ec2_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[PoolHostService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCredentialsS3 + @Http.HasHttpClient + HasProviders + @Aws.HasProviders + HasRegion] aws_ecs_control_plane(id~ : String, props? : @json.Json) -> @Effect.Layer[@Effect.Provided[ClusterService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCluster + HasCredentialsS3 + @Http.HasHttpClient + HasProviders + @Aws.HasProviders + HasRegion + @Alchemy.HasStack] aws_ecs_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[PoolHostService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCluster + HasCredentialsS3 + @Http.HasHttpClient + HasProviders + @Aws.HasProviders + HasRegion] aws_services_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[ServicesService], @Effect.NoError, RIn]
+
+pub fn[R] cloud_api_url() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Http.HasHttpClient] cloud_await_device_sign_in(device? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] cloud_cluster(String, cluster? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[CloudCluster, @Effect.NoError, R]
+
+pub fn[R : HasProviders] cloud_cluster_json(String, @json.Json) -> @Effect.Effect[CloudCluster, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @Http.HasHttpClient] cloud_cluster_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudCluster]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_cluster_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudCluster, @Effect.NoError, R]
+
+pub fn[R : @Http.HasHttpClient] cloud_complete_build(auth~ : @json.Json, cluster~ : String, build~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasProviders] cloud_control_plane(id~ : String, props? : @json.Json) -> @Effect.Layer[@Effect.Provided[ClusterService], @Effect.NoError, RIn]
+
+pub fn[R : @Http.HasHttpClient] cloud_create_build(auth~ : @json.Json, cluster~ : String, body~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Http.HasHttpClient] cloud_delete_build(auth~ : @json.Json, cluster~ : String, build~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Http.HasHttpClient] cloud_delete_runner_pool(auth~ : @json.Json, cluster~ : String, region~ : String, pool~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Http.HasHttpClient] cloud_end_device_session(refresh_token~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Http.HasHttpClient] cloud_get_build(auth~ : @json.Json, cluster~ : String, build~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Http.HasHttpClient] cloud_get_cluster(auth~ : @json.Json, cluster~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Http.HasHttpClient] cloud_get_runner_pool(auth~ : @json.Json, cluster~ : String, region~ : String, pool~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn cloud_is_rivet_cloud_api_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn cloud_is_rivet_cloud_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn cloud_is_rivet_cloud_not_found(@Alchemy.AlchemyError) -> Bool
+
+pub fn cloud_is_runner_build_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn cloud_is_runner_pool_rollout_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : @Http.HasHttpClient] cloud_list_builds(auth~ : @json.Json, cluster~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Http.HasHttpClient] cloud_list_clusters(auth~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Http.HasHttpClient] cloud_list_organizations(auth~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Http.HasHttpClient] cloud_list_regions(auth~ : @json.Json, cluster~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] cloud_organization_header() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasCluster + @FileSystem.HasFileSystem + @Path.HasPath + HasProviders + @Alchemy.HasStack] cloud_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[PoolHostService], @Effect.NoError, RIn]
+
+pub fn[R : @Http.HasHttpClient] cloud_put_runner_pool(auth~ : @json.Json, cluster~ : String, region~ : String, pool~ : String, body? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Http.HasHttpClient] cloud_refresh_device_session(refresh_token~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom] cloud_rivet_cloud_auth() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] cloud_rivet_cloud_auth_provider_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] cloud_runner_pool(String, cluster~ : &@Alchemy.StringInput, env~ : &@Alchemy.StringMapInput, region? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, main_? : &@Alchemy.StringInput, rivetkit_version? : &@Alchemy.StringInput, context? : &@Alchemy.StringInput, machine_type? : &@Alchemy.StringInput, node_count? : &@Alchemy.NumberInput, extra? : @json.Json) -> @Effect.Effect[CloudRunnerPool, @Effect.NoError, R]
+
+pub fn[R : HasProviders] cloud_runner_pool_json(String, @json.Json) -> @Effect.Effect[CloudRunnerPool, @Effect.NoError, R]
+
+pub fn[RIn : @Process.HasChildProcessSpawner + HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath] cloud_runner_pool_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CloudRunnerPool]], @Effect.NoError, RIn]
+
+pub fn[R] cloud_runner_pool_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudRunnerPool, @Effect.NoError, R]
+
+pub fn[R] cloud_start_device_sign_in() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Http.HasHttpClient] cloud_upload_build(url~ : String, tarball~ : @json.Json, md5~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasProviders] cluster_control_plane(id~ : String, props~ : @json.Json) -> @Effect.Layer[@Effect.Provided[ClusterService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R] docker_default_engine_image() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasCluster + HasProviders + @Docker.HasProviders] docker_services_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[ServicesService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasProviders + @Docker.HasProviders] docker_swarm_control_plane(id~ : String, props? : @json.Json) -> @Effect.Layer[@Effect.Provided[ClusterService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCluster + HasProviders + @Docker.HasProviders + @Alchemy.HasStack] docker_swarm_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[PoolHostService], @Effect.NoError, RIn]
+
+pub fn[R : HasPoolHost + HasProviders] durable_object(id~ : @json.Json, props~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] durable_object_make_namespace(name~ : String, target? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] durable_object_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] durable_object_resource() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] durable_object_state_alarm_action() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] durable_object_state_make_durable_object_state(c~ : @json.Json, activation~ : @json.Json, sockets~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] durable_object_state_migrate_storage(db~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] durable_object_state_run_fired_alarm(c~ : @json.Json, token~ : @json.Json, handler? : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] durable_object_type_id() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] durable_stream() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn durable_stream_is_durable_stream_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn durable_stream_is_durable_stream_not_found(@Alchemy.AlchemyError) -> Bool
+
+pub fn durable_stream_is_durable_stream_request_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] fly_default_engine_image() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasProviders + @Fly.HasProviders] fly_machine_control_plane(id~ : String, props? : @json.Json) -> @Effect.Layer[@Effect.Provided[ClusterService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCluster + @FileSystem.HasFileSystem + @Path.HasPath + HasProviders + @Fly.HasProviders + @Alchemy.HasStack] fly_machine_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[PoolHostService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCluster + HasProviders + @Fly.HasProviders] fly_services_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[ServicesService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCluster + HasProviders + @Gcp.HasProviders + @Alchemy.HasStack] gcp_cloud_run_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[PoolHostService], @Effect.NoError, RIn]
+
+pub fn[RIn : @Gcp.HasGcpEnvironment + HasProviders + @Gcp.HasProviders + @Alchemy.HasStack] gcp_compute_engine_control_plane(id~ : String, props? : @json.Json) -> @Effect.Layer[@Effect.Provided[ClusterService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCluster + @FileSystem.HasFileSystem + @Gcp.HasGcpEnvironment + @Path.HasPath + HasProviders + @Gcp.HasProviders + @Alchemy.HasStack] gcp_compute_engine_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[PoolHostService], @Effect.NoError, RIn]
+
+pub fn[R] gcp_default_engine_image() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasCluster + @Gcp.HasGcpEnvironment + HasProviders + @Gcp.HasProviders] gcp_services_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[ServicesService], @Effect.NoError, RIn]
+
+pub fn[R] hetzner_default_engine_image() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : HasProviders + @Hetzner.HasProviders] hetzner_server_control_plane(id~ : String, props? : @json.Json) -> @Effect.Layer[@Effect.Provided[ClusterService], @Alchemy.AlchemyError, RIn]
+
+pub fn[RIn : HasCluster + @FileSystem.HasFileSystem + @Path.HasPath + HasProviders + @Hetzner.HasProviders + @Alchemy.HasStack] hetzner_server_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[PoolHostService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCluster + HasProviders + @Hetzner.HasProviders] hetzner_services_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[ServicesService], @Effect.NoError, RIn]
+
+pub fn[R] kubernetes_default_engine_image() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] kubernetes_deployment_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[PoolHostService], @Effect.NoError, RIn]
+
+pub fn[RIn] kubernetes_services_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[ServicesService], @Effect.NoError, RIn]
+
+pub fn[RIn] kubernetes_stateful_set_control_plane(id~ : String, props~ : @json.Json) -> @Effect.Layer[@Effect.Provided[ClusterService], @Alchemy.AlchemyError, RIn]
+
+pub fn[R : HasProviders] namespace_(String, endpoint~ : &@Alchemy.StringInput, token~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Namespace, @Effect.NoError, R]
+
+pub fn[R : HasProviders] namespace__json(String, @json.Json) -> @Effect.Effect[Namespace, @Effect.NoError, R]
+
+pub fn[R] namespace__ref(String, stack? : String, stage? : String) -> @Effect.Effect[Namespace, @Effect.NoError, R]
+
+pub fn[RIn : @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] namespace_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Namespace]], @Effect.NoError, RIn]
+
+pub fn[R : HasProviders] pool(String, endpoint~ : &@Alchemy.StringInput, token~ : &@Alchemy.JsonInput, namespace_~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, drain_on_version_upgrade? : &@Alchemy.BoolInput, actor_eviction_delay? : &@Alchemy.NumberInput, actor_eviction_period? : &@Alchemy.NumberInput, actor_eviction_rate? : &@Alchemy.NumberInput, extra? : @json.Json) -> @Effect.Effect[Pool, @Effect.NoError, R]
+
+pub fn pool_is_pool_program_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] pool_json(String, @json.Json) -> @Effect.Effect[Pool, @Effect.NoError, R]
+
+pub fn[RIn : @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] pool_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Pool]], @Effect.NoError, RIn]
+
+pub fn[R] pool_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Pool, @Effect.NoError, R]
+
+pub fn[RIn : @Auth.HasAuthProviders + @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath + @Crypto.HasSecureRandom + @Alchemy.HasStack + @Alchemy.HasStage] providers() -> @Effect.Layer[Providers, @Effect.NoError, RIn]
+
+pub fn[RIn : HasCluster + @FileSystem.HasFileSystem + @Path.HasPath + HasProviders + @Railway.HasProviders + @Alchemy.HasStack] railway_service_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[PoolHostService], @Effect.NoError, RIn]
+
+pub fn[RIn : HasCluster + HasProviders + @Railway.HasProviders] railway_services_pool(id~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.Provided[ServicesService], @Effect.NoError, RIn]
+
+pub fn[R] services_image() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] services_pool() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn stream_format_is_stream_format_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[RIn] stream_format_json() -> @Effect.Layer[@Effect.Provided[StreamFormatService], @Effect.NoError, RIn]
+
+pub fn[RIn] stream_format_ndjson() -> @Effect.Layer[@Effect.Provided[StreamFormatService], @Effect.NoError, RIn]
+
+pub fn[RIn] stream_format_ndjson_layer() -> @Effect.Layer[@Effect.Provided[StreamFormatService], @Effect.NoError, RIn]
+
+pub fn[RIn] stream_format_schema_binary(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[StreamFormatService], @Effect.NoError, RIn]
+
+pub fn[R] web_socket_upgrade(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type CloudCluster
+pub fn CloudCluster::admin_token(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn CloudCluster::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudCluster::endpoint(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudCluster::fqn(Self) -> String
+pub fn CloudCluster::logical_id(Self) -> String
+pub fn CloudCluster::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudCluster::props_json(Self) -> @json.Json
+
+#external
+pub type CloudRunnerPool
+pub fn CloudRunnerPool::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudRunnerPool::build_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudRunnerPool::cluster(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudRunnerPool::digest(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudRunnerPool::fqn(Self) -> String
+pub fn CloudRunnerPool::logical_id(Self) -> String
+pub fn CloudRunnerPool::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudRunnerPool::props_json(Self) -> @json.Json
+pub fn CloudRunnerPool::region(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type ClusterService
+
+#external
+pub type CredentialsS3Service
+
+#external
+pub type CredentialsService
+
+#external
+pub type Namespace
+pub fn Namespace::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Namespace::created_at(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Namespace::endpoint(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Namespace::fqn(Self) -> String
+pub fn Namespace::logical_id(Self) -> String
+pub fn Namespace::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Namespace::props_json(Self) -> @json.Json
+
+#external
+pub type Pool
+pub fn Pool::actor_eviction_delay(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Pool::actor_eviction_period(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Pool::actor_eviction_rate(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Pool::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Pool::drain_on_version_upgrade(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Pool::durable_objects(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Pool::endpoint(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Pool::env(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Pool::fqn(Self) -> String
+pub fn Pool::logical_id(Self) -> String
+pub fn Pool::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Pool::namespace_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Pool::props_json(Self) -> @json.Json
+
+#external
+pub type PoolHostService
+
+#external
+pub type Providers
+pub fn[ROut, E, RIn] Providers::unsafe_from_layer(@Effect.Layer[ROut, E, RIn]) -> @Effect.Layer[Self, E, RIn]
+pub impl @Auth.HasCredentialsStore for Providers
+pub impl @Auth.HasProfileStore for Providers
+pub impl HasCredentials for Providers
+pub impl HasProviders for Providers
+
+#external
+pub type RegionService
+
+#external
+pub type ServicesService
+
+#external
+pub type StreamFormatService
+
+// Type aliases
+
+// Traits
+pub(open) trait HasCluster {
+  fn cluster_cap(Self) -> @Effect.Provided[ClusterService]
+}
+pub impl[P : HasCluster] HasCluster for @Alchemy.StackEnv[P]
+pub impl[A : HasCluster, R] HasCluster for @Alchemy.With[A, R]
+pub impl HasCluster for @Effect.Provided[ClusterService]
+
+pub(open) trait HasCredentials {
+  fn credentials_cap(Self) -> @Effect.Provided[CredentialsService]
+}
+pub impl[P : HasCredentials] HasCredentials for @Alchemy.StackEnv[P]
+pub impl[A : HasCredentials, R] HasCredentials for @Alchemy.With[A, R]
+pub impl HasCredentials for @Effect.Provided[CredentialsService]
+
+pub(open) trait HasCredentialsS3 {
+  fn credentials_s3_cap(Self) -> @Effect.Provided[CredentialsS3Service]
+}
+pub impl[P : HasCredentialsS3] HasCredentialsS3 for @Alchemy.StackEnv[P]
+pub impl[A : HasCredentialsS3, R] HasCredentialsS3 for @Alchemy.With[A, R]
+pub impl HasCredentialsS3 for @Effect.Provided[CredentialsS3Service]
+
+pub(open) trait HasPoolHost {
+  fn pool_host_cap(Self) -> @Effect.Provided[PoolHostService]
+}
+pub impl[P : HasPoolHost] HasPoolHost for @Alchemy.StackEnv[P]
+pub impl[A : HasPoolHost, R] HasPoolHost for @Alchemy.With[A, R]
+pub impl HasPoolHost for @Effect.Provided[PoolHostService]
+
+pub(open) trait HasProviders {
+  fn rivet_providers_cap(Self) -> @Effect.Provided[Providers]
+}
+pub impl[P : HasProviders] HasProviders for @Alchemy.StackEnv[P]
+pub impl[A : HasProviders, R] HasProviders for @Alchemy.With[A, R]
+pub impl HasProviders for @Effect.Provided[Providers]
+
+pub(open) trait HasRegion {
+  fn region_cap(Self) -> @Effect.Provided[RegionService]
+}
+pub impl[P : HasRegion] HasRegion for @Alchemy.StackEnv[P]
+pub impl[A : HasRegion, R] HasRegion for @Alchemy.With[A, R]
+pub impl HasRegion for @Effect.Provided[RegionService]
+
+pub(open) trait HasServices {
+  fn services_cap(Self) -> @Effect.Provided[ServicesService]
+}
+pub impl[P : HasServices] HasServices for @Alchemy.StackEnv[P]
+pub impl[A : HasServices, R] HasServices for @Alchemy.With[A, R]
+pub impl HasServices for @Effect.Provided[ServicesService]
+
+pub(open) trait HasStreamFormat {
+  fn stream_format_cap(Self) -> @Effect.Provided[StreamFormatService]
+}
+pub impl[P : HasStreamFormat] HasStreamFormat for @Alchemy.StackEnv[P]
+pub impl[A : HasStreamFormat, R] HasStreamFormat for @Alchemy.With[A, R]
+pub impl HasStreamFormat for @Effect.Provided[StreamFormatService]

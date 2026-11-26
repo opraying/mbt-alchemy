@@ -1,0 +1,409 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Domain"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Auth",
+  "opraying/effect/Crypto",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
+  "opraying/effect/Process",
+}
+
+// Values
+pub fn[R] aggregate(name~ : @json.Json, definition~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] aggregate_command_id_for(options? : @json.Json, random? : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] aggregate_decision_of(aggregate~ : @json.Json, state~ : @json.Json, command~ : @json.Json, ctx~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] aggregate_make(name~ : @json.Json, definition~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] aggregate_make_ref(aggregate~ : @json.Json, id~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] aggregate_predict(aggregate~ : @json.Json, state~ : @json.Json, command~ : @json.Json, options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] aggregate_ref_class(ref_~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] aggregate_stream_of(ref_~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] aggregate_target_id(target~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] ai_to_mcp(api~ : @json.Json, options? : @json.Json) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] ai_to_toolkit(api~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] ai_tool_name(op~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] api(name~ : @json.Json, options~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] api_make(name~ : @json.Json, options~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Http.HasHttpClient] api_protocol_http(url~ : String) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[RIn] api_protocol_in_process(api~ : @json.Json) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[RIn] api_protocol_web_socket(url~ : String) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] backfill_consumer_of(target~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] backfill_default_limits() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] backfill_depth() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] backfill_leaf_of(ref_~ : @json.Json, depth? : Double) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] backfill_make_consumer(storage~ : @json.Json, jobs~ : @json.Json, net~ : @json.Json, host~ : @json.Json, limits? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] backfill_make_node(storage~ : @json.Json, jobs~ : @json.Json, net~ : @json.Json, limits? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] backfill_make_relay(net~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] backfill_make_run(storage~ : @json.Json, jobs~ : @json.Json, net~ : @json.Json, options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] backfill_make_scanner(storage~ : @json.Json, jobs~ : @json.Json, net~ : @json.Json, host~ : @json.Json, limits? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] backfill_make_source(storage~ : @json.Json, jobs~ : @json.Json, net~ : @json.Json, host~ : @json.Json, limits? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] backfill_order_key(target~ : String, delivery~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] backfill_overloaded(cause~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] backfill_plan_changed(target~ : String, started~ : @json.Json, asked~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] backfill_relay_fanout() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] backfill_route_commit(source~ : @json.Json, targets~ : ArrayView[String], routed? : @json.Json, before~ : Double, after~ : Double, deliveries~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] backfill_route_rows(replay~ : @json.Json, id~ : String, targets~ : ArrayView[String], target~ : String, rows~ : @json.Json, seq_of~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] backfill_same_plan(a~ : @json.Json, b~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] backfill_source_of_path(path~ : String) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] backfill_with_generation(ref_~ : @json.Json, plan? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] catch_up_route_live(targets~ : ArrayView[String], routed? : @json.Json, before~ : Double, after~ : Double, deliveries~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] catch_up_target_id(target? : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] cli_kebab(name~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] cli_to_cli(api~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasCloudflareBackfillProvider] cloudflare_backfill(String, script_name~ : &@Alchemy.StringInput, workflow_name~ : &@Alchemy.StringInput, targets~ : &@Alchemy.StringListInput, plans? : &@Alchemy.JsonInput, timeout_seconds? : &@Alchemy.NumberInput, extra? : @json.Json) -> @Effect.Effect[CloudflareBackfill, @Effect.NoError, R]
+
+pub fn[R : HasCloudflareBackfillProvider] cloudflare_backfill_json(String, @json.Json) -> @Effect.Effect[CloudflareBackfill, @Effect.NoError, R]
+
+pub fn[R] cloudflare_backfill_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudflareBackfill, @Effect.NoError, R]
+
+pub fn cloudflare_is_backfill_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[RIn] cloudflare_layer_durable_objects(p_0? : @json.Json) -> @Effect.Layer[@Effect.Provided[PlatformService], @Effect.NoError, RIn]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Auth.HasAuthProviders + @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Crypto.HasSecureRandom] cloudflare_providers() -> @Effect.Layer[Providers, @Effect.NoError, RIn]
+
+pub fn[R] command(tag~ : @json.Json, options? : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] command_make(tag~ : @json.Json, options? : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn definition_error_is_definition_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] durable_objects_alarm_callbacks(storage~ : @json.Json, alarm~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] durable_objects_class_name(model_name~ : String, name~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] durable_objects_consumer_class(kind~ : String, name~ : String, generation~ : Double) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] durable_objects_generation_of_target(target~ : String) -> @Effect.Effect[Double, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] durable_objects_make_platform(host~ : @json.Json) -> @Effect.Layer[@Effect.Provided[PlatformService], @Effect.NoError, RIn]
+
+pub fn[R] durable_objects_multiplexed_name(model~ : String, name~ : String, key~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] durable_objects_parse_multiplexed_name(name~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] durable_objects_plans_of(targets~ : ArrayView[String], plan_of~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] durable_objects_run_class(keys~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] durable_objects_run_class_of_target(target~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] durable_objects_run_root() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] durable_objects_subscription_header() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] durable_objects_transit_retry() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] durable_objects_unwrap_defects(call~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] effect_cluster_layer_entities(options~ : @json.Json) -> @Effect.Layer[EffectClusterLayerEntitiesOut, @Effect.NoError, RIn]
+
+pub fn[R] event(tag~ : @json.Json, fields? : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] event_make(tag~ : @json.Json, fields? : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] external_system(name~ : @json.Json, ops~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] external_system_call_recorder() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] external_system_compile_checks(system~ : String, ops~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] external_system_error_schema(spec~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn external_system_is_external_system_schema_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] external_system_make(name~ : @json.Json, ops~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] external_system_observe_ops(system~ : String, impl_~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] external_system_success_schema(spec~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] external_system_validate_ops(checks~ : @json.Json, impl_~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] filter_matches(filter? : @json.Json, value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] filter_sort(values~ : @json.Json, order_by? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] foldkit_make(api~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] foldkit_next(ids~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] http_to_http_api(api~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] in_memory() -> @Effect.Layer[InMemoryOut, @Effect.NoError, RIn]
+
+pub fn[R] in_memory_is_after(origin~ : @json.Json, last~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] in_memory_make(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] in_memory_merge_checkpoints(a~ : @json.Json, b~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] in_memory_workflows_make(host~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] kernel_decode_envelope(json? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] kernel_encode_envelope(envelope~ : @json.Json, trace? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn kernel_is_definition_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] kernel_make(definitions~ : @json.Json, telemetry? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] kernel_verify(definitions~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] key_describe(key~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] key_id_schema_of(key~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] key_is_aggregate(key~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] key_ref_of(key~ : @json.Json, id~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] middleware_apply(rpc~ : @json.Json, middleware~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] model(name~ : @json.Json, members~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] model_make(name~ : @json.Json, members~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] model_verify(model~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] platform_capture_context() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] platform_empty_snapshot() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] platform_empty_stream_meta() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] platform_hosted_models(p_0~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] platform_in_range(entries~ : @json.Json, range? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] policy(name~ : @json.Json, definition~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] policy_make(name~ : @json.Json, definition~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] projection(name~ : @json.Json, definition~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] projection_batch_millis(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] projection_make(name~ : @json.Json, definition~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] query(name~ : @json.Json, definition~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] query_host(query~ : @json.Json, implementation~ : @json.Json, model~ : @json.Json, caught_up_of~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] query_make(name~ : @json.Json, definition~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] query_receipts_of(at_least? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] read_is_caught_up(frame~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] read_is_event(frame~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] read_is_guarded(contract~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] read_rpcs(entry~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] read_rpcs_call_name(op~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] read_rpcs_contract_of(entry~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] read_rpcs_exposed_of(operations~ : @json.Json, expose? : ArrayView[String]) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] read_rpcs_is_method(op~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] read_rpcs_name_of(entry~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] read_rpcs_operations_of(serves~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] read_rpcs_output_events(view_~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] read_rpcs_outside_client(api~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] read_rpcs_union(members~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rejection(tag~ : @json.Json, fields? : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] rejection_make(tag~ : @json.Json, fields? : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] request_context() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] request_context_capture() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] request_context_make() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] request_context_restore(json~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn] rivet_layer_durable_objects(options~ : @json.Json) -> @Effect.Layer[RivetLayerDurableObjectsOut, @Effect.NoError, RIn]
+
+pub fn[R] saga(name~ : @json.Json, definition~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] saga_client(saga~ : @json.Json, engine? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] saga_engine_for(engine? : @json.Json, model_name~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] saga_make(name~ : @json.Json, definition~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] story() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] stream(name~ : @json.Json, definition~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] stream_make(name~ : @json.Json, definition~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] telemetry_batch_size() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] telemetry_command_duration() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] telemetry_commands() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] telemetry_correlation_for(command_id~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] telemetry_current_trace() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] telemetry_events() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] telemetry_external_calls() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] telemetry_lag() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] telemetry_outcome_of(failure~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] telemetry_queries() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] telemetry_record(metric~ : @json.Json, attributes~ : Map[String, String], value? : Double) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] telemetry_resolve(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] telemetry_runs() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] telemetry_span_of(trace~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] view_(name~ : @json.Json, definition~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn view_is_consistency_timeout(@Alchemy.AlchemyError) -> Bool
+
+pub fn view_is_wait_timeout(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] view_make(name~ : @json.Json, definition~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] watch_refuse(rpc~ : @json.Json, error~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] watch_serve_socket(subscription? : @json.Json, push? : @json.Json, changes~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] watch_stream_push(kernel~ : @json.Json, stream~ : @json.Json, validator_of? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] watch_view_push(kernel~ : @json.Json, view_~ : @json.Json, validator_of? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type CloudflareBackfill
+pub fn CloudflareBackfill::account_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudflareBackfill::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn CloudflareBackfill::fqn(Self) -> String
+pub fn CloudflareBackfill::instance_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudflareBackfill::logical_id(Self) -> String
+pub fn CloudflareBackfill::props_json(Self) -> @json.Json
+pub fn CloudflareBackfill::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn CloudflareBackfill::targets(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn CloudflareBackfill::workflow_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type EffectClusterLayerEntitiesOut
+pub impl HasPlatform for EffectClusterLayerEntitiesOut
+pub impl @Crypto.HasSecureRandom for EffectClusterLayerEntitiesOut
+
+#external
+pub type InMemoryOut
+pub impl HasPlatform for InMemoryOut
+pub impl @Crypto.HasSecureRandom for InMemoryOut
+
+#external
+pub type InternalsService
+
+#external
+pub type PlatformService
+
+#external
+pub type Providers
+pub fn[ROut, E, RIn] Providers::unsafe_from_layer(@Effect.Layer[ROut, E, RIn]) -> @Effect.Layer[Self, E, RIn]
+pub impl HasProviders for Providers
+
+#external
+pub type RivetLayerDurableObjectsOut
+pub impl HasPlatform for RivetLayerDurableObjectsOut
+pub impl @Crypto.HasSecureRandom for RivetLayerDurableObjectsOut
+
+// Type aliases
+
+// Traits
+pub(open) trait HasCloudflareBackfillProvider {
+  fn cloudflare_backfill_provider_cap(Self) -> @Effect.Provided[@Alchemy.ProviderOf[CloudflareBackfill]]
+}
+pub impl[P : HasCloudflareBackfillProvider] HasCloudflareBackfillProvider for @Alchemy.StackEnv[P]
+pub impl[A : HasCloudflareBackfillProvider, R] HasCloudflareBackfillProvider for @Alchemy.With[A, R]
+pub impl HasCloudflareBackfillProvider for @Effect.Provided[@Alchemy.ProviderOf[CloudflareBackfill]]
+
+pub(open) trait HasInternals {
+  fn internals_cap(Self) -> @Effect.Provided[InternalsService]
+}
+pub impl[P : HasInternals] HasInternals for @Alchemy.StackEnv[P]
+pub impl[A : HasInternals, R] HasInternals for @Alchemy.With[A, R]
+pub impl HasInternals for @Effect.Provided[InternalsService]
+
+pub(open) trait HasPlatform {
+  fn platform_cap(Self) -> @Effect.Provided[PlatformService]
+}
+pub impl[P : HasPlatform] HasPlatform for @Alchemy.StackEnv[P]
+pub impl[A : HasPlatform, R] HasPlatform for @Alchemy.With[A, R]
+pub impl HasPlatform for @Effect.Provided[PlatformService]
+
+pub(open) trait HasProviders {
+  fn domain_cloudflare_providers_cap(Self) -> @Effect.Provided[Providers]
+}
+pub impl[P : HasProviders] HasProviders for @Alchemy.StackEnv[P]
+pub impl[A : HasProviders, R] HasProviders for @Alchemy.With[A, R]
+pub impl HasProviders for @Effect.Provided[Providers]

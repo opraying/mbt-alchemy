@@ -1,0 +1,324 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Docker"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/effect/Effect",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Path",
+  "opraying/effect/Process",
+}
+
+// Values
+pub fn[R] build_cache_ref(image_ref~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasDocker + @FileSystem.HasFileSystem + @Path.HasPath] build_image_archive(source~ : @json.Json, options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] bundle_dir() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] bundle_main_program(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] check(dockerfile~ : @json.Json, capabilities~ : @json.Json, platform~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] check_content(text~ : String, options~ : @json.Json) -> @Effect.Effect[Array[String], @Alchemy.AlchemyError, R]
+
+pub fn[R] classify_docker_registry_error(error~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] compute_static_source_hash(source~ : @json.Json, platform? : String) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] container(String, image~ : &@Alchemy.JsonInput, context? : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, command? : &@Alchemy.StringListInput, entrypoint? : &@Alchemy.StringInput, working_directory? : &@Alchemy.StringInput, platform? : &@Alchemy.StringInput, environment? : &@Alchemy.JsonInput, hostname? : &@Alchemy.StringInput, dns? : &@Alchemy.StringListInput, dns_search? : &@Alchemy.StringListInput, dns_options? : &@Alchemy.StringListInput, env_files? : &@Alchemy.StringListInput, ports? : &@Alchemy.JsonInput, volumes? : &@Alchemy.JsonInput, restart? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, stop_timeout? : &@Alchemy.JsonInput, networks? : &@Alchemy.JsonInput, network_mode? : &@Alchemy.JsonInput, ipc_namespace? : &@Alchemy.StringInput, pid_namespace? : &@Alchemy.StringInput, sysctls? : &@Alchemy.StringMapInput, cap_add? : &@Alchemy.StringListInput, cap_drop? : &@Alchemy.StringListInput, memory? : &@Alchemy.StringInput, shared_memory_size? : &@Alchemy.StringInput, memory_swap? : &@Alchemy.StringInput, memory_reservation? : &@Alchemy.StringInput, cpus? : &@Alchemy.NumberInput, pids_limit? : &@Alchemy.NumberInput, read_only_root_filesystem? : &@Alchemy.BoolInput, no_new_privileges? : &@Alchemy.BoolInput, privileged? : &@Alchemy.BoolInput, init_? : &@Alchemy.BoolInput, user? : &@Alchemy.StringInput, keep_stdin_open? : &@Alchemy.BoolInput, allocate_pseudo_terminal? : &@Alchemy.BoolInput, gpu_devices? : &@Alchemy.StringInput, seccomp_profile? : &@Alchemy.StringInput, app_armor_profile? : &@Alchemy.StringInput, user_namespace? : &@Alchemy.StringInput, group_add? : &@Alchemy.StringListInput, ulimits? : &@Alchemy.JsonInput, log_driver? : &@Alchemy.StringInput, log_options? : &@Alchemy.StringMapInput, oom_score_adjustment? : &@Alchemy.NumberInput, stop_signal? : &@Alchemy.StringInput, tmpfs? : &@Alchemy.JsonInput, devices? : &@Alchemy.JsonInput, extra_hosts? : &@Alchemy.StringListInput, remove_on_exit? : &@Alchemy.BoolInput, start? : &@Alchemy.BoolInput, healthcheck? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[Container, @Effect.NoError, R]
+
+pub fn[R : HasProviders] container_json(String, @json.Json) -> @Effect.Effect[Container, @Effect.NoError, R]
+
+pub fn[RIn : HasDocker + @FileSystem.HasFileSystem + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] container_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Container]], @Effect.NoError, RIn]
+
+pub fn[R] container_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Container, @Effect.NoError, R]
+
+pub fn[R : HasProviders] context(String, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, docker? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Context, @Effect.NoError, R]
+
+pub fn[R : HasProviders] context_json(String, @json.Json) -> @Effect.Effect[Context, @Effect.NoError, R]
+
+pub fn[RIn : HasDocker + @Alchemy.HasStack + @Alchemy.HasStage] context_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Context]], @Effect.NoError, RIn]
+
+pub fn[R] context_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Context, @Effect.NoError, R]
+
+pub fn[R] default_main_base() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] docker_context_name(context? : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] docker_engine_context_name(ref_? : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] docker_environment() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath] docker_live(options? : @json.Json) -> @Effect.Layer[@Effect.Provided[DockerService], @Effect.NoError, RIn]
+
+pub fn[RIn : @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath] docker_live_layer() -> @Effect.Layer[@Effect.Provided[DockerService], @Effect.NoError, RIn]
+
+pub fn[R : @Alchemy.HasResourceContext + @Alchemy.HasStack + @Alchemy.HasStage] docker_physical_name(id~ : String, props? : @json.Json, instance_id~ : String, max_length? : Double) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] files_for(plan~ : @json.Json, instruction~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] hash_docker_build_inputs(source~ : @json.Json, mode~ : String, options? : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] hash_image_archive(source~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] healthcheck_command(cmd~ : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] image(String, build~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, tag? : &@Alchemy.StringInput, registry? : &@Alchemy.JsonInput, skip_push? : &@Alchemy.BoolInput, context? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[Image, @Effect.NoError, R]
+
+pub fn[R] image_agent_dir() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] image_agent_entry_point() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] image_build_cache_options(options? : @json.Json, image_uri~ : String, credentials? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] image_json(String, @json.Json) -> @Effect.Effect[Image, @Effect.NoError, R]
+
+pub fn[RIn : HasDocker + @FileSystem.HasFileSystem + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] image_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Image]], @Effect.NoError, RIn]
+
+pub fn[R] image_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Image, @Effect.NoError, R]
+
+pub fn[R] image_source_kind(source~ : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] inline_(template~ : @json.Json, args~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasDocker] inspect_container(name~ : String, context? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn is_build_plan_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn is_docker_service_update_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn is_dockerfile_build_conflict(@Alchemy.AlchemyError) -> Bool
+
+pub fn is_dockerfile_syntax_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] is_healthcheck_disabled(cmd~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn[R] is_inline_dockerfile(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
+
+pub fn is_shell_word_error(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R] load_image_archive_script(archive~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] main_bundle_options(source~ : @json.Json, entry~ : String, cwd~ : String, plugins~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] make_container_image_source() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] make_service_bun_bootstrap(handler~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] make_service_image() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] network(String, name? : &@Alchemy.StringInput, driver? : &@Alchemy.JsonInput, internal? : &@Alchemy.BoolInput, attachable? : &@Alchemy.BoolInput, enable_i_pv4? : &@Alchemy.BoolInput, enable_i_pv6? : &@Alchemy.BoolInput, driver_opts? : &@Alchemy.StringMapInput, ipam? : &@Alchemy.JsonInput, labels? : &@Alchemy.StringMapInput, context? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[Network, @Effect.NoError, R]
+
+pub fn[R : HasProviders] network_json(String, @json.Json) -> @Effect.Effect[Network, @Effect.NoError, R]
+
+pub fn[RIn : HasDocker + @Alchemy.HasStack + @Alchemy.HasStage] network_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Network]], @Effect.NoError, RIn]
+
+pub fn[R] network_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Network, @Effect.NoError, R]
+
+pub fn[R] parse(text~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] parse_created_at(created? : String) -> @Effect.Effect[Double, @Alchemy.AlchemyError, R]
+
+pub fn[R] parse_repo_digest(image_ref~ : String, output~ : String) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] plan(source~ : @json.Json, options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] process_word(word~ : String, options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] process_words(input~ : String, options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] providers(options? : @json.Json) -> @Effect.Layer[Providers, @Effect.NoError, RIn]
+
+pub fn[R] published_repo_digest(image_ref~ : String, output~ : @json.Json, repo_digests? : @json.Json, registry_ref? : String) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasDocker + @FileSystem.HasFileSystem + @Path.HasPath + @Effect.HasScope] push(plan~ : @json.Json, target~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem] read_context_file(file~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] remote_image(String, name~ : &@Alchemy.StringInput, tag? : &@Alchemy.StringInput, platform? : &@Alchemy.StringInput, always_pull? : &@Alchemy.BoolInput, target_name? : &@Alchemy.StringInput, target_tag? : &@Alchemy.StringInput, registry? : &@Alchemy.JsonInput, skip_push? : &@Alchemy.BoolInput, context? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[RemoteImage, @Effect.NoError, R]
+
+pub fn[R : HasProviders] remote_image_json(String, @json.Json) -> @Effect.Effect[RemoteImage, @Effect.NoError, R]
+
+pub fn[RIn : HasDocker] remote_image_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RemoteImage]], @Effect.NoError, RIn]
+
+pub fn[R] remote_image_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RemoteImage, @Effect.NoError, R]
+
+pub fn[R] render(plan~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] render_2(dockerfile~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] render_lines(plan~ : @json.Json) -> @Effect.Effect[Array[String], @Alchemy.AlchemyError, R]
+
+pub fn[R] render_lines_2(dockerfile~ : @json.Json) -> @Effect.Effect[Array[String], @Alchemy.AlchemyError, R]
+
+pub fn[R] repo_digest_from_inspect(image_ref~ : String, repo_digests? : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
+
+pub fn[R] repository_from_image_ref(image_ref~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] resolve_build_cache(cache? : @json.Json, ref_~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] resolve_docker_build_paths(source~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] select_docker_build_context(source~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] service() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + HasDocker + @FileSystem.HasFileSystem + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] service_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+
+pub fn[R] start_command(plan~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] swarm(String, context? : &@Alchemy.JsonInput, advertise_addr? : &@Alchemy.StringInput, listen_addr? : &@Alchemy.StringInput, default_addr_pool? : &@Alchemy.StringListInput, subnet_size? : &@Alchemy.NumberInput, extra? : @json.Json) -> @Effect.Effect[Swarm, @Effect.NoError, R]
+
+pub fn[R : HasProviders] swarm_json(String, @json.Json) -> @Effect.Effect[Swarm, @Effect.NoError, R]
+
+pub fn[RIn : HasDocker] swarm_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Swarm]], @Effect.NoError, RIn]
+
+pub fn[R] swarm_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Swarm, @Effect.NoError, R]
+
+pub fn[R] to_network_attributes(info~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] to_volume_attributes(info~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] validate_dockerfile_build(id~ : String, source? : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R] validate_image_source(id~ : String, source~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+
+pub fn[R : HasProviders] volume(String, name? : &@Alchemy.StringInput, driver? : &@Alchemy.StringInput, driver_opts? : &@Alchemy.StringMapInput, labels? : &@Alchemy.StringMapInput, context? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[Volume, @Effect.NoError, R]
+
+pub fn[R : HasProviders] volume_json(String, @json.Json) -> @Effect.Effect[Volume, @Effect.NoError, R]
+
+pub fn[RIn : HasDocker + @Alchemy.HasStack + @Alchemy.HasStage] volume_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Volume]], @Effect.NoError, RIn]
+
+pub fn[R] volume_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Volume, @Effect.NoError, R]
+
+pub fn[R] with_registry_host(image_ref~ : String, registry~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+// Errors
+
+// Types and methods
+#external
+pub type Container
+pub fn Container::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Container::cap_add(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn Container::created_at(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Container::devices(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Container::fqn(Self) -> String
+pub fn Container::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Container::image_ref(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Container::logical_id(Self) -> String
+pub fn Container::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Container::network_mode(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Container::ports(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Container::props_json(Self) -> @json.Json
+pub fn Container::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Context
+pub fn Context::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Context::description(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Context::docker(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Context::fqn(Self) -> String
+pub fn Context::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Context::logical_id(Self) -> String
+pub fn Context::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Context::props_json(Self) -> @json.Json
+
+#external
+pub type DockerService
+
+#external
+pub type Image
+pub fn Image::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Image::built_at(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Image::fqn(Self) -> String
+pub fn Image::image_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Image::image_ref(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Image::logical_id(Self) -> String
+pub fn Image::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Image::props_json(Self) -> @json.Json
+pub fn Image::repo_digest(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Image::tag(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Network
+pub fn Network::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Network::attachable(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Network::created_at(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Network::driver(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Network::driver_opts(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn Network::enable_i_pv4(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Network::enable_i_pv6(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Network::fqn(Self) -> String
+pub fn Network::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Network::internal(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Network::ipam(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Network::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn Network::logical_id(Self) -> String
+pub fn Network::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Network::props_json(Self) -> @json.Json
+
+#external
+pub type Providers
+pub fn[ROut, E, RIn] Providers::unsafe_from_layer(@Effect.Layer[ROut, E, RIn]) -> @Effect.Layer[Self, E, RIn]
+pub impl HasDocker for Providers
+pub impl HasProviders for Providers
+
+#external
+pub type RemoteImage
+pub fn RemoteImage::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn RemoteImage::created_at(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn RemoteImage::fqn(Self) -> String
+pub fn RemoteImage::image_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RemoteImage::image_ref(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RemoteImage::logical_id(Self) -> String
+pub fn RemoteImage::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn RemoteImage::props_json(Self) -> @json.Json
+pub fn RemoteImage::repo_digest(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RemoteImage::source_image_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn RemoteImage::tag(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Swarm
+pub fn Swarm::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Swarm::context(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Swarm::fqn(Self) -> String
+pub fn Swarm::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Swarm::logical_id(Self) -> String
+pub fn Swarm::managers(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Swarm::node_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Swarm::nodes(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Swarm::props_json(Self) -> @json.Json
+
+#external
+pub type Volume
+pub fn Volume::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Volume::created_at(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Volume::created_at_raw(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Volume::driver(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Volume::driver_opts(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn Volume::fqn(Self) -> String
+pub fn Volume::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Volume::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn Volume::logical_id(Self) -> String
+pub fn Volume::mountpoint(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Volume::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Volume::props_json(Self) -> @json.Json
+
+// Type aliases
+
+// Traits
+pub(open) trait HasDocker {
+  fn docker_cap(Self) -> @Effect.Provided[DockerService]
+}
+pub impl[P : HasDocker] HasDocker for @Alchemy.StackEnv[P]
+pub impl[A : HasDocker, R] HasDocker for @Alchemy.With[A, R]
+pub impl HasDocker for @Effect.Provided[DockerService]
+
+pub(open) trait HasProviders {
+  fn docker_providers_cap(Self) -> @Effect.Provided[Providers]
+}
+pub impl[P : HasProviders] HasProviders for @Alchemy.StackEnv[P]
+pub impl[A : HasProviders, R] HasProviders for @Alchemy.With[A, R]
+pub impl HasProviders for @Effect.Provided[Providers]

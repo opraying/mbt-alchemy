@@ -1,0 +1,13 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/examples/cloud-stack"
+
+// Values
+
+// Errors
+
+// Types and methods
+type MultiCloud
+
+// Type aliases
+
+// Traits

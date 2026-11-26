@@ -1,0 +1,32 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/alchemy/Pkg"
+
+import {
+  "moonbitlang/core/json",
+  "opraying/alchemy/Alchemy",
+  "opraying/alchemy/Cloudflare",
+  "opraying/effect/Effect",
+}
+
+// Values
+pub fn[R] manifest_file() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] protocol_manifest_artifact_name(sha256~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] protocol_tarball_url(registry~ : String, name~ : String, sha256~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+
+pub fn[R] registry_bucket() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] registry_cache() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R] registry_database() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+pub fn[R : @Cloudflare.HasProviders] registry_pkg_registry(id~ : @json.Json, options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
