@@ -4,6 +4,11 @@ import {
   "opraying/alchemy/Alchemy",
   "opraying/alchemy/internal/ffi",
   "opraying/effect/Effect",
+  "opraying/alchemy/Gcp",
+  "opraying/effect/Crypto",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
 }
 
 import {
@@ -15,4 +20,4 @@ import {
 
 supported_targets = "js"
 
-warnings = "-unused_value-unused_constructor-unused_field-missing_priv-unused_package"
+warnings = "-unused_value-unused_constructor-unused_field-missing_priv-unused_package-unused_trait_bound"

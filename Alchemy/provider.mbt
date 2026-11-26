@@ -294,7 +294,7 @@ extern "js" fn ffi_build_provider_service(
 /// Build a synchronous `Provider` layer for `cls` from MoonBit lifecycle callbacks (`E = @Effect.NoError`).
 ///
 /// - **Upstream**: `alchemy/Provider.succeed`
-pub fn[P, A] ProviderTag::succeed(
+pub fn[P, A, RIn] ProviderTag::succeed(
   cls : ResourceClass[A],
   reconcile~ : (ReconcileInput[P, A]) -> @Effect.Effect[
     A,
@@ -312,7 +312,7 @@ pub fn[P, A] ProviderTag::succeed(
     @Effect.NoEnv,
   ],
   read? : (ReadInput[P, A]) -> @Effect.Effect[A?, @Effect.NoError, @Effect.NoEnv],
-) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, @Effect.NoEnv] {
+) -> @Effect.Layer[@Effect.Provided[ProviderOf[A]], @Effect.NoError, RIn] {
   let has_diff = diff is Some(_)
   let diff_handler : (@ffi.Js) -> @ffi.Js = match diff {
     Some(f) =>
@@ -356,7 +356,7 @@ pub fn[P, A] ProviderTag::succeed(
 /// Build a synchronous `Provider` layer with JSON props (`P = Json`, `A = Json`), converting MoonBit `Json` to/from plain JS objects.
 ///
 /// - **Extension**: JSON provider builder helper in `opraying/alchemy/Alchemy`.
-pub fn ProviderTag::succeed_json(
+pub fn[RIn] ProviderTag::succeed_json(
   cls : ResourceClass[Json],
   reconcile~ : (ReconcileInput[Json, Json]) -> @Effect.Effect[
     Json,
@@ -378,7 +378,7 @@ pub fn ProviderTag::succeed_json(
     @Effect.NoError,
     @Effect.NoEnv,
   ],
-) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, @Effect.NoEnv] {
+) -> @Effect.Layer[@Effect.Provided[ProviderOf[Json]], @Effect.NoError, RIn] {
   let has_diff = diff is Some(_)
   let diff_handler : (@ffi.Js) -> @ffi.Js = match diff {
     Some(f) =>
@@ -425,7 +425,7 @@ pub fn ProviderTag::succeed_json(
 /// Build an effectful `Provider` layer for `cls` whose lifecycle handlers are assembled by an `Effect`.
 ///
 /// - **Upstream**: `alchemy/Provider.effect`
-pub fn[P, A, E, RBuild, ROut, RIn] ProviderTag::effect(
+pub fn[P, A, E, RBuild, RIn] ProviderTag::effect(
   cls : ResourceClass[A],
   build : @Effect.Effect[
     (
@@ -435,7 +435,7 @@ pub fn[P, A, E, RBuild, ROut, RIn] ProviderTag::effect(
     E,
     RBuild,
   ],
-) -> @Effect.Layer[ROut, E, RIn] {
+) -> @Effect.Layer[@Effect.Provided[ProviderOf[A]], E, RIn] {
   let eff = build.map(fn(pair) {
     let (reconcile, delete) = pair
     ffi_build_provider_service(

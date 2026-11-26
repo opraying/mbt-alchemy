@@ -18,6 +18,9 @@ const gen = join(root, "_gen")
 const prelude = readFileSync(join(root, "prelude.mbt"), "utf8")
 const preludeLines = prelude.split("\n").length
 const only = process.argv.slice(2)
+// A case may pull in generated provider packages with a `// import: Cloudflare Aws` line.
+const caseImports = (src) =>
+  [...src.matchAll(/^\/\/ import: (.+)$/gm)].flatMap((m) => m[1].trim().split(/\s+/))
 const cases = readdirSync(join(root, "cases"))
   .filter((f) => f.endsWith(".mbt"))
   .filter((f) => only.length === 0 || only.some((o) => f.includes(o)))
@@ -44,21 +47,25 @@ const sh = (command) =>
 
 rmSync(gen, { recursive: true, force: true })
 let failed = 0
+const extraPackages = new Set()
 try {
   for (const file of cases) {
     const dir = join(gen, "c" + file.replace(/\.mbt$/, ""))
     mkdirSync(dir, { recursive: true })
-    const imps = ['"opraying/effect/Effect"', ...libraries.map((p) => `"opraying/alchemy/${p}"`)]
+    const src = readFileSync(join(root, "cases", file), "utf8")
+    const extra = caseImports(src).filter((p) => !libraries.includes(p))
+    extra.forEach((p) => extraPackages.add(p))
+    const imps = ['"opraying/effect/Effect"', ...[...libraries, ...extra].map((p) => `"opraying/alchemy/${p}"`)]
     writeFileSync(
       join(dir, "moon.pkg"),
       'import {\n' +
         imps.map((i) => `  ${i},\n`).join("") +
         '}\n\nsupported_targets = "js"\n\nwarnings = "-unused_value-unused_constructor-unused_field-unused_type_declaration-missing_priv-struct_never_constructed-unused_package"\n',
     )
-    writeFileSync(join(dir, "main.mbt"), prelude + "\n" + readFileSync(join(root, "cases", file), "utf8"))
+    writeFileSync(join(dir, "main.mbt"), prelude + "\n" + src)
   }
 
-  const dep = spawnSync("moon", ["check", ...libraries, "--target", "js"], { encoding: "utf8" })
+  const dep = spawnSync("moon", ["check", ...libraries, ...extraPackages, "--target", "js"], { encoding: "utf8" })
   if (dep.status !== 0) {
     process.stdout.write((dep.stdout ?? "") + (dep.stderr ?? ""))
     throw new Error("library packages failed to check")

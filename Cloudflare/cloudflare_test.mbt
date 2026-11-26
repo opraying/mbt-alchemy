@@ -6,7 +6,7 @@ async test "Cloudflare R2Bucket constructor, Output attrs, and D1 layer" {
     "Cloudflare.R2.Bucket",
   )
   let deployed : Array[String] = []
-  let provider = @Alchemy.ProviderTag::succeed_json(
+  let provider = @Cloudflare.Providers::unsafe_from_layer(@Alchemy.ProviderTag::succeed_json(
     cls,
     reconcile=fn(input) {
       deployed.push(input.id())
@@ -18,11 +18,11 @@ async test "Cloudflare R2Bucket constructor, Output attrs, and D1 layer" {
       )
     },
     delete=fn(_) { @Effect.succeed(()) },
-  )
+  ))
   let prog : @Effect.Effect[
     (String, Json),
     @Effect.NoError,
-    @Effect.Provided[@Alchemy.StackSpec],
+    @Alchemy.StackEnv[@Cloudflare.Providers],
   ] = @Cloudflare.r2_bucket(
     "uploads",
     name="my-uploads",
@@ -32,7 +32,7 @@ async test "Cloudflare R2Bucket constructor, Output attrs, and D1 layer" {
     force_destroy=true,
   ).map(
     fn(b) {
-      let _out_ref = @Cloudflare.r2_bucket_ref("existing")
+      let _out_ref : @Effect.Effect[_, _, @Alchemy.StackEnv[@Cloudflare.Providers]] = @Cloudflare.r2_bucket_ref("existing")
       (b.fqn(), b.props_json())
     },
   )
@@ -53,9 +53,11 @@ async test "Cloudflare R2Bucket constructor, Output attrs, and D1 layer" {
   assert_eq(p.get("publicAccess"), Some(Json::boolean(false)))
   assert_eq(deployed, ["uploads"])
   // Lazy layer & function helpers construct cleanly
-  let _b_layer = @Cloudflare.d1_query_database_binding()
-  let _d1_layer = @Cloudflare.d1_query_database_local()
-  let _r2_evt = @Cloudflare.r2_bucket_event_notification(
+  let _b_layer : @Effect.Layer[_, _, @Alchemy.StackEnv[@Cloudflare.Providers]] = @Cloudflare.d1_query_database_binding()
+  // The local D1 layer needs CloudflareEnvironment + Credentials: `With[Providers, StackServices]`
+  // takes them from the Cloudflare bundle and the rest from the stack.
+  let _d1_layer : @Effect.Layer[_, _, @Alchemy.With[@Cloudflare.Providers, @Alchemy.StackServices]] = @Cloudflare.d1_query_database_local()
+  let _r2_evt : @Effect.Effect[_, _, @Alchemy.StackEnv[@Cloudflare.Providers]] = @Cloudflare.r2_bucket_event_notification(
     "notif",
     bucket_name="my-uploads",
     queue_id="q1",
@@ -68,7 +70,7 @@ async test "Cloudflare R2Bucket: Output from one resource wires into another's p
     "Cloudflare.R2.Bucket",
   )
   let seen : Map[String, Json] = Map([])
-  let provider = @Alchemy.ProviderTag::succeed_json(
+  let provider = @Cloudflare.Providers::unsafe_from_layer(@Alchemy.ProviderTag::succeed_json(
     cls,
     reconcile=fn(input) {
       seen[input.id()] = input.news_json()
@@ -89,8 +91,8 @@ async test "Cloudflare R2Bucket: Output from one resource wires into another's p
       )
     },
     delete=fn(_) { @Effect.succeed(()) },
-  )
-  let prog : @Effect.Effect[String, @Effect.NoError, @Effect.Provided[@Alchemy.StackSpec]] = @Effect.gen(g => {
+  ))
+  let prog : @Effect.Effect[String, @Effect.NoError, @Alchemy.StackEnv[@Cloudflare.Providers]] = @Effect.gen(g => {
     let primary = @Cloudflare.r2_bucket("primary", name="acme-primary").bind(g)
     // `bucket_name()` is an Output[String, _]: it coerces to `&StringInput` like a literal.
     let mirror = @Cloudflare.r2_bucket(

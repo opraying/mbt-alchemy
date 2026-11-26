@@ -18,7 +18,7 @@ fn main {
   let stack_prog : @Effect.Effect[
     @Alchemy.Output[String, @Effect.NoEnv],
     @Effect.NoError,
-    @Effect.Provided[@Alchemy.StackSpec],
+    @Alchemy.StackEnv[@Effect.Provided[@Alchemy.ProviderOf[Json]]],
   ] = @Alchemy.namespace_push(
     "edge",
     @Alchemy.retain(

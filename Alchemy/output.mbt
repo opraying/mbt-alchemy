@@ -47,19 +47,10 @@ extern "js" fn ffi_output_map_effect(
 ) -> (@ffi.Js) -> @ffi.Js = "mapEffect"
 
 ///|
+/// `Output.all` is variadic; a `#module` extern binds the function itself, so the arity is
+/// fixed here and wider combinations nest pairs (each `AllExpr` keeps its upstream edges).
 #module("alchemy/Output")
-extern "js" fn ffi_output_all(outs : FixedArray[@ffi.Js]) -> @ffi.Js = "all"
-
-///|
-extern "js" fn ffi_output_all_apply(
-  all_fn : @ffi.Js,
-  outs : FixedArray[@ffi.Js],
-) -> @ffi.Js =
-  #| (allFn, outs) => allFn(...outs)
-
-///|
-#module("alchemy/Output")
-extern "js" fn ffi_output_all_raw() -> @ffi.Js = "all"
+extern "js" fn ffi_output_all2(a : @ffi.Js, b : @ffi.Js) -> @ffi.Js = "all"
 
 ///|
 #module("alchemy/Output")
@@ -207,13 +198,68 @@ pub fn[A, Req] Output::named(
 pub fn[A, Req] Output::all(
   outputs : ArrayView[Output[A, Req]],
 ) -> Output[Array[A], Req] {
-  let _ = ffi_output_all
-  let raw_arr = FixedArray::from_iter(outputs.iter().map(fn(o) { @ffi.js(o) }))
-  let combined = ffi_output_all_apply(ffi_output_all_raw(), raw_arr)
-  ffi_output_map(combined, fn(xs) {
-    let fixed : FixedArray[A] = xs.cast()
-    @ffi.js(Array::from_fixed_array(fixed))
+  let mut acc : Output[Array[A], Req] = Output::literal([])
+  for output in outputs {
+    acc = acc.zip_with(output, fn(xs, x) {
+      let ys = xs.copy()
+      ys.push(x)
+      ys
+    })
+  }
+  acc
+}
+
+///|
+/// Combine two `Output`s into one yielding both resolved values. Upstream dependencies of both
+/// sides are kept, so a resource fed `a.zip(b)` waits for both producers.
+///
+/// - **Extension**: typed pairwise form of `alchemy/Output.all`.
+pub fn[A, B, Req] Output::zip(
+  self : Output[A, Req],
+  other : Output[B, Req],
+) -> Output[(A, B), Req] {
+  ffi_output_map(ffi_output_all2(@ffi.js(self), @ffi.js(other)), fn(xs) {
+    let pair : FixedArray[@ffi.Js] = xs.cast()
+    let a : A = pair[0].cast()
+    let b : B = pair[1].cast()
+    @ffi.js((a, b))
   }).cast()
+}
+
+///|
+/// Combine two `Output`s with a pure function of both resolved values.
+///
+/// ```mbt nocheck
+/// let url = host.zip_with(port, fn(h, p) { "https://\{h}:\{p}" })
+/// ```
+///
+/// - **Extension**: `Output::zip` followed by `Output::map`.
+pub fn[A, B, C, Req] Output::zip_with(
+  self : Output[A, Req],
+  other : Output[B, Req],
+  f : (A, B) -> C,
+) -> Output[C, Req] {
+  self.zip(other).map(fn(ab) { f(ab.0, ab.1) })
+}
+
+///|
+/// Concatenate string `Output`s (`Output.interpolate` without a template): the MoonBit
+/// counterpart of an upstream template literal over outputs.
+///
+/// ```mbt nocheck
+/// let arn = Output::concat([Output::literal("arn:aws:s3:::"), bucket.bucket_name()])
+/// ```
+///
+/// - **Extension**: string form of `alchemy/Output.all`.
+pub fn[Req] Output::concat(parts : ArrayView[Output[String, Req]]) -> Output[String, Req] {
+  Output::all(parts).map(fn(xs) { xs.join("") })
+}
+
+///|
+/// `a + b` on outputs adds their resolved values: `bucket.bucket_name() + Output::literal("-backup")`
+/// for strings, sums for numbers.
+pub impl[A : Add, Req] Add for Output[A, Req] with fn add(self, other) {
+  self.zip_with(other, A::add)
 }
 
 ///|

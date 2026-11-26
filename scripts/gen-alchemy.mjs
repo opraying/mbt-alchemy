@@ -11,6 +11,7 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { ALL_MBT_PACKAGES, GENERATED_PACKAGE_SPECS } from "./alchemy-manifest.mjs"
 import { loadAlchemyIR } from "./tsrs-ir.mjs"
+import { buildEnvModel } from "./gen-env.mjs"
 
 const argv = process.argv.slice(2)
 const checkMode = argv.includes("--check")
@@ -361,11 +362,222 @@ function formatWithMoonfmt(fileMap) {
   return out
 }
 
-function generatePackage(spec, shardData) {
+// ---- environments (see scripts/gen-env.mjs) ------------------------------------------------
+
+const isBarrelSub = (sub) => sub === "." || sub === "index"
+
+function sortedModules(shardData) {
+  return [...(shardData?.modules ?? [])].sort((a, b) => {
+    if (isBarrelSub(a.subpath) && !isBarrelSub(b.subpath)) return 1
+    if (!isBarrelSub(a.subpath) && isBarrelSub(b.subpath)) return -1
+    return a.subpath.localeCompare(b.subpath)
+  })
+}
+
+// Same allocation order as the resource branch of generatePackage, so handle names are known
+// to every package (capability traits and provider outputs reference them) before emission.
+function preallocHandles(spec, shardData, usedTypes) {
+  const out = {}
+  const seenTypes = new Set()
+  const seenRoot = new Set()
+  for (const mod of sortedModules(shardData)) {
+    for (const d of mod.decls) {
+      if (d.kind !== "resource") continue
+      const rootKey = `resource:${d.name}`
+      if (isBarrelSub(mod.subpath) && seenRoot.has(rootKey)) continue
+      seenRoot.add(rootKey)
+      if (seenTypes.has(d.resourceType)) continue
+      seenTypes.add(d.resourceType)
+      out[d.resourceType] = allocUnique(usedTypes, prefixDeclName(spec, mod.subpath, d.name, true), "Handle")
+    }
+  }
+  return out
+}
+
+// Per-package emission context: resolves capability references and records imports.
+function makeEnvCtx(pkg, model, usedTypes) {
+  const imports = new Set()
+  const ref = (owner, name) => {
+    if (owner === pkg) return name
+    imports.add(`opraying/alchemy/${owner}`)
+    return `@${owner}.${name}`
+  }
+  const root = model.familyRoot[model.familyOf[pkg]]
+  const importable = (owner) => owner === pkg || owner === root || Object.values(model.familyRoot).includes(owner)
+  const coreTrait = (cap) => {
+    if (cap.imp) imports.add(cap.imp)
+    return cap.trait
+  }
+  const coreSvc = (cap) => {
+    if (cap.imp) imports.add(cap.imp)
+    return cap.svc
+  }
+  // Capability -> trait reference (undefined when it cannot be referenced from `pkg`).
+  const traitOf = (cap) => {
+    if (!cap) return undefined
+    if (cap.kind === "core") return coreTrait(cap)
+    if (cap.kind === "providerOnly") return undefined
+    if (!importable(cap.pkg)) return undefined
+    return ref(cap.pkg, cap.trait)
+  }
+  // Requirements -> { bounds, untracked }.
+  const requirements = (members) => {
+    const bounds = []
+    const untracked = []
+    for (const m of members ?? []) {
+      const t = traitOf(model.resolve(m, pkg))
+      if (t) {
+        if (!bounds.includes(t)) bounds.push(t)
+      } else untracked.push(m.text ?? m.name ?? (m.resourceType ? `Provider<${m.resourceType}>` : m.key ?? "?"))
+    }
+    return { bounds, untracked }
+  }
+  const genericParam = (name, req) =>
+    req.untracked.length === 0 && req.bounds.length > 0 ? `${name} : ${req.bounds.join(" + ")}` : name
+  // A resource type can be declared by several families (`Kubernetes.HelmChart` in Aws EKS and in
+  // Kubernetes): only the handle of this package or of its family root is referenced.
+  const providerOf = (resourceType) => {
+    for (const owner of [pkg, root]) {
+      const h = model.handlesByPkg[owner]?.[resourceType]
+      if (h) return `@Effect.Provided[@Alchemy.ProviderOf[${ref(owner, h)}]]`
+    }
+    return undefined
+  }
+  // Layer output -> { type, extra } (extra: lines for a per-layer output type).
+  const layerOut = (members, fnName) => {
+    const caps = (members ?? []).map((m) => model.resolve(m, pkg)).filter(Boolean)
+    const col = caps.find((c) => c.kind === "collection" && importable(c.pkg))
+    if (col) return { type: ref(col.pkg, col.type), extra: [] }
+    const usable = caps.filter((c) => (c.kind === "providerOnly" || c.kind === "selfProvider" ? providerOf(c.resourceType) : traitOf(c)))
+    if (usable.length === 0) return { type: "@Effect.NoEnv", extra: [] }
+    if (usable.length === 1) {
+      const c = usable[0]
+      if (c.kind === "providerOnly" || c.kind === "selfProvider") return { type: providerOf(c.resourceType), extra: [] }
+      if (c.kind === "core") return { type: `@Effect.Provided[${coreSvc(c)}]`, extra: [] }
+      return { type: `@Effect.Provided[${ref(c.pkg, c.type)}]`, extra: [] }
+    }
+    const tyName = allocUnique(usedTypes, `${pascal(fnName)}Out`, "Services")
+    const extra = [
+      `///|`,
+      `/// The services \`${fnName}\` outputs (phantom; see its \`- **TS Signature**\`).`,
+      `#external`,
+      `pub type ${tyName}`,
+      "",
+    ]
+    const seen = new Set()
+    for (const c of usable) {
+      if (c.kind === "providerOnly") continue
+      const t = traitOf(c)
+      if (!t || seen.has(t)) continue
+      seen.add(t)
+      extra.push(`///|`, `pub impl ${t} for ${tyName} with fn ${c.method}(self) {`, `  @Alchemy.capability(self)`, `}`, "")
+    }
+    return { type: tyName, extra }
+  }
+  return { imports, ref, traitOf, requirements, genericParam, layerOut, importable }
+}
+
+function envDoc(lines, req) {
+  if (req.untracked.length > 0) {
+    const names = [...new Set(req.untracked)].map((n) => "`" + String(n).replace(/`/g, "'") + "`")
+    lines.push(`/// - **Environment**: unchecked; upstream requirements ${names.slice(0, 6).join(", ")}${names.length > 6 ? ", …" : ""} have no MoonBit capability`)
+  }
+}
+
+// Capability declarations owned by `pkg`: family services and collections (family roots),
+// self-provider traits, and impls proving what a provider bundle outputs.
+function capabilityFile(pkg, model, ctx, obligations) {
+  const out = [`// Generated by scripts/gen-alchemy.mjs (environment model, scripts/gen-env.mjs) — DO NOT EDIT BY HAND.`, ""]
+  const block = (doc, typeName, trait, method, upstream) => {
+    out.push(`///|`, `/// ${doc} Phantom: no value exists at run time.`, `///`, `/// - **Upstream**: \`${upstream}\``, `#external`, `pub type ${typeName}`, "")
+    out.push(`///|`, `/// Capability proof that \`${typeName}\` is present in an environment \`R\`.`, `pub(open) trait ${trait} {`, `  fn ${method}(Self) -> @Effect.Provided[${typeName}]`, `}`, "")
+    out.push(`///|`, `pub impl ${trait} for @Effect.Provided[${typeName}] with fn ${method}(self) {`, `  self`, `}`, "")
+    forwarders(trait, method)
+  }
+  const forwarders = (trait, method) => {
+    out.push(`///|`, `pub impl[P : ${trait}] ${trait} for @Alchemy.StackEnv[P] with fn ${method}(self) {`, `  ${trait}::${method}(self.providers())`, `}`, "")
+    out.push(`///|`, `pub impl[A : ${trait}, R] ${trait} for @Alchemy.With[A, R] with fn ${method}(self) {`, `  ${trait}::${method}(self.deps())`, `}`, "")
+  }
+  for (const c of Object.values(model.colCaps)) {
+    if (c.pkg !== pkg) continue
+    block(`The \`${c.key}\` provider collection: every provider of the family, as one service.`, c.type, c.trait, c.method, `ProviderCollection "${c.key}"`)
+    out.push(`///|`, `pub impl ${c.trait} for ${c.type} with fn ${c.method}(self) {`, `  @Alchemy.capability(self)`, `}`, "")
+    out.push(
+      `///|`,
+      `/// Treat \`layer\` as the \`${c.key}\` provider collection, e.g. a layer of mock providers built with`,
+      `/// \`@Alchemy.ProviderTag::succeed\` in tests. Unchecked: a resource type \`layer\` does not serve fails at`,
+      `/// deploy time with \`MissingProvider\`.`,
+      `///`,
+      `/// - **Extension**: test helper for the typed stack environment.`,
+      `pub fn[ROut, E, RIn] ${c.type}::unsafe_from_layer(layer : @Effect.Layer[ROut, E, RIn]) -> @Effect.Layer[${c.type}, E, RIn] {`,
+      `  @Effect.unsafe_layer_from_js(layer)`,
+      `}`,
+      "",
+    )
+  }
+  for (const fam of Object.keys(model.svcCaps)) {
+    for (const c of Object.values(model.svcCaps[fam])) {
+      if (c.pkg !== pkg) continue
+      block(`The upstream \`${c.name}\` service.`, c.type, c.trait, c.method, `${c.origin}.${c.name}`)
+    }
+  }
+  for (const sp of Object.values(model.selfProv)) {
+    if (sp.pkg !== pkg) continue
+    const pty = `@Alchemy.ProviderOf[${sp.handle}]`
+    out.push(`///|`, `/// Capability proof that the provider of \`${sp.handle}\` (upstream \`Provider<...>\`) is present in \`R\`.`, `pub(open) trait ${sp.trait} {`, `  fn ${sp.method}(Self) -> @Effect.Provided[${pty}]`, `}`, "")
+    out.push(`///|`, `pub impl ${sp.trait} for @Effect.Provided[${pty}] with fn ${sp.method}(self) {`, `  self`, `}`, "")
+    forwarders(sp.trait, sp.method)
+  }
+  const seen = new Set()
+  for (const ob of obligations[pkg] ?? []) {
+    const t = ctx.traitOf(ob.cap)
+    if (!t) continue
+    const ty = ctx.ref(ob.col.pkg, ob.col.type)
+    const k = `${t}|${ty}`
+    if (seen.has(k)) continue
+    seen.add(k)
+    out.push(`///|`, `pub impl ${t} for ${ty} with fn ${ob.cap.method}(self) {`, `  @Alchemy.capability(self)`, `}`, "")
+  }
+  return out.length > 2 ? out.join("\n") : undefined
+}
+
+// What a provider bundle (a layer outputting a collection) also outputs: impls owed by the
+// collection's package, or by the package that owns a self-provider trait.
+function collectObligations(specs, ir, model) {
+  const ob = {}
+  for (const s of specs) {
+    for (const m of ir.packages[s.mbtPkg]?.modules ?? []) {
+      for (const d of m.decls) {
+        const outs = (d.layerOut ?? []).map((x) => model.resolve(x, s.mbtPkg)).filter(Boolean)
+        const col = outs.find((c) => c.kind === "collection")
+        if (!col) continue
+        for (const c of outs) {
+          if (c === col || c.kind === "providerOnly" || c.kind === "collection") continue
+          // Orphan rule: the impl lives with the trait or with the type. Emit it on the side of
+          // the family that declares the bundle (it already depends on the other side), so no
+          // import cycle appears; a same-family self-provider trait in a shard gets it in the
+          // shard (shards import their root).
+          const fam = model.familyOf[s.mbtPkg]
+          const famOf = (p) => model.familyOf[p]
+          let emitIn
+          if (c.kind !== "core" && famOf(c.pkg) === famOf(col.pkg)) emitIn = c.pkg
+          else if (famOf(col.pkg) === fam) emitIn = col.pkg
+          else if (c.kind !== "core" && famOf(c.pkg) === fam) emitIn = c.pkg
+          else continue
+          ;(ob[emitIn] ??= []).push({ cap: c, col })
+        }
+      }
+    }
+  }
+  return ob
+}
+
+function generatePackage(spec, shardData, envModel, prealloc, obligations) {
   const pkgDir = spec.mbtPkg
   const overlay = scanHandWrittenOverlay(pkgDir)
-  const usedTypes = new Set(overlay.types)
+  const usedTypes = prealloc.usedTypes
   const usedFns = new Set(overlay.fns)
+  const env = makeEnvCtx(spec.mbtPkg, envModel, usedTypes)
 
   // Sort non-barrel modules before `"."` / `"index"` so primary submodule exports take precedence over barrel re-exports.
   const isBarrel = (sub) => sub === "." || sub === "index"
@@ -378,7 +590,7 @@ function generatePackage(spec, shardData) {
   const seenResourceTypes = new Set()
   const seenBindingIds = new Set()
   const seenRootNames = new Set()
-  const seenFileSlugs = new Set(["ffi", "resources", "schemas", "services"])
+  const seenFileSlugs = new Set(["ffi", "resources", "schemas", "services", "capabilities"])
 
   const files = {}
   const loaderEntries = []
@@ -406,8 +618,13 @@ function generatePackage(spec, shardData) {
         seenResourceTypes.add(d.resourceType)
         seenRootNames.add(rootKey)
 
-        const baseType = prefixDeclName(spec, mod.subpath, d.name, true)
-        const handleType = allocUnique(usedTypes, baseType, "Handle")
+        const handleType = prealloc.handles[d.resourceType]
+        const resReq = d.providers?.kind === "collection"
+          ? env.requirements([d.providers])
+          : envModel.selfProv[d.resourceType]
+            ? env.requirements([{ kind: "provider", resourceType: d.resourceType }])
+            : { bounds: [], untracked: [] }
+        const resR = env.genericParam("R", resReq)
         const baseCtor = prefixDeclName(spec, mod.subpath, d.name, false)
         const ctorFn = allocUnique(usedFns, baseCtor, "_resource")
         const jsonFn = allocUnique(usedFns, `${ctorFn}_json`)
@@ -502,11 +719,12 @@ function generatePackage(spec, shardData) {
         lines.push(`///`)
         pushParamDocs(lines, paramSpecs)
         lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
-        lines.push(`pub fn ${ctorFn}(`)
+        envDoc(lines, resReq)
+        lines.push(`pub fn[${resR}] ${ctorFn}(`)
         for (let pi = 0; pi < sigParts.length; pi++) {
           lines.push(`  ${sigParts[pi]}${pi < sigParts.length - 1 ? "," : ""}`)
         }
-        lines.push(`) -> @Effect.Effect[${handleType}, @Effect.NoError, @Effect.Provided[@Alchemy.StackSpec]] {`)
+        lines.push(`) -> @Effect.Effect[${handleType}, @Effect.NoError, R] {`)
         lines.push(`  let _props = @ffi.ffi_obj_new()`)
         for (const p of paramSpecs) {
           if (p.optional) {
@@ -530,7 +748,7 @@ function generatePackage(spec, shardData) {
         lines.push(`/// Declare resource \`${d.resourceType}\` using a raw MoonBit \`Json\` properties object.`)
         lines.push(`///`)
         lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
-        lines.push(`pub fn ${jsonFn}(id : String, props : Json) -> @Effect.Effect[${handleType}, @Effect.NoError, @Effect.Provided[@Alchemy.StackSpec]] {`)
+        lines.push(`pub fn[${resR}] ${jsonFn}(id : String, props : Json) -> @Effect.Effect[${handleType}, @Effect.NoError, R] {`)
         lines.push(`  @Effect.unsafe_from_js(@ffi.ffi_lazy_resource_create(${modLoaderFn}(), ${JSON.stringify(d.name)}, id, @ffi.ffi_json_to_js(props)))`)
         lines.push(`}`)
         lines.push("")
@@ -539,7 +757,7 @@ function generatePackage(spec, shardData) {
         lines.push(`/// Reference an existing \`${d.resourceType}\` resource managed in another stack or stage.`)
         lines.push(`///`)
         lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}.ref\``)
-        lines.push(`pub fn ${refFn}(id : String, stack? : String, stage? : String) -> @Effect.Effect[${handleType}, @Effect.NoError, @Effect.Provided[@Alchemy.StackSpec]] {`)
+        lines.push(`pub fn[R] ${refFn}(id : String, stack? : String, stage? : String) -> @Effect.Effect[${handleType}, @Effect.NoError, R] {`)
         lines.push(`  @Effect.unsafe_from_js(@ffi.ffi_lazy_resource_ref(${modLoaderFn}(), ${JSON.stringify(d.name)}, id, stack, stage))`)
         lines.push(`}`)
         lines.push("")
@@ -565,8 +783,8 @@ function generatePackage(spec, shardData) {
         lines.push(`/// ${bDoc}`)
         lines.push(`///`)
         lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
-        lines.push(`pub fn[A] ${bindFn}(resource : @Alchemy.Resource[A], data? : Json) -> @Effect.Effect[Json, @Alchemy.AlchemyError, @Effect.Provided[@Alchemy.StackSpec]] {`)
-        lines.push(`  let _raw : @Effect.Effect[@ffi.Js, @Effect.RawError, @Effect.Provided[@Alchemy.StackSpec]] = @Effect.unsafe_from_js(@ffi.ffi_lazy_binding_call(${modLoaderFn}(), ${JSON.stringify(d.name)}, @ffi.js(resource), data))`)
+        lines.push(`pub fn[A, R] ${bindFn}(resource : @Alchemy.Resource[A], data? : Json) -> @Effect.Effect[Json, @Alchemy.AlchemyError, R] {`)
+        lines.push(`  let _raw : @Effect.Effect[@ffi.Js, @Effect.RawError, R] = @Effect.unsafe_from_js(@ffi.ffi_lazy_binding_call(${modLoaderFn}(), ${JSON.stringify(d.name)}, @ffi.js(resource), data))`)
         lines.push(`  @Alchemy.decode_alchemy_error(_raw).map(@ffi.ffi_js_to_json)`)
         lines.push(`}`)
         lines.push("")
@@ -586,10 +804,14 @@ function generatePackage(spec, shardData) {
         lines.push(`///`)
         lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
         pushChannelDocs(lines, d.tsType, "Layer")
-        lines.push(`pub fn ${fnName}() -> @Effect.Layer[@Effect.NoEnv, ${layerErrorType(d.tsType)}, @Effect.NoEnv] {`)
+        const lcReq = d.layerIn ? env.requirements(d.layerIn) : { bounds: [], untracked: [] }
+        const lcOut = env.layerOut(d.layerOut, fnName)
+        envDoc(lines, lcReq)
+        lines.push(`pub fn[${env.genericParam("RIn", lcReq)}] ${fnName}() -> @Effect.Layer[${lcOut.type}, ${layerErrorType(d.tsType)}, RIn] {`)
         lines.push(`  @Effect.Layer::unsafe_from_promise(@ffi.ffi_lazy_layer_const_promise(${modLoaderFn}(), ${JSON.stringify(d.name)}))`)
         lines.push(`}`)
         lines.push("")
+        lines.push(...lcOut.extra)
         declCount++
         continue
       }
@@ -616,10 +838,13 @@ function generatePackage(spec, shardData) {
         lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
         pushChannelDocs(lines, d.returnType ?? d.tsType, d.kind === "layer_fn" ? "Layer" : "Effect", d.tsType)
         const [resTy, resDecode] = resultType(d)
+        const fReq = env.requirements(d.kind === "layer_fn" ? d.layerIn : d.effectReq)
+        const fOut = d.kind === "layer_fn" ? env.layerOut(d.layerOut, fnName) : undefined
+        envDoc(lines, fReq)
         if (d.kind === "layer_fn") {
-          lines.push(`pub fn ${fnName}(${sigStr}) -> @Effect.Layer[@Effect.NoEnv, ${layerErrorType(d.returnType ?? d.tsType)}, @Effect.NoEnv] {`)
+          lines.push(`pub fn[${env.genericParam("RIn", fReq)}] ${fnName}(${sigStr}) -> @Effect.Layer[${fOut.type}, ${layerErrorType(d.returnType ?? d.tsType)}, RIn] {`)
         } else {
-          lines.push(`pub fn ${fnName}(${sigStr}) -> @Effect.Effect[${resTy}, @Alchemy.AlchemyError, @Effect.NoEnv] {`)
+          lines.push(`pub fn[${env.genericParam("R", fReq)}] ${fnName}(${sigStr}) -> @Effect.Effect[${resTy}, @Alchemy.AlchemyError, R] {`)
         }
         if (paramSpecs.length === 0) {
           lines.push(`  let _args : FixedArray[@ffi.Js] = []`)
@@ -639,11 +864,12 @@ function generatePackage(spec, shardData) {
           lines.push(`  @Effect.Layer::unsafe_from_promise(@ffi.ffi_lazy_layer_call_promise(${modLoaderFn}(), ${JSON.stringify(d.name)}, _args, ${hasArgs}))`)
         } else {
           const retKindInt = d.retKind === "effect" ? 0 : d.retKind === "promise" ? 1 : 2
-          lines.push(`  let _raw : @Effect.Effect[@ffi.Js, @Effect.RawError, @Effect.NoEnv] = @Effect.unsafe_from_js(@ffi.ffi_lazy_fn_call(${modLoaderFn}(), ${JSON.stringify(d.name)}, _args, ${hasArgs}, ${retKindInt}))`)
+          lines.push(`  let _raw : @Effect.Effect[@ffi.Js, @Effect.RawError, R] = @Effect.unsafe_from_js(@ffi.ffi_lazy_fn_call(${modLoaderFn}(), ${JSON.stringify(d.name)}, _args, ${hasArgs}, ${retKindInt}))`)
           lines.push(`  @Alchemy.decode_alchemy_error(_raw).map(${resDecode})`)
         }
         lines.push(`}`)
         lines.push("")
+        if (fOut) lines.push(...fOut.extra)
         declCount++
         continue
       }
@@ -677,8 +903,8 @@ function generatePackage(spec, shardData) {
         lines.push(`/// ${docText}`)
         lines.push(`///`)
         lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
-        lines.push(`pub fn ${fnName}() -> @Effect.Effect[Json, @Alchemy.AlchemyError, @Effect.NoEnv] {`)
-        lines.push(`  let _raw : @Effect.Effect[@ffi.Js, @Effect.RawError, @Effect.NoEnv] = @Effect.unsafe_from_js(@ffi.ffi_lazy_const_get(${modLoaderFn}(), ${JSON.stringify(d.name)}))`)
+        lines.push(`pub fn[R] ${fnName}() -> @Effect.Effect[Json, @Alchemy.AlchemyError, R] {`)
+        lines.push(`  let _raw : @Effect.Effect[@ffi.Js, @Effect.RawError, R] = @Effect.unsafe_from_js(@ffi.ffi_lazy_const_get(${modLoaderFn}(), ${JSON.stringify(d.name)}))`)
         lines.push(`  @Alchemy.decode_alchemy_error(_raw).map(@ffi.ffi_js_to_json)`)
         lines.push(`}`)
         lines.push("")
@@ -705,8 +931,10 @@ function generatePackage(spec, shardData) {
     ffiLines.push("")
   }
   files["ffi.generated.mbt"] = ffiLines.join("\n")
+  const capFile = capabilityFile(spec.mbtPkg, envModel, env, obligations)
+  if (capFile) files["capabilities.generated.mbt"] = capFile
 
-  return { pkgDir, files, resourceCount, bindingCount, declCount }
+  return { pkgDir, files, resourceCount, bindingCount, declCount, imports: env.imports }
 }
 
 const cachedIrPath = "_build/tsrs-ir.json"
@@ -728,9 +956,27 @@ const pendingFiles = {}
 const expectedByPkg = {}
 const pkgStats = {}
 
+// Environment model over every package (targets reference capabilities owned elsewhere).
+const preallocByPkg = {}
+const allHandles = {}
+for (const spec of GENERATED_PACKAGE_SPECS) {
+  const usedTypes = new Set(scanHandWrittenOverlay(spec.mbtPkg).types)
+  const handles = preallocHandles(spec, ir.packages[spec.mbtPkg], usedTypes)
+  preallocByPkg[spec.mbtPkg] = { usedTypes, handles }
+  for (const [rt, h] of Object.entries(handles)) allHandles[rt] ??= { pkg: spec.mbtPkg, handle: h }
+}
+const envModel = buildEnvModel(
+  GENERATED_PACKAGE_SPECS,
+  ir,
+  allHandles,
+  Object.fromEntries(Object.entries(preallocByPkg).map(([k, v]) => [k, v.usedTypes])),
+)
+envModel.handlesByPkg = Object.fromEntries(Object.entries(preallocByPkg).map(([k, v]) => [k, v.handles]))
+const obligations = collectObligations(GENERATED_PACKAGE_SPECS, ir, envModel)
+
 for (const spec of targetSpecs) {
   const shardData = ir.packages[spec.mbtPkg]
-  const res = generatePackage(spec, shardData)
+  const res = generatePackage(spec, shardData, envModel, preallocByPkg[spec.mbtPkg], obligations)
   expectedByPkg[spec.mbtPkg] = new Set()
   pkgStats[spec.mbtPkg] = res
   for (const [fName, content] of Object.entries(res.files)) {
@@ -750,7 +996,7 @@ import {
   "opraying/alchemy/Alchemy",
   "opraying/alchemy/internal/ffi",
   "opraying/effect/Effect",
-}
+${[...(pkgStats[mbtPkg]?.imports ?? [])].sort().map((i) => `  "${i}",\n`).join("")}}
 
 import {
   "opraying/alchemy/Async",
@@ -761,7 +1007,7 @@ import {
 
 supported_targets = "js"
 
-warnings = "-unused_value-unused_constructor-unused_field-missing_priv-unused_package"
+warnings = "-unused_value-unused_constructor-unused_field-missing_priv-unused_package-unused_trait_bound"
 `
 
 for (const spec of targetSpecs) {

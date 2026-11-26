@@ -120,10 +120,10 @@ extern "js" fn ffi_in_memory_state_with(
 /// Build an ephemeral in-memory `State` layer (ideal for tests and Hermitian bundles).
 ///
 /// - **Upstream**: `alchemy/State/InMemoryState.inMemoryState`
-pub fn in_memory(
+pub fn[RIn] in_memory(
   initial_state? : Json,
   initial_outputs? : Json,
-) -> @Effect.Layer[@Effect.Provided[State], StateStoreError, @Effect.NoEnv] {
+) -> @Effect.Layer[@Effect.Provided[State], StateStoreError, RIn] {
   let layer = match (initial_state, initial_outputs) {
     (None, None) => ffi_in_memory_state()
     _ => {
@@ -150,10 +150,10 @@ extern "js" fn ffi_local_state_promise() -> () -> @ffi.Js =
 /// Loaded lazily so neutral/Hermes bundles without `node:fs` prune it cleanly.
 ///
 /// - **Upstream**: `alchemy/State/LocalState.localState`
-pub fn local_state() -> @Effect.Layer[
+pub fn[RIn] local_state() -> @Effect.Layer[
   @Effect.Provided[State],
   StateStoreError,
-  @Effect.NoEnv,
+  RIn,
 ] {
   @Effect.Layer::unsafe_from_promise(ffi_local_state_promise())
 }

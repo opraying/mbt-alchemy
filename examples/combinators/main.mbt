@@ -4,7 +4,14 @@ fn main {
     "Combinator.Item",
   )
   let deleted : Array[String] = []
-  let provider = @Alchemy.ProviderTag::succeed_json(
+  // One provider and one state store serve two stacks and a drift check. They need nothing
+  // from their environment, so they are typed `NoEnv` and relaxed (`Layer::relax`) where a
+  // stack wants `StackServices`.
+  let provider : @Effect.Layer[
+    @Effect.Provided[@Alchemy.ProviderOf[Json]],
+    @Effect.NoError,
+    @Effect.NoEnv,
+  ] = @Alchemy.ProviderTag::succeed_json(
     cls,
     reconcile=fn(input) {
       @Effect.succeed(Json::object({ "id": Json::string(input.id()) }))
@@ -21,12 +28,16 @@ fn main {
     "Combinator.Seed",
     fn(_p) { @Effect.succeed(Json::string("seeded")) },
   )
-  let shared_state = @State.in_memory()
+  let shared_state : @Effect.Layer[
+    @Effect.Provided[@State.State],
+    @State.StateStoreError,
+    @Effect.NoEnv,
+  ] = @State.in_memory()
 
   let prog_v1 : @Effect.Effect[
     String,
     @Effect.NoError,
-    @Effect.Provided[@Alchemy.StackSpec],
+    @Alchemy.StackEnv[@Effect.Provided[@Alchemy.ProviderOf[Json]]],
   ] = @Alchemy.namespace_push(
     "network",
     @Effect.gen(g => {
@@ -41,15 +52,15 @@ fn main {
   )
   let stack_v1 = @Alchemy.ConfiguredStack::create(
     "comb-stack",
-    providers=provider,
-    state=shared_state,
+    providers=provider.relax(),
+    state=shared_state.relax(),
     prog_v1,
   )
 
   let prog_v2 : @Effect.Effect[
     String,
     @Effect.NoError,
-    @Effect.Provided[@Alchemy.StackSpec],
+    @Alchemy.StackEnv[@Effect.Provided[@Alchemy.ProviderOf[Json]]],
   ] = @Alchemy.namespace_push(
     "network",
     @Alchemy.destroy_policy(
@@ -64,13 +75,13 @@ fn main {
   )
   let stack_v2 = @Alchemy.ConfiguredStack::create(
     "comb-stack",
-    providers=provider,
-    state=shared_state,
+    providers=provider.relax(),
+    state=shared_state.relax(),
     prog_v2,
   )
 
   let p_err : @Effect.Layer[
-    @Effect.NoEnv,
+    @Effect.Provided[@Alchemy.ProviderOf[Json]],
     @Engine.EngineError,
     @Effect.NoEnv,
   ] = provider.map_error(fn(_e : @Effect.NoError) {

@@ -8,7 +8,7 @@ async test "Sql connection source digest runs lazily" {
     ),
   )
   assert_true(out != Json::null())
-  let _deferred = @Sql.deferred_client_make_deferred_client(
+  let _deferred : @Effect.Effect[_, _, @Alchemy.StackServices] = @Sql.deferred_client_make_deferred_client(
     options=Json::object({}),
   )
 }

@@ -1,5 +1,10 @@
 // expect: ok
-fn case_ok() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, @Effect.NoEnv] {
+// A hand-written provider outputs `ProviderOf[Json]` and needs nothing from its environment.
+fn case_ok() -> @Effect.Layer[
+  @Effect.Provided[@Alchemy.ProviderOf[Json]],
+  @Effect.NoError,
+  @Effect.NoEnv,
+] {
   let cls : @Alchemy.ResourceClass[Json] = @Alchemy.ResourceClass::make("Inf.Bucket")
   @Alchemy.ProviderTag::succeed_json(
     cls,

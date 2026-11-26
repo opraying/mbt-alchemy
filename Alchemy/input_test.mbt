@@ -32,3 +32,25 @@ test "ffi result decoders normalize nullish and array values" {
   assert_eq(@ffi.ffi_to_opt_double(@ffi.js(2.5)), Some(2.5))
   assert_eq(@ffi.ffi_js_to_str_array(@ffi.ffi_undefined()), [])
 }
+
+///|
+async test "Output zip, zip_with, concat and + combine resolved values" {
+  let a : @Alchemy.Output[String, @Effect.NoEnv] = @Alchemy.Output::literal("acme")
+  let b : @Alchemy.Output[Double, @Effect.NoEnv] = @Alchemy.Output::literal(2.0)
+  async fn eval(o : @Alchemy.Output[Json, @Effect.NoEnv]) -> Json raise {
+    let e : @Effect.Effect[Json, @Alchemy.AlchemyError, @Effect.NoEnv] = o.evaluate_json(
+      Json::object({}),
+    )
+    @Async.wait(e)
+  }
+  // Regression: `Output::all` used to call upstream `all()` with no arguments.
+  let all = @Alchemy.Output::all([a, a]).map(xs => Json::string(xs.join(",")))
+  assert_eq(eval(all), Json::string("acme,acme"))
+  let zipped = a.zip_with(b, fn(s, n) { Json::string(s + ":" + n.to_string()) })
+  assert_eq(eval(zipped), Json::string("acme:2"))
+  let joined = @Alchemy.Output::concat([a, @Alchemy.Output::literal("-"), a + @Alchemy.Output::literal("!")])
+  assert_eq(eval(joined.map(s => Json::string(s))), Json::string("acme-acme!"))
+  assert_eq(eval((b + b).map(n => Json::number(n))), Json::number(4.0))
+  let pair = a.zip(b).map(fn(p) { Json::string(p.0 + p.1.to_string()) })
+  assert_eq(eval(pair), Json::string("acme2"))
+}

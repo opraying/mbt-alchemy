@@ -15,4 +15,4 @@ import {
 
 supported_targets = "js"
 
-warnings = "-unused_value-unused_constructor-unused_field-missing_priv-unused_package"
+warnings = "-unused_value-unused_constructor-unused_field-missing_priv-unused_package-unused_trait_bound"

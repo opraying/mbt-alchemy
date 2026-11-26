@@ -5,7 +5,7 @@ async test "GitHub Repository resource deploy and provider layers" {
   let cls : @Alchemy.ResourceClass[Json] = @Alchemy.ResourceClass::make(
     "GitHub.Repository",
   )
-  let provider = @Alchemy.ProviderTag::succeed_json(
+  let provider = @GitHub.Providers::unsafe_from_layer(@Alchemy.ProviderTag::succeed_json(
     cls,
     reconcile=fn(input) {
       @Effect.succeed(
@@ -16,11 +16,11 @@ async test "GitHub Repository resource deploy and provider layers" {
       )
     },
     delete=fn(_) { @Effect.succeed(()) },
-  )
+  ))
   let prog : @Effect.Effect[
     (String, String),
     @Effect.NoError,
-    @Effect.Provided[@Alchemy.StackSpec],
+    @Alchemy.StackEnv[@GitHub.Providers],
   ] = @GitHub.repository(
     "app-repo",
     owner="acme",
@@ -40,5 +40,4 @@ async test "GitHub Repository resource deploy and provider layers" {
   let (fqn, lid) = @Async.wait(@Engine.deploy(stack, stage="test"))
   assert_eq(fqn, "app-repo")
   assert_eq(lid, "app-repo")
-  let _prov = @GitHub.repository_provider()
 }

@@ -71,7 +71,7 @@ async test "Namespace, Stage, and Resource creation in Stack" {
   let prog : @Effect.Effect[
     Json,
     @Effect.NoError,
-    @Effect.Provided[@Alchemy.StackSpec],
+    @Alchemy.StackEnv[@Effect.Provided[@Alchemy.ProviderOf[Json]]],
   ] = @Alchemy.namespace_push(
     "App",
     widget_cls

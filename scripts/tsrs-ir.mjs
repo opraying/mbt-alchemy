@@ -12,7 +12,7 @@ import { join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { GENERATED_PACKAGE_SPECS, resolveSpecModules } from "./alchemy-manifest.mjs"
 
-const IR_SCHEMA_VERSION = 2
+const IR_SCHEMA_VERSION = 3
 const SHARD_DIR = "_build/tsrs-ir"
 const MERGED_CACHE = "_build/tsrs-ir.json"
 
@@ -158,6 +158,129 @@ function extractEffectSuccessType(chk, Sync, effTy) {
   return undefined
 }
 
+// ---- Effect / Layer channel members (schema v3) ----------------------------------------
+// A channel (`Layer<ROut, _, RIn>` / `Effect<_, _, R>`) is a union of Context services. Each
+// member is classified so gen-alchemy can type environments with capability traits:
+//   { kind: "collection", key, name }  a ProviderCollection service (`Cloudflare.Providers`)
+//   { kind: "provider", resourceType } `Provider<R>` for one resource class
+//   { kind: "service", name }          a plain Context service (`Stage`, `HttpClient`)
+//   { kind: "opaque", text }           a type parameter or generic member (untrackable)
+function unionOf(chk, Sync, t) {
+  if (!t) return []
+  const F = Sync.TypeFlags ?? {}
+  const s = chk.typeToString(t, undefined, Sync.TypeFormatFlags?.NoTruncation ?? 1)
+  if (s === "never") return []
+  if ((t.flags & (F.Union ?? 134217728)) !== 0) return [...(t.getTypes?.() ?? [])]
+  return [t]
+}
+
+function sigReturn(chk, Sync, fnTy) {
+  const sigs = fnTy ? chk.getSignaturesOfType(fnTy, Sync.SignatureKind.Call) ?? [] : []
+  return sigs[0] ? chk.getReturnTypeOfSignature(sigs[0]) : undefined
+}
+
+function sigParam0(chk, Sync, fnTy) {
+  const sigs = fnTy ? chk.getSignaturesOfType(fnTy, Sync.SignatureKind.Call) ?? [] : []
+  const p = sigs[0]?.getParameters?.()?.[0]
+  return p ? chk.getTypeOfSymbol(p) : undefined
+}
+
+function variancePart(chk, Sync, ty, key, part) {
+  const vSym = ty?.getProperty?.(key)
+  if (!vSym) return undefined
+  const pSym = chk.getTypeOfSymbol(vSym)?.getProperty?.(part)
+  return pSym ? chk.getTypeOfSymbol(pSym) : undefined
+}
+
+function classifyMember(chk, Sync, t) {
+  const F = Sync.TypeFlags ?? {}
+  const text = sanitizeTypeStr(chk.typeToString(t, undefined, Sync.TypeFormatFlags?.NoTruncation ?? 1))
+  if (t.isTypeParameter?.() || (F.TypeParameter && (t.flags & F.TypeParameter) !== 0)) return { kind: "opaque", text }
+  const kindSym = t.getProperty?.("kind")
+  const keySym = t.getProperty?.("key")
+  if (kindSym && keySym && extractStringLiteral(chk, Sync, chk.getTypeOfSymbol(kindSym)) === "ProviderCollection") {
+    const key = extractStringLiteral(chk, Sync, chk.getTypeOfSymbol(keySym))
+    if (key) return { kind: "collection", key, name: simpleName(text) ?? "Providers" }
+  }
+  const symName = (t.aliasSymbol ?? t.getSymbol?.())?.name
+  if (symName === "Provider") {
+    const arg = t.aliasTypeArguments?.[0] ?? chk.getTypeArguments?.(t)?.[0] ?? t.typeArguments?.[0]
+    const typeSym = arg?.getProperty?.("Type")
+    const rt = typeSym ? extractStringLiteral(chk, Sync, chk.getTypeOfSymbol(typeSym)) : undefined
+    if (rt) return { kind: "provider", resourceType: rt }
+    return { kind: "opaque", text }
+  }
+  const name = simpleName(text)
+  if (!name) return { kind: "opaque", text }
+  const origin = originOf(chk, t)
+  return { kind: "service", name, ...(origin ? { origin } : {}) }
+}
+
+// npm package that declares a service type (`@alchemy.run/docker`, `alchemy`, `effect`).
+function originOf(chk, t) {
+  try {
+    const sym = t.aliasSymbol ?? t.getSymbol?.() ?? t.symbol
+    const decls = sym?.declarations ?? sym?.getDeclarations?.() ?? []
+    for (const d of decls) {
+      const f = String(d?.path ?? d?.fileOwner?.path ?? d?.fileOwner?.fileName ?? d?.getSourceFile?.()?.fileName ?? "")
+      const m = /node_modules\/((?:@[^/]+\/)?[^/]+)\//.exec(f.replace(/\\/g, "/"))
+      if (m) return m[1]
+    }
+  } catch {}
+  return undefined
+}
+
+// `Stage`, `r2.CloudflareOpContext`, `import("effect/Scope").Scope` -> last identifier; generic
+// or structural members -> undefined.
+function simpleName(text) {
+  const t = String(text).trim()
+  const m = /^(?:import\("[^"]+"\)\.|[A-Za-z_$][\w$]*\.)*([A-Z][\w$]*)$/.exec(t)
+  return m ? m[1] : undefined
+}
+
+function channel(chk, Sync, t) {
+  try {
+    return unionOf(chk, Sync, t).map((m) => classifyMember(chk, Sync, m))
+  } catch {
+    return [{ kind: "opaque", text: "?" }]
+  }
+}
+
+// Layer<ROut, E, RIn> -> { layerOut, layerIn }; Effect<A, E, R> -> { effectReq }.
+function layerChannels(chk, Sync, ty) {
+  const rout = sigParam0(chk, Sync, variancePart(chk, Sync, ty, "~effect/Layer", "_ROut"))
+  const rin = sigReturn(chk, Sync, variancePart(chk, Sync, ty, "~effect/Layer", "_RIn"))
+  if (!rout && !rin) return {}
+  return { layerOut: channel(chk, Sync, rout), layerIn: channel(chk, Sync, rin) }
+}
+
+function effectChannelsOf(chk, Sync, ty) {
+  const r = sigReturn(chk, Sync, variancePart(chk, Sync, ty, "~effect/Effect", "_R"))
+  return r === undefined ? {} : { effectReq: channel(chk, Sync, r) }
+}
+
+// The provider requirement of a resource class: `R["Providers"]` (a collection) or `Provider<R>`.
+function resourceProviders(chk, Sync, sym, ty) {
+  try {
+    let targetSym = sym
+    if (sym.flags & Sync.SymbolFlags.Alias) targetSym = chk.getAliasedSymbol(sym) ?? sym
+    let rTy = chk.getDeclaredTypeOfSymbol?.(targetSym)
+    if (!rTy?.getProperty?.("Providers")) {
+      for (const sig of chk.getSignaturesOfType(ty, Sync.SignatureKind.Call) ?? []) {
+        const s = extractEffectSuccessType(chk, Sync, chk.getReturnTypeOfSignature(sig))
+        if (s?.getProperty?.("Providers")) { rTy = s; break }
+      }
+    }
+    const pSym = rTy?.getProperty?.("Providers")
+    if (!pSym) return { kind: "self" }
+    const members = unionOf(chk, Sync, chk.getTypeOfSymbol(pSym)).map((m) => classifyMember(chk, Sync, m))
+    const col = members.find((m) => m.kind === "collection")
+    return col ?? { kind: "self" }
+  } catch {
+    return { kind: "self" }
+  }
+}
+
 function extractResourceInfo(chk, Sync, sym, ty) {
   const typeSym = ty.getProperty?.("Type")
   const propsSym = ty.getProperty?.("Props")
@@ -165,7 +288,7 @@ function extractResourceInfo(chk, Sync, sym, ty) {
   const resourceType = extractStringLiteral(chk, Sync, chk.getTypeOfSymbol(typeSym))
   if (!resourceType) return undefined
   const propsTy = chk.getTypeOfSymbol(propsSym)
-  const propsFields = extractObjectFields(chk, Sync, propsTy, 48)
+  const propsFields = extractObjectFields(chk, Sync, propsTy, Infinity)
   let attrFields = []
   try {
     let targetSym = sym
@@ -175,7 +298,7 @@ function extractResourceInfo(chk, Sync, sym, ty) {
     const declTy = chk.getDeclaredTypeOfSymbol?.(targetSym)
     const declAttr = declTy?.getProperty?.("Attributes")
     if (declAttr) {
-      attrFields = extractObjectFields(chk, Sync, chk.getTypeOfSymbol(declAttr), 24)
+      attrFields = extractObjectFields(chk, Sync, chk.getTypeOfSymbol(declAttr), Infinity)
     }
   } catch {}
   if (attrFields.length === 0) {
@@ -185,12 +308,12 @@ function extractResourceInfo(chk, Sync, sym, ty) {
       const rTy = extractEffectSuccessType(chk, Sync, retTy)
       const attrSym = rTy?.getProperty?.("Attributes")
       if (attrSym) {
-        attrFields = extractObjectFields(chk, Sync, chk.getTypeOfSymbol(attrSym), 24)
+        attrFields = extractObjectFields(chk, Sync, chk.getTypeOfSymbol(attrSym), Infinity)
         if (attrFields.length > 0) break
       }
     }
   }
-  return { kind: "resource", resourceType, propsFields, attrFields }
+  return { kind: "resource", resourceType, propsFields, attrFields, providers: resourceProviders(chk, Sync, sym, ty) }
 }
 
 function extractBindingInfo(chk, Sync, ty) {
@@ -215,7 +338,7 @@ function classifyExport(chk, Sync, sym, ty) {
   if (bind) return { ...bind, tsType: tStr }
 
   if (propNames.has("~effect/Layer") || /^Layer<|^Layer\./.test(tStr)) {
-    return { kind: "layer_const", tsType: tStr }
+    return { kind: "layer_const", tsType: tStr, ...layerChannels(chk, Sync, ty) }
   }
   if (propNames.has("~effect/Context/Service") && !propNames.has("key")) {
     const ident = extractStringLiteral(chk, Sync, ty.getProperty("key") ? chk.getTypeOfSymbol(ty.getProperty("key")) : undefined)
@@ -255,7 +378,13 @@ function classifyExport(chk, Sync, sym, ty) {
     try {
       if (retKind !== "layer") retMbtKind = resultKind(chk, Sync, successTy)
     } catch {}
+    let chans = {}
+    try {
+      if (retKind === "layer") chans = layerChannels(chk, Sync, retTy)
+      else if (retKind === "effect") chans = effectChannelsOf(chk, Sync, retTy)
+    } catch {}
     return {
+      ...chans,
       retMbtKind,
       kind: retKind === "layer" ? "layer_fn" : "fn",
       params,

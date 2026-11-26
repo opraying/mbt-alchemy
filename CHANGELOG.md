@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0
+
+- **Environments are type-checked (no more `Provided[StackSpec]` / `NoEnv` placeholders).** Generated resources, provider layers, layers and effects carry the upstream requirement set as trait bounds; stacks pin them. Deploying a Cloudflare resource with an AWS provider bundle, passing a provider layer whose family services (`Credentials`, `CloudflareEnvironment`, …) nobody supplies, or forgetting the state store is now a compile error (4018/4014) instead of a runtime "service not found".
+- **`ConfiguredStack::create(name, providers~ : Layer[P, _, StackServices], state~ : Layer[S, _, StackServices], program : Effect[A, E, StackEnv[P]])`**. `create_with_env` remains as the unchecked escape hatch.
+- New in `@Alchemy` (`env.mbt`): `StackServices`, `StackEnv[P]`, `StackProgram[A, P]`, `ProviderOf[T]`, `With[A, R]` + `provide_deps(provider, deps)`, `capability(proof)` for user environment structs (multi-family stacks), `HasInteraction`.
+- Per-family `capabilities.generated.mbt`: `Providers` bundle type + `HasProviders`, one `Has<Service>` trait per family service, `Providers::unsafe_from_layer` for test doubles.
+- `ProviderTag::succeed` / `succeed_json` / `effect` output `Provided[ProviderOf[A]]` and are generic in `RIn`; `@State.in_memory` / `local_state` are generic in `RIn`.
+- **Output combinators**: `Output::zip`, `Output::zip_with`, `Output::concat`, and `a + b` (`Add`) on outputs.
+- **Fix**: `Output::all` called upstream `all()` with no arguments and died at evaluation time; it now nests pairwise `all(a, b)` (upstream edges preserved).
+- Inference matrix: cases 55–60 (bundle ok, wrong family 4018, lone provider 4018, `provide_deps` ok/partial 4018, generic program over `HasProviders`); `// import: <Pkg>` lets a case pull generated packages.
+- Source-breaking vs 0.2.0 (environment types of every generated API changed): release as 0.3.0.
+
 ## 0.2.0
 
 - **Typed `Input<T>` props**: every generated resource prop takes an `&@Alchemy.{String,Bool,Number,StringList,StringMap,Json}Input` trait object, so literals and `Output[T, _]` values from other resources both coerce implicitly (resource wiring was previously impossible in the typed API).

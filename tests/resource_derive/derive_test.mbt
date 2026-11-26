@@ -30,7 +30,7 @@ async test "derived @resource struct encodes props and deploys cleanly" {
   let prog : @Effect.Effect[
     String,
     @Effect.NoError,
-    @Effect.Provided[@Alchemy.StackSpec],
+    @Alchemy.StackEnv[@Effect.Provided[@Alchemy.ProviderOf[Json]]],
   ] = @resource_derive.asset_bucket("media", props).map(fn(r) { r.fqn() })
   let stack = @Alchemy.ConfiguredStack::create(
     "res-derive-stack",

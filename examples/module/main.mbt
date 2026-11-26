@@ -17,7 +17,7 @@ pub fn deploy_plan(
   let prog : @Effect.Effect[
     String,
     @Effect.NoError,
-    @Effect.Provided[@Alchemy.StackSpec],
+    @Alchemy.StackEnv[@Effect.Provided[@Alchemy.ProviderOf[Json]]],
   ] = cls
     .create_json(name, Json::object({ "managedBy": Json::string("mbt") }))
     .map(fn(r) { r.fqn() })

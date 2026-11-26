@@ -25,7 +25,7 @@ async test "Engine full lifecycle: create, noop, update, and destroy" {
     let prog : @Effect.Effect[
       Json,
       @Effect.NoError,
-      @Effect.Provided[@Alchemy.StackSpec],
+      @Alchemy.StackEnv[@Effect.Provided[@Alchemy.ProviderOf[Json]]],
     ] = cls
       .create_json("box1", Json::object({ "size": Json::number(size) }))
       .map(fn(res) { Json::object({ "fqn": Json::string(res.fqn()) }) })

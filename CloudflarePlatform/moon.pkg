@@ -4,6 +4,15 @@ import {
   "opraying/alchemy/Alchemy",
   "opraying/alchemy/internal/ffi",
   "opraying/effect/Effect",
+  "opraying/alchemy/Auth",
+  "opraying/alchemy/Cloudflare",
+  "opraying/alchemy/CloudflareRuntime",
+  "opraying/alchemy/Docker",
+  "opraying/effect/Crypto",
+  "opraying/effect/FileSystem",
+  "opraying/effect/Http",
+  "opraying/effect/Path",
+  "opraying/effect/Process",
 }
 
 import {
@@ -15,4 +24,4 @@ import {
 
 supported_targets = "js"
 
-warnings = "-unused_value-unused_constructor-unused_field-missing_priv-unused_package"
+warnings = "-unused_value-unused_constructor-unused_field-missing_priv-unused_package-unused_trait_bound"

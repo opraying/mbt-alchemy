@@ -1,4 +1,24 @@
 ///|
+/// The providers of this stack span three provider families. MoonBit has no union types, so a
+/// stack that combines bundles names its provider environment: one struct, one impl per family.
+struct MultiCloud {}
+
+///|
+impl @GitHub.HasProviders for MultiCloud with fn github_providers_cap(self) {
+  @Alchemy.capability(self)
+}
+
+///|
+impl @Cloudflare.HasProviders for MultiCloud with fn cloudflare_providers_cap(self) {
+  @Alchemy.capability(self)
+}
+
+///|
+impl @Aws.HasProviders for MultiCloud with fn aws_providers_cap(self) {
+  @Alchemy.capability(self)
+}
+
+///|
 fn main {
   let gh_cls : @Alchemy.ResourceClass[Json] = @Alchemy.ResourceClass::make(
     "GitHub.Repository",
@@ -39,23 +59,19 @@ fn main {
     p_gh,
     p_r2,
     p_s3,
-    fn(a, _b, _c) { a },
+    fn(_gh, _r2, _s3) { MultiCloud::{  } },
   )
 
   let bind_svc : @Alchemy.BindingService[Json] = @Alchemy.BindingService::make(
     "Cloud.Notify",
   )
-  let prog : @Effect.Effect[
-    (String, String, String),
-    @Effect.NoError,
-    @Effect.Provided[@Alchemy.StackSpec],
-  ] = @Effect.gen(g => {
+  let prog : @Alchemy.StackProgram[(String, String, String), MultiCloud] = @Effect.gen(g => {
     let repo = @GitHub.repository("web-repo", owner="acme", name="web-repo").bind(g)
     let r2 = @Cloudflare.r2_bucket("assets-r2", name="acme-assets").bind(g)
     // Typed Output wiring: the R2 bucket's resolved name feeds the S3 bucket's `bucket_name`.
     let s3 = @Aws.s3_bucket(
       "backup-s3",
-      bucket_name=r2.bucket_name().map(fn(n) { n + "-backup" }),
+      bucket_name=r2.bucket_name() + @Alchemy.Output::literal("-backup"),
     ).bind(g)
     let _out_expr : @Alchemy.Output[String, @Effect.NoEnv] = repo.html_url()
     let _lit : @Alchemy.Output[Json, @Effect.NoEnv] = @Alchemy.Output::literal(Json::string("ready"))

@@ -127,13 +127,32 @@ extern "js" fn ffi_stack_options(
 ///|
 /// Define an Alchemy stack binding `providers`, `state`, optional `secrets`, and a stack program returning `A`.
 ///
+/// Typed like upstream `StackProps`: the `providers` and `state` layers may only require
+/// `StackServices` (a provider layer that needs `CloudflareEnvironment` etc. is rejected until
+/// those are supplied, e.g. by `provide_deps` or by using the family bundle
+/// `@Cloudflare.providers()`), and the program runs in `StackEnv[P]`, so every resource it
+/// declares must be served by what `providers` outputs (`@Cloudflare.r2_bucket` needs
+/// `@Cloudflare.HasProviders`).
+///
+/// ```mbt nocheck
+/// let stack = @Alchemy.ConfiguredStack::create(
+///   "app",
+///   providers=@Cloudflare.providers(),
+///   state=@State.in_memory(),
+///   @Effect.gen(g => {
+///     let assets = @Cloudflare.r2_bucket("assets").bind(g)
+///     assets.fqn()
+///   }),
+/// )
+/// ```
+///
 /// - **Upstream**: `alchemy/Stack.Stack`
-pub fn[A, POut, PE, PIn, SOut, SE, SIn, E] ConfiguredStack::create(
+pub fn[A, P, PE, S, SE, E] ConfiguredStack::create(
   name : String,
-  providers~ : @Effect.Layer[POut, PE, PIn],
-  state~ : @Effect.Layer[SOut, SE, SIn],
+  providers~ : @Effect.Layer[P, PE, StackServices],
+  state~ : @Effect.Layer[S, SE, StackServices],
   secrets_layer? : @Effect.Layer[@Effect.NoEnv, @Effect.NoError, @Effect.NoEnv],
-  program : @Effect.Effect[A, E, @Effect.Provided[StackSpec]],
+  program : @Effect.Effect[A, E, StackEnv[P]],
 ) -> ConfiguredStack[A] {
   ConfiguredStack::create_with_env(
     name,
@@ -145,7 +164,9 @@ pub fn[A, POut, PE, PIn, SOut, SE, SIn, E] ConfiguredStack::create(
 }
 
 ///|
-/// Define an Alchemy stack whose program requests custom provider/context requirements `R`.
+/// Define an Alchemy stack without checking requirements: the layers and the program may use
+/// any environment types. Prefer `ConfiguredStack::create`; this is the escape hatch for
+/// layers built in TypeScript or with untracked requirements.
 ///
 /// - **Upstream**: `alchemy/Stack.Stack`
 pub fn[A, POut, PE, PIn, SOut, SE, SIn, E, R] ConfiguredStack::create_with_env(
