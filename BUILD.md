@@ -32,9 +32,6 @@ All workflows run through `./scripts/alchemy-build.sh` supporting the 6 standard
 | `./scripts/alchemy-build.sh inference` | Run parallel `moonc check` type-inference matrix (`tests/inference`). |
 | `./scripts/alchemy-build.sh infer-env [--prune] [--structs] [path]` | Auto-infer or prune `Has*` capability bounds. |
 | `./scripts/alchemy-build.sh check-infer-env [--update]` | Self-test `infer-env.mjs` on `tests/infer-env`. |
-| `./scripts/alchemy-build.sh gen-resource <dir> [--check]` | Derive `<dir>/resources.generated.mbt` from `/// @resource` structs. |
-| `./scripts/alchemy-build.sh gen-schema <dir> [--check]` | Derive `<dir>/schemas.generated.mbt` from `/// @schema` types. |
-| `./scripts/alchemy-build.sh gen-service <dir> [--check]` | Derive `<dir>/services.generated.mbt` from `/// @service` / `/// @env` structs. |
 | `./scripts/alchemy-build.sh example` | Run `examples/{app,cloud-stack,combinators}` and verify `examples/module` (`tsc` + `node`). |
 | `./scripts/alchemy-build.sh hermes` | Check neutral IIFE bundle purity of `examples/app` (`check-bundle.mjs`). |
 | `./scripts/alchemy-build.sh parity --check` | Audit all 37 `@alchemy.run/*` + `alchemy/*` exports, docstrings, path hygiene, and surface ratchets. |
@@ -51,4 +48,4 @@ All workflows run through `./scripts/alchemy-build.sh` supporting the 6 standard
 | **R6** | Full release CI gate | `./scripts/ci.sh` |
 | **R7** | Consumer SDK tarball verification | `./scripts/alchemy-build.sh pack --check && ./scripts/test-sdk-consumer.sh` |
 | **R14** | Force IR rebuild + regenerate | `./scripts/alchemy-build.sh generate --force` |
-| **R15** | Refresh derive files only | `./scripts/alchemy-build.sh gen-resource <dir>` / `gen-schema <dir>` / `gen-service <dir>` |
+| **R15** | Refresh one upstream package | `./scripts/alchemy-build.sh generate <Pkg>` |

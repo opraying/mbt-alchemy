@@ -46,10 +46,10 @@ Sibling conventions follow `mbt-effect` / `mbt-js` / `mbt-objc2`.
 | R6 | Full CI gate (**once** at end) | `./scripts/ci.sh` | running `ci.sh` per file save |
 | R7 | Consumer SDK tarball & workspace consumer smoke | `./scripts/alchemy-build.sh pack --check` and `./scripts/test-sdk-consumer.sh` | packing without `--check` |
 | R14 | Force regeneration bypassing `_build/tsrs-ir/*.json` | `./scripts/alchemy-build.sh generate --force` | `rm -rf _build` |
-| R15 | Refresh `/// @resource`, `/// @schema`, or `/// @service`/`/// @env` derived files | `./scripts/alchemy-build.sh gen-resource <dir>` / `gen-schema <dir>` / `gen-service <dir>` | full `gen-alchemy` run |
+| R15 | Refresh one upstream package | `./scripts/alchemy-build.sh generate <Pkg>` | full `gen-alchemy` run |
 
 ## Emitter & performance guardrails
 
-- **Write-if-changed**: `gen-alchemy.mjs`, `gen-resource.mjs`, `gen-schema.mjs`, and `gen-service.mjs` compare formatted `.mbt` text against existing files and skip unchanged writes so warm `moon check` stays incremental.
+- **Write-if-changed**: `gen-alchemy.mjs` compares formatted `.mbt` text against existing files and skips unchanged writes so warm `moon check` stays incremental.
 - **Sharded IR cache**: `tsrs-ir.mjs` caches per-shard JSON in `_build/tsrs-ir/<shard>.json`; pass `--force` (`R14`) rather than deleting `_build/`.
 - **Regression check**: After modifying build/generator scripts, run `../../mbt-platforms/verify-script-ux.sh` and `../../mbt-platforms/bench-platforms.py --only alchemy`.

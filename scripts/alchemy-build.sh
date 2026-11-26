@@ -28,7 +28,7 @@ Usage:
 
 Core commands:
   generate [Pkg ...] [--with-deps] [-j N|--jobs N] [--force] [--check]
-                           Run gen-alchemy, gen-resource, gen-schema, and gen-service (all or named packages).
+                           Run gen-alchemy (all or named packages).
   check [Pkg ...]          Run ONE `moon check --deny-warn --target js` (whole module or named Pkg ...).
   test [args...]           Run `moon test --target js` (on Node, against alchemy + @alchemy.run/*).
   build <path> [args...]   Run `moon build <path> --target js`.
@@ -46,9 +46,6 @@ Alchemy & quality commands:
   inference [case ...]     Run the type-inference matrix (`tests/inference/cases`) in parallel.
   infer-env [flags] [path] Write/prune `fn[R : Has*]` capability bounds from compiler diagnostics.
   check-infer-env          Self-test `infer-env` on `tests/infer-env`.
-  gen-resource <pkg> [...] "`/// @resource`" structs -> `<pkg>/resources.generated.mbt`.
-  gen-schema <pkg> [...]   "`/// @schema`" types -> `<pkg>/schemas.generated.mbt`.
-  gen-service <pkg> [...]  "`/// @service`" / "`/// @env`" structs -> `<pkg>/services.generated.mbt`.
   dts <pkg> <out> <exp..>  Emit TypeScript `.d.ts` for an exported MoonBit module.
   inspect [flags] [flt...] Re-extract sharded semantic IR via `tsrs` (`scripts/tsrs-ir.mjs`).
   example                  Run examples/{app,cloud-stack,combinators} and typecheck examples/module TS consumer.
@@ -87,13 +84,6 @@ find_hermesc() {
     return 1
   fi
 }
-
-RESOURCE_PKGS=()
-[[ -d tests/resource_derive ]] && RESOURCE_PKGS+=(tests/resource_derive)
-SCHEMA_PKGS=()
-[[ -d tests/schema_derive ]] && SCHEMA_PKGS+=(tests/schema_derive)
-SERVICE_PKGS=()
-[[ -d tests/service_derive ]] && SERVICE_PKGS+=(tests/service_derive)
 
 run_generate() {
   need_npm
@@ -157,33 +147,13 @@ run_generate() {
 
   if [[ ${#pkgs[@]} -eq 0 ]]; then
     node scripts/gen-alchemy.mjs ${check_flag[@]+"${check_flag[@]}"}
-    local p
-    for p in ${RESOURCE_PKGS[@]+"${RESOURCE_PKGS[@]}"}; do
-      node scripts/gen-resource.mjs "${p}" ${check_flag[@]+"${check_flag[@]}"}
-    done
-    for p in ${SCHEMA_PKGS[@]+"${SCHEMA_PKGS[@]}"}; do
-      node scripts/gen-schema.mjs "${p}" ${check_flag[@]+"${check_flag[@]}"}
-    done
-    for p in ${SERVICE_PKGS[@]+"${SERVICE_PKGS[@]}"}; do
-      node scripts/gen-service.mjs "${p}" ${check_flag[@]+"${check_flag[@]}"}
-    done
   else
     local alchemy_args=()
     local p
     for p in "${pkgs[@]}"; do
-      if [[ -d "${p}" && "${p}" == tests/resource_derive ]]; then
-        node scripts/gen-resource.mjs "${p}" ${check_flag[@]+"${check_flag[@]}"}
-      elif [[ -d "${p}" && "${p}" == tests/schema_derive ]]; then
-        node scripts/gen-schema.mjs "${p}" ${check_flag[@]+"${check_flag[@]}"}
-      elif [[ -d "${p}" && "${p}" == tests/service_derive ]]; then
-        node scripts/gen-service.mjs "${p}" ${check_flag[@]+"${check_flag[@]}"}
-      else
-        alchemy_args+=(--pkg "${p}")
-      fi
+      alchemy_args+=(--pkg "${p}")
     done
-    if [[ ${#alchemy_args[@]} -gt 0 ]]; then
-      node scripts/gen-alchemy.mjs "${alchemy_args[@]}" ${check_flag[@]+"${check_flag[@]}"}
-    fi
+    node scripts/gen-alchemy.mjs "${alchemy_args[@]}" ${check_flag[@]+"${check_flag[@]}"}
   fi
 }
 
@@ -262,15 +232,6 @@ case "${cmd}" in
     ;;
   check-infer-env)
     node scripts/check-infer-env.mjs "$@"
-    ;;
-  gen-resource)
-    node scripts/gen-resource.mjs "$@"
-    ;;
-  gen-schema)
-    node scripts/gen-schema.mjs "$@"
-    ;;
-  gen-service)
-    node scripts/gen-service.mjs "$@"
     ;;
   dts)
     moon info --target "${TARGET}" >/dev/null

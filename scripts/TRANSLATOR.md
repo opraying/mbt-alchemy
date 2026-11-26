@@ -1,6 +1,6 @@
 # Translator & Generator Contract (`scripts/`)
 
-`scripts/gen-alchemy.mjs` (backed by `scripts/tsrs-ir.mjs`, `scripts/alchemy-manifest.mjs`, and `scripts/abi.mjs`) generates all 56 `@alchemy.run/*` provider packages of `opraying/alchemy`, complemented by focused user-code derivers: `scripts/gen-resource.mjs`, `scripts/gen-schema.mjs`, `scripts/gen-service.mjs`, and `scripts/gen-dts.mjs`.
+`scripts/gen-alchemy.mjs` (backed by `scripts/tsrs-ir.mjs`, `scripts/alchemy-manifest.mjs`, and `scripts/abi.mjs`) generates all 56 `@alchemy.run/*` provider packages of `opraying/alchemy`, complemented by `scripts/gen-dts.mjs`. Resource and service proofs are ordinary MoonBit.
 
 ## Source of truth
 
@@ -11,7 +11,7 @@
 | 68-package topology (`12 core + 56 generated`) | `scripts/alchemy-manifest.mjs` |
 | Shared JS ABI rules & static linter | `scripts/abi.mjs` + `scripts/check-extern-abi.mjs` + `internal/ffi/ffi.mbt` |
 | Ecosystem binding emitter | `scripts/gen-alchemy.mjs` -> `<Pkg>/{ffi,<mod>}.generated.mbt` |
-| User resource/schema/service/TS derivers | `scripts/gen-resource.mjs`, `gen-schema.mjs`, `gen-service.mjs`, `gen-dts.mjs` |
+| User TS deriver | `scripts/gen-dts.mjs` |
 
 ## Codegen & ABI Guarantees
 
