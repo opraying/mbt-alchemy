@@ -23,6 +23,9 @@ if [[ -f scripts/check-mbt-idioms.mjs ]]; then
   node scripts/check-mbt-idioms.mjs .
 fi
 
+echo "==> 1d2. moonfmt (tracked MoonBit sources)"
+./scripts/check-fmt.sh
+
 echo "==> 1e. UpstreamReference default check"
 ./scripts/alchemy-build.sh ref-defaults
 
