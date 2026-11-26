@@ -31,7 +31,12 @@ pub fn[R] ScopedPlanStatusSession::note(
   kind? : String,
 ) -> @Effect.Effect[Unit, @Effect.NoError, R] {
   @Effect.unsafe_from_js(
-    @ffi.ffi_method2(@ffi.js(self), "note", @ffi.js(message), ffi_note_opts(kind)),
+    @ffi.ffi_method2(
+      @ffi.js(self),
+      "note",
+      @ffi.js(message),
+      ffi_note_opts(kind),
+    ),
   )
 }
 

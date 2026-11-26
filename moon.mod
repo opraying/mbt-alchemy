@@ -12,7 +12,16 @@ readme = "README.md"
 
 license = "Apache-2.0"
 
-keywords = [ "alchemy", "effect", "iac", "cloud", "typescript", "js", "ffi", "moonbit" ]
+keywords = [
+  "alchemy",
+  "effect",
+  "iac",
+  "cloud",
+  "typescript",
+  "js",
+  "ffi",
+  "moonbit",
+]
 
 preferred_target = "js"
 

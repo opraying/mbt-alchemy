@@ -4,7 +4,7 @@
 /// Errors raised by the Alchemy planning, deployment, destruction, or drift reconciliation engine.
 #derive(Eq, @debug.Debug)
 pub(all) suberror EngineError {
-  DestroyError(message~ : String, failed_count~ : Int, blocked_count~ : Int)
+  DestroyError(message~ : String, failed_count~ : Int32, blocked_count~ : Int32)
   DriftResourceError(
     message~ : String,
     fqn~ : String,
@@ -47,6 +47,7 @@ pub fn EngineError::message(self : EngineError) -> String {
   }
 }
 
+///|
 fn raw_json_str(raw : @Effect.RawError, key : String) -> String {
   match raw.get(key) {
     Some(String(s)) => s
@@ -56,7 +57,7 @@ fn raw_json_str(raw : @Effect.RawError, key : String) -> String {
 }
 
 ///|
-fn raw_json_arr_len(raw : @Effect.RawError, key : String) -> Int {
+fn raw_json_arr_len(raw : @Effect.RawError, key : String) -> Int32 {
   match raw.get(key) {
     Some(Array(xs)) => xs.length()
     _ => 0
@@ -349,7 +350,7 @@ pub fn[A] describe_plan(plan : Plan[A]) -> PlanDescription {
       action: @ffi.ffi_to_string(@ffi.ffi_get(item, "action")),
     })
   }
-  { resources, actions }
+  { resources, actions, }
 }
 
 ///|
@@ -479,7 +480,11 @@ pub fn[R] drift_repair(
 pub fn[R] drift_plan(
   name : String,
   stage : String,
-) -> @Effect.Effect[(Map[String, DriftResourceResult], Plan[Unit]), EngineError, R] {
+) -> @Effect.Effect[
+  (Map[String, DriftResourceResult], Plan[Unit]),
+  EngineError,
+  R,
+] {
   wrap_engine(
     @Effect.unsafe_from_js(ffi_drift_plan(ffi_destroy_spec(name, stage))),
   ).map(fn(raw : @ffi.Js) {

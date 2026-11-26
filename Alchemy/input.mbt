@@ -30,7 +30,7 @@ fn[T, Req] output_encode(
 ///|
 /// A `String` prop argument: a literal or an `Output[String, _]` from another resource.
 pub(open) trait StringInput {
-  string_input(Self) -> Input[String]
+  fn string_input(Self) -> Input[String]
 }
 
 ///|
@@ -46,7 +46,7 @@ pub impl[Req] StringInput for Output[String, Req] with fn string_input(self) {
 ///|
 /// A `Bool` prop argument: a literal or an `Output[Bool, _]`.
 pub(open) trait BoolInput {
-  bool_input(Self) -> Input[Bool]
+  fn bool_input(Self) -> Input[Bool]
 }
 
 ///|
@@ -62,7 +62,7 @@ pub impl[Req] BoolInput for Output[Bool, Req] with fn bool_input(self) {
 ///|
 /// A `number` prop argument: a `Double`, an `Int`, or an `Output[Double, _]`.
 pub(open) trait NumberInput {
-  number_input(Self) -> Input[Double]
+  fn number_input(Self) -> Input[Double]
 }
 
 ///|
@@ -71,7 +71,7 @@ pub impl NumberInput for Double with fn number_input(self) {
 }
 
 ///|
-pub impl NumberInput for Int with fn number_input(self) {
+pub impl NumberInput for Int32 with fn number_input(self) {
   Input::raw(@ffi.js(self.to_double()))
 }
 
@@ -84,7 +84,7 @@ pub impl[Req] NumberInput for Output[Double, Req] with fn number_input(self) {
 /// A `string[]` prop argument: an `Array[String]` (array literals included), an
 /// `ArrayView[String]` slice, or an `Output[Array[String], _]`.
 pub(open) trait StringListInput {
-  string_list_input(Self) -> Input[Array[String]]
+  fn string_list_input(Self) -> Input[Array[String]]
 }
 
 ///|
@@ -113,7 +113,7 @@ pub impl[Req] StringListInput for Output[Array[String], Req] with fn string_list
 /// A `Record<string, string>` prop argument: a `Map[String, String]` or an
 /// `Output[Map[String, String], _]`.
 pub(open) trait StringMapInput {
-  string_map_input(Self) -> Input[Map[String, String]]
+  fn string_map_input(Self) -> Input[Map[String, String]]
 }
 
 ///|
@@ -137,7 +137,7 @@ pub impl[Req] StringMapInput for Output[Map[String, String], Req] with fn string
 /// A structured prop argument (nested objects, unions, lists of objects): a `Json` value or an
 /// `Output[Json, _]`.
 pub(open) trait JsonInput {
-  json_input(Self) -> Input[Json]
+  fn json_input(Self) -> Input[Json]
 }
 
 ///|

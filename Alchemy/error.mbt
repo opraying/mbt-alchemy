@@ -22,7 +22,11 @@ pub(all) suberror AlchemyError {
   )
   ConflictingProviderMode(message~ : String, fqn~ : String)
   MissingProvider(message~ : String, resource_type~ : String, fqn~ : String)
-  MissingImplementation(message~ : String, resource_type~ : String, logical_id~ : String)
+  MissingImplementation(
+    message~ : String,
+    resource_type~ : String,
+    logical_id~ : String,
+  )
   RefCycle(message~ : String, owner~ : String, target~ : String)
   DeclarationCycle(message~ : String, cycle~ : Array[String])
   InvalidSelection(message~ : String)

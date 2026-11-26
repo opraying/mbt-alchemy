@@ -199,6 +199,8 @@ pub fn[A] ConfiguredStack::stack_name(self : ConfiguredStack[A]) -> String {
 pub fn[A, R] ConfiguredStack::as_effect(
   self : ConfiguredStack[A],
 ) -> @Effect.Effect[StackSpec, AlchemyError, R] {
-  let raw : @Effect.Effect[StackSpec, @Effect.RawError, R] = @Effect.unsafe_from_js(self)
+  let raw : @Effect.Effect[StackSpec, @Effect.RawError, R] = @Effect.unsafe_from_js(
+    self,
+  )
   decode_alchemy_error(raw)
 }

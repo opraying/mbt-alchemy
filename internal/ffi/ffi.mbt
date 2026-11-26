@@ -730,7 +730,7 @@ pub fn ffi_lazy_fn_call(
   export_name : String,
   args : FixedArray[Js],
   has_args : Bool,
-  ret_kind : Int,
+  ret_kind : Int32,
 ) -> Js {
   ffi_flat_map(ffi_promise_raw_thunk(loader), fn(m) {
     let call = ffi_bind_export_call(m, export_name, args, has_args)
@@ -801,6 +801,7 @@ extern "js" fn ffi_obj_merge_raw(target : Js, src : Js) -> Unit =
   #|     Object.assign(target, src);
   #|   }
   #| }
+
 ///|
 /// Decode a JS `string[]` (or `null`/`undefined` -> empty) into a MoonBit `Array[String]`
 /// (a MoonBit `Array` is a `{ buf, len }` object, not a JS array).

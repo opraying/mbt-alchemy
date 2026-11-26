@@ -1,5 +1,6 @@
 // Integration tests covering plan_make, deploy, noop/update/delete, and drift detection.
 
+///|
 async test "Engine full lifecycle: create, noop, update, and destroy" {
   let cls : @Alchemy.ResourceClass[Json] = @Alchemy.ResourceClass::make(
     "Engine.Box",
@@ -78,6 +79,7 @@ async test "Engine full lifecycle: create, noop, update, and destroy" {
   assert_eq(live_store.length(), 0)
 }
 
+///|
 async test "Engine Action, renamed_id migration, and retain removal policy" {
   let cls : @Alchemy.ResourceClass[Json] = @Alchemy.ResourceClass::make(
     "Engine.Item",
@@ -94,7 +96,7 @@ async test "Engine Action, renamed_id migration, and retain removal policy" {
     },
   )
   let state = @State.in_memory()
-  let ran : Ref[Int] = Ref(0)
+  let ran : Ref[Int32] = Ref(0)
   let act : @Alchemy.ActionClass[Json, Json] = @Alchemy.ActionClass::create(
     "Engine.Bump",
     fn(inp) {
@@ -106,9 +108,10 @@ async test "Engine Action, renamed_id migration, and retain removal policy" {
   let s_v1 = @Alchemy.ConfiguredStack::create(
     "policy-stack",
     providers=provider,
-    state=state,
-    @Alchemy.retain(cls.create_json("oldItem", Json::object({ "v": Json::number(1.0) })))
-    .flat_map(fn(_res) {
+    state~,
+    @Alchemy.retain(
+      cls.create_json("oldItem", Json::object({ "v": Json::number(1.0) })),
+    ).flat_map(fn(_res) {
       act
       .call("step", Json::object({ "count": Json::number(1.0) }))
       .map(fn(_out) { Json::object({ "stage": Json::string("v1") }) })
@@ -121,14 +124,13 @@ async test "Engine Action, renamed_id migration, and retain removal policy" {
   let s_v2 = @Alchemy.ConfiguredStack::create(
     "policy-stack",
     providers=provider,
-    state=state,
+    state~,
     @Alchemy.retain(
       @Alchemy.renamed_id(
         cls.create_json("newItem", Json::object({ "v": Json::number(1.0) })),
         "oldItem",
       ),
-    )
-    .map(fn(res) { Json::object({ "fqn": Json::string(res.fqn()) }) }),
+    ).map(fn(res) { Json::object({ "fqn": Json::string(res.fqn()) }) }),
   )
   let out_v2 : Json = @Async.wait(@Engine.deploy(s_v2, stage="dev"))
   assert_eq(out_v2, Json::object({ "fqn": Json::string("newItem") }))

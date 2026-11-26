@@ -36,6 +36,6 @@ pub fn deploy_plan(
 
 ///|
 /// Inspect the stack summary count for a resource prefix.
-pub fn describe_stack(prefix : String, count : Int) -> String {
+pub fn describe_stack(prefix : String, count : Int32) -> String {
   "\{prefix}:\{count}"
 }

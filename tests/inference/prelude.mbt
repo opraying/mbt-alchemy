@@ -10,7 +10,7 @@ suberror E2 {
 
 ///|
 struct Db {
-  n : Int
+  n : Int32
 }
 
 ///|
@@ -65,17 +65,25 @@ impl HasLog for AppDeps with fn log_cap(self) {
 }
 
 ///|
-fn[R] f1(x : Int) -> @Effect.Effect[Int, E1, R] {
-  if x > 0 { @Effect.succeed(x) } else { @Effect.fail(A1) }
+fn[R] f1(x : Int32) -> @Effect.Effect[Int32, E1, R] {
+  if x > 0 {
+    @Effect.succeed(x)
+  } else {
+    @Effect.fail(A1)
+  }
 }
 
 ///|
-fn[R] f2(x : Int) -> @Effect.Effect[String, E2, R] {
-  if x > 0 { @Effect.succeed("s") } else { @Effect.fail(A2) }
+fn[R] f2(x : Int32) -> @Effect.Effect[String, E2, R] {
+  if x > 0 {
+    @Effect.succeed("s")
+  } else {
+    @Effect.fail(A2)
+  }
 }
 
 ///|
-fn[R : HasDb + HasLog] both(x : Int) -> @Effect.Effect[Int, E1, R] {
+fn[R : HasDb + HasLog] both(x : Int32) -> @Effect.Effect[Int32, E1, R] {
   @Effect.gen(g => {
     log("call").bind(g)
     let _d = db().bind(g)
@@ -84,6 +92,10 @@ fn[R : HasDb + HasLog] both(x : Int) -> @Effect.Effect[Int, E1, R] {
 }
 
 ///|
-fn[R : @Alchemy.HasStack] stack_only() -> @Effect.Effect[String, @Effect.NoError, R] {
+fn[R : @Alchemy.HasStack] stack_only() -> @Effect.Effect[
+  String,
+  @Effect.NoError,
+  R,
+] {
   @Alchemy.stack_name()
 }

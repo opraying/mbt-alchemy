@@ -1,5 +1,6 @@
 // Unit tests for opraying/alchemy/Command.
 
+///|
 test "CommandProps and resource descriptors match upstream types" {
   let props = @Command.CommandProps::new(
     "echo ok",

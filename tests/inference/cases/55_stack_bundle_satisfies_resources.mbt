@@ -1,6 +1,8 @@
 // import: Cloudflare
 // expect: ok
 // The family bundle needs only StackServices and proves @Cloudflare.HasProviders for the program.
+
+///|
 fn case_ok() -> @Alchemy.ConfiguredStack[String] {
   @Alchemy.ConfiguredStack::create(
     "inf-stack",

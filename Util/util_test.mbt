@@ -1,5 +1,6 @@
 // Unit tests for opraying/alchemy/Util.
 
+///|
 async test "Util dedent, camel_case_key, stable_stringify, and sha256" {
   let raw =
     #|    hello

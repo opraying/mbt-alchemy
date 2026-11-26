@@ -1,5 +1,6 @@
 // Unit tests for opraying/alchemy/Auth.
 
+///|
 async test "Auth paths and AuthProvidersLive layer work end-to-end" {
   let root = @Auth.root_dir()
   assert_true(root.length() > 0)

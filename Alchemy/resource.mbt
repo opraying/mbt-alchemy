@@ -103,7 +103,12 @@ pub fn[A, R] ResourceClass::ref_(
   stage? : String,
 ) -> @Effect.Effect[Resource[A], @Effect.NoError, R] {
   @Effect.unsafe_from_js(
-    @ffi.ffi_method2(@ffi.js(self), "ref", @ffi.js(id), ffi_ref_opts(stack, stage)),
+    @ffi.ffi_method2(
+      @ffi.js(self),
+      "ref",
+      @ffi.js(id),
+      ffi_ref_opts(stack, stage),
+    ),
   )
 }
 

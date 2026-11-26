@@ -15,7 +15,7 @@ extern "js" fn fake_module_loader() -> @ffi.Js =
 fn lazy_call(
   name : String,
   args : FixedArray[@ffi.Js],
-  ret_kind : Int,
+  ret_kind : Int32,
 ) -> @Effect.Effect[Json, @Alchemy.AlchemyError, @Effect.NoEnv] {
   let raw : @Effect.Effect[@ffi.Js, @Effect.RawError, @Effect.NoEnv] = @Effect.unsafe_from_js(
     @ffi.ffi_lazy_fn_call(
@@ -31,7 +31,10 @@ fn lazy_call(
 
 ///|
 async test "lazy fn call: Promise and sync results succeed" {
-  assert_eq(@Async.wait(lazy_call("ok", [@ffi.js(41.0)], 1)), Json::number(42.0))
+  assert_eq(
+    @Async.wait(lazy_call("ok", [@ffi.js(41.0)], 1)),
+    Json::number(42.0),
+  )
   assert_eq(
     @Async.wait(lazy_call("plain", [@ffi.js(6.0), @ffi.js(7.0)], 2)),
     Json::number(42.0),
@@ -40,9 +43,7 @@ async test "lazy fn call: Promise and sync results succeed" {
 
 ///|
 async test "lazy fn call: rejected Promise is a typed AlchemyError, not a defect" {
-  let res = try {
-    @Async.wait(lazy_call("rejects", [], 1)) |> Ok
-  } catch {
+  let res = try @Async.wait(lazy_call("rejects", [], 1)) |> Ok catch {
     e => Err(e)
   }
   guard res is Err(err) else { fail("expected a failure, got a success") }
@@ -55,9 +56,7 @@ async test "lazy fn call: rejected Promise is a typed AlchemyError, not a defect
 
 ///|
 async test "lazy fn call: synchronous throw is a typed AlchemyError" {
-  let res = try {
-    @Async.wait(lazy_call("throws", [], 2)) |> Ok
-  } catch {
+  let res = try @Async.wait(lazy_call("throws", [], 2)) |> Ok catch {
     e => Err(e)
   }
   guard res is Err(err) else { fail("expected a failure, got a success") }

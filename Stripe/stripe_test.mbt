@@ -5,19 +5,24 @@ async test "Stripe Customer resource deploy and provider" {
   let cls : @Alchemy.ResourceClass[Json] = @Alchemy.ResourceClass::make(
     "Stripe.Customer",
   )
-  let provider = @Stripe.Providers::unsafe_from_layer(@Alchemy.ProviderTag::succeed_json(
-    cls,
-    reconcile=fn(input) {
-      @Effect.succeed(Json::object({ "id": Json::string("cus_" + input.id()) }))
-    },
-    delete=fn(_) { @Effect.succeed(()) },
-  ))
+  let provider = @Stripe.Providers::unsafe_from_layer(
+    @Alchemy.ProviderTag::succeed_json(
+      cls,
+      reconcile=fn(input) {
+        @Effect.succeed(
+          Json::object({ "id": Json::string("cus_" + input.id()) }),
+        )
+      },
+      delete=fn(_) { @Effect.succeed(()) },
+    ),
+  )
   let prog : @Effect.Effect[
     String,
     @Effect.NoError,
     @Alchemy.StackEnv[@Stripe.Providers],
-  ] = @Stripe.customer("billing", name="Acme Billing", email="ops@acme.test").map(
-    fn(c) {
+  ] = @Stripe.customer("billing", name="Acme Billing", email="ops@acme.test").map(fn(
+      c,
+    ) {
       let _id_out = c.id()
       c.fqn()
     },

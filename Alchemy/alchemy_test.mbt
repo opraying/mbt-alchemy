@@ -1,10 +1,12 @@
 // Unit tests for opraying/alchemy/Alchemy core primitives.
 
+///|
 test "base32 RFC4648 encoding matches upstream" {
   assert_eq(@Alchemy.base32(b""), "")
   assert_eq(@Alchemy.base32(b"foobar"), "mzxw6ytboi")
 }
 
+///|
 test "DiffAction JSON roundtrip and deep_equal" {
   let d1 = @Alchemy.DiffAction::Update(stables=["name", "arn"])
   assert_eq(@Alchemy.DiffAction::from_json(d1.to_json()), Some(d1))
@@ -32,6 +34,7 @@ test "DiffAction JSON roundtrip and deep_equal" {
   )
 }
 
+///|
 test "RemovalMode and ProviderMode wire representations" {
   assert_eq(@Alchemy.RemovalMode::Retain.to_wire(), "retain")
   assert_eq(@Alchemy.RemovalMode::Destroy.to_wire(), "destroy")
@@ -40,6 +43,7 @@ test "RemovalMode and ProviderMode wire representations" {
   assert_eq(@Alchemy.ProviderMode::Local.to_wire(), "local")
 }
 
+///|
 async test "Namespace, Stage, and Resource creation in Stack" {
   let widget_cls : @Alchemy.ResourceClass[Json] = @Alchemy.ResourceClass::make(
     "Test.Widget",
@@ -53,10 +57,7 @@ async test "Namespace, Stage, and Resource creation in Stack" {
       let _ = input.instance_id()
       let props = input.news_json()
       @Effect.succeed(
-        Json::object({
-          "arn": Json::string("arn:test:" + id),
-          "props": props,
-        }),
+        Json::object({ "arn": Json::string("arn:test:" + id), "props": props }),
       )
     },
     delete=fn(_input) { @Effect.succeed(()) },
@@ -132,6 +133,7 @@ async test "Namespace, Stage, and Resource creation in Stack" {
   assert_eq(compiled.action_fqns(), ["App/echo1"])
 }
 
+///|
 async test "PhysicalName lazy helper builds deterministic DNS name" {
   let res_ctx : @ffi.Js = @ffi.ffi_obj_new()
   @ffi.ffi_obj_set(res_ctx, "logicalId", @ffi.js("Bucket"))

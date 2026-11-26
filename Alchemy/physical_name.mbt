@@ -1,5 +1,5 @@
+///|
 /// - **Overlay**: RFC4648 base32 encoding and lazy Node-safe physical name generator.
-
 let base32_alphabet : String = "abcdefghijklmnopqrstuvwxyz234567"
 
 ///|
@@ -64,25 +64,23 @@ pub fn[R] create_physical_name(
   id : String,
   prefix? : String,
   instance_id? : String,
-  suffix_length~ : Int = 16,
-  max_length~ : Int = 64,
+  suffix_length~ : Int32 = 16,
+  max_length~ : Int32 = 64,
   delimiter~ : String = "-",
   lowercase~ : Bool = false,
   forbidden_prefixes~ : ArrayView[String] = [],
 ) -> @Effect.Effect[String, @Effect.NoError, R] {
   let fp = FixedArray::from_iter(forbidden_prefixes.iter())
   let load_effect = ffi_create_physical_name(
-    id,
-    prefix,
-    instance_id,
-    suffix_length,
-    max_length,
-    delimiter,
-    lowercase,
-    fp,
+    id, prefix, instance_id, suffix_length, max_length, delimiter, lowercase, fp,
   )
-  let inner : @Effect.Effect[@Effect.Effect[String, @Effect.NoError, R], @Effect.NoError, R] = @Effect.unsafe_from_js(
-    @ffi.ffi_promise(load_effect),
-  )
-  inner.flat_map(fn(e) { e })
+  let inner : @Effect.Effect[
+    @Effect.Effect[String, @Effect.NoError, R],
+    @Effect.NoError,
+    R,
+  ] = @Effect.unsafe_from_js(@ffi.ffi_promise(load_effect))
+  @Effect.gen(g => {
+    let e = inner.bind(g)
+    e.bind(g)
+  })
 }

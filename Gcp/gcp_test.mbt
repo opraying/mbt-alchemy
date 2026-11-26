@@ -5,13 +5,15 @@ async test "Gcp StorageBucket constructor, JSON props, and providers" {
   let cls : @Alchemy.ResourceClass[Json] = @Alchemy.ResourceClass::make(
     "GCP.Storage.Bucket",
   )
-  let provider = @Gcp.Providers::unsafe_from_layer(@Alchemy.ProviderTag::succeed_json(
-    cls,
-    reconcile=fn(input) {
-      @Effect.succeed(Json::object({ "name": Json::string(input.id()) }))
-    },
-    delete=fn(_) { @Effect.succeed(()) },
-  ))
+  let provider = @Gcp.Providers::unsafe_from_layer(
+    @Alchemy.ProviderTag::succeed_json(
+      cls,
+      reconcile=fn(input) {
+        @Effect.succeed(Json::object({ "name": Json::string(input.id()) }))
+      },
+      delete=fn(_) { @Effect.succeed(()) },
+    ),
+  )
   let prog : @Effect.Effect[
     String,
     @Effect.NoError,

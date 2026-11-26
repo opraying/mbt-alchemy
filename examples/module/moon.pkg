@@ -9,12 +9,6 @@ supported_targets = "js"
 
 options(
   link: {
-    "js": {
-      "exports": [
-        "deploy_plan",
-        "describe_stack",
-      ],
-      "format": "esm",
-    },
+    "js": { "exports": [ "deploy_plan", "describe_stack" ], "format": "esm" },
   },
 )

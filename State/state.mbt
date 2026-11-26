@@ -4,7 +4,7 @@
 /// Errors raised by Alchemy state stores (`get`, `set`, `delete`, format/lock errors).
 #derive(Eq, @debug.Debug)
 pub(all) suberror StateStoreError {
-  StateStoreError(message~ : String, http_status~ : Int?)
+  StateStoreError(message~ : String, http_status~ : Int32?)
 }
 
 ///|
@@ -34,7 +34,7 @@ pub fn StateStoreError::message(self : StateStoreError) -> String {
 /// Read the optional HTTP status code associated with a remote `StateStoreError`.
 ///
 /// - **Upstream**: `alchemy/State/State.StateStoreError.http`
-pub fn StateStoreError::http_status(self : StateStoreError) -> Int? {
+pub fn StateStoreError::http_status(self : StateStoreError) -> Int32? {
   let StateStoreError(http_status~, ..) = self
   http_status
 }
@@ -94,14 +94,12 @@ pub fn[R : HasState] state_service() -> @Effect.Effect[
   StateStoreError,
   R,
 ] {
-  let outer : @Effect.Effect[State, StateStoreError, R] = @Effect.service(
-    HasState::state_cap,
-  )
-  outer.flat_map(fn(inner_eff) {
+  @Effect.gen(g => {
+    let inner_eff = @Effect.service(HasState::state_cap).bind(g)
     let eff : @Effect.Effect[StateService, StateStoreError, R] = @Effect.unsafe_from_js(
       @ffi.js(inner_eff),
     )
-    eff.decode_error_raw(fn(raw) { StateStoreError::from_raw(raw) })
+    eff.decode_error_raw(fn(raw) { StateStoreError::from_raw(raw) }).bind(g)
   })
 }
 
@@ -174,9 +172,7 @@ fn[A, R] wrap_state_call(
   let raw : @Effect.Effect[@ffi.Js, StateStoreError, R] = @Effect.unsafe_from_js(
     eff,
   )
-  raw
-  .decode_error_raw(fn(r) { StateStoreError::from_raw(r) })
-  .map(decode)
+  raw.decode_error_raw(fn(r) { StateStoreError::from_raw(r) }).map(decode)
 }
 
 ///|
@@ -185,7 +181,7 @@ fn[A, R] wrap_state_call(
 /// - **Upstream**: `alchemy/State/State.StateService.getVersion`
 pub fn[R] StateService::get_version(
   self : StateService,
-) -> @Effect.Effect[Int, StateStoreError, R] {
+) -> @Effect.Effect[Int32, StateStoreError, R] {
   wrap_state_call(@ffi.ffi_method0(@ffi.js(self), "getVersion"), fn(v) {
     @ffi.ffi_to_int32(v).to_int()
   })

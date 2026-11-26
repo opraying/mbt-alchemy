@@ -1,8 +1,9 @@
 // In-memory and local State tests for opraying/alchemy/State.
 
+///|
 async test "State in_memory CRUD and outputs" {
   let program : @Effect.Effect[
-    (String, Int, Json?, Json?),
+    (String, Int32, Json?, Json?),
     @State.StateStoreError,
     @Effect.Provided[@State.State],
   ] = @State.state_service().flat_map(fn(svc) {
@@ -15,11 +16,18 @@ async test "State in_memory CRUD and outputs" {
         "test-stack",
         "dev",
         "bucket",
-        Json::object({ "status": Json::string("created"), "arn": Json::string("arn:1") }),
+        Json::object({
+          "status": Json::string("created"),
+          "arn": Json::string("arn:1"),
+        }),
       )
       .flat_map(fn(_) {
         svc
-        .set_output("test-stack", "dev", Json::object({ "url": Json::string("https://x") }))
+        .set_output(
+          "test-stack",
+          "dev",
+          Json::object({ "url": Json::string("https://x") }),
+        )
         .flat_map(fn(_) {
           svc
           .get_json("test-stack", "dev", "bucket")
@@ -33,7 +41,7 @@ async test "State in_memory CRUD and outputs" {
     })
   })
   let provided : @Effect.Effect[
-    (String, Int, Json?, Json?),
+    (String, Int32, Json?, Json?),
     @State.StateStoreError,
     @Effect.NoEnv,
   ] = program.provide_layer(@State.in_memory())

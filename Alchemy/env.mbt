@@ -18,7 +18,9 @@ pub(open) trait HasInteraction {
 }
 
 ///|
-pub impl HasInteraction for @Effect.Provided[Interaction] with fn interaction_cap(self) {
+pub impl HasInteraction for @Effect.Provided[Interaction] with fn interaction_cap(
+  self,
+) {
   self
 }
 
@@ -70,8 +72,9 @@ pub fn[P] StackEnv::providers(self : StackEnv[P]) -> P = "%identity"
 /// argument of `ConfiguredStack::create`.
 ///
 /// ```mbt nocheck
-/// let prog : @Alchemy.StackProgram[String, @Cloudflare.Providers] = @Cloudflare.r2_bucket("assets")
-///   .map(fn(b) { b.fqn() })
+/// let prog : @Alchemy.StackProgram[String, @Cloudflare.Providers] = @Cloudflare.r2_bucket(
+///   "assets",
+/// ).map(fn(b) { b.fqn() })
 /// ```
 pub type StackProgram[A, P] = @Effect.Effect[A, @Effect.NoError, StackEnv[P]]
 
@@ -138,22 +141,31 @@ pub impl[P] @Effect.HasScope for StackEnv[P] with fn scope_cap(self) {
 }
 
 ///|
-pub impl[A, R : @Effect.HasScope] @Effect.HasScope for With[A, R] with fn scope_cap(self) {
+pub impl[A, R : @Effect.HasScope] @Effect.HasScope for With[A, R] with fn scope_cap(
+  self,
+) {
   @Effect.HasScope::scope_cap(self.outer())
 }
 
 ///|
-pub impl @FileSystem.HasFileSystem for StackServices with fn file_system_cap(self) {
+pub impl @FileSystem.HasFileSystem for StackServices with fn file_system_cap(
+  self,
+) {
   capability(self)
 }
 
 ///|
-pub impl[P] @FileSystem.HasFileSystem for StackEnv[P] with fn file_system_cap(self) {
+pub impl[P] @FileSystem.HasFileSystem for StackEnv[P] with fn file_system_cap(
+  self,
+) {
   capability(self)
 }
 
 ///|
-pub impl[A, R : @FileSystem.HasFileSystem] @FileSystem.HasFileSystem for With[A, R] with fn file_system_cap(self) {
+pub impl[A, R : @FileSystem.HasFileSystem] @FileSystem.HasFileSystem for With[
+  A,
+  R,
+] with fn file_system_cap(self) {
   @FileSystem.HasFileSystem::file_system_cap(self.outer())
 }
 
@@ -168,22 +180,30 @@ pub impl[P] @Crypto.HasDigest for StackEnv[P] with fn digest_cap(self) {
 }
 
 ///|
-pub impl[A, R : @Crypto.HasDigest] @Crypto.HasDigest for With[A, R] with fn digest_cap(self) {
+pub impl[A, R : @Crypto.HasDigest] @Crypto.HasDigest for With[A, R] with fn digest_cap(
+  self,
+) {
   @Crypto.HasDigest::digest_cap(self.outer())
 }
 
 ///|
-pub impl @Crypto.HasSecureRandom for StackServices with fn secure_random_cap(self) {
+pub impl @Crypto.HasSecureRandom for StackServices with fn secure_random_cap(
+  self,
+) {
   capability(self)
 }
 
 ///|
-pub impl[P] @Crypto.HasSecureRandom for StackEnv[P] with fn secure_random_cap(self) {
+pub impl[P] @Crypto.HasSecureRandom for StackEnv[P] with fn secure_random_cap(
+  self,
+) {
   capability(self)
 }
 
 ///|
-pub impl[A, R : @Crypto.HasSecureRandom] @Crypto.HasSecureRandom for With[A, R] with fn secure_random_cap(self) {
+pub impl[A, R : @Crypto.HasSecureRandom] @Crypto.HasSecureRandom for With[A, R] with fn secure_random_cap(
+  self,
+) {
   @Crypto.HasSecureRandom::secure_random_cap(self.outer())
 }
 
@@ -198,7 +218,9 @@ pub impl[P] @Path.HasPath for StackEnv[P] with fn path_cap(self) {
 }
 
 ///|
-pub impl[A, R : @Path.HasPath] @Path.HasPath for With[A, R] with fn path_cap(self) {
+pub impl[A, R : @Path.HasPath] @Path.HasPath for With[A, R] with fn path_cap(
+  self,
+) {
   @Path.HasPath::path_cap(self.outer())
 }
 
@@ -213,7 +235,9 @@ pub impl[P] HasAlchemyContext for StackEnv[P] with fn alchemy_context_cap(self) 
 }
 
 ///|
-pub impl[A, R : HasAlchemyContext] HasAlchemyContext for With[A, R] with fn alchemy_context_cap(self) {
+pub impl[A, R : HasAlchemyContext] HasAlchemyContext for With[A, R] with fn alchemy_context_cap(
+  self,
+) {
   HasAlchemyContext::alchemy_context_cap(self.outer())
 }
 
@@ -228,37 +252,52 @@ pub impl[P] @Http.HasHttpClient for StackEnv[P] with fn http_client_cap(self) {
 }
 
 ///|
-pub impl[A, R : @Http.HasHttpClient] @Http.HasHttpClient for With[A, R] with fn http_client_cap(self) {
+pub impl[A, R : @Http.HasHttpClient] @Http.HasHttpClient for With[A, R] with fn http_client_cap(
+  self,
+) {
   @Http.HasHttpClient::http_client_cap(self.outer())
 }
 
 ///|
-pub impl @Process.HasChildProcessSpawner for StackServices with fn child_process_spawner_cap(self) {
+pub impl @Process.HasChildProcessSpawner for StackServices with fn child_process_spawner_cap(
+  self,
+) {
   capability(self)
 }
 
 ///|
-pub impl[P] @Process.HasChildProcessSpawner for StackEnv[P] with fn child_process_spawner_cap(self) {
+pub impl[P] @Process.HasChildProcessSpawner for StackEnv[P] with fn child_process_spawner_cap(
+  self,
+) {
   capability(self)
 }
 
 ///|
-pub impl[A, R : @Process.HasChildProcessSpawner] @Process.HasChildProcessSpawner for With[A, R] with fn child_process_spawner_cap(self) {
+pub impl[A, R : @Process.HasChildProcessSpawner] @Process.HasChildProcessSpawner for With[
+  A,
+  R,
+] with fn child_process_spawner_cap(self) {
   @Process.HasChildProcessSpawner::child_process_spawner_cap(self.outer())
 }
 
 ///|
-pub impl @Auth.HasAuthProviders for StackServices with fn auth_providers_cap(self) {
+pub impl @Auth.HasAuthProviders for StackServices with fn auth_providers_cap(
+  self,
+) {
   capability(self)
 }
 
 ///|
-pub impl[P] @Auth.HasAuthProviders for StackEnv[P] with fn auth_providers_cap(self) {
+pub impl[P] @Auth.HasAuthProviders for StackEnv[P] with fn auth_providers_cap(
+  self,
+) {
   capability(self)
 }
 
 ///|
-pub impl[A, R : @Auth.HasAuthProviders] @Auth.HasAuthProviders for With[A, R] with fn auth_providers_cap(self) {
+pub impl[A, R : @Auth.HasAuthProviders] @Auth.HasAuthProviders for With[A, R] with fn auth_providers_cap(
+  self,
+) {
   @Auth.HasAuthProviders::auth_providers_cap(self.outer())
 }
 
@@ -268,12 +307,16 @@ pub impl @Auth.HasProfileStore for StackServices with fn profile_store_cap(self)
 }
 
 ///|
-pub impl[P] @Auth.HasProfileStore for StackEnv[P] with fn profile_store_cap(self) {
+pub impl[P] @Auth.HasProfileStore for StackEnv[P] with fn profile_store_cap(
+  self,
+) {
   capability(self)
 }
 
 ///|
-pub impl[A, R : @Auth.HasProfileStore] @Auth.HasProfileStore for With[A, R] with fn profile_store_cap(self) {
+pub impl[A, R : @Auth.HasProfileStore] @Auth.HasProfileStore for With[A, R] with fn profile_store_cap(
+  self,
+) {
   @Auth.HasProfileStore::profile_store_cap(self.outer())
 }
 
@@ -288,22 +331,31 @@ pub impl[P] HasArtifacts for StackEnv[P] with fn artifacts_cap(self) {
 }
 
 ///|
-pub impl[A, R : HasArtifacts] HasArtifacts for With[A, R] with fn artifacts_cap(self) {
+pub impl[A, R : HasArtifacts] HasArtifacts for With[A, R] with fn artifacts_cap(
+  self,
+) {
   HasArtifacts::artifacts_cap(self.outer())
 }
 
 ///|
-pub impl @Auth.HasCredentialsStore for StackServices with fn credentials_store_cap(self) {
+pub impl @Auth.HasCredentialsStore for StackServices with fn credentials_store_cap(
+  self,
+) {
   capability(self)
 }
 
 ///|
-pub impl[P] @Auth.HasCredentialsStore for StackEnv[P] with fn credentials_store_cap(self) {
+pub impl[P] @Auth.HasCredentialsStore for StackEnv[P] with fn credentials_store_cap(
+  self,
+) {
   capability(self)
 }
 
 ///|
-pub impl[A, R : @Auth.HasCredentialsStore] @Auth.HasCredentialsStore for With[A, R] with fn credentials_store_cap(self) {
+pub impl[A, R : @Auth.HasCredentialsStore] @Auth.HasCredentialsStore for With[
+  A,
+  R,
+] with fn credentials_store_cap(self) {
   @Auth.HasCredentialsStore::credentials_store_cap(self.outer())
 }
 
@@ -318,7 +370,9 @@ pub impl[P] HasInteraction for StackEnv[P] with fn interaction_cap(self) {
 }
 
 ///|
-pub impl[A, R : HasInteraction] HasInteraction for With[A, R] with fn interaction_cap(self) {
+pub impl[A, R : HasInteraction] HasInteraction for With[A, R] with fn interaction_cap(
+  self,
+) {
   HasInteraction::interaction_cap(self.outer())
 }
 

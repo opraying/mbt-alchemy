@@ -1,5 +1,6 @@
 // Shared FFI tests for opraying/alchemy/internal/ffi.
 
+///|
 test "ffi record and json conversion roundtrip" {
   let obj = @ffi.ffi_obj_new()
   @ffi.ffi_obj_set(obj, "name", @ffi.js("alchemy"))
@@ -12,6 +13,7 @@ test "ffi record and json conversion roundtrip" {
   assert_eq(@ffi.ffi_to_int32(@ffi.ffi_get(rt, "count")), 3)
 }
 
+///|
 test "ffi map and record helpers" {
   let m : Map[String, String] = Map::from_array([("a", "one"), ("b", "two")])
   let rec = @ffi.ffi_map_to_record(m, fn(v) { @ffi.js(v) })

@@ -283,7 +283,10 @@ pub fn profile_dir_path(profile : String) -> String {
 /// Return the JSON configuration file path for `(profile, provider)`.
 ///
 /// - **Upstream**: `alchemy/Auth/Paths.profileProviderFilePath`
-pub fn profile_provider_file_path(profile : String, provider : String) -> String {
+pub fn profile_provider_file_path(
+  profile : String,
+  provider : String,
+) -> String {
   ffi_profile_provider_file_path(profile, provider)
 }
 

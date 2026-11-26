@@ -97,23 +97,26 @@ fn main {
   let drift_layer = @Effect.Layer::merge2(p_err, s_err, fn(_a, b) { b })
 
   let run_eff : @Effect.Effect[Unit, @Engine.EngineError, @Effect.NoEnv] = @Effect.gen(g => {
-    let f1 = @Engine.deploy(stack_v1, stage="dev").bind(g)
-    let f2 = @Engine.deploy(stack_v2, stage="dev").bind(g)
-    let raw_drift : @Effect.Effect[
-      Map[String, @Engine.DriftResourceResult],
-      @Engine.EngineError,
-      @Effect.Provided[@State.State],
-    ] = @Engine.drift_detect("comb-stack", "dev")
-    let drift_map : Map[String, @Engine.DriftResourceResult] = raw_drift
-      .provide_layer(drift_layer)
-      .bind(g)
-    let status = drift_map
-      .get("network/primary-db")
-      .map(fn(d) { d.action })
-      .unwrap_or("missing")
-    @Engine.destroy(stack_v2, stage="dev").bind(g)
-    println("combinators: v1=\{f1} v2=\{f2} drift=\{status} deleted=\{deleted.length()}")
-  })
+      let f1 = @Engine.deploy(stack_v1, stage="dev").bind(g)
+      let f2 = @Engine.deploy(stack_v2, stage="dev").bind(g)
+      let raw_drift : @Effect.Effect[
+        Map[String, @Engine.DriftResourceResult],
+        @Engine.EngineError,
+        @Effect.Provided[@State.State],
+      ] = @Engine.drift_detect("comb-stack", "dev")
+      let drift_map : Map[String, @Engine.DriftResourceResult] = raw_drift
+        .provide_layer(drift_layer)
+        .bind(g)
+      let status = drift_map
+        .get("network/primary-db")
+        .map(fn(d) { d.action })
+        .unwrap_or("missing")
+      @Engine.destroy(stack_v2, stage="dev").bind(g)
+      println(
+        "combinators: v1=\{f1} v2=\{f2} drift=\{status} deleted=\{deleted.length()}",
+      )
+    },
+  )
   let quiet : @Effect.Effect[Unit, @Engine.EngineError, @Effect.NoEnv] = @Effect.MinimumLogLevel::provide(
     run_eff,
     @Effect.MinimumLogLevel(@Effect.LogLevel::None_),

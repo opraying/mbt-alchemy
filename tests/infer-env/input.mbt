@@ -1,24 +1,21 @@
 ///|
 /// Needs Db and Log, declares nothing.
-fn[R] level1(x : Int) -> @Effect.Effect[Int, E1, R] {
+fn[R] level1(x : Int32) -> @Effect.Effect[Int32, E1, R] {
   @Effect.gen(g => {
-    (log("hi")).bind(g)
-    (f1(x)).bind(g) + (db()).bind(g).n
+    log("hi").bind(g)
+    f1(x).bind(g) + db().bind(g).n
   })
 }
 
 ///|
 /// Declares one of the two.
-fn[R : HasLog] level2(x : Int) -> @Effect.Effect[Int, E1, R] {
+fn[R : HasLog] level2(x : Int32) -> @Effect.Effect[Int32, E1, R] {
   level1(x).map(fn(n) { n + 1 })
 }
 
 ///|
 /// A multi-line parameter list, two calls deep.
-pub fn[
-  A,
-  R,
-] level3(a : A, x : Int) -> @Effect.Effect[A, E1, R] {
+pub fn[A, R] level3(a : A, x : Int32) -> @Effect.Effect[A, E1, R] {
   level2(x).flat_map(fn(n) { level1(n) }).map(fn(_) { a })
 }
 
@@ -30,13 +27,13 @@ fn[R] needs_alchemy_stack() -> @Effect.Effect[String, @Effect.NoError, R] {
 
 ///|
 /// A capability of another package (`@Effect.HasScope`).
-fn[R] resource() -> @Effect.Effect[Int, E1, R] {
+fn[R] resource() -> @Effect.Effect[Int32, E1, R] {
   @Effect.acquire_release(f1(1), fn(_) { @Effect.succeed(()) })
 }
 
 ///|
 /// Declares what it does not use (`--prune`).
-fn[R : HasDb + HasLog] pure_(x : Int) -> @Effect.Effect[Int, E1, R] {
+fn[R : HasDb + HasLog] pure_(x : Int32) -> @Effect.Effect[Int32, E1, R] {
   f1(x)
 }
 
@@ -52,7 +49,7 @@ impl HasDb for Small with fn db_cap(self) {
 }
 
 ///|
-fn concrete() -> @Effect.Effect[Int, E1, Small] {
+fn concrete() -> @Effect.Effect[Int32, E1, Small] {
   both(1)
 }
 

@@ -7,16 +7,17 @@ pub type ActionClass[In, Out]
 
 ///|
 #module("alchemy/Action")
-extern "js" fn ffi_action_define(type_name : String, runner : @ffi.Js) -> @ffi.Js = "Action"
+extern "js" fn ffi_action_define(
+  type_name : String,
+  runner : @ffi.Js,
+) -> @ffi.Js = "Action"
 
 ///|
 #module("alchemy/Action")
 extern "js" fn ffi_action_tagged_factory() -> @ffi.Js = "Action"
 
 ///|
-extern "js" fn ffi_action_make_fn(
-  handler : (@ffi.Js) -> @ffi.Js,
-) -> @ffi.Js =
+extern "js" fn ffi_action_make_fn(handler : (@ffi.Js) -> @ffi.Js) -> @ffi.Js =
   #| (handler) => (input) => handler(input)
 
 ///|
@@ -61,7 +62,9 @@ pub fn[In, Out, E, RIn] ActionClass::make_layer(
   run : (In) -> @Effect.Effect[Out, E, @Effect.NoEnv],
 ) -> @Effect.Layer[@Effect.NoEnv, E, RIn] {
   let js_runner = ffi_action_make_fn(fn(input) { @ffi.js(run(input.cast())) })
-  @Effect.unsafe_layer_from_js(@ffi.ffi_method1(@ffi.js(self), "make", js_runner))
+  @Effect.unsafe_layer_from_js(
+    @ffi.ffi_method1(@ffi.js(self), "make", js_runner),
+  )
 }
 
 ///|

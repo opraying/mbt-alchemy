@@ -15,7 +15,10 @@ test "Input traits encode to the upstream JavaScript representation" {
   assert_eq(js_typeof(raw_l), "array")
   assert_eq(@ffi.ffi_js_to_str_array(raw_l), ["a", "b"])
   let m : &@Alchemy.StringMapInput = Map::from_array([("k", "v")])
-  assert_eq(@ffi.ffi_to_str_map(@ffi.js(m.string_map_input())).get("k"), Some("v"))
+  assert_eq(
+    @ffi.ffi_to_str_map(@ffi.js(m.string_map_input())).get("k"),
+    Some("v"),
+  )
   let j : &@Alchemy.JsonInput = Json::object({ "x": Json::number(1.0) })
   let raw_j = @ffi.js(j.json_input())
   assert_eq(js_typeof(raw_j), "object")
@@ -35,9 +38,11 @@ test "ffi result decoders normalize nullish and array values" {
 
 ///|
 async test "Output zip, zip_with, concat and + combine resolved values" {
-  let a : @Alchemy.Output[String, @Effect.NoEnv] = @Alchemy.Output::literal("acme")
+  let a : @Alchemy.Output[String, @Effect.NoEnv] = @Alchemy.Output::literal(
+    "acme",
+  )
   let b : @Alchemy.Output[Double, @Effect.NoEnv] = @Alchemy.Output::literal(2.0)
-  async fn eval(o : @Alchemy.Output[Json, @Effect.NoEnv]) -> Json raise {
+  async fn eval(o : @Alchemy.Output[Json, @Effect.NoEnv]) -> Json {
     let e : @Effect.Effect[Json, @Alchemy.AlchemyError, @Effect.NoEnv] = o.evaluate_json(
       Json::object({}),
     )
@@ -48,7 +53,11 @@ async test "Output zip, zip_with, concat and + combine resolved values" {
   assert_eq(eval(all), Json::string("acme,acme"))
   let zipped = a.zip_with(b, fn(s, n) { Json::string(s + ":" + n.to_string()) })
   assert_eq(eval(zipped), Json::string("acme:2"))
-  let joined = @Alchemy.Output::concat([a, @Alchemy.Output::literal("-"), a + @Alchemy.Output::literal("!")])
+  let joined = @Alchemy.Output::concat([
+    a,
+    @Alchemy.Output::literal("-"),
+    a + @Alchemy.Output::literal("!"),
+  ])
   assert_eq(eval(joined.map(s => Json::string(s))), Json::string("acme-acme!"))
   assert_eq(eval((b + b).map(n => Json::number(n))), Json::number(4.0))
   let pair = a.zip(b).map(fn(p) { Json::string(p.0 + p.1.to_string()) })

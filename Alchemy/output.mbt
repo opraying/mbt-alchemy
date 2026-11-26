@@ -31,7 +31,10 @@ extern "js" fn ffi_output_is_expr(value : @ffi.Js) -> Bool = "isExpr"
 
 ///|
 #module("alchemy/Output")
-extern "js" fn ffi_output_map(out : @ffi.Js, f : (@ffi.Js) -> @ffi.Js) -> @ffi.Js = "map"
+extern "js" fn ffi_output_map(
+  out : @ffi.Js,
+  f : (@ffi.Js) -> @ffi.Js,
+) -> @ffi.Js = "map"
 
 ///|
 #module("alchemy/Output")
@@ -58,7 +61,10 @@ extern "js" fn ffi_output_named(out : @ffi.Js, name : String) -> @ffi.Js = "name
 
 ///|
 #module("alchemy/Output")
-extern "js" fn ffi_output_evaluate(out : @ffi.Js, upstream : @ffi.Js) -> @ffi.Js = "evaluate"
+extern "js" fn ffi_output_evaluate(
+  out : @ffi.Js,
+  upstream : @ffi.Js,
+) -> @ffi.Js = "evaluate"
 
 ///|
 #module("alchemy/Output")
@@ -247,11 +253,16 @@ pub fn[A, B, C, Req] Output::zip_with(
 /// counterpart of an upstream template literal over outputs.
 ///
 /// ```mbt nocheck
-/// let arn = Output::concat([Output::literal("arn:aws:s3:::"), bucket.bucket_name()])
+/// let arn = Output::concat([
+///   Output::literal("arn:aws:s3:::"),
+///   bucket.bucket_name(),
+/// ])
 /// ```
 ///
 /// - **Extension**: string form of `alchemy/Output.all`.
-pub fn[Req] Output::concat(parts : ArrayView[Output[String, Req]]) -> Output[String, Req] {
+pub fn[Req] Output::concat(
+  parts : ArrayView[Output[String, Req]],
+) -> Output[String, Req] {
   Output::all(parts).map(fn(xs) { xs.join("") })
 }
 

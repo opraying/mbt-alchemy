@@ -1,5 +1,6 @@
 // Unit tests for opraying/alchemy/Dns.
 
+///|
 async test "Dns normalize_dns_name, alias_records, and adapter registration" {
   assert_eq(@Dns.normalize_dns_name("API.Example.COM."), "api.example.com")
   let cname = @Dns.alias_records(
@@ -39,31 +40,31 @@ async test "Dns normalize_dns_name, alias_records, and adapter registration" {
   )
   let cfg = @Dns.DnsConfig::new("Mock.DNS", zone="example.com")
   let eff : @Effect.Effect[Unit, @Dns.DnsError, @Effect.NoEnv] = @Dns.resolve(
-    cfg,
-  )
-  .flat_map(fn(adapter) {
-    adapter
-    .create_alias(
-      "root",
-      "example.com",
-      @Dns.DnsAliasTarget::Hostname(
-        hostname="edge.example.net",
-        hosted_zone_id=None,
-        evaluate_health=false,
-      ),
+      cfg,
     )
-    .flat_map(fn(_) {
-      adapter.records("txt", [
-        {
-          name: "_verify.example.com",
-          record_type: @Dns.DnsRecordType::TXT,
-          value: "token=1",
-          ttl: Some(60),
-        },
-      ])
+    .flat_map(fn(adapter) {
+      adapter
+      .create_alias(
+        "root",
+        "example.com",
+        @Dns.DnsAliasTarget::Hostname(
+          hostname="edge.example.net",
+          hosted_zone_id=None,
+          evaluate_health=false,
+        ),
+      )
+      .flat_map(fn(_) {
+        adapter.records("txt", [
+          {
+            name: "_verify.example.com",
+            record_type: @Dns.DnsRecordType::TXT,
+            value: "token=1",
+            ttl: Some(60),
+          },
+        ])
+      })
     })
-  })
-  .provide_layer(layer)
+    .provide_layer(layer)
   @Async.wait(eff)
   assert_eq(seen, ["alias:root", "records:txt"])
 }

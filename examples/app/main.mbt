@@ -45,7 +45,7 @@ fn main {
   )
 
   let state_prog : @Effect.Effect[
-    (String, Int, String?, String),
+    (String, Int32, String?, String),
     @State.StateStoreError,
     @Effect.Provided[@State.State],
   ] = @Effect.gen(g => {

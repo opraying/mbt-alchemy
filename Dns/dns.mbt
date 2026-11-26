@@ -96,7 +96,7 @@ pub fn DnsConfig::new(
   zone? : String,
   options? : Json,
 ) -> DnsConfig {
-  { adapter_type, zone, options }
+  { adapter_type, zone, options, }
 }
 
 ///|
@@ -123,7 +123,7 @@ pub(all) struct DnsRecord {
   name : String
   record_type : DnsRecordType
   value : String
-  ttl : Int?
+  ttl : Int32?
 }
 
 ///|
@@ -153,7 +153,11 @@ pub fn DnsRecord::to_json(self : DnsRecord) -> Json {
 /// Target for a DNS alias: either a CNAME/Route53 alias hostname or IP addresses.
 #derive(Eq, @debug.Debug)
 pub(all) enum DnsAliasTarget {
-  Hostname(hostname~ : String, hosted_zone_id~ : String?, evaluate_health~ : Bool)
+  Hostname(
+    hostname~ : String,
+    hosted_zone_id~ : String?,
+    evaluate_health~ : Bool,
+  )
   Address(ipv4~ : Array[String], ipv6~ : Array[String])
 }
 
@@ -222,16 +226,8 @@ fn target_to_js(target : DnsAliasTarget) -> @ffi.Js {
     }
     Address(ipv4~, ipv6~) => {
       let obj = @ffi.ffi_obj_new()
-      @ffi.ffi_obj_set(
-        obj,
-        "ipv4",
-        @ffi.js(FixedArray::from_array(ipv4)),
-      )
-      @ffi.ffi_obj_set(
-        obj,
-        "ipv6",
-        @ffi.js(FixedArray::from_array(ipv6)),
-      )
+      @ffi.ffi_obj_set(obj, "ipv4", @ffi.js(FixedArray::from_array(ipv4)))
+      @ffi.ffi_obj_set(obj, "ipv6", @ffi.js(FixedArray::from_array(ipv6)))
       obj
     }
   }
@@ -263,13 +259,21 @@ extern "js" fn ffi_make_dns_adapter(
 /// - **Upstream**: `alchemy/DNS.adapterLayer`
 pub fn adapter_layer(
   adapter_type : String,
-  alias_fn~ : (String, Json) -> @Effect.Effect[Unit, @Effect.NoError, @Effect.NoEnv],
+  alias_fn~ : (String, Json) -> @Effect.Effect[
+    Unit,
+    @Effect.NoError,
+    @Effect.NoEnv,
+  ],
   alias_set_fn~ : (String, Json) -> @Effect.Effect[
     @Alchemy.Resource[Json],
     @Effect.NoError,
     @Effect.NoEnv,
   ],
-  records_fn~ : (String, Json) -> @Effect.Effect[Unit, @Effect.NoError, @Effect.NoEnv],
+  records_fn~ : (String, Json) -> @Effect.Effect[
+    Unit,
+    @Effect.NoError,
+    @Effect.NoEnv,
+  ],
 ) -> @Effect.Layer[@Effect.NoEnv, DnsError, @Effect.NoEnv] {
   let adapter = ffi_make_dns_adapter(
     fn(id, args) { @ffi.js(alias_fn(id, @ffi.ffi_js_to_json(args))) },
@@ -318,9 +322,7 @@ pub fn[R] DnsAdapter::create_alias(
   let raw : @Effect.Effect[Unit, DnsError, R] = @Effect.unsafe_from_js(
     @ffi.ffi_method2(@ffi.js(self), "alias", @ffi.js(id), args),
   )
-  raw.decode_error_raw(fn(r) {
-    DnsAdapterError(message=r.message())
-  })
+  raw.decode_error_raw(fn(r) { DnsAdapterError(message=r.message()) })
 }
 
 ///|
@@ -342,7 +344,5 @@ pub fn[R] DnsAdapter::records(
   let raw : @Effect.Effect[Unit, DnsError, R] = @Effect.unsafe_from_js(
     @ffi.ffi_method2(@ffi.js(self), "records", @ffi.js(id), args),
   )
-  raw.decode_error_raw(fn(r) {
-    DnsAdapterError(message=r.message())
-  })
+  raw.decode_error_raw(fn(r) { DnsAdapterError(message=r.message()) })
 }

@@ -19,7 +19,8 @@ extern "js" fn ffi_binding_host() -> @ffi.Js =
 /// - **Upstream**: `alchemy/Binding.Service`
 pub fn[Shape] BindingService::make(id : String) -> BindingService[Shape] {
   let factory = ffi_binding_service(id)
-  if @ffi.ffi_typeof(factory) == "function" && @ffi.ffi_typeof(@ffi.ffi_get(factory, "Service")) == "undefined" {
+  if @ffi.ffi_typeof(factory) == "function" &&
+    @ffi.ffi_typeof(@ffi.ffi_get(factory, "Service")) == "undefined" {
     // Handle curried `Binding.Service()(id)` vs direct `Binding.Service(id)`.
     @ffi.js(factory).cast()
   } else {
@@ -37,10 +38,13 @@ pub fn[Shape, Out, E, R] BindingService::bind_json(
   data? : Json,
 ) -> @Effect.Effect[Json, E, R] {
   let eff = match data {
-    Some(d) => @ffi.ffi_call2(@ffi.js(self), @ffi.js(resource), @ffi.ffi_json_to_js(d))
+    Some(d) =>
+      @ffi.ffi_call2(@ffi.js(self), @ffi.js(resource), @ffi.ffi_json_to_js(d))
     None => @ffi.ffi_call1(@ffi.js(self), @ffi.js(resource))
   }
-  @Effect.unsafe_from_js(eff).map(fn(v : Json) { @ffi.ffi_js_to_json(@ffi.js(v)) })
+  @Effect.unsafe_from_js(eff).map(fn(v : Json) {
+    @ffi.ffi_js_to_json(@ffi.js(v))
+  })
 }
 
 ///|

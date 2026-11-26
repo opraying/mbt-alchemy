@@ -297,9 +297,7 @@ pub impl @Effect.UpstreamReference for ProviderModePreference with fn reference_
 }
 
 ///|
-pub extend ProviderModePreference with @Effect.UpstreamReference::{
-  reference_id,
-}
+pub extend ProviderModePreference with @Effect.UpstreamReference::{reference_id}
 
 ///|
 /// Opt resources inside `effect` out of local emulation when `enabled` is `true`.

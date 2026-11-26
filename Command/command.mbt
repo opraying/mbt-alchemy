@@ -4,7 +4,7 @@
 /// Errors raised by Alchemy shell command resources (`Command.Build`, `Command.Exec`, `Command.Dev`).
 #derive(Eq, @debug.Debug)
 pub(all) suberror CommandError {
-  UnexpectedExit(command~ : String, exit_code~ : Int, stderr~ : String)
+  UnexpectedExit(command~ : String, exit_code~ : Int32, stderr~ : String)
   CommandTimedOut(command~ : String, timeout~ : String)
   OutputNotFound(command~ : String, outdir~ : String)
   RawCommandError(command~ : String, message~ : String)
@@ -89,7 +89,7 @@ pub fn CommandError::from_raw(raw : @Effect.RawError) -> CommandError {
 /// Result of running a finite shell command (`exitCode`, `stdout`, `stderr`).
 #derive(Eq, @debug.Debug)
 pub(all) struct CommandOutput {
-  exit_code : Int
+  exit_code : Int32
   stdout : String
   stderr : String
 }
@@ -128,7 +128,7 @@ pub fn CommandProps::new(
   env~ : Map[String, String] = Map([]),
   timeout? : String,
 ) -> CommandProps {
-  { command, cwd, shell, env, timeout }
+  { command, cwd, shell, env, timeout, }
 }
 
 ///|
@@ -320,7 +320,7 @@ pub fn[R] dev(
   shell~ : Bool = false,
   env~ : Map[String, String] = Map([]),
   wait_for_url~ : Bool = false,
-  port? : Int,
+  port? : Int32,
 ) -> @Effect.Effect[@Alchemy.Resource[Json], @Effect.NoError, R] {
   let obj = command_props_to_js(CommandProps::new(command, cwd?, shell~, env~))
   @ffi.ffi_obj_set(obj, "waitForUrl", @ffi.js(wait_for_url))

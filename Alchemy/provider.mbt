@@ -260,10 +260,7 @@ extern "js" fn ffi_provider_succeed(
 
 ///|
 #module("alchemy/Provider")
-extern "js" fn ffi_provider_effect(
-  cls : @ffi.Js,
-  eff : @ffi.Js,
-) -> @ffi.Js = "effect"
+extern "js" fn ffi_provider_effect(cls : @ffi.Js, eff : @ffi.Js) -> @ffi.Js = "effect"
 
 ///|
 #module("alchemy/Provider")
@@ -311,7 +308,11 @@ pub fn[P, A, RIn] ProviderTag::succeed(
     @Effect.NoError,
     @Effect.NoEnv,
   ],
-  read? : (ReadInput[P, A]) -> @Effect.Effect[A?, @Effect.NoError, @Effect.NoEnv],
+  read? : (ReadInput[P, A]) -> @Effect.Effect[
+    A?,
+    @Effect.NoError,
+    @Effect.NoEnv,
+  ],
 ) -> @Effect.Layer[@Effect.Provided[ProviderOf[A]], @Effect.NoError, RIn] {
   let has_diff = diff is Some(_)
   let diff_handler : (@ffi.Js) -> @ffi.Js = match diff {

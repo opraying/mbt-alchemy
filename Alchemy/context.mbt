@@ -202,7 +202,10 @@ extern "js" fn ffi_ns_make(id : String, parent : @ffi.Js) -> @ffi.Js =
 /// Create a `NamespaceNode` with an optional parent namespace.
 ///
 /// - **Upstream**: `alchemy/Namespace.NamespaceNode`
-pub fn NamespaceNode::make(id : String, parent? : NamespaceNode) -> NamespaceNode {
+pub fn NamespaceNode::make(
+  id : String,
+  parent? : NamespaceNode,
+) -> NamespaceNode {
   let p = match parent {
     Some(n) => @ffi.js(n)
     None => @ffi.ffi_undefined()
@@ -313,11 +316,7 @@ pub fn[R] current_namespace() -> @Effect.Effect[
 /// Read the active namespace chain from innermost segment to root.
 ///
 /// - **Upstream**: `alchemy/Namespace.CurrentChain`
-pub fn[R] current_chain() -> @Effect.Effect[
-  Array[String],
-  @Effect.NoError,
-  R,
-] {
+pub fn[R] current_chain() -> @Effect.Effect[Array[String], @Effect.NoError, R] {
   @Effect.unsafe_from_js(@ffi.ffi_lazy_effect(ffi_ns_chain)).map(fn(v : Json) {
     let fixed : FixedArray[String] = @ffi.js(v).cast()
     Array::from_fixed_array(fixed)
@@ -437,15 +436,16 @@ pub fn[R] Artifacts::get_json(
   key : String,
 ) -> @Effect.Effect[Json?, @Effect.NoError, R] {
   @Effect.unsafe_from_js(@ffi.ffi_method1(@ffi.js(self), "get", @ffi.js(key))).map(fn(
-    raw : Json,
-  ) {
-    let j = @ffi.js(raw)
-    if @ffi.ffi_is_undefined(j) {
-      None
-    } else {
-      Some(@ffi.ffi_js_to_json(j))
-    }
-  })
+      raw : Json,
+    ) {
+      let j = @ffi.js(raw)
+      if @ffi.ffi_is_undefined(j) {
+        None
+      } else {
+        Some(@ffi.ffi_js_to_json(j))
+      }
+    },
+  )
 }
 
 ///|
@@ -458,7 +458,12 @@ pub fn[R] Artifacts::set_json(
   value : Json,
 ) -> @Effect.Effect[Unit, @Effect.NoError, R] {
   @Effect.unsafe_from_js(
-    @ffi.ffi_method2(@ffi.js(self), "set", @ffi.js(key), @ffi.ffi_json_to_js(value)),
+    @ffi.ffi_method2(
+      @ffi.js(self),
+      "set",
+      @ffi.js(key),
+      @ffi.ffi_json_to_js(value),
+    ),
   )
 }
 
