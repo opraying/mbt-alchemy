@@ -12,7 +12,7 @@ import { join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { GENERATED_PACKAGE_SPECS, resolveSpecModules } from "./alchemy-manifest.mjs"
 
-const IR_SCHEMA_VERSION = 1
+const IR_SCHEMA_VERSION = 2
 const SHARD_DIR = "_build/tsrs-ir"
 const MERGED_CACHE = "_build/tsrs-ir.json"
 
@@ -30,7 +30,16 @@ function sanitizeTypeStr(str) {
 function formatDoc(raw) {
   if (!raw) return ""
   const text = typeof raw === "string" ? raw : Array.isArray(raw) ? raw.map((p) => p.text ?? "").join("") : ""
-  return text.split("\n").map((l) => l.trim()).filter(Boolean)[0] ?? ""
+  // First paragraph (lines up to the first blank line or JSDoc tag / code fence), so wrapped
+  // sentences are not cut at the first newline.
+  const para = []
+  for (const raw of text.split("\n")) {
+    const l = raw.trim()
+    if (!l) { if (para.length) break; else continue }
+    if (l.startsWith("@") || l.startsWith("```")) break
+    para.push(l)
+  }
+  return para.join(" ")
 }
 
 function extractStringLiteral(chk, Sync, ty) {
@@ -57,6 +66,60 @@ function mapTsTypeToMbtKind(tStr) {
   return "Json"
 }
 
+// Resolve aliased literal unions (`StorageClass` = `"Standard" | "InfrequentAccess"`) that the
+// string-based mapper cannot see. Returns { mbtKind, literals? } or undefined to keep the
+// string-based kind. Only unions whose every non-nullish member is a string (resp. number /
+// boolean) primitive or literal are narrowed; anything else stays `Json`.
+function kindFromType(chk, Sync, ty) {
+  if (!ty) return undefined
+  const F = Sync.TypeFlags ?? {}
+  const flag = (n, d) => F[n] ?? d
+  const NULLISH = flag("Undefined", 4) | flag("Null", 8) | flag("Void", 16384)
+  const STR = flag("String", 32) | flag("StringLiteral", 1024) | flag("TemplateLiteral", 4194304)
+  const NUM = flag("Number", 64) | flag("NumberLiteral", 2048)
+  const BOOL = flag("Boolean", 256) | flag("BooleanLiteral", 8192)
+  const isUnion = (ty.flags & flag("Union", 134217728)) !== 0
+  const members = (isUnion ? [...(ty.getTypes?.() ?? [])] : [ty]).filter((t) => (t.flags & NULLISH) === 0)
+  if (members.length === 0) return undefined
+  if (members.every((t) => (t.flags & STR) !== 0)) {
+    const literals = members.every((t) => (t.flags & flag("StringLiteral", 1024)) !== 0)
+      ? members.map((t) => String(t.value)).sort()
+      : undefined
+    return { mbtKind: "String", ...(literals ? { literals } : {}) }
+  }
+  if (members.every((t) => (t.flags & NUM) !== 0)) return { mbtKind: "Double" }
+  if (members.every((t) => (t.flags & BOOL) !== 0)) return { mbtKind: "Bool" }
+  return undefined
+}
+
+function fieldKind(chk, Sync, ty, tStr) {
+  const kind = mapTsTypeToMbtKind(tStr)
+  if (kind !== "Json") return { mbtKind: kind }
+  try {
+    return kindFromType(chk, Sync, ty) ?? { mbtKind: kind }
+  } catch {
+    return { mbtKind: kind }
+  }
+}
+
+// MoonBit result kind of a function's success value: `Unit` for void/undefined, `String?`/
+// `Double?`/`Bool?` for an optional primitive, else the field kind (`Json` fallback).
+function resultKind(chk, Sync, ty) {
+  if (!ty) return "Json"
+  const F = Sync.TypeFlags ?? {}
+  const NULLISH = (F.Undefined ?? 4) | (F.Null ?? 8) | (F.Void ?? 16384)
+  const isUnion = (ty.flags & (F.Union ?? 134217728)) !== 0
+  const all = isUnion ? [...(ty.getTypes?.() ?? [])] : [ty]
+  const rest = all.filter((t) => (t.flags & NULLISH) === 0)
+  if (rest.length === 0) return "Unit"
+  const tStr = sanitizeTypeStr(chk.typeToString(ty, undefined, Sync.TypeFormatFlags?.NoTruncation ?? 1))
+  const { mbtKind } = fieldKind(chk, Sync, ty, tStr)
+  const optional = rest.length !== all.length
+  if (optional && (mbtKind === "String" || mbtKind === "Double" || mbtKind === "Bool")) return mbtKind + "?"
+  if (optional && mbtKind !== "Json") return "Json"
+  return mbtKind
+}
+
 function extractObjectFields(chk, Sync, ty, limit = 64) {
   if (!ty) return []
   const props = ty.getProperties?.() ?? []
@@ -73,7 +136,7 @@ function extractObjectFields(chk, Sync, ty, limit = 64) {
       name,
       optional,
       typeStr: tStr,
-      mbtKind: mapTsTypeToMbtKind(tStr),
+      ...fieldKind(chk, Sync, pt, tStr),
       ...(doc ? { doc } : {}),
     })
   }
@@ -172,7 +235,7 @@ function classifyExport(chk, Sync, sym, ty) {
       const pt = chk.getTypeOfSymbol(p)
       const ptStr = sanitizeTypeStr(chk.typeToString(pt, undefined, Sync.TypeFormatFlags?.NoTruncation ?? 1))
       const optional = Boolean(p.flags & Sync.SymbolFlags.Optional) || /\|\s*undefined\b/.test(ptStr)
-      return { name: p.name, optional, typeStr: ptStr, mbtKind: mapTsTypeToMbtKind(ptStr) }
+      return { name: p.name, optional, typeStr: ptStr, ...fieldKind(chk, Sync, pt, ptStr) }
     })
     const retTy = chk.getReturnTypeOfSignature(sig)
     const retStr = sanitizeTypeStr(chk.typeToString(retTy, undefined, Sync.TypeFormatFlags?.NoTruncation ?? 1))
@@ -181,7 +244,19 @@ function classifyExport(chk, Sync, sym, ty) {
     if (retProps.has("~effect/Layer") || /^Layer<|^Layer\./.test(retStr)) retKind = "layer"
     else if (retProps.has("~effect/Effect") || /^Effect<|^Effect\./.test(retStr)) retKind = "effect"
     else if (/^Promise</.test(retStr)) retKind = "promise"
+    let successTy = retTy
+    try {
+      if (retKind === "effect") successTy = extractEffectSuccessType(chk, Sync, retTy)
+      else if (retKind === "promise") successTy = retTy.getTypeArguments?.()?.[0] ?? chk.getAwaitedType?.(retTy)
+    } catch {
+      successTy = undefined
+    }
+    let retMbtKind = "Json"
+    try {
+      if (retKind !== "layer") retMbtKind = resultKind(chk, Sync, successTy)
+    } catch {}
     return {
+      retMbtKind,
       kind: retKind === "layer" ? "layer_fn" : "fn",
       params,
       returnType: retStr,

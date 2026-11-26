@@ -52,8 +52,12 @@ fn main {
   ] = @Effect.gen(g => {
     let repo = @GitHub.repository("web-repo", owner="acme", name="web-repo").bind(g)
     let r2 = @Cloudflare.r2_bucket("assets-r2", name="acme-assets").bind(g)
-    let s3 = @Aws.s3_bucket("backup-s3", bucket_name="acme-backup").bind(g)
-    let _out_expr : @Alchemy.Output[String, @Effect.NoEnv] = repo.as_resource().attr("htmlUrl")
+    // Typed Output wiring: the R2 bucket's resolved name feeds the S3 bucket's `bucket_name`.
+    let s3 = @Aws.s3_bucket(
+      "backup-s3",
+      bucket_name=r2.bucket_name().map(fn(n) { n + "-backup" }),
+    ).bind(g)
+    let _out_expr : @Alchemy.Output[String, @Effect.NoEnv] = repo.html_url()
     let _lit : @Alchemy.Output[Json, @Effect.NoEnv] = @Alchemy.Output::literal(Json::string("ready"))
     r2.as_resource().bind_json("Cloud.Notify", Json::object({ "target": Json::string(s3.fqn()) })).bind(g)
     ignore(bind_svc)

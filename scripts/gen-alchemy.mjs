@@ -87,11 +87,15 @@ function safeIdent(s) {
 
 function cleanDoc(raw) {
   if (!raw) return ""
-  return String(raw)
+  const s = String(raw)
     .replace(/[\r\n\t]+/g, " ")
     .replace(/\s+/g, " ")
     .trim()
-    .slice(0, 200)
+  if (s.length <= 240) return s
+  // Prefer ending on a sentence boundary over a hard cut mid-word.
+  const cut = s.slice(0, 240)
+  const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("; "))
+  return end >= 80 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, "") + " …"
 }
 
 function allocUnique(usedSet, preferred, fallbackSuffix = "_2") {
@@ -163,9 +167,154 @@ function exprFromMbtToJs(varName, mbtKind) {
   }
 }
 
-function attrMbtType(mbtKind) {
-  if (mbtKind === "String" || mbtKind === "Bool" || mbtKind === "Double") return mbtKind
-  return "Json"
+function literalsDoc(field) {
+  const lits = field?.literals
+  if (!Array.isArray(lits) || lits.length === 0 || lits.length > 24) return ""
+  return ` One of ${lits.map((l) => "`" + JSON.stringify(l) + "`").join(", ")}.`
+}
+
+// Emit a `/// - \`name\`: doc` line per parameter that carries a doc or a literal domain.
+function pushParamDocs(lines, paramSpecs) {
+  const rows = []
+  for (const p of paramSpecs) {
+    const text = ((p.doc ?? "") + literalsDoc(p)).trim()
+    if (text) rows.push(`/// - \`${p.pName}\`: ${text}`)
+  }
+  if (rows.length === 0) return
+  lines.push(...rows)
+  lines.push(`///`)
+}
+
+// Public parameter type for an IR kind: sequence inputs are borrowed views (`Array` coerces
+// implicitly at call sites), per the idiom guide's "prefer ArrayView[T] inputs" rule.
+function mbtParamType(mbtKind) {
+  return mbtKind === "Array[String]" ? "ArrayView[String]" : mbtKind
+}
+
+// Resource props are upstream `Input<T>` (a value or an `Output<T>`): each kind takes the
+// matching `@Alchemy.*Input` trait object, so literals and Outputs both coerce implicitly.
+const INPUT_TRAITS = {
+  String: ["StringInput", "string_input"],
+  Bool: ["BoolInput", "bool_input"],
+  Double: ["NumberInput", "number_input"],
+  "Array[String]": ["StringListInput", "string_list_input"],
+  "Map[String, String]": ["StringMapInput", "string_map_input"],
+  Json: ["JsonInput", "json_input"],
+}
+
+function inputTrait(mbtKind) {
+  return INPUT_TRAITS[mbtKind] ?? INPUT_TRAITS.Json
+}
+
+function inputParamType(mbtKind) {
+  return `&@Alchemy.${inputTrait(mbtKind)[0]}`
+}
+
+function inputToJs(varName, mbtKind) {
+  return `@ffi.js(${varName}.${inputTrait(mbtKind)[1]}())`
+}
+
+// Attribute getter: MoonBit type of the Output and the Resource accessor that decodes the
+// upstream value into that representation (see Alchemy/input.mbt).
+function attrGetter(attr) {
+  const k = attr.mbtKind
+  const opt = Boolean(attr.optional)
+  if (k === "String") return opt ? ["String?", "attr_opt_string"] : ["String", "attr"]
+  if (k === "Bool") return opt ? ["Bool?", "attr_opt_bool"] : ["Bool", "attr"]
+  if (k === "Double") return opt ? ["Double?", "attr_opt_double"] : ["Double", "attr"]
+  if (k === "Array[String]") return ["Array[String]", "attr_string_list"]
+  if (k === "Map[String, String]") return ["Map[String, String]", "attr_string_map"]
+  return ["Json", "attr_json"]
+}
+
+// Function results: MoonBit type and the `@ffi` decoder from the upstream JS value.
+const RESULT_DECODERS = {
+  Unit: "@ffi.ffi_to_unit",
+  String: "@ffi.ffi_to_string",
+  "String?": "@ffi.ffi_to_opt_string",
+  Bool: "@ffi.ffi_to_bool",
+  "Bool?": "@ffi.ffi_to_opt_bool",
+  Double: "@ffi.ffi_to_double",
+  "Double?": "@ffi.ffi_to_opt_double",
+  "Array[String]": "@ffi.ffi_js_to_str_array",
+  "Map[String, String]": "@ffi.ffi_to_str_map",
+  Json: "@ffi.ffi_js_to_json",
+}
+
+function resultType(d) {
+  const k = d.retMbtKind && RESULT_DECODERS[d.retMbtKind] ? d.retMbtKind : "Json"
+  return [k, RESULT_DECODERS[k]]
+}
+
+function splitTopLevelArgs(s) {
+  const out = []
+  let depth = 0
+  let cur = ""
+  for (const ch of s) {
+    if ("<([{".includes(ch)) depth++
+    else if (">)]}".includes(ch)) depth--
+    if (ch === "," && depth === 0) {
+      out.push(cur.trim())
+      cur = ""
+      continue
+    }
+    cur += ch
+  }
+  if (cur.trim()) out.push(cur.trim())
+  return out
+}
+
+function splitTopLevelUnion(s) {
+  const out = []
+  let depth = 0
+  let cur = ""
+  for (const ch of s) {
+    if ("<([{".includes(ch)) depth++
+    else if (">)]}".includes(ch)) depth--
+    if (ch === "|" && depth === 0) {
+      out.push(cur.trim())
+      cur = ""
+      continue
+    }
+    cur += ch
+  }
+  if (cur.trim()) out.push(cur.trim())
+  return out.filter(Boolean)
+}
+
+// `Layer<ROut, E, RIn>` / `Effect<A, E, R>` at the end of a TS type -> { error, requires }.
+function effectChannels(tsType, head) {
+  const m = new RegExp(`${head}<(.*)>\\s*$`).exec(String(tsType ?? "").replace(/\s+/g, " "))
+  if (!m) return undefined
+  const args = splitTopLevelArgs(m[1])
+  if (args.length !== 3) return undefined
+  return { error: splitTopLevelUnion(args[1]), requires: splitTopLevelUnion(args[2]).filter((r) => r !== "never") }
+}
+
+// Upstream `Layer<_, never, _>` cannot fail: `NoError`. Anything else decodes into `AlchemyError`.
+function layerErrorType(tsType) {
+  const ch = effectChannels(tsType, "Layer")
+  return ch && ch.error.length === 1 && ch.error[0] === "never" ? "@Effect.NoError" : "@Alchemy.AlchemyError"
+}
+
+function tsSignatureDoc(tsType) {
+  const s = String(tsType ?? "").replace(/\s+/g, " ").trim()
+  if (!s) return undefined
+  return s.length > 240 ? s.slice(0, 239) + "…" : s
+}
+
+// `/// - **Requires**: ...` names the Effect services an upstream layer/effect needs at run time.
+// They are not tracked in the MoonBit environment type (provider layers are erased by
+// `ConfiguredStack::create`), so the doc is the contract.
+function pushChannelDocs(lines, tsType, head, sigType = tsType) {
+  const ch = effectChannels(tsType, head)
+  if (ch && ch.requires.length > 0) {
+    const names = ch.requires.map((r) => "`" + r.replace(/`/g, "") + "`")
+    const shown = names.length > 12 ? names.slice(0, 12).join(", ") + `, … (${names.length} total)` : names.join(", ")
+    lines.push(`/// - **Requires**: ${shown}`)
+  }
+  const sig = tsSignatureDoc(sigType)
+  if (sig) lines.push(`/// - **TS Signature**: \`${sig.replace(/`/g, "'")}\``)
 }
 
 function isErrorClassDecl(d) {
@@ -178,7 +327,10 @@ function isErrorClassDecl(d) {
 function isNamespaceReexportValue(d) {
   if (d.kind !== "value") return false
   const t = d.tsType ?? ""
-  return /^typeof import\(/.test(t) || /^typeof [A-Z]/.test(t)
+  if (/^typeof import\(/.test(t) || /^typeof [A-Z]/.test(t)) return true
+  // Bundler namespace artifacts (`index_d_exports`, `d1_exports`) emitted by rolldown/tsdown
+  // into `.d.ts` files; they are not real runtime exports (verified by check-runtime-exports.mjs).
+  return /_exports$/.test(d.name) && (/(^|_)d_exports$/.test(d.name) || /^typeof [a-z0-9_]+_exports$/.test(t) || t === "")
 }
 
 function formatWithMoonfmt(fileMap) {
@@ -305,16 +457,16 @@ function generatePackage(spec, shardData) {
         lines.push("")
 
         const usedMethods = new Set(["as_resource", "fqn", "logical_id", "props_json"])
-        for (const attr of (d.attrFields ?? []).slice(0, 12)) {
+        for (const attr of d.attrFields ?? []) {
           const mName = allocUnique(usedMethods, safeIdent(attr.name))
-          const mTy = attrMbtType(attr.mbtKind)
-          const aDoc = cleanDoc(attr.doc) || `Attribute \`${attr.name}\` output expression.`
+          const [mTy, accessor] = attrGetter(attr)
+          const aDoc = (cleanDoc(attr.doc) || `Attribute \`${attr.name}\` output expression.`) + literalsDoc(attr)
           lines.push(`///|`)
           lines.push(`/// ${aDoc}`)
           lines.push(`///`)
           lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}.${attr.name}\``)
           lines.push(`pub fn ${handleType}::${mName}(self : ${handleType}) -> @Alchemy.Output[${mTy}, @Effect.NoEnv] {`)
-          lines.push(`  self.as_resource().attr(${JSON.stringify(attr.name)})`)
+          lines.push(`  self.as_resource().${accessor}(${JSON.stringify(attr.name)})`)
           lines.push(`}`)
           lines.push("")
         }
@@ -322,8 +474,9 @@ function generatePackage(spec, shardData) {
         // Constructor parameter list (required~ first, then optional?, then extra?)
         const reqRaw = (d.propsFields ?? []).filter((f) => !f.optional)
         const optRaw = (d.propsFields ?? []).filter((f) => f.optional)
-        const maxOpt = Math.max(0, 10 - reqRaw.length)
-        const chosenFields = [...reqRaw, ...optRaw.slice(0, maxOpt)]
+        // Every declared prop becomes a labelled argument; `extra?` only carries props the IR
+        // could not see (e.g. index signatures), never props it truncated.
+        const chosenFields = [...reqRaw, ...optRaw]
         const usedParams = new Set(["id", "extra"])
         const paramSpecs = chosenFields.map((f) => {
           const pName = allocUnique(usedParams, safeIdent(f.name))
@@ -332,12 +485,14 @@ function generatePackage(spec, shardData) {
             pName,
             optional: f.optional,
             mbtKind: f.mbtKind,
+            doc: cleanDoc(f.doc),
+            literals: f.literals,
           }
         })
 
         const sigParts = ["id : String"]
         for (const p of paramSpecs) {
-          sigParts.push(`${p.pName}${p.optional ? "?" : "~"} : ${p.mbtKind}`)
+          sigParts.push(`${p.pName}${p.optional ? "?" : "~"} : ${inputParamType(p.mbtKind)}`)
         }
         sigParts.push("extra? : Json")
 
@@ -345,6 +500,7 @@ function generatePackage(spec, shardData) {
         lines.push(`///|`)
         lines.push(`/// ${docText}`)
         lines.push(`///`)
+        pushParamDocs(lines, paramSpecs)
         lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
         lines.push(`pub fn ${ctorFn}(`)
         for (let pi = 0; pi < sigParts.length; pi++) {
@@ -355,11 +511,11 @@ function generatePackage(spec, shardData) {
         for (const p of paramSpecs) {
           if (p.optional) {
             lines.push(`  match ${p.pName} {`)
-            lines.push(`    Some(_v) => @ffi.ffi_obj_set(_props, ${JSON.stringify(p.jsKey)}, ${exprFromMbtToJs("_v", p.mbtKind)})`)
+            lines.push(`    Some(_v) => @ffi.ffi_obj_set(_props, ${JSON.stringify(p.jsKey)}, ${inputToJs("_v", p.mbtKind)})`)
             lines.push(`    None => ()`)
             lines.push(`  }`)
           } else {
-            lines.push(`  @ffi.ffi_obj_set(_props, ${JSON.stringify(p.jsKey)}, ${exprFromMbtToJs(p.pName, p.mbtKind)})`)
+            lines.push(`  @ffi.ffi_obj_set(_props, ${JSON.stringify(p.jsKey)}, ${inputToJs(p.pName, p.mbtKind)})`)
           }
         }
         lines.push(`  match extra {`)
@@ -429,7 +585,8 @@ function generatePackage(spec, shardData) {
         lines.push(`/// ${docText}`)
         lines.push(`///`)
         lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
-        lines.push(`pub fn ${fnName}() -> @Effect.Layer[@Effect.NoEnv, @Alchemy.AlchemyError, @Effect.NoEnv] {`)
+        pushChannelDocs(lines, d.tsType, "Layer")
+        lines.push(`pub fn ${fnName}() -> @Effect.Layer[@Effect.NoEnv, ${layerErrorType(d.tsType)}, @Effect.NoEnv] {`)
         lines.push(`  @Effect.Layer::unsafe_from_promise(@ffi.ffi_lazy_layer_const_promise(${modLoaderFn}(), ${JSON.stringify(d.name)}))`)
         lines.push(`}`)
         lines.push("")
@@ -441,24 +598,28 @@ function generatePackage(spec, shardData) {
         seenRootNames.add(rootKey)
         const baseFn = prefixDeclName(spec, mod.subpath, d.name, false)
         const fnName = allocUnique(usedFns, baseFn)
-        const rawParams = (d.params ?? []).slice(0, 6)
+        const rawParams = d.params ?? []
         const usedParams = new Set()
         const paramSpecs = rawParams.map((p, idx) => ({
           pName: allocUnique(usedParams, safeIdent(p.name || `arg_${idx}`)),
           optional: Boolean(p.optional),
           mbtKind: p.mbtKind || "Json",
+          literals: p.literals,
         }))
         const docText = cleanDoc(d.doc) || `Invoke \`${mod.importSpec}.${d.name}\`.`
         modLoaderUsed = true
-        const sigStr = paramSpecs.map((p) => `${p.pName}${p.optional ? "?" : "~"} : ${p.mbtKind}`).join(", ")
+        const sigStr = paramSpecs.map((p) => `${p.pName}${p.optional ? "?" : "~"} : ${mbtParamType(p.mbtKind)}`).join(", ")
         lines.push(`///|`)
         lines.push(`/// ${docText}`)
         lines.push(`///`)
+        pushParamDocs(lines, paramSpecs)
         lines.push(`/// - **Upstream**: \`${mod.importSpec}.${d.name}\``)
+        pushChannelDocs(lines, d.returnType ?? d.tsType, d.kind === "layer_fn" ? "Layer" : "Effect", d.tsType)
+        const [resTy, resDecode] = resultType(d)
         if (d.kind === "layer_fn") {
-          lines.push(`pub fn ${fnName}(${sigStr}) -> @Effect.Layer[@Effect.NoEnv, @Alchemy.AlchemyError, @Effect.NoEnv] {`)
+          lines.push(`pub fn ${fnName}(${sigStr}) -> @Effect.Layer[@Effect.NoEnv, ${layerErrorType(d.returnType ?? d.tsType)}, @Effect.NoEnv] {`)
         } else {
-          lines.push(`pub fn ${fnName}(${sigStr}) -> @Effect.Effect[Json, @Alchemy.AlchemyError, @Effect.NoEnv] {`)
+          lines.push(`pub fn ${fnName}(${sigStr}) -> @Effect.Effect[${resTy}, @Alchemy.AlchemyError, @Effect.NoEnv] {`)
         }
         if (paramSpecs.length === 0) {
           lines.push(`  let _args : FixedArray[@ffi.Js] = []`)
@@ -479,7 +640,7 @@ function generatePackage(spec, shardData) {
         } else {
           const retKindInt = d.retKind === "effect" ? 0 : d.retKind === "promise" ? 1 : 2
           lines.push(`  let _raw : @Effect.Effect[@ffi.Js, @Effect.RawError, @Effect.NoEnv] = @Effect.unsafe_from_js(@ffi.ffi_lazy_fn_call(${modLoaderFn}(), ${JSON.stringify(d.name)}, _args, ${hasArgs}, ${retKindInt}))`)
-          lines.push(`  @Alchemy.decode_alchemy_error(_raw).map(@ffi.ffi_js_to_json)`)
+          lines.push(`  @Alchemy.decode_alchemy_error(_raw).map(${resDecode})`)
         }
         lines.push(`}`)
         lines.push("")

@@ -44,7 +44,7 @@ All workflows run through `./scripts/alchemy-build.sh` supporting the 6 standard
 | # | Situation | Command |
 | :--- | :--- | :--- |
 | **R1** | Regenerate one package | `./scripts/alchemy-build.sh generate <Pkg> --with-deps` then `./scripts/alchemy-build.sh check` |
-| **R2** | Regenerate all checked-in files | `./scripts/alchemy-build.sh generate` then `./scripts/alchemy-build.sh check` |
+| **R2** | Regenerate all generated bindings (untracked; required after a fresh clone) | `./scripts/alchemy-build.sh generate` then `./scripts/alchemy-build.sh check` |
 | **R3** | Whole-module 0-warning check | `./scripts/alchemy-build.sh check` |
 | **R4** | Runtime tests | `./scripts/alchemy-build.sh test` / `./scripts/alchemy-build.sh test --release` |
 | **R5** | Invariant suite | `./scripts/check-tree.sh && ./scripts/alchemy-build.sh extern-abi && ./scripts/alchemy-build.sh ref-defaults && ./scripts/alchemy-build.sh inference && ./scripts/alchemy-build.sh parity --check` |

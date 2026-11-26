@@ -6,11 +6,14 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 echo "==> 0. npm dependencies (alchemy, @alchemy.run/*, effect, typescript, rolldown)"
 [[ -d node_modules/alchemy && -d node_modules/effect && -x node_modules/.bin/rolldown ]] || ./scripts/alchemy-build.sh setup
 
-echo "==> 1. generated files are up to date (gen-alchemy, gen-resource, gen-schema, gen-service)"
-./scripts/alchemy-build.sh generate --check
+echo "==> 1. generate (write-if-changed; recreates untracked bindings on a cold checkout)"
+./scripts/alchemy-build.sh generate
 
 echo "==> 1b. extern \"js\" ABI lint"
 ./scripts/alchemy-build.sh extern-abi
+
+echo "==> 1b2. runtime export audit (every lazy import()/export a generated binding uses)"
+./scripts/alchemy-build.sh runtime-exports
 
 echo "==> 1c. hand-written public API doc provenance check"
 node scripts/stamp-handwritten-docs.mjs --check
@@ -61,12 +64,27 @@ echo "==> 10. .moonignore packaging check"
 echo "==> 11. Alchemy v2 <-> MoonBit API parity & provenance check"
 ./scripts/alchemy-build.sh parity --check
 
-echo "==> 12. public API snapshot diff (when API_BASELINE_DIR is set)"
+baseline="${API_BASELINE_DIR:-}"
 VERSION="$(sed -n 's/^version *= *"\([^"]*\)".*/\1/p' moon.mod | head -1)"
-if [[ -n "${API_BASELINE_DIR:-}" ]]; then
-  ./scripts/api-snapshot.sh diff "${API_BASELINE_DIR}"
+if [[ -z "$baseline" ]]; then
+  cand="$(cd ../.. && pwd)/mbt-platforms/api-baselines/alchemy/${VERSION}"
+  if [[ -d "$cand" ]]; then
+    baseline="$cand"
+  else
+    common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)"
+    primary_root="${common_dir%/.git}"
+    if [[ -n "$primary_root" && -d "$primary_root/../../mbt-platforms/api-baselines/alchemy/${VERSION}" ]]; then
+      baseline="$(cd "$primary_root/../.." && pwd)/mbt-platforms/api-baselines/alchemy/${VERSION}"
+    else
+      baseline="$cand"
+    fi
+  fi
+fi
+if [[ -d "$baseline" ]]; then
+  echo "==> 12. public API diff vs $baseline"
+  ./scripts/api-snapshot.sh diff "$baseline"
 else
-  echo "api-snapshot: API_BASELINE_DIR not set (module version ${VERSION}); skipping step 12"
+  echo "==> 12. public API diff skipped (no baseline at $baseline; set API_BASELINE_DIR)"
 fi
 
 echo "ci: ok"

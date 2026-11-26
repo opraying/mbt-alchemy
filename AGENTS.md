@@ -20,12 +20,17 @@ Sibling conventions follow `mbt-effect` / `mbt-js` / `mbt-objc2`.
 
 ## Invariants
 
+- **Generated bindings are not tracked.** `**/*.generated.mbt` is git-ignored (policy shared with `opraying/js`, `opraying/linux`, `opraying/jni`); `./scripts/alchemy-build.sh generate` recreates them and `.moonignore` ships them. Never commit them; review public API changes through `scripts/api-snapshot.sh` against `mbt-platforms/api-baselines/alchemy/<version>`.
+- **Typed `Input<T>` props and the Output representation contract** (`Alchemy/input.mbt`): every resource prop takes an `&@Alchemy.*Input` trait object, so a literal and an `Output[T, _]` both coerce. An `Output[T, _]` always resolves to the **MoonBit** representation of `T` (a MoonBit `Array` is `{ buf, len }`, `Json` is a tagged enum, `Bool?` uses `-1`): attribute getters decode via `Resource::attr_*`, `*Input` impls encode back. Verify representation questions by reading the compiled JS (`_build/js/debug/...`), not by guessing.
+
 - **No generated TypeScript or JavaScript, ever.** `check-tree.sh` and `ci.sh` fail on any stray `.ts`/`.js`/`.mts`/`.cjs` outside `examples/module/consumer.ts`.
 - **Neutral / Hermes IIFE Purity in Core**: `Alchemy`, `Engine`, `State::in_memory`, and `examples/app` contain zero static `node:*`, `bun:*`, or `@alchemy.run/sigil` imports (`check-bundle.mjs` enforces IIFE buildability with `platform: "neutral"`).
 - **Handles are `#external` types**; `@ffi.Js` never appears in any public `*.mbti`.
 - **`#module` is only for callable functions; dynamic `import()` is mandatory for constant ESM exports (`Layer`, `Host`, `CurrentStack`) and generated `@alchemy.run/*` modules.**
 - **Concrete channels on generated APIs (`AlchemyError`, `NoError`, `NoEnv`, `Provided[StackSpec]`)**: avoid unconstrained type variables `[E, RIn]` (`[0013] unresolved_type_variable` under `--deny-warn`).
 - **JS ABI rules (`scripts/abi.mjs`, enforced by `scripts/check-extern-abi.mjs`)**: never pass MoonBit `Array`, `Map`, `Json`, tuples, `Result`, `Bool?`, `Double?`, `Int64?`, or `#external?` directly across `extern "js"`.
+- **Generated calls fail typed, not as defects**: `ffi_lazy_fn_call` loads the module under `Effect.promise` (missing package = defect) but runs the export under `Effect.try`/`Effect.tryPromise`, so upstream failures decode into `AlchemyError`. Never wrap an upstream *call* in `Effect.promise`.
+- **Local registry builds**: resolve `opraying/effect` through the git index (`MOON_HOME=…/local-registry/moon-home` with `MOON_REGISTRY_API` **unset**); `MOON_REGISTRY_API=1` drops transitive deps and fails with "moonbitlang/async … not imported by opraying/effect".
 - **Single-process checking & generation**: `alchemy-build.sh check` executes ONE `moon check --deny-warn --target js`; never loop `moon check` package-by-package.
 - **No machine-local paths or credentials**: tools are discovered via `PATH` and environment variables (`MOON_HOME`, `API_BASELINE_DIR`, `HERMESC`).
 
@@ -34,10 +39,10 @@ Sibling conventions follow `mbt-effect` / `mbt-js` / `mbt-objc2`.
 | # | Situation | Command (from repo root) | Forbidden substitutes |
 | --- | --- | --- | --- |
 | R1 | Regenerate one package after generator/manifest edit | `./scripts/alchemy-build.sh generate <Pkg> --with-deps` then `./scripts/alchemy-build.sh check` | `for p in …; generate $p`; `ci.sh` |
-| R2 | Regenerate all checked-in generated files | `./scripts/alchemy-build.sh generate` then `./scripts/alchemy-build.sh check` | deleting `_build/tsrs-ir.json` first |
+| R2 | Regenerate all generated bindings (untracked; required after a fresh clone) | `./scripts/alchemy-build.sh generate` then `./scripts/alchemy-build.sh check` | deleting `_build/tsrs-ir.json` first |
 | R3 | Whole-module 0-warning check after any `.mbt` edit | `./scripts/alchemy-build.sh check` | per-package `moon check` loop |
 | R4 | Runtime tests (debug and release) | `./scripts/alchemy-build.sh test` / `./scripts/alchemy-build.sh test --release` | — |
-| R5 | Tree, ABI, ref-default, inference & parity invariants | `./scripts/check-tree.sh` + `./scripts/alchemy-build.sh extern-abi` + `ref-defaults` + `inference` + `parity --check` | skipping `--check` |
+| R5 | Tree, ABI, ref-default, inference & parity invariants | `./scripts/check-tree.sh` + `./scripts/alchemy-build.sh extern-abi` + `runtime-exports` + `ref-defaults` + `inference` + `parity --check` | skipping `--check` |
 | R6 | Full CI gate (**once** at end) | `./scripts/ci.sh` | running `ci.sh` per file save |
 | R7 | Consumer SDK tarball & workspace consumer smoke | `./scripts/alchemy-build.sh pack --check` and `./scripts/test-sdk-consumer.sh` | packing without `--check` |
 | R14 | Force regeneration bypassing `_build/tsrs-ir/*.json` | `./scripts/alchemy-build.sh generate --force` | `rm -rf _build` |

@@ -30,6 +30,10 @@ pub extern "js" fn ffi_to_bool(v : Js) -> Bool =
   #| (v) => Boolean(v)
 
 ///|
+pub extern "js" fn ffi_to_double(v : Js) -> Double =
+  #| (v) => typeof v === "number" ? v : Number(v)
+
+///|
 pub extern "js" fn ffi_to_int32(v : Js) -> Int32 =
   #| (v) => v | 0
 
@@ -587,25 +591,6 @@ extern "js" fn ffi_identity_js(x : Js) -> Js =
   #| (x) => x
 
 ///|
-extern "js" fn ffi_promise_thunk_from_fn(
-  loader : Js,
-  export_name : String,
-  args : FixedArray[Js],
-  has_args : Bool,
-  wrap_mode : Int,
-  wrap_sync : (Js) -> Js,
-  wrap_promise : (Js) -> Js,
-) -> Js =
-  #| (loader, exportName, args, hasArgs, wrapMode, wrapSync, wrapPromise) => () =>
-  #|   loader().then((m) => {
-  #|     const fnVal = m[exportName];
-  #|     const res = hasArgs ? fnVal(...args) : fnVal();
-  #|     if (wrapMode === 0) return res;
-  #|     if (wrapMode === 1) return wrapPromise(() => res);
-  #|     return wrapSync(res);
-  #|   })
-
-///|
 extern "js" fn ffi_promise_thunk_resource_create(
   loader : Js,
   export_name : String,
@@ -735,6 +720,11 @@ pub extern "js" fn ffi_lazy_layer_call_promise(
 ///|
 /// Lazily import a module and call a synchronous, Promise-returning, or Effect-returning export.
 /// `ret_kind`: `0` = Effect, `1` = Promise, `2` = Sync value.
+///
+/// Only the module load runs inside `Effect.promise` (a failed `import()` is a defect: the
+/// package is missing or broken). The call itself runs under `Effect.try` / `Effect.tryPromise`,
+/// so a synchronous throw or a rejected Promise lands in the typed failure channel, where
+/// generated wrappers decode it into `@Alchemy.AlchemyError` instead of dying.
 pub fn ffi_lazy_fn_call(
   loader : Js,
   export_name : String,
@@ -742,13 +732,38 @@ pub fn ffi_lazy_fn_call(
   has_args : Bool,
   ret_kind : Int,
 ) -> Js {
-  let wrap_sync = fn(res : Js) -> Js { ffi_succeed(res) }
-  let wrap_promise = fn(thunk : Js) -> Js { ffi_promise_raw_thunk(thunk) }
-  let thunk = ffi_promise_thunk_from_fn(
-    loader, export_name, args, has_args, ret_kind, wrap_sync, wrap_promise,
-  )
-  ffi_flat_map(ffi_promise_raw_thunk(thunk), ffi_identity_js)
+  ffi_flat_map(ffi_promise_raw_thunk(loader), fn(m) {
+    let call = ffi_bind_export_call(m, export_name, args, has_args)
+    match ret_kind {
+      0 => ffi_flat_map(ffi_try_sync(ffi_try_options(call)), ffi_identity_js)
+      1 => ffi_try_promise(ffi_try_options(call))
+      _ => ffi_try_sync(ffi_try_options(call))
+    }
+  })
 }
+
+///|
+/// `() => m[exportName](...args)`, the deferred call of a loaded module export.
+extern "js" fn ffi_bind_export_call(
+  m : Js,
+  export_name : String,
+  args : FixedArray[Js],
+  has_args : Bool,
+) -> Js =
+  #| (m, exportName, args, hasArgs) => () => (hasArgs ? m[exportName](...args) : m[exportName]())
+
+///|
+/// `{ try, catch }` options that keep the thrown/rejected value as the raw failure.
+extern "js" fn ffi_try_options(thunk : Js) -> Js =
+  #| (thunk) => ({ try: thunk, catch: (e) => e })
+
+///|
+#module("effect/Effect")
+extern "js" fn ffi_try_sync(options : Js) -> Js = "try"
+
+///|
+#module("effect/Effect")
+extern "js" fn ffi_try_promise(options : Js) -> Js = "tryPromise"
 
 ///|
 /// Lazily import a module and read a value/config/reference export as an Effect.
@@ -758,8 +773,8 @@ pub fn ffi_lazy_const_get(loader : Js, export_name : String) -> Js {
 }
 
 ///|
-/// Convert a MoonBit `Array[String]` to a native JS string array.
-pub fn ffi_str_array_to_js(arr : Array[String]) -> Js {
+/// Convert a MoonBit string sequence (an `Array[String]` coerces) to a native JS string array.
+pub fn ffi_str_array_to_js(arr : ArrayView[String]) -> Js {
   ffi_array_from_fixed(FixedArray::makei(arr.length(), fn(i) { js(arr[i]) }))
 }
 
@@ -786,4 +801,52 @@ extern "js" fn ffi_obj_merge_raw(target : Js, src : Js) -> Unit =
   #|     Object.assign(target, src);
   #|   }
   #| }
+///|
+/// Decode a JS `string[]` (or `null`/`undefined` -> empty) into a MoonBit `Array[String]`
+/// (a MoonBit `Array` is a `{ buf, len }` object, not a JS array).
+pub fn ffi_js_to_str_array(v : Js) -> Array[String] {
+  let raw = ffi_to_fixed_array(v)
+  Array::makei(raw.length(), fn(i) { ffi_to_string(raw[i]) })
+}
 
+///|
+/// Decode `null`/`undefined` -> `None`, else `Some(String(v))`.
+pub fn ffi_to_opt_string(v : Js) -> String? {
+  if ffi_is_nullish(v) {
+    None
+  } else {
+    Some(ffi_to_string(v))
+  }
+}
+
+///|
+/// Decode `null`/`undefined` -> `None`, else `Some(Number(v))`.
+pub fn ffi_to_opt_double(v : Js) -> Double? {
+  if ffi_is_nullish(v) {
+    None
+  } else {
+    Some(ffi_to_double(v))
+  }
+}
+
+///|
+/// Decode `null`/`undefined` -> `None`, else `Some(Boolean(v))`.
+pub fn ffi_to_opt_bool(v : Js) -> Bool? {
+  if ffi_is_nullish(v) {
+    None
+  } else {
+    Some(ffi_to_bool(v))
+  }
+}
+
+///|
+/// Decode a JS `Record<string, string>` into a MoonBit `Map[String, String]`.
+pub fn ffi_to_str_map(v : Js) -> Map[String, String] {
+  ffi_record_to_map(v, ffi_to_string)
+}
+
+///|
+/// Discard a JS value (`void` results).
+pub fn ffi_to_unit(_v : Js) -> Unit {
+
+}

@@ -15,10 +15,26 @@ MoonBit compiles directly to JavaScript without a duplicate IaE runtime or gener
   - **7 Sharded `@alchemy.run/gcp` Packages**: `Gcp`, `GcpCompute`, `GcpStorage`, `GcpNetwork`, `GcpSecurity`, `GcpAi`, `GcpPlatform`
   - **34 Standalone `@alchemy.run/*` Packages**: `Acme`, `Archil`, `Axiom`, `BetterAuth`, `Boat`, `CloudflareRuntime`, `Daytona`, `Docker`, `Domain`, `Doppler`, `Drizzle`, `E2b`, `EffectCluster`, `Floci`, `Fly`, `FrontendFrameworks`, `Git`, `GitHub`, `Hetzner`, `Infisical`, `Kubernetes`, `Modal`, `Neon`, `NodeUtils`, `Pkg`, `Planetscale`, `Prisma`, `Railway`, `Redis`, `Rivet`, `Sql`, `Stripe`, `Test`, `Turso`
 
+## Typed resources and Outputs
+
+Every resource prop is an upstream `Input<T>`: pass a literal or another resource's `Output`.
+
+```mbt nocheck
+let primary = @Cloudflare.r2_bucket("primary", name="acme-assets").bind(g)
+let backup = @Aws.s3_bucket(
+  "backup",
+  bucket_name=primary.bucket_name().map(fn(n) { n + "-backup" }), // Output[String, _]
+  force_destroy=true,
+).bind(g)
+```
+
+Literal unions (`storage_class`, `location_hint`, …) are `String` with the allowed values in the doc; optional attributes are `Output[String?, _]` / `Output[Bool?, _]` / `Output[Double?, _]`; structured attributes are `Output[Json, _]` holding real MoonBit `Json`. Function results are decoded (`String`, `Bool`, `Double`, `Array[String]`, `Unit`, …) and upstream failures arrive as `@Alchemy.AlchemyError`.
+
 ## Quick Start
 
 ```bash
 ./scripts/alchemy-build.sh setup
+./scripts/alchemy-build.sh generate   # bindings are untracked: required after a fresh clone
 ./scripts/alchemy-build.sh check
 ./scripts/alchemy-build.sh test
 ./scripts/alchemy-build.sh example

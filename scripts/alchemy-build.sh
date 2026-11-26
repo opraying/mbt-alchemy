@@ -40,6 +40,8 @@ Alchemy & quality commands:
   setup                    Install npm deps (`alchemy`, `@alchemy.run/*`, `effect`, `tsrs`, `rolldown`, `typescript`).
   generated [--check]      Alias for `generate [--check]`.
   extern-abi [args...]     Lint all non-test `extern "js"` signatures against MoonBit JS ABI rules.
+  runtime-exports [Pkg ...] [--strict]
+                           Import every upstream module a generated binding loads and verify each export exists with the expected shape.
   ref-defaults [args...]   Verify `UpstreamReference` defaults against live `alchemy/*` runtime values.
   inference [case ...]     Run the type-inference matrix (`tests/inference/cases`) in parallel.
   infer-env [flags] [path] Write/prune `fn[R : Has*]` capability bounds from compiler diagnostics.
@@ -217,6 +219,10 @@ case "${cmd}" in
     ;;
   extern-abi)
     node scripts/check-extern-abi.mjs "$@"
+    ;;
+  runtime-exports)
+    need_npm
+    node scripts/check-runtime-exports.mjs "$@"
     ;;
   ref-defaults)
     need_npm
