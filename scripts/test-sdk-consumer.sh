@@ -62,7 +62,7 @@ name = "demo/hello-alchemy"
 version = "0.1.0"
 import {
   "opraying/alchemy@${VERSION}",
-  "opraying/effect@0.3.10",
+  "opraying/effect@0.3.13",
   "moonbitlang/async@0.22.10",
 }
 preferred_target = "js"

@@ -16,8 +16,8 @@ pub type JsError = @effect_interop.JsError
 /// Construct an `ErrorTag` mapping a MoonBit `suberror` constructor to its JS `_tag` and fields.
 ///
 /// - **Extension**: MoonBit idiomatic API helper in `opraying/alchemy/Interop`.
-pub fn error_tag(tag : String, fields~ : Array[String] = []) -> ErrorTag {
-  @effect_interop.ErrorTag::new(tag, fields~)
+pub fn error_tag(tag : String, fields~ : ArrayView[String] = []) -> ErrorTag {
+  @effect_interop.ErrorTag::new(tag, fields=fields.to_owned())
 }
 
 ///|

@@ -5,6 +5,7 @@ import {
   "moonbitlang/core/debug",
   "moonbitlang/core/json",
   "opraying/effect/Effect",
+  "opraying/effect/Path",
 }
 
 // Values
@@ -12,7 +13,15 @@ pub fn[R] build(@json.Json, output_options? : @json.Json, extra_options? : @json
 
 pub fn bun_condition_names() -> Array[String]
 
+pub fn[R] default_pure_packages() -> @Effect.Effect[Array[String], @Effect.NoError, R]
+
+pub fn has_output_location(@json.Json) -> Bool
+
 pub fn node_condition_names() -> Array[String]
+
+pub fn[R : @Path.HasPath] output_directory(String, String, String) -> @Effect.Effect[String, @Effect.NoError, R]
+
+pub fn package_name_from_id(String) -> String?
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -30,6 +39,7 @@ pub impl Show for BundleError
 // Types and methods
 #external
 pub type BundleFile
+pub fn BundleFile::content_bytes(Self) -> Bytes
 pub fn BundleFile::content_text(Self) -> String
 pub fn BundleFile::hash(Self) -> String
 pub fn BundleFile::module_type(Self) -> String?

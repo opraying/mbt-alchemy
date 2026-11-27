@@ -7,21 +7,53 @@ import {
 }
 
 // Values
+pub fn array_equals_unordered(ArrayView[String], ArrayView[String]) -> Bool
+
+pub fn base64_to_bytes(String) -> Bytes
+
+pub fn bytes_to_base64(Bytes) -> String
+
 pub fn camel_case_key(String) -> String
+
+pub fn canonical_cidr(String) -> String
 
 pub fn dedent(String) -> String
 
+pub let default_redaction_marker : String
+
 pub fn[R] hash_input(@json.Json) -> @Effect.Effect[String, @Effect.NoError, R]
+
+pub fn is_path_within(String, String, String) -> Bool
+
+pub fn[R] md5(String) -> @Effect.Effect[String, @Effect.NoError, R]
+
+pub fn[R] md5_bytes(Bytes) -> @Effect.Effect[String, @Effect.NoError, R]
 
 pub fn normalize_nulls(@json.Json) -> @json.Json
 
 pub fn[E, RIn] platform_services() -> @Effect.Layer[@Effect.NoEnv, E, RIn]
+
+pub fn records_equal(Map[String, String], Map[String, String]) -> Bool
+
+pub fn redact_json(String, ArrayView[String], marker? : String) -> String
+
+pub fn redact_text(String, ArrayView[String], marker? : String) -> String
+
+pub fn redaction_marker(ArrayView[String], preferred? : String) -> String
 
 pub fn[R] sha256(String) -> @Effect.Effect[String, @Effect.NoError, R]
 
 pub fn[R] sha256_json(@json.Json) -> @Effect.Effect[String, @Effect.NoError, R]
 
 pub fn stable_stringify(@json.Json) -> String
+
+pub fn stable_value(@json.Json) -> @json.Json
+
+pub fn strip_null_fields_json(@json.Json) -> @json.Json
+
+pub fn subset_differs(@json.Json, @json.Json) -> Bool
+
+pub fn to_camel_case_json(@json.Json) -> @json.Json
 
 // Errors
 

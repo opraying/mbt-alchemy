@@ -8,11 +8,31 @@ import {
 }
 
 // Values
+pub fn[R : HasState] all_stages(stack? : String, stage? : String) -> @Effect.Effect[Array[(String, String)], StateStoreError, R]
+
+pub fn[R : HasState] delete_state(String, recursive? : Bool) -> @Effect.Effect[Array[String], StateStoreError, R]
+
+pub fn[R : HasState] export_state(stack? : String, stage? : String) -> @Effect.Effect[Array[ExportedResource], StateStoreError, R]
+
 pub fn[RIn] in_memory(initial_state? : @json.Json, initial_outputs? : @json.Json) -> @Effect.Layer[@Effect.Provided[State], StateStoreError, RIn]
+
+pub fn[R] in_memory_service(initial_state? : @json.Json, initial_outputs? : @json.Json) -> @Effect.Effect[StateService, StateStoreError, R]
+
+pub fn is_action_state(@json.Json) -> Bool
+
+pub fn is_resource_state(@json.Json) -> Bool
+
+pub fn[R : HasState] list_state(path? : String, recursive? : Bool) -> @Effect.Effect[Array[String], StateStoreError, R]
 
 pub fn[RIn] local_state() -> @Effect.Layer[@Effect.Provided[State], StateStoreError, RIn]
 
+pub fn[R] local_state_service() -> @Effect.Effect[StateService, StateStoreError, R]
+
+pub fn[R : HasState] read_state(path? : String, recursive? : Bool) -> @Effect.Effect[Array[StateEntry], StateStoreError, R]
+
 pub fn[R : HasState] state_service() -> @Effect.Effect[StateService, StateStoreError, R]
+
+pub fn[R] sync_state(StateService, StateService, stacks? : ArrayView[String]) -> @Effect.Effect[Unit, StateStoreError, R]
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -30,10 +50,25 @@ pub fn StateStoreError::to_string(Self) -> String
 pub impl Show for StateStoreError
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ExportedResource {
+  stack : String
+  stage : String
+  fqn : String
+  state : @json.Json
+}
+
 #external
 pub type State
 pub fn State::service_id() -> String
 pub impl @Effect.ServiceTag for State
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StateEntry {
+  path : String
+  kind : String
+  value : @json.Json
+}
 
 #external
 pub type StateService
@@ -41,6 +76,7 @@ pub fn[R] StateService::delete(Self, String, String, String) -> @Effect.Effect[U
 pub fn[R] StateService::delete_stack(Self, String, stage? : String) -> @Effect.Effect[Unit, StateStoreError, R]
 pub fn[R] StateService::get_json(Self, String, String, String) -> @Effect.Effect[@json.Json?, StateStoreError, R]
 pub fn[R] StateService::get_output(Self, String, String) -> @Effect.Effect[@json.Json?, StateStoreError, R]
+pub fn[R] StateService::get_replaced_resources(Self, String, String) -> @Effect.Effect[Array[@json.Json], StateStoreError, R]
 pub fn[R] StateService::get_version(Self) -> @Effect.Effect[Int32, StateStoreError, R]
 pub fn StateService::id(Self) -> String
 pub fn[R] StateService::list(Self, String, String) -> @Effect.Effect[Array[String], StateStoreError, R]

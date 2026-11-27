@@ -139,3 +139,43 @@ async test "Engine Action, renamed_id migration, and retain removal policy" {
   @Async.wait(@Engine.destroy(s_v2, stage="dev"))
   assert_eq(deleted.length(), 0)
 }
+
+///|
+async test "alchemy_phase, is_alchemy_dev, and apply_and_render work" {
+  let phase = @Async.wait(@Engine.alchemy_phase())
+  assert_eq(phase.to_wire(), "plan")
+  assert_false(@Async.wait(@Engine.is_alchemy_dev()))
+  let stack_obj : @ffi.Js = @ffi.ffi_obj_new()
+  @ffi.ffi_obj_set(stack_obj, "name", @ffi.js("render-empty"))
+  @ffi.ffi_obj_set(stack_obj, "stage", @ffi.js("dev"))
+  let stack_tag : @Alchemy.StackSpec = stack_obj.cast()
+  let mem : @Effect.Layer[
+    @Effect.Provided[@State.State],
+    @Engine.EngineError,
+    @Effect.NoEnv,
+  ] = @State.in_memory().map_error(fn(e) {
+    @Engine.EngineError::StateStore(message=e.message(), inner=e)
+  })
+  let (_, p) = @Async.wait(
+    @Engine.drift_plan("render-empty", "dev").provide_layer(mem),
+  )
+  let raw_apply : @Effect.Effect[Unit, @Engine.EngineError, @Effect.NoEnv] = @Engine.apply_and_render(
+    p,
+  )
+  let provided : @Effect.Effect[
+    Unit,
+    @Engine.EngineError,
+    @Effect.Provided[@State.State],
+  ] = @Effect.unsafe_from_js(
+    @ffi.ffi_provide_service(
+      @ffi.ffi_provide_service(
+        @ffi.js(raw_apply),
+        @ffi.ffi_service_key_cached("Stack"),
+        @ffi.js(stack_tag),
+      ),
+      @ffi.ffi_service_key_cached("Stage"),
+      @ffi.js(@Alchemy.Stage::make("dev")),
+    ),
+  )
+  @Async.wait(provided.provide_layer(mem))
+}

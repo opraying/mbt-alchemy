@@ -346,3 +346,27 @@ pub fn[R] default_provider_mode() -> @Effect.Effect[
     }
   })
 }
+
+///|
+/// Determine the effective `ProviderMode` stamped on a persisted state row (`providerMode` or `hasLocalIdentity(attr)` fallback).
+///
+/// - **Upstream**: `alchemy/ProviderMode.stampedMode`
+pub fn stamped_mode(
+  provider_mode? : ProviderMode,
+  attr? : Json,
+) -> ProviderMode {
+  let mode_js = match provider_mode {
+    Some(Local) => @ffi.js("local")
+    Some(Live) => @ffi.js("live")
+    None => @ffi.ffi_undefined()
+  }
+  let attr_js = match attr {
+    Some(v) => @ffi.ffi_json_to_js(v)
+    None => @ffi.ffi_undefined()
+  }
+  if ffi_stamped_mode(ffi_stamped_mode_arg(mode_js, attr_js)) == "local" {
+    Local
+  } else {
+    Live
+  }
+}

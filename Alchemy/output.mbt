@@ -320,3 +320,40 @@ pub fn[A, Req, R] Output::evaluate_json(
   )
   decode_alchemy_error(raw)
 }
+
+///|
+/// Return `true` when `value` contains any `Resource` or `Output` expression (`alchemy/Output.hasOutputs`).
+///
+/// - **Upstream**: `alchemy/Output.hasOutputs`
+pub fn[T] has_outputs(value : T) -> Bool {
+  ffi_has_outputs(@ffi.js(value))
+}
+
+///|
+/// Re-type an `Output[A, Req]` expression as `Output[B, Req]`.
+///
+/// - **Upstream**: `alchemy/Output.asOutput`
+pub fn[A, B, Req] Output::as_type(self : Output[A, Req]) -> Output[B, Req] {
+  @ffi.js(self).cast()
+}
+
+///|
+/// Evaluate `output` when all of its upstream FQNs are present in `upstream`,
+/// returning `None` if it remains an unresolved `Output`.
+///
+/// - **Upstream**: `alchemy/Output.evaluateAvailable`
+pub fn[A, Req, R] Output::evaluate_available_json(
+  self : Output[A, Req],
+  upstream : Json,
+) -> @Effect.Effect[Json?, AlchemyError, R] {
+  let raw : @Effect.Effect[@ffi.Js, @Effect.RawError, R] = @Effect.unsafe_from_js(
+    ffi_output_evaluate_available(@ffi.js(self), @ffi.ffi_json_to_js(upstream)),
+  )
+  decode_alchemy_error(raw).map(fn(res) {
+    if ffi_is_output(res) {
+      None
+    } else {
+      Some(@ffi.ffi_js_to_json(res))
+    }
+  })
+}

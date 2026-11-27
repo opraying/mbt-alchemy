@@ -28,7 +28,11 @@ pub fn[R] binding_host() -> @Effect.Effect[Resource[@json.Json]?, @Effect.NoErro
 
 pub fn[S, T] capability(S) -> @Effect.Provided[T]
 
+pub fn[R : HasStack + HasStage] create_internal_tags(String) -> @Effect.Effect[Map[String, String], @Effect.NoError, R]
+
 pub fn[R] create_physical_name(String, prefix? : String, instance_id? : String, suffix_length? : Int32, max_length? : Int32, delimiter? : String, lowercase? : Bool, forbidden_prefixes? : ArrayView[String]) -> @Effect.Effect[String, @Effect.NoError, R]
+
+pub fn create_tags_list_json(Map[String, String]) -> @json.Json
 
 pub fn[R] current_chain() -> @Effect.Effect[Array[String], @Effect.NoError, R]
 
@@ -38,21 +42,43 @@ pub fn[R] current_stack() -> @Effect.Effect[StackSpec?, @Effect.NoError, R]
 
 pub fn[A, R] decode_alchemy_error(@Effect.Effect[A, @Effect.RawError, R]) -> @Effect.Effect[A, AlchemyError, R]
 
+pub fn decode_fqn(String) -> String
+
+pub fn dedupe_bindings_json(@json.Json) -> @json.Json
+
 pub fn[A, B] deep_equal(A, B) -> Bool
 
 pub fn deep_equal_json(@json.Json, @json.Json) -> Bool
+
+pub fn deep_equal_json_with(@json.Json, @json.Json, strip_nullish? : Bool) -> Bool
 
 pub fn[R] default_provider_mode() -> @Effect.Effect[ProviderMode, @Effect.NoError, R]
 
 pub fn[A, E, R] destroy_policy(@Effect.Effect[A, E, R], enabled? : Bool) -> @Effect.Effect[A, E, R]
 
+pub fn diff_bindings_json(@json.Json, @json.Json) -> @json.Json
+
+pub fn diff_tags_json(Map[String, String], Map[String, String]) -> @json.Json
+
 pub fn[R] dot_alchemy_directory() -> @Effect.Effect[String, @Effect.NoError, R]
 
 pub fn[R] emit_event(@json.Json) -> @Effect.Effect[Unit, @Effect.NoError, R]
 
+pub fn encode_fqn(String) -> String
+
 pub fn[A, R] find_provider_by_type(String) -> @Effect.Effect[ProviderService[A], AlchemyError, R]
 
+pub let fqn_separator : String
+
+pub fn[R] generate_instance_id() -> @Effect.Effect[String, @Effect.NoError, R]
+
+pub fn[R : HasStack + HasStage] has_alchemy_tags(String, Map[String, String]) -> @Effect.Effect[Bool, @Effect.NoError, R]
+
 pub fn[T] has_local_identity(T) -> Bool
+
+pub fn[T] has_outputs(T) -> Bool
+
+pub fn has_tags(Map[String, String], Map[String, String]) -> Bool
 
 pub fn[T] has_unresolved_inputs(T) -> Bool
 
@@ -72,19 +98,33 @@ pub fn[T] is_resource_of_type(T, String) -> Bool
 
 pub fn[T] is_unowned(T) -> Bool
 
+pub fn[RIn] key_pair_provider() -> @Effect.Layer[@Effect.Provided[ProviderOf[@json.Json]], @Effect.NoError, RIn]
+
+pub fn[R] key_pair_resource() -> @Effect.Effect[ResourceClass[@json.Json], @Effect.NoError, R]
+
 pub let local_id_prefix : String
 
 pub fn[T] mark_unowned(T) -> T
+
+pub fn namespace_from_path(ArrayView[String]) -> NamespaceNode?
 
 pub fn[A, E, R] namespace_push(String, @Effect.Effect[A, E, R]) -> @Effect.Effect[A, E, R]
 
 pub fn[A, E, R] namespace_set(String, @Effect.Effect[A, E, R]) -> @Effect.Effect[A, E, R]
 
+pub fn namespace_to_path(NamespaceNode?) -> Array[String]
+
 pub fn[A, E, R] omit_rename_policy(@Effect.Effect[A, E, R]) -> @Effect.Effect[A, E, R]
+
+pub fn parse_fqn(String) -> (Array[String], String)
 
 pub fn[A, E, R] protect(@Effect.Effect[A, E, R], enabled? : Bool) -> @Effect.Effect[A, E, R]
 
 pub fn[ROut, A, E, RIn] provide_deps(@Effect.Layer[ROut, @Effect.NoError, With[A, RIn]], @Effect.Layer[A, E, RIn]) -> @Effect.Layer[ROut, E, RIn]
+
+pub fn[RIn] random_provider() -> @Effect.Layer[@Effect.Provided[ProviderOf[@json.Json]], @Effect.NoError, RIn]
+
+pub fn[R] random_resource() -> @Effect.Effect[ResourceClass[@json.Json], @Effect.NoError, R]
 
 pub fn[A, E, R] remote(@Effect.Effect[A, E, R], enabled? : Bool) -> @Effect.Effect[A, E, R]
 
@@ -108,7 +148,11 @@ pub fn[A, R] stack_ref(String, stage? : String) -> @Effect.Effect[Output[A, @Eff
 
 pub fn[E, R : HasStage] stage() -> @Effect.Effect[Stage, E, R]
 
+pub fn stamped_mode(provider_mode? : ProviderMode, attr? : @json.Json) -> ProviderMode
+
 pub fn[T] strip_effects(T) -> T
+
+pub fn strip_internal_tags(Map[String, String]) -> Map[String, String]
 
 pub fn[T] strip_unowned(T) -> T
 
@@ -253,7 +297,9 @@ pub impl @Effect.ServiceTag for NamespaceNode
 pub type Output[A, Req]
 pub fn[A, Req] Output::all(ArrayView[Self[A, Req]]) -> Self[Array[A], Req]
 pub fn[A, R] Output::as_output(A) -> Self[A, R]
+pub fn[A, B, Req] Output::as_type(Self[A, Req]) -> Self[B, Req]
 pub fn[Req] Output::concat(ArrayView[Self[String, Req]]) -> Self[String, Req]
+pub fn[A, Req, R] Output::evaluate_available_json(Self[A, Req], @json.Json) -> @Effect.Effect[@json.Json?, AlchemyError, R]
 pub fn[A, Req, R] Output::evaluate_json(Self[A, Req], @json.Json) -> @Effect.Effect[A, AlchemyError, R]
 pub fn[A, B, Req] Output::flat_map(Self[A, Req], (A) -> Self[B, Req]) -> Self[B, Req]
 pub fn[A, R] Output::from_effect(@Effect.Effect[A, @Effect.NoError, R]) -> Self[A, R]

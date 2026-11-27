@@ -9,7 +9,7 @@ import {
 // Values
 pub fn[A, E, R] decode_error(@Effect.Effect[A, @opraying/effect/Interop.JsError, R], (@opraying/effect/Interop.JsError) -> E?) -> @Effect.Effect[A, E, R]
 
-pub fn error_tag(String, fields? : Array[String]) -> @opraying/effect/Interop.ErrorTag
+pub fn error_tag(String, fields? : ArrayView[String]) -> @opraying/effect/Interop.ErrorTag
 
 pub fn[T] from_json(@json.Json) -> T
 

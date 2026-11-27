@@ -11,7 +11,11 @@ import {
 // Values
 pub fn adapter_layer(String, alias_fn~ : (String, @json.Json) -> @Effect.Effect[Unit, @Effect.NoError, @Effect.NoEnv], alias_set_fn~ : (String, @json.Json) -> @Effect.Effect[@Alchemy.Resource[@json.Json], @Effect.NoError, @Effect.NoEnv], records_fn~ : (String, @json.Json) -> @Effect.Effect[Unit, @Effect.NoError, @Effect.NoEnv]) -> @Effect.Layer[@Effect.NoEnv, DnsError, @Effect.NoEnv]
 
+pub fn address_records(String, ipv4? : ArrayView[String], ipv6? : ArrayView[String]) -> @json.Json
+
 pub fn alias_records(String, DnsAliasTarget) -> @json.Json
+
+pub fn is_hostname_target(DnsAliasTarget) -> Bool
 
 pub fn normalize_dns_name(String) -> String
 
@@ -35,6 +39,8 @@ pub impl Show for DnsError
 // Types and methods
 #external
 pub type DnsAdapter
+pub fn[R] DnsAdapter::alias_set(Self, String, DnsAliasTarget, names? : ArrayView[String], ipv6? : Bool) -> @Effect.Effect[@Alchemy.Resource[@json.Json], DnsError, R]
+pub fn DnsAdapter::bind(Self, DnsConfig) -> Self
 pub fn[R] DnsAdapter::create_alias(Self, String, String, DnsAliasTarget, ipv6? : Bool) -> @Effect.Effect[Unit, DnsError, R]
 pub fn[R] DnsAdapter::records(Self, String, ArrayView[DnsRecord], retain? : Bool) -> @Effect.Effect[Unit, DnsError, R]
 

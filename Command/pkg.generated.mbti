@@ -25,6 +25,8 @@ pub fn[E, R : HasCommandExecutor] executor() -> @Effect.Effect[CommandExecutor, 
 
 pub fn executor_live() -> @Effect.Layer[@Effect.Provided[CommandExecutor], CommandError, @Effect.NoEnv]
 
+pub fn extract_url(String) -> String?
+
 pub fn providers() -> @Effect.Layer[@Effect.NoEnv, CommandError, @Effect.NoEnv]
 
 // Errors

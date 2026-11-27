@@ -4,6 +4,7 @@ import {
   "moonbitlang/core/debug",
   "opraying/alchemy/internal/ffi",
   "opraying/effect/Effect",
+  "opraying/effect/Path",
 }
 
 import {

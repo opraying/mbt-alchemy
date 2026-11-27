@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.1
+
+- **Breaking**: Change `@Interop.error_tag` `fields~` parameter from `Array[String]` to `ArrayView[String]` (eliminating the final `array_in` idiom ratchet item: `1 -> 0` in `scripts/idiom-ratchet.json`).
+- Upgrade `opraying/effect` dependency from `0.3.10` to `0.3.13` (including `scripts/test-sdk-consumer.sh`).
+- Expand core `alchemy/*` typed bindings and blackbox tests across:
+  - `Alchemy`: `fqn_separator`, `encode_fqn`, `decode_fqn`, `parse_fqn`, `namespace_to_path`, `namespace_from_path`, `has_outputs`, `Output::as_type`, `Output::evaluate_available_json`, `deep_equal_json_with`, `dedupe_bindings_json`, `diff_bindings_json`, `stamped_mode`, `Tags` helpers (`strip_internal_tags`, `has_tags`, `create_tags_list_json`, `diff_tags_json`, `create_internal_tags`, `has_alchemy_tags`), `generate_instance_id`, and lazy `Random`/`KeyPair` built-in resources and providers.
+  - `Engine`: `AlchemyPhase`, `alchemy_phase`, `is_alchemy_dev`, and `apply_and_render`.
+  - `State`: `in_memory_service`, `local_state_service`, `sync_state`, `ExportedResource`, `export_state`, `all_stages`, `list_state`, `StateEntry`, `read_state`, `delete_state`, `StateService::get_replaced_resources`, `is_action_state`, and `is_resource_state`.
+  - `Secrets`: `log_loaded_keys`.
+  - `Auth`: `config_file_path`, `profile_state_stores_dir_path`, `credentials_file_path`, `refresh_hint`, `reconfigure_hint`, `validate_profile_name`, `get_env`, `get_env_required`, and `ProfileStore`/`CredentialsStore` management methods.
+  - `Bundle`: `has_output_location`, `output_directory`, `BundleFile::content_bytes`, `default_pure_packages`, and `package_name_from_id`.
+  - `Command`: `extract_url`.
+  - `Dns`: `is_hostname_target`, `address_records`, `DnsAdapter::bind`, and `DnsAdapter::alias_set`.
+  - `Util`: `to_camel_case_json`, `strip_null_fields_json`, `stable_value`, `records_equal`, `subset_differs`, `array_equals_unordered`, `bytes_to_base64`, `base64_to_bytes`, `canonical_cidr`, `is_path_within`, `md5`, `md5_bytes`, and `Redaction` helpers.
+- Fix `scripts/infer-env.mjs` to emit `with fn <method>(self)` and format touched files with `moonfmt -w` so `check-infer-env` passes cleanly.
+
 ## 0.3.0
 
 - **Environments are type-checked (no more `Provided[StackSpec]` / `NoEnv` placeholders).** Generated resources, provider layers, layers and effects carry the upstream requirement set as trait bounds; stacks pin them. Deploying a Cloudflare resource with an AWS provider bundle, passing a provider layer whose family services (`Credentials`, `CloudflareEnvironment`, …) nobody supplies, or forgetting the state store is now a compile error (4018/4014) instead of a runtime "service not found".

@@ -114,7 +114,7 @@ function extendStruct(src, struct, trait, cap) {
   const field = cap.method.replace(/_cap$/, "")
   if (fields.some((l) => l.startsWith(field + " :"))) return undefined
   const end = m.index + m[0].length
-  const impl = `\n\n///|\nimpl ${written(trait)} for ${struct} with ${cap.method}(self) {\n  self.${field}\n}`
+  const impl = `\n\n///|\nimpl ${written(trait)} for ${struct} with fn ${cap.method}(self) {\n  self.${field}\n}`
   return src.slice(0, m.index) + m[1] + m[2] + `\n  ${field} : ${cap.proof}` + m[3] + impl + src.slice(end)
 }
 
@@ -173,5 +173,9 @@ for (let round = 1; round <= 100; round++) {
     process.exit(0)
   }
   for (const p of touched) writeFileSync(p, files.get(p))
+  if ([...touched].length > 0) {
+    spawnSync("moonfmt", ["-w", ...touched], { encoding: "utf8" })
+    for (const p of touched) files.set(p, readFileSync(p, "utf8"))
+  }
 }
 console.log(changed === 0 ? "infer-env: nothing to change" : `infer-env: ${changed} edit(s)`)

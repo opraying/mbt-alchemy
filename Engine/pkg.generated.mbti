@@ -9,7 +9,11 @@ import {
 }
 
 // Values
+pub fn[R] alchemy_phase() -> @Effect.Effect[AlchemyPhase, @Effect.NoError, R]
+
 pub fn[A, R] apply(Plan[A]) -> @Effect.Effect[A, EngineError, R]
+
+pub fn[A, R] apply_and_render(Plan[A]) -> @Effect.Effect[A, EngineError, R]
 
 pub fn[A, R] deploy(@Alchemy.ConfiguredStack[A], stage? : String, dev? : Bool, force? : Bool, include_? : ArrayView[String], exclude? : ArrayView[String]) -> @Effect.Effect[A, EngineError, R]
 
@@ -22,6 +26,8 @@ pub fn[R] drift_detect(String, String) -> @Effect.Effect[Map[String, DriftResour
 pub fn[R] drift_plan(String, String) -> @Effect.Effect[(Map[String, DriftResourceResult], Plan[Unit]), EngineError, R]
 
 pub fn[R] drift_repair(String, String, only? : ArrayView[String]) -> @Effect.Effect[Map[String, DriftResourceResult], EngineError, R]
+
+pub fn[R] is_alchemy_dev() -> @Effect.Effect[Bool, @Effect.NoError, R]
 
 pub fn[R] plan_destroy(String, String) -> @Effect.Effect[Plan[Unit], EngineError, R]
 
@@ -49,6 +55,13 @@ pub fn EngineError::to_string(Self) -> String
 pub impl Show for EngineError
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum AlchemyPhase {
+  Plan
+  Runtime
+}
+pub fn AlchemyPhase::to_wire(Self) -> String
+
 #derive(Eq, @debug.Debug)
 pub(all) struct DriftResourceResult {
   fqn : String

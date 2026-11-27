@@ -171,3 +171,147 @@ async test "PhysicalName lazy helper builds deterministic DNS name" {
   let name = @Async.wait(eff)
   assert_true(name.has_prefix("mystack-bucket-dev-"))
 }
+
+///|
+test "FQN, Diff, Tags, Output, and ProviderMode helpers match upstream" {
+  assert_eq(@Alchemy.fqn_separator, "/")
+  assert_eq(@Alchemy.encode_fqn("edge/sessions"), "edge__sessions")
+  assert_eq(@Alchemy.decode_fqn("edge__sessions"), "edge/sessions")
+  let (ns_parts, id) = @Alchemy.parse_fqn("a/b/leaf")
+  assert_eq(ns_parts, ["a", "b"])
+  assert_eq(id, "leaf")
+  let ns = @Alchemy.namespace_from_path(["root", "child"])
+  assert_eq(@Alchemy.namespace_to_path(ns), ["root", "child"])
+  assert_true(@Alchemy.namespace_from_path([]) is None)
+  let lit : @Alchemy.Output[String, @Effect.NoEnv] = @Alchemy.Output::literal(
+    "hi",
+  )
+  let fake_res_obj : @ffi.Js = @ffi.ffi_obj_new()
+  @ffi.ffi_obj_set(fake_res_obj, "FQN", @ffi.js("A"))
+  let fake_res : @Alchemy.Resource[Json] = fake_res_obj.cast()
+  let res_out : @Alchemy.Output[Json, @Effect.NoEnv] = @Alchemy.Output::of(
+    fake_res,
+  )
+  assert_false(@Alchemy.has_outputs(lit))
+  assert_true(@Alchemy.has_outputs(res_out))
+  let _ : @Alchemy.Output[String, @Effect.NoEnv] = res_out.as_type()
+  assert_true(
+    @Alchemy.deep_equal_json_with(
+      Json::object({ "a": Json::number(1.0), "b": Json::null() }),
+      Json::object({ "a": Json::number(1.0) }),
+      strip_nullish=true,
+    ),
+  )
+  let b1 = Json::array([
+    Json::object({ "sid": Json::string("b"), "data": Json::number(2.0) }),
+    Json::object({ "sid": Json::string("a"), "data": Json::number(1.0) }),
+    Json::object({ "sid": Json::string("a"), "data": Json::number(3.0) }),
+  ])
+  assert_true(
+    @Alchemy.dedupe_bindings_json(b1) is Array([Object(_), Object(_)]),
+  )
+  let diffed = @Alchemy.diff_bindings_json(
+    Json::array([
+      Json::object({ "sid": Json::string("a"), "data": Json::number(1.0) }),
+    ]),
+    Json::array([
+      Json::object({ "sid": Json::string("b"), "data": Json::number(2.0) }),
+    ]),
+  )
+  assert_true(diffed is Array([Object(_), Object(_)]))
+  assert_true(
+    @Alchemy.stamped_mode(provider_mode=@Alchemy.Local) == @Alchemy.Local,
+  )
+  assert_true(
+    @Alchemy.stamped_mode(
+      attr=Json::object({ "id": Json::string("dev:local") }),
+    ) ==
+    @Alchemy.Local,
+  )
+  let tags = { "env": "prod", "alchemy::stack": "app" }
+  assert_eq(@Alchemy.strip_internal_tags(tags), { "env": "prod" })
+  assert_true(@Alchemy.has_tags({ "env": "prod" }, tags))
+  assert_true(
+    @Alchemy.create_tags_list_json({ "a": "1" }) is Array([Object(_)]),
+  )
+  assert_true(
+    @Alchemy.diff_tags_json({ "a": "1" }, { "a": "2", "b": "3" }) is Object(_),
+  )
+}
+
+///|
+async test "evaluate_available_json, internal tags, instance id, and built-in resources work" {
+  let fake_res_obj : @ffi.Js = @ffi.ffi_obj_new()
+  @ffi.ffi_obj_set(fake_res_obj, "FQN", @ffi.js("Missing"))
+  let fake_res : @Alchemy.Resource[Json] = fake_res_obj.cast()
+  let res_out : @Alchemy.Output[Json, @Effect.NoEnv] = @Alchemy.Output::of(
+    fake_res,
+  )
+  let lit_out : @Alchemy.Output[Int32, @Effect.NoEnv] = @Alchemy.Output::literal(
+    42,
+  )
+  let unresolved = @Async.wait(
+    res_out.evaluate_available_json(Json::object({})),
+  )
+  assert_true(unresolved is None)
+  let resolved_res = @Async.wait(
+    res_out.evaluate_available_json(
+      Json::object({ "Missing": Json::object({ "ok": Json::boolean(true) }) }),
+    ),
+  )
+  assert_true(resolved_res is Some(Object(_)))
+  let resolved = @Async.wait(lit_out.evaluate_available_json(Json::object({})))
+  assert_true(resolved is Some(Number(42.0, ..)))
+
+  let stack_obj : @ffi.Js = @ffi.ffi_obj_new()
+  @ffi.ffi_obj_set(stack_obj, "name", @ffi.js("mystack"))
+  @ffi.ffi_obj_set(stack_obj, "stage", @ffi.js("dev"))
+  let stack_tag : @Alchemy.StackSpec = stack_obj.cast()
+  let raw_tags : @Effect.Effect[
+    Map[String, String],
+    @Effect.NoError,
+    @Alchemy.StackEnv[@Effect.NoEnv],
+  ] = @Alchemy.create_internal_tags("Res1")
+  let provided_tags : @Effect.Effect[
+    Map[String, String],
+    @Effect.NoError,
+    @Effect.NoEnv,
+  ] = @Effect.unsafe_from_js(
+    @ffi.ffi_provide_service(
+      @ffi.ffi_provide_service(
+        @ffi.js(raw_tags),
+        @ffi.ffi_service_key_cached("Stack"),
+        @ffi.js(stack_tag),
+      ),
+      @ffi.ffi_service_key_cached("Stage"),
+      @ffi.js(@Alchemy.Stage::make("dev")),
+    ),
+  )
+  let created_tags = @Async.wait(provided_tags)
+  assert_eq(created_tags.get("alchemy::id"), Some("Res1"))
+
+  let has_internal : @Effect.Effect[
+    Bool,
+    @Effect.NoError,
+    @Alchemy.StackEnv[@Effect.NoEnv],
+  ] = @Alchemy.has_alchemy_tags("Res1", created_tags)
+  let check_internal : @Effect.Effect[Bool, @Effect.NoError, @Effect.NoEnv] = @Effect.unsafe_from_js(
+    @ffi.ffi_provide_service(
+      @ffi.ffi_provide_service(
+        @ffi.js(has_internal),
+        @ffi.ffi_service_key_cached("Stack"),
+        @ffi.js(stack_tag),
+      ),
+      @ffi.ffi_service_key_cached("Stage"),
+      @ffi.js(@Alchemy.Stage::make("dev")),
+    ),
+  )
+  assert_true(@Async.wait(check_internal))
+
+  let iid = @Async.wait(@Alchemy.generate_instance_id())
+  assert_eq(iid.length(), 32)
+  let r_cls = @Async.wait(@Alchemy.random_resource())
+  let kp_cls = @Async.wait(@Alchemy.key_pair_resource())
+  assert_eq(r_cls.type_name(), "Alchemy.Random")
+  assert_eq(kp_cls.type_name(), "Alchemy.KeyPair")
+}

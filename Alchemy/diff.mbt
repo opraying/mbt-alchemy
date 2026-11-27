@@ -262,3 +262,40 @@ pub fn[A, B] deep_equal(a : A, b : B) -> Bool {
 pub fn deep_equal_json(a : Json, b : Json) -> Bool {
   ffi_deep_equal(@ffi.ffi_json_to_js(a), @ffi.ffi_json_to_js(b))
 }
+
+///|
+/// Structural equality check for MoonBit `Json` values with optional `strip_nullish` normalization.
+///
+/// - **Upstream**: `alchemy/Diff.deepEqual`
+pub fn deep_equal_json_with(
+  a : Json,
+  b : Json,
+  strip_nullish~ : Bool = false,
+) -> Bool {
+  ffi_deep_equal_with(
+    @ffi.ffi_json_to_js(a),
+    @ffi.ffi_json_to_js(b),
+    ffi_deep_equal_opts(strip_nullish),
+  )
+}
+
+///|
+/// Deduplicate and sort a JSON array of binding objects (`{ sid, data }`) by `sid`.
+///
+/// - **Upstream**: `alchemy/Diff.dedupeBindings`
+pub fn dedupe_bindings_json(bindings : Json) -> Json {
+  @ffi.ffi_js_to_json(ffi_dedupe_bindings(@ffi.ffi_json_to_js(bindings)))
+}
+
+///|
+/// Compute sorted binding actions (`create`, `update`, `delete`, `noop`) between two JSON binding arrays.
+///
+/// - **Upstream**: `alchemy/Diff.diffBindings`
+pub fn diff_bindings_json(old_bindings : Json, new_bindings : Json) -> Json {
+  @ffi.ffi_js_to_json(
+    ffi_diff_bindings(
+      @ffi.ffi_json_to_js(old_bindings),
+      @ffi.ffi_json_to_js(new_bindings),
+    ),
+  )
+}

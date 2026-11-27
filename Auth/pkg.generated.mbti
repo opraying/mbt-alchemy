@@ -3,6 +3,7 @@ package "opraying/alchemy/Auth"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
   "opraying/effect/Effect",
 }
 
@@ -11,11 +12,19 @@ pub fn[E, R : HasAuthProviders] auth_providers() -> @Effect.Effect[AuthProviders
 
 pub fn auth_providers_live() -> @Effect.Layer[@Effect.Provided[AuthProviders], AuthError, @Effect.NoEnv]
 
+pub fn config_file_path() -> String
+
 pub fn credentials_dir_path() -> String
+
+pub fn credentials_file_path(String, String) -> String
 
 pub fn[E, R : HasCredentialsStore] credentials_store() -> @Effect.Effect[CredentialsStore, E, R]
 
 pub fn credentials_store_live() -> @Effect.Layer[@Effect.Provided[CredentialsStore], AuthError, @Effect.NoEnv]
+
+pub fn[R] get_env(String) -> @Effect.Effect[String?, AuthError, R]
+
+pub fn[R] get_env_required(String) -> @Effect.Effect[String, AuthError, R]
 
 pub fn profile_credentials_dir_path(String) -> String
 
@@ -23,13 +32,21 @@ pub fn profile_dir_path(String) -> String
 
 pub fn profile_provider_file_path(String, String) -> String
 
+pub fn profile_state_stores_dir_path(String) -> String
+
 pub fn[E, R : HasProfileStore] profile_store() -> @Effect.Effect[ProfileStore, E, R]
 
 pub fn profile_store_live() -> @Effect.Layer[@Effect.Provided[ProfileStore], AuthError, @Effect.NoEnv]
 
 pub fn profiles_dir_path() -> String
 
+pub fn reconfigure_hint(String, String) -> String
+
+pub fn refresh_hint(String, String) -> String
+
 pub fn root_dir() -> String
+
+pub fn[R] validate_profile_name(String) -> @Effect.Effect[String, AuthError, R]
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -55,12 +72,23 @@ pub impl @Effect.ServiceTag for AuthProviders
 
 #external
 pub type CredentialsStore
+pub fn[R] CredentialsStore::delete(Self, String, String) -> @Effect.Effect[Unit, AuthError, R]
+pub fn[R] CredentialsStore::delete_profile(Self, String) -> @Effect.Effect[Unit, AuthError, R]
 pub fn CredentialsStore::service_id() -> String
 pub impl @Effect.ServiceTag for CredentialsStore
 
 #external
 pub type ProfileStore
+pub fn[R] ProfileStore::create_profile(Self, String) -> @Effect.Effect[Unit, AuthError, R]
+pub fn[R] ProfileStore::current_json(Self) -> @Effect.Effect[@json.Json, AuthError, R]
+pub fn[R] ProfileStore::delete_profile(Self, String) -> @Effect.Effect[Bool, AuthError, R]
+pub fn[R] ProfileStore::delete_provider_config(Self, String, String) -> @Effect.Effect[Bool, AuthError, R]
+pub fn[R] ProfileStore::ensure_profile_json(Self, String) -> @Effect.Effect[@json.Json, AuthError, R]
+pub fn[R] ProfileStore::get_profile_json(Self, String) -> @Effect.Effect[@json.Json?, AuthError, R]
+pub fn[R] ProfileStore::read_manifest_json(Self) -> @Effect.Effect[@json.Json, AuthError, R]
+pub fn[R] ProfileStore::rename_profile(Self, String, String) -> @Effect.Effect[Unit, AuthError, R]
 pub fn ProfileStore::service_id() -> String
+pub fn[R] ProfileStore::set_provider_config_json(Self, String, String, @json.Json) -> @Effect.Effect[Unit, AuthError, R]
 pub impl @Effect.ServiceTag for ProfileStore
 
 // Type aliases

@@ -493,3 +493,58 @@ pub fn[R] drift_plan(
     (res, p)
   })
 }
+
+///|
+/// Execution phase resolved by Alchemy (`"plan"` or `"runtime"`).
+///
+/// - **Upstream**: `alchemy/Phase.ALCHEMY_PHASE`
+#derive(Eq, Debug)
+pub(all) enum AlchemyPhase {
+  Plan
+  Runtime
+}
+
+///|
+/// Wire string representation (`"plan"` / `"runtime"`) for `AlchemyPhase`.
+///
+/// - **Extension**: MoonBit wire-format projection for `AlchemyPhase`.
+pub fn AlchemyPhase::to_wire(self : AlchemyPhase) -> String {
+  match self {
+    Plan => "plan"
+    Runtime => "runtime"
+  }
+}
+
+///|
+/// Read Alchemy's ambient `ALCHEMY_PHASE` (`Plan` or `Runtime`).
+///
+/// - **Upstream**: `alchemy/Phase.ALCHEMY_PHASE`
+pub fn[R] alchemy_phase() -> @Effect.Effect[AlchemyPhase, @Effect.NoError, R] {
+  @Effect.unsafe_from_js(@ffi.ffi_lazy_effect(ffi_alchemy_phase)).map(fn(
+    s : String,
+  ) {
+    if s == "runtime" {
+      Runtime
+    } else {
+      Plan
+    }
+  })
+}
+
+///|
+/// Read Alchemy's ambient `ALCHEMY_DEV` boolean (`true` under `alchemy dev`).
+///
+/// - **Upstream**: `alchemy/Phase.ALCHEMY_DEV`
+pub fn[R] is_alchemy_dev() -> @Effect.Effect[Bool, @Effect.NoError, R] {
+  @Effect.unsafe_from_js(@ffi.ffi_lazy_effect(ffi_is_alchemy_dev))
+}
+
+///|
+/// Apply `plan` while rendering progress through any ambient `Cli` reporter.
+///
+/// - **Upstream**: `alchemy/Deploy.applyAndRender`
+pub fn[A, R] apply_and_render(
+  plan : Plan[A],
+) -> @Effect.Effect[A, EngineError, R] {
+  wrap_engine(@Effect.unsafe_from_js(ffi_apply_and_render(@ffi.js(plan))))
+}

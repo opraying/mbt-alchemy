@@ -21,3 +21,12 @@ test "CommandProps and resource descriptors match upstream types" {
     @Effect.NoEnv,
   ] = @Command.executor_live()
 }
+
+///|
+test "extract_url parses dev server output URLs" {
+  assert_eq(
+    @Command.extract_url("Local: http://localhost:5173/ ready"),
+    Some("http://localhost:5173/"),
+  )
+  assert_eq(@Command.extract_url("no url here"), None)
+}

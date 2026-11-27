@@ -21,4 +21,10 @@ async test "Interop json roundtrip and alchemy predicates" {
   assert_eq(@Interop.is_action(decoded), false)
   let err = InteropSampleError::Custom("boom")
   assert_true(err is Custom(_))
+  let t1 = @Interop.error_tag("Custom", fields=["msg"])
+  assert_eq(t1.tag, "Custom")
+  assert_eq(t1.fields, ["msg"])
+  let t2 = @Interop.error_tag("Empty")
+  assert_eq(t2.tag, "Empty")
+  assert_eq(t2.fields, [])
 }

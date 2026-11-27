@@ -254,6 +254,73 @@ pub fn to_fqn(ns : NamespaceNode?, logical_id : String) -> String {
 }
 
 ///|
+/// Separator character used inside Alchemy FQNs (`"/"`).
+///
+/// - **Upstream**: `alchemy/FQN.FQN_SEPARATOR`
+pub let fqn_separator : String = "/"
+
+///|
+/// Encode a slash-separated FQN into a filesystem-safe identifier (`"/"` -> `"__"`).
+///
+/// - **Upstream**: `alchemy/FQN.encodeFqn`
+pub fn encode_fqn(fqn : String) -> String {
+  ffi_encode_fqn(fqn)
+}
+
+///|
+/// Decode an encoded filename identifier back into a slash-separated FQN (`"__"` -> `"/"`).
+///
+/// - **Upstream**: `alchemy/FQN.decodeFqn`
+pub fn decode_fqn(filename : String) -> String {
+  ffi_decode_fqn(filename)
+}
+
+///|
+/// Parse an FQN into `(namespace_segments, logical_id)`.
+///
+/// - **Upstream**: `alchemy/FQN.parseFqn`
+pub fn parse_fqn(fqn : String) -> (Array[String], String) {
+  let raw = ffi_parse_fqn(fqn)
+  let path = Array::from_fixed_array(
+    @ffi.ffi_to_fixed_array(@ffi.ffi_get(raw, "path")),
+  ).map(fn(x) { (x.cast() : String) })
+  let logical_id : String = @ffi.ffi_get(raw, "logicalId").cast()
+  (path, logical_id)
+}
+
+///|
+/// Convert an optional `NamespaceNode` chain into its root-to-leaf segment array.
+///
+/// - **Upstream**: `alchemy/FQN.toPath`
+pub fn namespace_to_path(ns : NamespaceNode?) -> Array[String] {
+  let n = match ns {
+    Some(v) => @ffi.js(v)
+    None => @ffi.ffi_undefined()
+  }
+  Array::from_fixed_array(@ffi.ffi_to_fixed_array(ffi_fqn_to_path(n))).map(fn(
+    x,
+  ) {
+    (x.cast() : String)
+  })
+}
+
+///|
+/// Reconstruct an optional `NamespaceNode` chain from a slice of namespace ids.
+///
+/// - **Upstream**: `alchemy/FQN.fromPath`
+pub fn namespace_from_path(path : ArrayView[String]) -> NamespaceNode? {
+  let arr = @ffi.ffi_array_from_fixed(
+    FixedArray::from_iter(path.iter().map(@ffi.js)),
+  )
+  let node = ffi_fqn_from_path(arr)
+  if @ffi.ffi_is_nullish(node) {
+    None
+  } else {
+    Some(node.cast())
+  }
+}
+
+///|
 #module("alchemy/Namespace")
 extern "js" fn ffi_ns_push(id : String, eff : @ffi.Js) -> @ffi.Js = "push"
 

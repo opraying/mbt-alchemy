@@ -15,3 +15,9 @@ test "Secrets ProcessEnv and DotEnv tags and layers" {
     ],
   )
 }
+
+///|
+async test "log_loaded_keys emits debug log effect" {
+  @Async.wait(@Secrets.log_loaded_keys("dotenv", ["API_KEY", "TOKEN"]))
+  @Async.wait(@Secrets.log_loaded_keys("empty", []))
+}
