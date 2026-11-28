@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
-- Move from the standalone `moonbitlang/async@0.22.10` module to the standard library's `moonbitlang/core/async` (drop the module dep, acknowledge it via `allow-experimental-packages`; `gen-alchemy.mjs`, `check-tree.sh` and `test-sdk-consumer.sh` updated accordingly).
+- Async runtime moved from the standalone `moonbitlang/async@0.22.10` module to the standard library's `moonbitlang/core/async` (drop the module dep, acknowledge it via `allow-experimental-packages`; `gen-alchemy.mjs`, `check-tree.sh` and `test-sdk-consumer.sh` updated accordingly). `moonbitlang/async` is no longer downloaded.
+- Upgrade `opraying/effect` dependency from `0.3.13` to `0.4.0` (which itself no longer depends on `moonbitlang/async`), including `scripts/test-sdk-consumer.sh`. No source changes were needed and the public API is unchanged vs 0.3.1 (`scripts/api-snapshot.sh diff`: no breaking API changes).
+- Fix the stale `scripts/test-sdk-consumer.sh` demo for the 0.3.0 env-typed API (`StackEnv[Provided[ProviderOf[Json]]]` program, inline `state=@State.in_memory()`, environment-annotated GitHub provider layer).
 
 ## 0.3.1
 

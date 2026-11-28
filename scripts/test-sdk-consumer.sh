@@ -62,7 +62,7 @@ name = "demo/hello-alchemy"
 version = "0.1.0"
 import {
   "opraying/alchemy@${VERSION}",
-  "opraying/effect@0.3.13",
+  "opraying/effect@0.4.0",
 }
 preferred_target = "js"
 supported_targets = "js"
@@ -95,19 +95,22 @@ fn main {
     },
     delete=fn(_) { @Effect.succeed(()) },
   )
-  let state = @State.in_memory()
   let prog : @Effect.Effect[
     Json,
     @Effect.NoError,
-    @Effect.Provided[@Alchemy.StackSpec],
+    @Alchemy.StackEnv[@Effect.Provided[@Alchemy.ProviderOf[Json]]],
   ] = cls
     .create_json("assets", Json::object({ "acl": Json::string("private") }))
     .map(fn(r) { Json::object({ "fqn": Json::string(r.fqn()) }) })
-  let _gh_layer = @GitHub.repository_provider()
+  let _gh_layer : @Effect.Layer[
+    _,
+    _,
+    @Alchemy.StackEnv[@GitHub.Providers],
+  ] = @GitHub.repository_provider()
   let stack = @Alchemy.ConfiguredStack::create(
     "consumer-stack",
     providers=provider,
-    state~,
+    state=@State.in_memory(),
     prog,
   )
   let exec : @Effect.Effect[Unit, @Engine.EngineError, @Effect.NoEnv] = @Engine.deploy(
