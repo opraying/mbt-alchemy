@@ -1,7 +1,7 @@
 /// - **Overlay**: Thin typed async/Effect bridge delegating directly to `opraying/effect/Async`.
 
 ///|
-/// Await an effect from a `moonbitlang/async` task (`async fn main`, an
+/// Await an effect from a `moonbitlang/core/async` task (`async fn main`, an
 /// `async test`, a task group): `effect |> @Async.wait`.
 ///
 /// - **Upstream**: `effect/Effect.runPromiseExit`
@@ -12,7 +12,7 @@ pub async fn[A, E : Error] wait(
 }
 
 ///|
-/// Turn a `moonbitlang/async` computation into an effect. Interrupting the
+/// Turn a `moonbitlang/core/async` computation into an effect. Interrupting the
 /// fiber cancels the task.
 ///
 /// - **Upstream**: `effect/Effect.promise`
@@ -21,7 +21,7 @@ pub fn[A, R] from_async(f : async () -> A) -> @Effect.Effect[A, Error, R] {
 }
 
 ///|
-/// Bridge a `moonbitlang/async` computation into an `Effect[A, E, R]` with a typed domain error `E`.
+/// Bridge a `moonbitlang/core/async` computation into an `Effect[A, E, R]` with a typed domain error `E`.
 ///
 /// - **Extension**: MoonBit typed async bridge in `opraying/alchemy/Async`.
 pub fn[A, E, R] from_async_map(

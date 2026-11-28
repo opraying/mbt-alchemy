@@ -2,7 +2,7 @@
 # Verify repository tree invariants for mbt-alchemy:
 #   (a) Every @Pkg. reference in hand-written non-test *.mbt has a matching moon.pkg import.
 #   (b) Zero `extern "js"` declarations in examples/.
-#   (c) Zero non-test `moonbitlang/async` or `opraying/effect/Async` imports outside Async/.
+#   (c) Zero non-test `moonbitlang/core/async` (or legacy `moonbitlang/async`) or `opraying/effect/Async` imports outside Async/.
 #   (d) Zero stray .ts/.js/.mts/.cjs files outside examples/module/consumer.ts.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -139,7 +139,7 @@ for pkg_file in all_pkg_files:
 
     if pkg_file in lib_pkg_files and pkg_dir != "Async":
         for p in raw_paths:
-            if p == "moonbitlang/async" or p.startswith("moonbitlang/async/") or p == "opraying/effect/Async":
+            if p in ("moonbitlang/core/async", "moonbitlang/async") or p.startswith(("moonbitlang/core/async/", "moonbitlang/async/")) or p == "opraying/effect/Async":
                 errors.append(f'forbidden non-test async import "{p}" in {pkg_file} (only Async/ may import async)')
 
     for mbt in sorted(glob.glob(os.path.join(pkg_dir, "*.mbt"))):

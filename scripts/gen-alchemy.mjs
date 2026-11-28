@@ -1002,12 +1002,16 @@ import {
   "opraying/alchemy/Async",
   "opraying/alchemy/Engine",
   "opraying/alchemy/State",
-  "moonbitlang/async",
+  "moonbitlang/core/async",
 } for "test"
 
 supported_targets = "js"
 
 warnings = "-unused_value-unused_constructor-unused_field-missing_priv-unused_package-unused_trait_bound"
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/async" ],
+)
 `
 
 for (const spec of targetSpecs) {

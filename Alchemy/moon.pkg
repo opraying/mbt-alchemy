@@ -15,7 +15,11 @@ import {
 import {
   "opraying/alchemy/Async",
   "opraying/alchemy/State",
-  "moonbitlang/async",
+  "moonbitlang/core/async",
 } for "test"
 
 supported_targets = "js"
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/async" ],
+)

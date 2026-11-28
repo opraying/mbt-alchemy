@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Move from the standalone `moonbitlang/async@0.22.10` module to the standard library's `moonbitlang/core/async` (drop the module dep, acknowledge it via `allow-experimental-packages`; `gen-alchemy.mjs`, `check-tree.sh` and `test-sdk-consumer.sh` updated accordingly).
+
 ## 0.3.1
 
 - **Breaking**: Change `@Interop.error_tag` `fields~` parameter from `Array[String]` to `ArrayView[String]` (eliminating the final `array_in` idiom ratchet item: `1 -> 0` in `scripts/idiom-ratchet.json`).

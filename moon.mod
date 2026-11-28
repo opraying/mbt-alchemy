@@ -31,5 +31,4 @@ description = "Alchemy (Infrastructure-as-Effects) for MoonBit: typed resources,
 
 import {
   "opraying/effect@0.3.13",
-  "moonbitlang/async@0.22.10",
 }
