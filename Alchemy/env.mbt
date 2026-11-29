@@ -68,6 +68,18 @@ pub type StackEnv[P]
 pub fn[P] StackEnv::providers(self : StackEnv[P]) -> P = "%identity"
 
 ///|
+/// Read the typed `StackEnv[P]` context handle inside a stack program.
+///
+/// - **Extension**: typed `StackEnv[P]` accessor over `@Effect.context`.
+pub fn[P] stack_env() -> @Effect.Effect[
+  StackEnv[P],
+  @Effect.NoError,
+  StackEnv[P],
+] {
+  @Effect.context().map(fn(ctx) { @ffi.js(ctx).cast() })
+}
+
+///|
 /// A stack program yielding `A` in the environment of providers `P`: the type of the last
 /// argument of `ConfiguredStack::create`.
 ///
@@ -99,6 +111,18 @@ pub fn[A, R] With::deps(self : With[A, R]) -> A = "%identity"
 ///
 /// - **Extension**: phantom-environment helper for generated capability impls.
 pub fn[A, R] With::outer(self : With[A, R]) -> R = "%identity"
+
+///|
+/// Read the composed `With[A, R]` environment handle inside a provider dependency Effect.
+///
+/// - **Extension**: typed `With[A, R]` accessor over `@Effect.context`.
+pub fn[A, R] with_env() -> @Effect.Effect[
+  With[A, R],
+  @Effect.NoError,
+  With[A, R],
+] {
+  @Effect.context().map(fn(ctx) { @ffi.js(ctx).cast() })
+}
 
 ///|
 pub impl HasStack for StackServices with fn stack_cap(self) {

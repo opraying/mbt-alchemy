@@ -813,9 +813,9 @@ pub fn[R] core_platform_proxy_platform_proxy_protocol_binding_platform_proxy_tok
 
 pub fn[R] core_platform_proxy_platform_proxy_protocol_bytes_to_base64(bytes~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
 
-pub fn[R] core_platform_proxy_platform_proxy_protocol_decode_value(encoded~ : @json.Json, decode_unknown? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R] core_platform_proxy_platform_proxy_protocol_decode_value(encoded~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] core_platform_proxy_platform_proxy_protocol_encode_value(value~ : @json.Json, encode_unknown? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R] core_platform_proxy_platform_proxy_protocol_encode_value(value~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] core_platform_proxy_platform_proxy_protocol_header_binding() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -861,17 +861,17 @@ pub fn[R] core_plugin_context_make(worker~ : @json.Json, inherited_plugins? : @j
 
 pub fn[R] core_plugin_context_pick_plugins_from_context() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] core_plugin_context_use(f? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R] core_plugin_context_use() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R : HasPluginContext] core_plugin_context_use_sync(f? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R : HasPluginContext] core_plugin_context_use_sync() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] core_plugin_service() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] core_plugin_unsafe_enable_control_endpoints() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] core_plugin_use(plugin~ : @json.Json, f? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R] core_plugin_use(plugin~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] core_plugin_use_sync(plugin~ : @json.Json, f? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R] core_plugin_use_sync(plugin~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] core_proxy_worker_proxy_worker_proxy_live() -> @Effect.Layer[@Effect.Provided[WorkerProxyService], @Effect.NoError, RIn]
 
@@ -886,8 +886,6 @@ pub fn[R] core_registry_registry_types_header_registry_update_secret() -> @Effec
 pub fn[R] core_registry_registry_types_resolved_target_key(entry~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
 
 pub fn[RIn : @Process.HasChildProcessSpawner] core_remote_bindings_access_layer() -> @Effect.Layer[@Effect.Provided[AccessService], @Effect.NoError, RIn]
-
-pub fn[R : HasPluginContext + HasRemoteBindings] core_remote_bindings_remote_bindings_make_remote_binding(binding~ : @json.Json, f~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn : HasLoopback + HasRemoteWorker] core_remote_bindings_remote_bindings_remote_bindings_live() -> @Effect.Layer[@Effect.Provided[RemoteBindingsService], @Effect.NoError, RIn]
 
@@ -923,9 +921,9 @@ pub fn[RIn : @Process.HasChildProcessSpawner + HasCredentials + @FileSystem.HasF
 
 pub fn[RIn : @FileSystem.HasFileSystem] core_runtime_services_layer_storage(config? : @json.Json) -> @Effect.Layer[@Effect.Provided[StorageService], @Alchemy.AlchemyError, RIn]
 
-pub fn[R] core_use(f? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R] core_use() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R : HasPluginContext] core_use_sync(f? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R : HasPluginContext] core_use_sync() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] core_workerd_config_http_options_style() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 

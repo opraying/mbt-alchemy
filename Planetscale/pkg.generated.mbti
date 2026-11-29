@@ -140,8 +140,6 @@ pub fn[R] util_is_known_error(tag~ : String, message~ : String) -> @Effect.Effec
 
 pub fn util_is_planetscale_conflict(@Alchemy.AlchemyError) -> Bool
 
-pub fn[R] util_poll_until(description~ : String, fn_~ : @json.Json, predicate~ : @json.Json, schedule? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
 pub fn[R] util_replace_database(news? : @json.Json, output? : @json.Json, change~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R : HasCredentials + @Http.HasHttpClient] util_wait_for_branch_ready(organization~ : String, database~ : String, branch~ : String, session? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]

@@ -1317,8 +1317,6 @@ pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient 
 
 pub fn[R] eventarc_channel_ref(String, stack? : String, stage? : String) -> @Effect.Effect[EventarcChannel, @Effect.NoError, R]
 
-pub fn[R : @Gcp.HasEventarcEventSource] eventarc_consume_events(id~ : String, props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[R : @Gcp.HasProviders] eventarc_enrollment(String, message_bus~ : &@Alchemy.StringInput, destination~ : &@Alchemy.StringInput, cel_match~ : &@Alchemy.StringInput, enrollment_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, display_name? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, annotations? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[EventarcEnrollment, @Effect.NoError, R]
 
 pub fn[R : @Gcp.HasProviders] eventarc_enrollment_json(String, @json.Json) -> @Effect.Effect[EventarcEnrollment, @Effect.NoError, R]
@@ -1767,7 +1765,11 @@ pub fn[R : @Gcp.HasCredentials + @Http.HasHttpClient] iam_policy_revoke_iam_memb
 
 pub fn[R : @Gcp.HasCredentials + @Http.HasHttpClient] iam_policy_update_iam_membership(options? : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
-pub fn[R] index_function() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R : @Gcp.HasProviders] index_function(String, is_external? : &@Alchemy.BoolInput, service_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, annotations? : &@Alchemy.StringMapInput, description? : &@Alchemy.StringInput, ingress? : &@Alchemy.JsonInput, invoker_iam_disabled? : &@Alchemy.BoolInput, default_uri_disabled? : &@Alchemy.BoolInput, iap_enabled? : &@Alchemy.BoolInput, custom_audiences? : &@Alchemy.StringListInput, scaling? : &@Alchemy.JsonInput, traffic? : &@Alchemy.JsonInput, template? : &@Alchemy.JsonInput, main_? : &@Alchemy.StringInput, handler? : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, startup_probe? : &@Alchemy.JsonInput, liveness_probe? : &@Alchemy.JsonInput, env? : &@Alchemy.JsonInput, build? : &@Alchemy.JsonInput, extra_files? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[IndexFunction, @Effect.NoError, R]
+
+pub fn[R : @Gcp.HasProviders] index_function_json(String, @json.Json) -> @Effect.Effect[IndexFunction, @Effect.NoError, R]
+
+pub fn[R] index_function_ref(String, stack? : String, stage? : String) -> @Effect.Effect[IndexFunction, @Effect.NoError, R]
 
 pub fn[R : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient + @Effect.HasScope + @Crypto.HasSecureRandom] index_make_gcs_state(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -2477,8 +2479,6 @@ pub fn[R : @Http.HasHttpClient] oidc_verify_google_id_token(options? : @json.Jso
 
 pub fn operation_is_operation_failed(@Alchemy.AlchemyError) -> Bool
 
-pub fn[R] operation_wait_for_operation(operation~ : @json.Json, get~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
 pub fn[R : @Gcp.HasProviders] os_config_folders_locations_global_policy_orchestrator(String, folder_id? : &@Alchemy.StringInput, policy_orchestrator_id? : &@Alchemy.StringInput, action? : &@Alchemy.StringInput, state? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, labels? : &@Alchemy.StringMapInput, orchestrated_resource? : &@Alchemy.JsonInput, orchestration_scope? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[OSConfigFoldersLocationsGlobalPolicyOrchestrator, @Effect.NoError, R]
 
 pub fn[R : @Gcp.HasProviders] os_config_folders_locations_global_policy_orchestrator_json(String, @json.Json) -> @Effect.Effect[OSConfigFoldersLocationsGlobalPolicyOrchestrator, @Effect.NoError, R]
@@ -2598,8 +2598,6 @@ pub fn[R] push_delivery_delivery_audience(url~ : @json.Json, path~ : String) -> 
 pub fn[R : @Gcp.HasProviders] push_delivery_grant_self_invoker(host~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[R] push_delivery_host_endpoint(host~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] push_delivery_listen_for_deliveries(host~ : @json.Json, path~ : String, handle~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[R] push_delivery_path_segment(value~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
 
@@ -6872,6 +6870,37 @@ pub fn HealthcareDatasetsHl7V2StoresMessage::project(Self) -> @Alchemy.Output[St
 pub fn HealthcareDatasetsHl7V2StoresMessage::props_json(Self) -> @json.Json
 pub fn HealthcareDatasetsHl7V2StoresMessage::send_facility(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
 pub fn HealthcareDatasetsHl7V2StoresMessage::send_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type IndexFunction
+pub fn IndexFunction::annotations(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn IndexFunction::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn IndexFunction::code_hash(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IndexFunction::create_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IndexFunction::description(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IndexFunction::fqn(Self) -> String
+pub fn IndexFunction::generation(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IndexFunction::iam_grants(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn IndexFunction::ingress(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IndexFunction::invoker_iam_disabled(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn IndexFunction::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn IndexFunction::latest_created_revision(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IndexFunction::latest_ready_revision(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IndexFunction::location(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IndexFunction::logical_id(Self) -> String
+pub fn IndexFunction::managed_service_account(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn IndexFunction::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IndexFunction::project(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IndexFunction::props_json(Self) -> @json.Json
+pub fn IndexFunction::reconciling(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn IndexFunction::service_account(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IndexFunction::service_account_unique_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IndexFunction::service_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn IndexFunction::terminal_condition_state(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IndexFunction::uid(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IndexFunction::update_time(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IndexFunction::uri(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn IndexFunction::urls(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
 
 #external
 pub type IndexStateOut

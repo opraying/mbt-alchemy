@@ -213,8 +213,6 @@ pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Al
 
 pub fn[R] bedrock_data_automation_blueprint_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BedrockDataAutomationBlueprint, @Effect.NoError, R]
 
-pub fn[R : @Aws.HasEventSource] bedrock_data_automation_consume_data_automation_job_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] bedrock_data_automation_copy_blueprint_stage(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] bedrock_data_automation_copy_blueprint_stage_http() -> @Effect.Layer[@Effect.Provided[@Aws.CopyBlueprintStageService], @Effect.NoError, RIn]
@@ -773,8 +771,6 @@ pub fn[A, R] forecast_stop_resource(@Alchemy.Resource[A], data? : @json.Json) ->
 
 pub fn[RIn] forecast_stop_resource_http() -> @Effect.Layer[@Effect.Provided[@Aws.StopResourceService], @Effect.NoError, RIn]
 
-pub fn[R : @Aws.HasEventSource] fraud_detector_consume_prediction_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] fraud_detector_delete_event(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] fraud_detector_delete_event_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteEventService], @Effect.NoError, RIn]
@@ -938,8 +934,6 @@ pub fn[R] lex_v2_intent_ref(String, stack? : String, stage? : String) -> @Effect
 pub fn[R] lex_v2_is_code_hook_event(event~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
 
 pub fn[RIn : @Aws.HasFunction] lex_v2_lambda_code_hook_event_source() -> @Effect.Layer[@Effect.Provided[@Aws.CodeHookEventSourceService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasCodeHookEventSource] lex_v2_on_code_hook(alias_~ : @json.Json, props~ : @json.Json, handler~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] lex_v2_put_session(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -1671,8 +1665,6 @@ pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Al
 
 pub fn[R] sage_maker_compute_quota_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SageMakerComputeQuota, @Effect.NoError, R]
 
-pub fn[R : @Aws.HasEventSource] sage_maker_consume_sage_maker_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] sage_maker_delete_record(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] sage_maker_delete_record_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteRecordService], @Effect.NoError, RIn]
@@ -1842,16 +1834,6 @@ pub fn[RIn] textract_start_expense_analysis_http() -> @Effect.Layer[@Effect.Prov
 pub fn[A, R] textract_start_lending_analysis(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] textract_start_lending_analysis_http() -> @Effect.Layer[@Effect.Provided[@Aws.StartLendingAnalysisService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasEventSource] transcribe_consume_call_analytics_job_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
-pub fn[R : @Aws.HasEventSource] transcribe_consume_language_model_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
-pub fn[R : @Aws.HasEventSource] transcribe_consume_medical_scribe_job_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
-pub fn[R : @Aws.HasEventSource] transcribe_consume_transcription_job_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
-pub fn[R : @Aws.HasEventSource] transcribe_consume_vocabulary_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] transcribe_create_call_analytics_category(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -2024,8 +2006,6 @@ pub fn[A, R] transcribe_update_vocabulary_filter(@Alchemy.Resource[A], data? : @
 pub fn[RIn] transcribe_update_vocabulary_filter_http() -> @Effect.Layer[@Effect.Provided[@Aws.UpdateVocabularyFilterService], @Effect.NoError, RIn]
 
 pub fn[RIn] transcribe_update_vocabulary_http() -> @Effect.Layer[@Effect.Provided[@Aws.UpdateVocabularyService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasEventSource] translate_consume_translation_job_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] translate_describe_text_translation_job(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 

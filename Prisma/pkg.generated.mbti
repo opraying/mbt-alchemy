@@ -84,7 +84,7 @@ pub fn[RIn : @Http.HasHttpClient + HasPrismaEnvironment] client_prisma_client_li
 
 pub fn[R] client_request_body(response~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] compute() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R : HasProviders] compute(String, project~ : &@Alchemy.JsonInput, app_name? : &@Alchemy.StringInput, region_id? : &@Alchemy.StringInput, branch_id? : &@Alchemy.StringInput, branch_git_name? : &@Alchemy.StringInput, path? : &@Alchemy.StringInput, archive_ignore? : &@Alchemy.StringListInput, entrypoint? : &@Alchemy.StringInput, main_? : &@Alchemy.StringInput, handler? : &@Alchemy.StringInput, bundle? : &@Alchemy.JsonInput, exports? : &@Alchemy.JsonInput, build? : &@Alchemy.JsonInput, artifact_path? : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, env? : &@Alchemy.JsonInput, env_class? : &@Alchemy.StringInput, skip_code_upload? : &@Alchemy.BoolInput, start? : &@Alchemy.BoolInput, skip_promote? : &@Alchemy.BoolInput, destroy_old_deployment? : &@Alchemy.BoolInput, timeout_seconds? : &@Alchemy.NumberInput, poll_interval_ms? : &@Alchemy.NumberInput, verify_url? : &@Alchemy.BoolInput, health_check? : &@Alchemy.JsonInput, url_readiness_timeout_seconds? : &@Alchemy.NumberInput, dev? : &@Alchemy.JsonInput, is_external? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[Compute, @Effect.NoError, R]
 
 pub fn[R] compute_archive_compute_manifest_version() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -104,7 +104,7 @@ pub fn[R : @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.H
 
 pub fn[R : @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Path.HasPath] compute_build_run_compute_static_build(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[RIn : @Alchemy.HasAlchemyContext + @Process.HasChildProcessSpawner + @Path.HasPath + @Effect.HasScope] compute_dev_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Process.HasChildProcessSpawner + @Path.HasPath + @Effect.HasScope] compute_dev_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Compute]], @Effect.NoError, RIn]
 
 pub fn[R] compute_is_compute(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
 
@@ -119,6 +119,8 @@ pub fn compute_is_compute_operation_failed(@Alchemy.AlchemyError) -> Bool
 pub fn compute_is_compute_package_json_error(@Alchemy.AlchemyError) -> Bool
 
 pub fn compute_is_compute_url_timeout(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] compute_json(String, @json.Json) -> @Effect.Effect[Compute, @Effect.NoError, R]
 
 pub fn[R : HasCredentials + @Http.HasHttpClient] compute_lifecycle_destroy_app(app_id~ : String, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -138,7 +140,9 @@ pub fn[R] compute_lifecycle_to_deployment_url(domain? : String) -> @Effect.Effec
 
 pub fn[R : HasCredentials + @Http.HasHttpClient] compute_lifecycle_wait_for_deployment_status(deployment_id~ : String, target_status~ : String, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[RIn : @Alchemy.HasAlchemyContext + @Process.HasChildProcessSpawner + HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Effect.HasScope + @Alchemy.HasStack + @Alchemy.HasStage] compute_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Process.HasChildProcessSpawner + HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Effect.HasScope + @Alchemy.HasStack + @Alchemy.HasStage] compute_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Compute]], @Effect.NoError, RIn]
+
+pub fn[R] compute_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Compute, @Effect.NoError, R]
 
 pub fn[R : HasCredentials + @Http.HasHttpClient] compute_sync_compute_environment(project_id~ : String, cls~ : String, env? : @json.Json, branch_id? : String, owned_ids? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -568,6 +572,33 @@ pub fn BucketAccessKey::fqn(Self) -> String
 pub fn BucketAccessKey::logical_id(Self) -> String
 pub fn BucketAccessKey::props_json(Self) -> @json.Json
 pub fn BucketAccessKey::secret_access_key(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type Compute
+pub fn Compute::app_endpoint_domain(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Compute::app_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Compute::app_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Compute::artifact_hash(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Compute::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Compute::deployment_endpoint_domain(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Compute::deployment_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Compute::deployment_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Compute::environment_branch_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Compute::environment_class(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Compute::environment_keys(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn Compute::environment_variable_ids(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn Compute::fqn(Self) -> String
+pub fn Compute::local_(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Compute::logical_id(Self) -> String
+pub fn Compute::pending_deployment_cleanup(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Compute::previous_deployment_action(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Compute::previous_deployment_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Compute::project_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Compute::promoted(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Compute::props_json(Self) -> @json.Json
+pub fn Compute::readiness_status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Compute::region_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Compute::url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
 
 #external
 pub type ConnectService

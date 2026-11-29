@@ -40,8 +40,6 @@ pub fn[R] comment_ref(String, stack? : String, stage? : String) -> @Effect.Effec
 
 pub fn[R] config(token~ : @json.Json, api_base_url? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R : HasRepositoryEventSource] consume_repository_events(process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] create_issue(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] create_issue_comment(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
@@ -215,8 +213,6 @@ pub fn[RIn : HasCredentials + @Http.HasHttpClient] milestone_provider() -> @Effe
 pub fn[R] milestone_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Milestone, @Effect.NoError, R]
 
 pub fn[R] normalize_git_hub_base_url(input~ : String) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
-
-pub fn[R] operation(name~ : String, call~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R : HasProviders] personal_access_token(String, token? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[PersonalAccessToken, @Effect.NoError, R]
 

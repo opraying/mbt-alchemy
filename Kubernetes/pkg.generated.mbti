@@ -34,9 +34,13 @@ pub fn[R] delete_object(args_0~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.A
 
 pub fn[R] delete_objects(args_0~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
-pub fn[R] deployment() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R : HasProviders] deployment(String, cluster~ : &@Alchemy.JsonInput, is_external? : &@Alchemy.BoolInput, name? : &@Alchemy.StringInput, namespace_? : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, replicas? : &@Alchemy.NumberInput, service_type? : &@Alchemy.StringInput, service_annotations? : &@Alchemy.StringMapInput, command? : &@Alchemy.StringListInput, args? : &@Alchemy.StringListInput, resources? : &@Alchemy.JsonInput, env? : &@Alchemy.JsonInput, architecture? : &@Alchemy.StringInput, runtime_class_name? : &@Alchemy.JsonInput, pod_template? : &@Alchemy.JsonInput, identity? : &@Alchemy.JsonInput, labels? : &@Alchemy.StringMapInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[Deployment, @Effect.NoError, R]
 
-pub fn[RIn : @Alchemy.HasAlchemyContext + @Docker.HasDocker + @FileSystem.HasFileSystem + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] deployment_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+pub fn[R : HasProviders] deployment_json(String, @json.Json) -> @Effect.Effect[Deployment, @Effect.NoError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Docker.HasDocker + @FileSystem.HasFileSystem + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] deployment_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Deployment]], @Effect.NoError, RIn]
+
+pub fn[R] deployment_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Deployment, @Effect.NoError, R]
 
 pub fn[RIn : @Process.HasChildProcessSpawner] exec_adapter() -> @Effect.Layer[@Effect.Provided[ClusterAdapterService], @Effect.NoError, RIn]
 
@@ -70,9 +74,13 @@ pub fn is_kubernetes_object_path_error(@Alchemy.AlchemyError) -> Bool
 
 pub fn is_local_cluster_error(@Alchemy.AlchemyError) -> Bool
 
-pub fn[R] job() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R : HasProviders] job(String, cluster~ : &@Alchemy.JsonInput, is_external? : &@Alchemy.BoolInput, name? : &@Alchemy.StringInput, namespace_? : &@Alchemy.StringInput, backoff_limit? : &@Alchemy.NumberInput, schedule? : &@Alchemy.StringInput, restart_policy? : &@Alchemy.StringInput, ttl_seconds_after_finished? : &@Alchemy.NumberInput, command? : &@Alchemy.StringListInput, args? : &@Alchemy.StringListInput, resources? : &@Alchemy.JsonInput, env? : &@Alchemy.JsonInput, architecture? : &@Alchemy.StringInput, runtime_class_name? : &@Alchemy.JsonInput, pod_template? : &@Alchemy.JsonInput, identity? : &@Alchemy.JsonInput, labels? : &@Alchemy.StringMapInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[Job, @Effect.NoError, R]
 
-pub fn[RIn : @Alchemy.HasAlchemyContext + @Docker.HasDocker + @FileSystem.HasFileSystem + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] job_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+pub fn[R : HasProviders] job_json(String, @json.Json) -> @Effect.Effect[Job, @Effect.NoError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Docker.HasDocker + @FileSystem.HasFileSystem + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] job_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Job]], @Effect.NoError, RIn]
+
+pub fn[R] job_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Job, @Effect.NoError, R]
 
 pub fn[R] kube_config(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -123,6 +131,25 @@ pub fn[RIn] token_adapter() -> @Effect.Layer[@Effect.Provided[ClusterAdapterServ
 pub type ClusterAdapterService
 
 #external
+pub type Deployment
+pub fn Deployment::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Deployment::code(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Deployment::connection(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Deployment::deployment_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Deployment::fqn(Self) -> String
+pub fn Deployment::identity(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Deployment::image_uri(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Deployment::kubernetes_objects(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Deployment::logical_id(Self) -> String
+pub fn Deployment::namespace_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Deployment::port(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Deployment::props_json(Self) -> @json.Json
+pub fn Deployment::registry(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Deployment::service_account_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Deployment::service_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Deployment::url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
 pub type HelmChart
 pub fn HelmChart::as_resource(Self) -> @Alchemy.Resource[Self]
 pub fn HelmChart::chart(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
@@ -136,6 +163,24 @@ pub fn HelmChart::observed_hash(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
 pub fn HelmChart::props_json(Self) -> @json.Json
 pub fn HelmChart::release_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
 pub fn HelmChart::version(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
+pub type Job
+pub fn Job::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Job::code(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Job::connection(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Job::fqn(Self) -> String
+pub fn Job::identity(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Job::image_uri(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Job::job_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Job::kind(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Job::kubernetes_objects(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Job::logical_id(Self) -> String
+pub fn Job::namespace_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Job::props_json(Self) -> @json.Json
+pub fn Job::registry(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Job::schedule(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Job::service_account_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
 
 #external
 pub type LocalCluster

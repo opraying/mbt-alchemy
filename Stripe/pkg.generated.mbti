@@ -95,8 +95,6 @@ pub fn[R] bind_webhook_secret(host~ : @json.Json, secret? : @json.Json, path? : 
 
 pub fn[R] collect_permissions(props? : @json.Json, bindings~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R : HasEventSource] consume_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[RIn] consume_events_live() -> @Effect.Layer[@Effect.Provided[EventSourceService], @Effect.NoError, RIn]
 
 pub fn[R : HasProviders] coupon(String, coupon_id? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, percent_off? : &@Alchemy.NumberInput, amount_off? : &@Alchemy.NumberInput, currency? : &@Alchemy.StringInput, currency_options? : &@Alchemy.JsonInput, duration? : &@Alchemy.StringInput, duration_in_months? : &@Alchemy.NumberInput, max_redemptions? : &@Alchemy.NumberInput, redeem_by? : &@Alchemy.NumberInput, applies_to? : &@Alchemy.JsonInput, metadata? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[Coupon, @Effect.NoError, R]

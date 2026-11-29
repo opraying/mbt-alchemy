@@ -12,10 +12,6 @@ import {
 }
 
 // Values
-pub fn[R] after_all(fn_~ : @json.Json, timeout? : Double) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
-pub fn[R] after_each(fn_~ : @json.Json, timeout? : Double) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[R] alchemy_test_dev() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] alchemy_test_dev_2() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
@@ -24,17 +20,11 @@ pub fn[R] alchemy_test_dev_override() -> @Effect.Effect[@json.Json, @Alchemy.Alc
 
 pub fn[R] assert_(condition~ : @json.Json, message? : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
-pub fn[R] before_all(fn_~ : @json.Json, timeout? : Double) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
-pub fn[R] before_each(fn_~ : @json.Json, timeout? : Double) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[R : @Effect.HasScope] capture_resource_log(fqn~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R : @Effect.HasScope] capture_resource_log_2(fqn~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] capture_stray_output(log_file~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] collect(file~ : String, f~ : @json.Json, root? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] compile_tags_filter(expressions~ : ArrayView[String]) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -58,8 +48,6 @@ pub fn[RIn] default_state(resources? : @json.Json, other? : @json.Json) -> @Effe
 
 pub fn[R] deploy(options~ : @json.Json, stack~ : @json.Json, call~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] describe(name~ : @json.Json, body~ : @json.Json, body_or_timeout~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[R] destroy(options~ : @json.Json, stack~ : @json.Json, call_options? : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] discover(options~ : @json.Json) -> @Effect.Effect[Array[String], @Alchemy.AlchemyError, R]
@@ -79,8 +67,6 @@ pub fn[R : @Http.HasHttpClient] execute_when_ready_4(request~ : @json.Json, opti
 pub fn[R] expect(actual~ : @json.Json, message? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] fetch_ok(url~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] for_each_test(suite~ : @json.Json, f~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[R] format_event(event~ : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
 
@@ -116,7 +102,7 @@ pub fn[RIn] guarded_fetch_layer_4(content_type~ : String, options? : @json.Json)
 
 pub fn is_assertion_error(@Alchemy.AlchemyError) -> Bool
 
-pub fn[R] it(name~ : String, fn_? : @json.Json, options? : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+pub fn[R] it(name~ : String, options? : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[R] layer(layer~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -138,8 +124,6 @@ pub fn[R] make_sidecar_handle(options~ : @json.Json) -> @Effect.Effect[@json.Jso
 
 pub fn[R] make_suite(name~ : String, parent? : @json.Json, mode? : String, tags? : @json.Json, opt_in_tags? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] make_tester(map_effect~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
 pub fn[R] merge_tags(inherited~ : ArrayView[String], tags? : @json.Json) -> @Effect.Effect[Array[String], @Alchemy.AlchemyError, R]
 
 pub fn[R] opt_in_tags_of(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
@@ -152,7 +136,7 @@ pub fn[R] parse_plan(json~ : String) -> @Effect.Effect[@json.Json, @Alchemy.Alch
 
 pub fn[RIn] plain_reporter_live() -> @Effect.Layer[@Effect.Provided[ReporterService], @Effect.NoError, RIn]
 
-pub fn[R] poll_until(what~ : String, effect? : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R] poll_until(what~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] print_summary(summary~ : @json.Json, hook_logs? : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
@@ -178,13 +162,13 @@ pub fn[R] resolve_stage_4(options? : @json.Json) -> @Effect.Effect[String, @Alch
 
 pub fn[R] retry_of(options? : @json.Json) -> @Effect.Effect[Double?, @Alchemy.AlchemyError, R]
 
-pub fn[RIn] rpc_client_layer(url~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+pub fn[RIn] rpc_client_layer(url~ : String) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
 
-pub fn[RIn] rpc_client_layer_2(url~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+pub fn[RIn] rpc_client_layer_2(url~ : String) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
 
-pub fn[RIn] rpc_client_layer_3(url~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+pub fn[RIn] rpc_client_layer_3(url~ : String) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
 
-pub fn[RIn] rpc_client_layer_4(url~ : String, options? : @json.Json) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+pub fn[RIn] rpc_client_layer_4(url~ : String) -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
 
 pub fn[R] run(effect~ : @json.Json, options~ : @json.Json, scope? : @json.Json, sidecar? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -202,7 +186,7 @@ pub fn[R] stringify(value~ : @json.Json) -> @Effect.Effect[String, @Alchemy.Alch
 
 pub fn[R] tags_of(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] test_(name~ : String, fn_? : @json.Json, options? : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
+pub fn[R] test_(name~ : String, options? : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[R] timeout_of(options? : @json.Json) -> @Effect.Effect[Double?, @Alchemy.AlchemyError, R]
 
@@ -213,8 +197,6 @@ pub fn[R] to_effect(effect~ : @json.Json, options~ : @json.Json, scope? : @json.
 pub fn[RIn] tui_reporter(log_file~ : String) -> @Effect.Layer[@Effect.Provided[ReporterService], @Effect.NoError, RIn]
 
 pub fn[R] with_providers(effect~ : @json.Json, options~ : @json.Json, stack_name~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] with_suite(suite~ : @json.Json, f~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] worktree_name(cwd~ : String) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
 

@@ -234,8 +234,6 @@ pub fn[A, R] kafka_connect_write(@Alchemy.Resource[A], data? : @json.Json) -> @E
 
 pub fn[RIn] kafka_connect_write_http() -> @Effect.Layer[@Effect.Provided[@Aws.ConnectWriteService], @Effect.NoError, RIn]
 
-pub fn[R : @Aws.HasKafkaEventSource] kafka_consume_kafka_topic(cluster~ : @json.Json, props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] kafka_create_topic(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] kafka_create_topic_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateTopicService], @Effect.NoError, RIn]
@@ -361,8 +359,6 @@ pub fn[RIn] kinesis_analytics_v2_start_application_http() -> @Effect.Layer[@Effe
 pub fn[A, R] kinesis_analytics_v2_stop_application(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] kinesis_analytics_v2_stop_application_http() -> @Effect.Layer[@Effect.Provided[@Aws.StopApplicationService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasStreamEventSource] kinesis_consume_stream_records(stream~ : @json.Json, props? : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] kinesis_describe_account_settings(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -674,8 +670,6 @@ pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Al
 
 pub fn[R] mq_configuration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[MQConfiguration, @Effect.NoError, R]
 
-pub fn[R : @Aws.HasBrokerEventSource] mq_consume_broker_messages(broker~ : @json.Json, props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] mq_create_user(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] mq_create_user_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateUserService], @Effect.NoError, RIn]
@@ -950,8 +944,6 @@ pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient 
 
 pub fn[R] ses_configuration_set_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SESConfigurationSet, @Effect.NoError, R]
 
-pub fn[R : @Aws.HasEventSource] ses_consume_email_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[R : @Aws.HasProviders] ses_contact(String, contact_list_name~ : &@Alchemy.StringInput, email_address~ : &@Alchemy.StringInput, topic_preferences? : &@Alchemy.JsonInput, unsubscribe_all? : &@Alchemy.BoolInput, attributes? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[SESContact, @Effect.NoError, R]
 
 pub fn[R : @Aws.HasProviders] ses_contact_json(String, @json.Json) -> @Effect.Effect[SESContact, @Effect.NoError, R]
@@ -1216,8 +1208,6 @@ pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient 
 
 pub fn[R] step_functions_activity_ref(String, stack? : String, stage? : String) -> @Effect.Effect[StepFunctionsActivity, @Effect.NoError, R]
 
-pub fn[R : @Aws.HasEventSource] step_functions_consume_execution_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] step_functions_describe_execution(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] step_functions_describe_execution_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeExecutionService], @Effect.NoError, RIn]
@@ -1289,8 +1279,6 @@ pub fn[RIn] step_functions_update_map_run_http() -> @Effect.Layer[@Effect.Provid
 pub fn[A, R] step_functions_validate_state_machine_definition(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] step_functions_validate_state_machine_definition_http() -> @Effect.Layer[@Effect.Provided[@Aws.ValidateStateMachineDefinitionService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasEventSource] transfer_consume_file_transfer_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] transfer_delete_ssh_public_key(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 

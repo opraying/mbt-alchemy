@@ -31,8 +31,6 @@ pub fn[R : @Http.HasHttpClient] mint_access_token(config? : @json.Json) -> @Effe
 
 pub fn[R : @Http.HasHttpClient] mint_access_token_from_oidc(config? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] secrets(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
 // Errors
 
 // Types and methods

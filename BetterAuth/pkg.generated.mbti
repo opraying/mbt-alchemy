@@ -32,8 +32,6 @@ pub fn[R] make_api_proxy(make_auth~ : @json.Json) -> @Effect.Effect[@json.Json, 
 
 pub fn[R] make_data_api_dialect(executor~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] make_migrate_support(migrate_source~ : @json.Json, open_~ : @json.Json, failure~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
 pub fn[R] make_my_sql_service(source~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] make_postgres_service(source~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
@@ -53,8 +51,6 @@ pub fn[R] register_migration(p_0~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy
 pub fn[R] schema_fingerprint(options~ : @json.Json) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] sq_lite(filename? : String) -> @Effect.Layer[@Effect.Provided[DatabaseService], @Effect.NoError, RIn]
-
-pub fn[R] to_promise_storage(storage~ : @json.Json, run_promise~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 // Errors
 

@@ -111,8 +111,6 @@ pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient 
 
 pub fn[R] app_config_configuration_profile_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AppConfigConfigurationProfile, @Effect.NoError, R]
 
-pub fn[R : @Aws.HasDeploymentEventSource] app_config_consume_deployment_events(target~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] app_config_create_hosted_configuration_version(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] app_config_create_hosted_configuration_version_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateHostedConfigurationVersionService], @Effect.NoError, RIn]
@@ -194,8 +192,6 @@ pub fn[R : @Aws.HasProviders] app_integrations_application_json(String, @json.Js
 pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] app_integrations_application_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AppIntegrationsApplication]], @Effect.NoError, RIn]
 
 pub fn[R] app_integrations_application_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AppIntegrationsApplication, @Effect.NoError, R]
-
-pub fn[R : @Aws.HasEventSource + @Aws.HasProviders] app_integrations_consume_integration_events(id~ : String, props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] app_integrations_create_data_integration_association(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -465,10 +461,6 @@ pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Al
 
 pub fn[R] b2_bi_capability_ref(String, stack? : String, stage? : String) -> @Effect.Effect[B2BICapability, @Effect.NoError, R]
 
-pub fn[R : @Aws.HasEventSource] b2_bi_consume_acknowledgement_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
-pub fn[R : @Aws.HasEventSource] b2_bi_consume_transformation_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] b2_bi_create_starter_mapping_template(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] b2_bi_create_starter_mapping_template_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateStarterMappingTemplateService], @Effect.NoError, RIn]
@@ -611,8 +603,6 @@ pub fn[A, R] cloud_control_update_resource(@Alchemy.Resource[A], data? : @json.J
 
 pub fn[RIn] cloud_control_update_resource_http() -> @Effect.Layer[@Effect.Provided[@Aws.UpdateResourceService], @Effect.NoError, RIn]
 
-pub fn[R : @Aws.HasEventSource] cloud_formation_consume_stack_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] cloud_formation_describe_stack_drift_detection_status(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] cloud_formation_describe_stack_drift_detection_status_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeStackDriftDetectionStatusService], @Effect.NoError, RIn]
@@ -725,8 +715,6 @@ pub fn[A, R] cloud_hsmv2_restore_backup(@Alchemy.Resource[A], data? : @json.Json
 
 pub fn[RIn] cloud_hsmv2_restore_backup_http() -> @Effect.Layer[@Effect.Provided[@Aws.RestoreBackupService], @Effect.NoError, RIn]
 
-pub fn[R : @Aws.HasEventSource] code_artifact_consume_package_version_state_changes(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] code_artifact_copy_package_versions(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] code_artifact_copy_package_versions_http() -> @Effect.Layer[@Effect.Provided[@Aws.CopyPackageVersionsService], @Effect.NoError, RIn]
@@ -834,8 +822,6 @@ pub fn[RIn] code_build_batch_get_reports_http() -> @Effect.Layer[@Effect.Provide
 pub fn[A, R] code_build_batch_get_sandboxes(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] code_build_batch_get_sandboxes_http() -> @Effect.Layer[@Effect.Provided[@Aws.BatchGetSandboxesService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasEventSource] code_build_consume_build_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] code_build_delete_build_batch(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -1025,8 +1011,6 @@ pub fn[A, R] code_deploy_batch_get_deployments(@Alchemy.Resource[A], data? : @js
 
 pub fn[RIn] code_deploy_batch_get_deployments_http() -> @Effect.Layer[@Effect.Provided[@Aws.BatchGetDeploymentsService], @Effect.NoError, RIn]
 
-pub fn[R : @Aws.HasEventSource] code_deploy_consume_deployment_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] code_deploy_continue_deployment(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] code_deploy_continue_deployment_http() -> @Effect.Layer[@Effect.Provided[@Aws.ContinueDeploymentService], @Effect.NoError, RIn]
@@ -1090,8 +1074,6 @@ pub fn[RIn] code_deploy_stop_deployment_http() -> @Effect.Layer[@Effect.Provided
 pub fn[A, R] code_pipeline_acknowledge_job(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] code_pipeline_acknowledge_job_http() -> @Effect.Layer[@Effect.Provided[@Aws.AcknowledgeJobService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasEventSource] code_pipeline_consume_pipeline_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] code_pipeline_disable_stage_transition(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -1197,8 +1179,6 @@ pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Al
 
 pub fn[R] config_configuration_recorder_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ConfigurationRecorder, @Effect.NoError, R]
 
-pub fn[R : @Aws.HasEventSource] config_consume_config_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] config_delete_resource_config(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] config_delete_resource_config_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteResourceConfigService], @Effect.NoError, RIn]
@@ -1302,8 +1282,6 @@ pub fn[RIn] config_start_config_rules_evaluation_http() -> @Effect.Layer[@Effect
 pub fn[A, R] config_start_resource_evaluation(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] config_start_resource_evaluation_http() -> @Effect.Layer[@Effect.Provided[@Aws.StartResourceEvaluationService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasEventSource] control_tower_consume_lifecycle_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[R : @Aws.HasProviders] control_tower_enabled_baseline(String, baseline_identifier~ : &@Alchemy.StringInput, baseline_version~ : &@Alchemy.StringInput, target_identifier~ : &@Alchemy.StringInput, parameters? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[ControlTowerEnabledBaseline, @Effect.NoError, R]
 
@@ -1420,8 +1398,6 @@ pub fn[R : @Aws.HasProviders] deadline_budget_json(String, @json.Json) -> @Effec
 pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] deadline_budget_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DeadlineBudget]], @Effect.NoError, RIn]
 
 pub fn[R] deadline_budget_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DeadlineBudget, @Effect.NoError, R]
-
-pub fn[R : @Aws.HasEventSource] deadline_consume_farm_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] deadline_create_job(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -1544,8 +1520,6 @@ pub fn[RIn] deadline_update_step_http() -> @Effect.Layer[@Effect.Provided[@Aws.U
 pub fn[A, R] deadline_update_task(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] deadline_update_task_http() -> @Effect.Layer[@Effect.Provided[@Aws.UpdateTaskService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasEventSource] dev_ops_guru_consume_insight_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] dev_ops_guru_delete_insight(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -1674,8 +1648,6 @@ pub fn[R : @Aws.HasProviders] directory_service_conditional_forwarder_json(Strin
 pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] directory_service_conditional_forwarder_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DirectoryServiceConditionalForwarder]], @Effect.NoError, RIn]
 
 pub fn[R] directory_service_conditional_forwarder_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DirectoryServiceConditionalForwarder, @Effect.NoError, R]
-
-pub fn[R : @Aws.HasProviders + @Aws.HasTopicEventSource] directory_service_consume_directory_status(directory~ : @json.Json, topic~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] directory_service_create_computer(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -1911,8 +1883,6 @@ pub fn[A, R] fin_space_update_kx_volume(@Alchemy.Resource[A], data? : @json.Json
 
 pub fn[RIn] fin_space_update_kx_volume_http() -> @Effect.Layer[@Effect.Provided[@Aws.UpdateKxVolumeService], @Effect.NoError, RIn]
 
-pub fn[R : @Aws.HasEventSource] fis_consume_experiment_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[R : @Aws.HasProviders] fis_experiment_template(String, role_arn~ : &@Alchemy.StringInput, actions~ : &@Alchemy.JsonInput, description? : &@Alchemy.StringInput, targets? : &@Alchemy.JsonInput, stop_conditions? : &@Alchemy.JsonInput, log_configuration? : &@Alchemy.JsonInput, experiment_options? : &@Alchemy.JsonInput, experiment_report_configuration? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[FISExperimentTemplate, @Effect.NoError, R]
 
 pub fn[R : @Aws.HasProviders] fis_experiment_template_json(String, @json.Json) -> @Effect.Effect[FISExperimentTemplate, @Effect.NoError, R]
@@ -2145,8 +2115,6 @@ pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient 
 
 pub fn[R] greengrass_v2_component_version_ref(String, stack? : String, stage? : String) -> @Effect.Effect[GreengrassV2ComponentVersion, @Effect.NoError, R]
 
-pub fn[R : @Aws.HasEventSource] greengrass_v2_consume_greengrass_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] greengrass_v2_delete_core_device(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] greengrass_v2_delete_core_device_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteCoreDeviceService], @Effect.NoError, RIn]
@@ -2259,8 +2227,6 @@ pub fn[R : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient + 
 
 pub fn[RIn : @Auth.HasAuthProviders + @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Auth.HasProfileStore + @Crypto.HasSecureRandom] index_state(options? : @json.Json) -> @Effect.Layer[IndexStateOut, @Effect.NoError, RIn]
 
-pub fn[R : @Aws.HasEventSource] internet_monitor_consume_health_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] internet_monitor_get_health_event(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] internet_monitor_get_health_event_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetHealthEventService], @Effect.NoError, RIn]
@@ -2300,8 +2266,6 @@ pub fn[RIn] internet_monitor_start_query_http() -> @Effect.Layer[@Effect.Provide
 pub fn[A, R] internet_monitor_stop_query(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] internet_monitor_stop_query_http() -> @Effect.Layer[@Effect.Provided[@Aws.StopQueryService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasTopicRuleEventSource] io_t_consume_topic_messages(topic_filter~ : String, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] io_t_delete_connection(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -2655,8 +2619,6 @@ pub fn[A, R] io_t_update_thing_shadow(@Alchemy.Resource[A], data? : @json.Json) 
 
 pub fn[RIn] io_t_update_thing_shadow_http() -> @Effect.Layer[@Effect.Provided[@Aws.UpdateThingShadowService], @Effect.NoError, RIn]
 
-pub fn[R : @Aws.HasDestinationEventSource] io_t_wireless_consume_uplinks(destination~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] io_t_wireless_delete_queued_messages(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] io_t_wireless_delete_queued_messages_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteQueuedMessagesService], @Effect.NoError, RIn]
@@ -2771,8 +2733,6 @@ pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Al
 
 pub fn[R] ivs_chat_logging_configuration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[IVSChatLoggingConfiguration, @Effect.NoError, R]
 
-pub fn[R : @Aws.HasRoomMessageReviewEventSource] ivs_chat_on_review_message(room~ : @json.Json, handler~ : @json.Json, props? : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[R : @Aws.HasProviders] ivs_chat_room(String, room_name? : &@Alchemy.StringInput, maximum_message_rate_per_second? : &@Alchemy.NumberInput, maximum_message_length? : &@Alchemy.NumberInput, message_review_handler? : &@Alchemy.JsonInput, logging_configuration_identifiers? : &@Alchemy.StringListInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[IVSChatRoom, @Effect.NoError, R]
 
 pub fn[R : @Aws.HasProviders] ivs_chat_room_json(String, @json.Json) -> @Effect.Effect[IVSChatRoom, @Effect.NoError, R]
@@ -2786,8 +2746,6 @@ pub fn[R] ivs_chat_room_ref(String, stack? : String, stage? : String) -> @Effect
 pub fn[A, R] ivs_chat_send_event(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] ivs_chat_send_event_http() -> @Effect.Layer[@Effect.Provided[@Aws.SendEventService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasEventSource] ivs_consume_stream_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] ivs_get_stream(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -2830,8 +2788,6 @@ pub fn[R] ivs_playback_restriction_policy_ref(String, stack? : String, stage? : 
 pub fn[A, R] ivs_put_metadata(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] ivs_put_metadata_http() -> @Effect.Layer[@Effect.Provided[@Aws.PutMetadataService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasEventSource] ivs_realtime_consume_stage_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] ivs_realtime_create_participant_token(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -3213,8 +3169,6 @@ pub fn[A, R] location_cancel_job(@Alchemy.Resource[A], data? : @json.Json) -> @E
 
 pub fn[RIn] location_cancel_job_http() -> @Effect.Layer[@Effect.Provided[@Aws.CancelJobService], @Effect.NoError, RIn]
 
-pub fn[R : @Aws.HasEventSource] location_consume_tracker_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] location_forecast_geofence_events(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] location_forecast_geofence_events_http() -> @Effect.Layer[@Effect.Provided[@Aws.ForecastGeofenceEventsService], @Effect.NoError, RIn]
@@ -3339,8 +3293,6 @@ pub fn[A, R] location_verify_device_position(@Alchemy.Resource[A], data? : @json
 
 pub fn[RIn] location_verify_device_position_http() -> @Effect.Layer[@Effect.Provided[@Aws.VerifyDevicePositionService], @Effect.NoError, RIn]
 
-pub fn[R : @Aws.HasEventSource] media_connect_consume_flow_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] media_connect_describe_flow(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] media_connect_describe_flow_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeFlowService], @Effect.NoError, RIn]
@@ -3388,8 +3340,6 @@ pub fn[RIn] media_connect_stop_flow_http() -> @Effect.Layer[@Effect.Provided[@Aw
 pub fn[A, R] media_convert_cancel_job(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] media_convert_cancel_job_http() -> @Effect.Layer[@Effect.Provided[@Aws.CancelJobService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasEventSource] media_convert_consume_job_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] media_convert_create_job(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -3462,8 +3412,6 @@ pub fn[R : @Aws.HasProviders] media_live_channel_json(String, @json.Json) -> @Ef
 pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] media_live_channel_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[MediaLiveChannel]], @Effect.NoError, RIn]
 
 pub fn[R] media_live_channel_ref(String, stack? : String, stage? : String) -> @Effect.Effect[MediaLiveChannel, @Effect.NoError, R]
-
-pub fn[R : @Aws.HasEventSource] media_live_consume_channel_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] media_live_delete_schedule(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -3546,8 +3494,6 @@ pub fn[R : @Aws.HasProviders] media_package_v2_channel_json(String, @json.Json) 
 pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] media_package_v2_channel_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[MediaPackageV2Channel]], @Effect.NoError, RIn]
 
 pub fn[R] media_package_v2_channel_ref(String, stack? : String, stage? : String) -> @Effect.Effect[MediaPackageV2Channel, @Effect.NoError, R]
-
-pub fn[R : @Aws.HasEventSource] media_package_v2_consume_harvest_job_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] media_package_v2_create_harvest_job(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -3633,8 +3579,6 @@ pub fn[A, R] media_tailor_update_program(@Alchemy.Resource[A], data? : @json.Jso
 
 pub fn[RIn] media_tailor_update_program_http() -> @Effect.Layer[@Effect.Provided[@Aws.UpdateProgramService], @Effect.NoError, RIn]
 
-pub fn[R : @Aws.HasEventSource] medical_imaging_consume_imaging_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] medical_imaging_copy_image_set(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] medical_imaging_copy_image_set_http() -> @Effect.Layer[@Effect.Provided[@Aws.CopyImageSetService], @Effect.NoError, RIn]
@@ -3712,8 +3656,6 @@ pub fn[A, R] mwaa_invoke_rest_api(@Alchemy.Resource[A], data? : @json.Json) -> @
 pub fn[RIn] mwaa_invoke_rest_api_http() -> @Effect.Layer[@Effect.Provided[@Aws.InvokeRestApiService], @Effect.NoError, RIn]
 
 pub fn mwaa_is_mwaa_environment_operation_failed(@Alchemy.AlchemyError) -> Bool
-
-pub fn[R : @Aws.HasEventSource] mwaa_serverless_consume_workflow_run_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] mwaa_serverless_get_task_instance(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -3804,8 +3746,6 @@ pub fn[RIn] omics_batch_delete_read_set_http() -> @Effect.Layer[@Effect.Provided
 pub fn[A, R] omics_cancel_run(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] omics_cancel_run_http() -> @Effect.Layer[@Effect.Provided[@Aws.CancelRunService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasEventSource] omics_consume_run_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] omics_delete_reference(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -3978,8 +3918,6 @@ pub fn[R] organizations_account_ref(String, stack? : String, stage? : String) ->
 pub fn[A, R] organizations_cancel_handshake(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] organizations_cancel_handshake_http() -> @Effect.Layer[@Effect.Provided[@Aws.CancelHandshakeService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasEventSource] organizations_consume_organizations_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] organizations_decline_handshake(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -4289,8 +4227,6 @@ pub fn[A, R] resource_groups_cancel_tag_sync_task(@Alchemy.Resource[A], data? : 
 
 pub fn[RIn] resource_groups_cancel_tag_sync_task_http() -> @Effect.Layer[@Effect.Provided[@Aws.CancelTagSyncTaskService], @Effect.NoError, RIn]
 
-pub fn[R : @Aws.HasEventSource] resource_groups_consume_group_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] resource_groups_get_account_settings(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] resource_groups_get_account_settings_http() -> @Effect.Layer[@Effect.Provided[@Aws.GetAccountSettingsService], @Effect.NoError, RIn]
@@ -4370,8 +4306,6 @@ pub fn[R : @Aws.HasProviders] rum_resource_policy_json(String, @json.Json) -> @E
 pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] rum_resource_policy_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[RUMResourcePolicy]], @Effect.NoError, RIn]
 
 pub fn[R] rum_resource_policy_ref(String, stack? : String, stage? : String) -> @Effect.Effect[RUMResourcePolicy, @Effect.NoError, R]
-
-pub fn[R : @Aws.HasEventSource] schemas_consume_schema_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] schemas_describe_code_binding(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -4771,10 +4705,6 @@ pub fn[R] step_functions_asl_all(branches~ : @json.Json) -> @Effect.Effect[@json
 
 pub fn[R] step_functions_asl_and(conditions~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] step_functions_asl_catch_all(handler~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] step_functions_asl_catch_tag(tag~ : @json.Json, handler~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
 pub fn[R] step_functions_asl_compile_program(program~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] step_functions_asl_eq(left~ : @json.Json, right~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
@@ -4782,10 +4712,6 @@ pub fn[R] step_functions_asl_eq(left~ : @json.Json, right~ : @json.Json) -> @Eff
 pub fn[R] step_functions_asl_errors() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] step_functions_asl_fail(error~ : @json.Json, cause? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] step_functions_asl_for_each(items~ : @json.Json, body~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] step_functions_asl_gen(body~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] step_functions_asl_gt(left~ : @json.Json, right~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -4843,8 +4769,6 @@ pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient 
 
 pub fn[R] synthetics_canary_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SyntheticsCanary, @Effect.NoError, R]
 
-pub fn[R : @Aws.HasEventSource] synthetics_consume_canary_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] synthetics_describe_canaries_last_run(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] synthetics_describe_canaries_last_run_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeCanariesLastRunService], @Effect.NoError, RIn]
@@ -4882,8 +4806,6 @@ pub fn[RIn] x_ray_batch_get_traces_http() -> @Effect.Layer[@Effect.Provided[@Aws
 pub fn[A, R] x_ray_cancel_trace_retrieval(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] x_ray_cancel_trace_retrieval_http() -> @Effect.Layer[@Effect.Provided[@Aws.CancelTraceRetrievalService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasEventSource] x_ray_consume_insight_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] x_ray_get_insight(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 

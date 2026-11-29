@@ -118,9 +118,13 @@ pub fn[R : HasPoolHost + HasProviders] durable_object(id~ : @json.Json, props~ :
 
 pub fn[R] durable_object_make_namespace(name~ : String, target? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[RIn] durable_object_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+pub fn[RIn] durable_object_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[DurableObjectResource]], @Effect.NoError, RIn]
 
-pub fn[R] durable_object_resource() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R : HasProviders] durable_object_resource(String, main_~ : &@Alchemy.StringInput, handler? : &@Alchemy.StringInput, is_external? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[DurableObjectResource, @Effect.NoError, R]
+
+pub fn[R : HasProviders] durable_object_resource_json(String, @json.Json) -> @Effect.Effect[DurableObjectResource, @Effect.NoError, R]
+
+pub fn[R] durable_object_resource_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DurableObjectResource, @Effect.NoError, R]
 
 pub fn[R] durable_object_state_alarm_action() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -247,6 +251,18 @@ pub type CredentialsS3Service
 
 #external
 pub type CredentialsService
+
+#external
+pub type DurableObjectResource
+pub fn DurableObjectResource::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn DurableObjectResource::endpoint(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DurableObjectResource::fqn(Self) -> String
+pub fn DurableObjectResource::logical_id(Self) -> String
+pub fn DurableObjectResource::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn DurableObjectResource::namespace_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DurableObjectResource::pool(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn DurableObjectResource::props_json(Self) -> @json.Json
+pub fn DurableObjectResource::token(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
 
 #external
 pub type Namespace

@@ -156,8 +156,6 @@ pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials +
 
 pub fn[R] ai_security_settings_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AISecuritySettings, @Effect.NoError, R]
 
-pub fn[R] ai_try_ai_search(fn_~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
 pub fn[R] analytics_engine_dataset(name~ : String, props? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] analytics_engine_is_dataset(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]

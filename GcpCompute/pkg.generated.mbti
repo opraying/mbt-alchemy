@@ -131,8 +131,6 @@ pub fn[RIn : @Gcp.HasCredentials + @Gcp.HasGcpEnvironment + @Http.HasHttpClient 
 
 pub fn[R] cloud_deploy_target_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CloudDeployTarget, @Effect.NoError, R]
 
-pub fn[R : @Gcp.HasScheduleEventSource] cloud_scheduler_consume_schedule(id~ : String, props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn cloud_scheduler_is_job_state_failed(@Alchemy.AlchemyError) -> Bool
 
 pub fn[R : @Gcp.HasProviders] cloud_scheduler_job(String, schedule~ : &@Alchemy.StringInput, job_id? : &@Alchemy.StringInput, location? : &@Alchemy.StringInput, time_zone? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, attempt_deadline? : &@Alchemy.StringInput, retry_config? : &@Alchemy.JsonInput, http_target? : &@Alchemy.JsonInput, pubsub_target? : &@Alchemy.JsonInput, app_engine_http_target? : &@Alchemy.JsonInput, paused? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[CloudSchedulerJob, @Effect.NoError, R]

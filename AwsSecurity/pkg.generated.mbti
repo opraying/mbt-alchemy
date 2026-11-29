@@ -46,8 +46,6 @@ pub fn[A, R] access_analyzer_check_no_public_access(@Alchemy.Resource[A], data? 
 
 pub fn[RIn] access_analyzer_check_no_public_access_http() -> @Effect.Layer[@Effect.Provided[@Aws.CheckNoPublicAccessService], @Effect.NoError, RIn]
 
-pub fn[R : @Aws.HasEventSource] access_analyzer_consume_findings(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] access_analyzer_create_access_preview(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] access_analyzer_create_access_preview_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateAccessPreviewService], @Effect.NoError, RIn]
@@ -148,8 +146,6 @@ pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] acm_certificate_validati
 
 pub fn[R] acm_certificate_validation_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ACMCertificateValidation, @Effect.NoError, R]
 
-pub fn[R : @Aws.HasEventSource] acm_consume_expiry_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] acm_describe_certificate(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] acm_describe_certificate_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeCertificateService], @Effect.NoError, RIn]
@@ -205,8 +201,6 @@ pub fn[R] acmpca_certificate_authority_policy_ref(String, stack? : String, stage
 pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] acmpca_certificate_authority_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ACMPCACertificateAuthority]], @Effect.NoError, RIn]
 
 pub fn[R] acmpca_certificate_authority_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ACMPCACertificateAuthority, @Effect.NoError, R]
-
-pub fn[R : @Aws.HasEventSource] acmpca_consume_certificate_authority_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] acmpca_create_certificate_authority_audit_report(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -453,16 +447,6 @@ pub fn[R : @Aws.HasProviders] cognito_managed_login_branding_json(String, @json.
 pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] cognito_managed_login_branding_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[CognitoManagedLoginBranding]], @Effect.NoError, RIn]
 
 pub fn[R] cognito_managed_login_branding_ref(String, stack? : String, stage? : String) -> @Effect.Effect[CognitoManagedLoginBranding, @Effect.NoError, R]
-
-pub fn[R : @Aws.HasUserPoolTriggerEventSource] cognito_on_custom_message(user_pool~ : @json.Json, handler~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
-pub fn[R : @Aws.HasUserPoolTriggerEventSource] cognito_on_post_confirmation(user_pool~ : @json.Json, handler~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
-pub fn[R : @Aws.HasUserPoolTriggerEventSource] cognito_on_pre_sign_up(user_pool~ : @json.Json, handler~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
-pub fn[R : @Aws.HasUserPoolTriggerEventSource] cognito_on_pre_token_generation(user_pool~ : @json.Json, handler~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
-pub fn[R : @Aws.HasUserPoolTriggerEventSource] cognito_on_user_pool_trigger(user_pool~ : @json.Json, props~ : @json.Json, handler~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[R : @Aws.HasProviders] cognito_resource_server(String, user_pool_id~ : &@Alchemy.StringInput, identifier? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, scopes? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[CognitoResourceServer, @Effect.NoError, R]
 
@@ -773,8 +757,6 @@ pub fn[RIn] guard_duty_accept_administrator_invitation_http() -> @Effect.Layer[@
 pub fn[A, R] guard_duty_archive_findings(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] guard_duty_archive_findings_http() -> @Effect.Layer[@Effect.Provided[@Aws.ArchiveFindingsService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasEventSource] guard_duty_consume_findings(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] guard_duty_create_investigation(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -1132,8 +1114,6 @@ pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Al
 
 pub fn[R] inspector2_cis_scan_configuration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Inspector2CisScanConfiguration, @Effect.NoError, R]
 
-pub fn[R : @Aws.HasEventSource] inspector2_consume_findings(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] inspector2_create_findings_report(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] inspector2_create_findings_report_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateFindingsReportService], @Effect.NoError, RIn]
@@ -1321,8 +1301,6 @@ pub fn[R : @Aws.HasProviders] macie2_classification_job_json(String, @json.Json)
 pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] macie2_classification_job_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Macie2ClassificationJob]], @Effect.NoError, RIn]
 
 pub fn[R] macie2_classification_job_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Macie2ClassificationJob, @Effect.NoError, R]
-
-pub fn[R : @Aws.HasEventSource] macie2_consume_findings(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] macie2_create_invitations(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -1794,10 +1772,6 @@ pub fn[A, R] security_hub_batch_update_standards_control_associations(@Alchemy.R
 
 pub fn[RIn] security_hub_batch_update_standards_control_associations_http() -> @Effect.Layer[@Effect.Provided[@Aws.BatchUpdateStandardsControlAssociationsService], @Effect.NoError, RIn]
 
-pub fn[R : @Aws.HasEventSource] security_hub_consume_custom_actions(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
-pub fn[R : @Aws.HasEventSource] security_hub_consume_findings(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] security_hub_create_members(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] security_hub_create_members_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateMembersService], @Effect.NoError, RIn]
@@ -2028,8 +2002,6 @@ pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Al
 
 pub fn[R] security_lake_subscriber_ref(String, stack? : String, stage? : String) -> @Effect.Effect[SecurityLakeSubscriber, @Effect.NoError, R]
 
-pub fn[R : @Aws.HasEventSource] shield_consume_attack_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] shield_describe_attack(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] shield_describe_attack_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeAttackService], @Effect.NoError, RIn]
@@ -2077,8 +2049,6 @@ pub fn[R : @Aws.HasProviders] shield_subscription_json(String, @json.Json) -> @E
 pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] shield_subscription_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ShieldSubscription]], @Effect.NoError, RIn]
 
 pub fn[R] shield_subscription_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ShieldSubscription, @Effect.NoError, R]
-
-pub fn[R : @Aws.HasEventSource] signer_consume_signing_job_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] signer_describe_signing_job(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 

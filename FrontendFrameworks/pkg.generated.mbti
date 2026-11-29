@@ -81,10 +81,6 @@ pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] astro_source_build_in_chil
 
 pub fn astro_source_is_source_provider_error(@Alchemy.AlchemyError) -> Bool
 
-pub fn[R] aws_lambda_to_buffered_lambda_handler(fetch_handler~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] aws_lambda_to_lambda_handler(fetch_handler~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
 pub fn[R] aws_lambda_to_request(event~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] core_apply_deploy_target_finish(target? : @json.Json, output~ : @json.Json, context~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
@@ -140,8 +136,6 @@ pub fn[R : @FileSystem.HasFileSystem] core_read_build_output(path~ : String) -> 
 pub fn[R : @FileSystem.HasFileSystem] core_read_server_modules_from_disk(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] core_relative_client_dir_expression(from_file~ : String, client_directory~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
-
-pub fn[R] core_resolve_deploy_target(root~ : String, input~ : @json.Json, config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] core_resolve_deploy_target_entry(target? : @json.Json, context~ : @json.Json) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
 
@@ -476,8 +470,6 @@ pub fn[R] solidstart_preset_conflict_message(user_preset~ : String, target_prese
 pub fn[R : @FileSystem.HasFileSystem] solidstart_read_nitro_output(dirs~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] solidstart_resolve_nitro_config(input~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] solidstart_resolve_nitro_output_dirs(config~ : @json.Json, root~ : String, resolve~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] solidstart_server_entry_name() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 

@@ -78,8 +78,6 @@ pub fn[R] backfill_relay_fanout() -> @Effect.Effect[@json.Json, @Alchemy.Alchemy
 
 pub fn[R] backfill_route_commit(source~ : @json.Json, targets~ : ArrayView[String], routed? : @json.Json, before~ : Double, after~ : Double, deliveries~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] backfill_route_rows(replay~ : @json.Json, id~ : String, targets~ : ArrayView[String], target~ : String, rows~ : @json.Json, seq_of~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
 pub fn[R] backfill_same_plan(a~ : @json.Json, b~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
 
 pub fn[R] backfill_source_of_path(path~ : String) -> @Effect.Effect[String?, @Alchemy.AlchemyError, R]
@@ -125,8 +123,6 @@ pub fn[RIn] durable_objects_make_platform(host~ : @json.Json) -> @Effect.Layer[@
 pub fn[R] durable_objects_multiplexed_name(model~ : String, name~ : String, key~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
 
 pub fn[R] durable_objects_parse_multiplexed_name(name~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] durable_objects_plans_of(targets~ : ArrayView[String], plan_of~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] durable_objects_run_class(keys~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
 
@@ -232,8 +228,6 @@ pub fn[R] projection_make(name~ : @json.Json, definition~ : @json.Json, annotati
 
 pub fn[R] query(name~ : @json.Json, definition~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] query_host(query~ : @json.Json, implementation~ : @json.Json, model~ : @json.Json, caught_up_of~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
 pub fn[R] query_make(name~ : @json.Json, definition~ : @json.Json, annotations? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] query_receipts_of(at_least? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
@@ -330,11 +324,11 @@ pub fn[R] view_make(name~ : @json.Json, definition~ : @json.Json, annotations? :
 
 pub fn[R] watch_refuse(rpc~ : @json.Json, error~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] watch_serve_socket(subscription? : @json.Json, push? : @json.Json, changes~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R] watch_serve_socket(subscription? : @json.Json, changes~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] watch_stream_push(kernel~ : @json.Json, stream~ : @json.Json, validator_of? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R] watch_stream_push(kernel~ : @json.Json, stream~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] watch_view_push(kernel~ : @json.Json, view_~ : @json.Json, validator_of? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R] watch_view_push(kernel~ : @json.Json, view_~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 // Errors
 

@@ -314,4 +314,9 @@ async test "evaluate_available_json, internal tags, instance id, and built-in re
   let kp_cls = @Async.wait(@Alchemy.key_pair_resource())
   assert_eq(r_cls.type_name(), "Alchemy.Random")
   assert_eq(kp_cls.type_name(), "Alchemy.KeyPair")
+  let empty_cols = @Alchemy.ProviderCollection::empty()
+  let missing : @Alchemy.ProviderService[Json]? = empty_cols.get_provider(
+    "Cloudflare.Missing",
+  )
+  assert_true(missing is None)
 }

@@ -90,4 +90,10 @@ else
   echo "==> 12. public API diff skipped (no baseline at $baseline; set API_BASELINE_DIR)"
 fi
 
+cc_script="$(cd ../.. && pwd)/mbt-platforms/scripts/check-callability.mjs"
+if [[ -f "$cc_script" ]]; then
+  echo "==> 13. .mbti API callability ratchet ($cc_script)"
+  node "$cc_script" --repo mbt-alchemy
+fi
+
 echo "ci: ok"

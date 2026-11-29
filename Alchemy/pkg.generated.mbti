@@ -142,6 +142,8 @@ pub fn[P] some_props_are_different(P, P, ArrayView[String]) -> Bool
 
 pub fn[E, R : HasStack] stack() -> @Effect.Effect[StackSpec, E, R]
 
+pub fn[P] stack_env() -> @Effect.Effect[StackEnv[P], @Effect.NoError, StackEnv[P]]
+
 pub fn[R : HasStack] stack_name() -> @Effect.Effect[String, @Effect.NoError, R]
 
 pub fn[A, R] stack_ref(String, stage? : String) -> @Effect.Effect[Output[A, @Effect.NoEnv], @Effect.NoError, R]
@@ -159,6 +161,8 @@ pub fn[T] strip_unowned(T) -> T
 pub fn[T] strip_unresolved(T) -> T
 
 pub fn to_fqn(NamespaceNode?, String) -> String
+
+pub fn[A, R] with_env() -> @Effect.Effect[With[A, R], @Effect.NoError, With[A, R]]
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -323,6 +327,7 @@ pub impl[Req] StringMapInput for Output[Map[String, String], Req]
 
 #external
 pub type ProviderCollection
+pub fn ProviderCollection::empty() -> Self
 pub fn[A] ProviderCollection::get_provider(Self, String) -> ProviderService[A]?
 
 #derive(Eq, @debug.Debug)

@@ -163,9 +163,13 @@ pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] resolve_docker_build_paths
 
 pub fn[R : @FileSystem.HasFileSystem + @Path.HasPath] select_docker_build_context(source~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] service() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R : HasProviders] service(String, main_? : &@Alchemy.StringInput, image? : &@Alchemy.JsonInput, is_external? : &@Alchemy.BoolInput, name? : &@Alchemy.StringInput, context? : &@Alchemy.JsonInput, command? : &@Alchemy.StringListInput, args? : &@Alchemy.StringListInput, environment? : &@Alchemy.JsonInput, env? : &@Alchemy.JsonInput, networks? : &@Alchemy.JsonInput, ports? : &@Alchemy.JsonInput, endpoint_mode? : &@Alchemy.StringInput, replicas? : &@Alchemy.NumberInput, placement? : &@Alchemy.JsonInput, constraints? : &@Alchemy.StringListInput, update_config? : &@Alchemy.JsonInput, rollback_config? : &@Alchemy.JsonInput, restart_policy? : &@Alchemy.JsonInput, healthcheck? : &@Alchemy.JsonInput, stop_grace_period? : &@Alchemy.StringInput, volumes? : &@Alchemy.JsonInput, secrets? : &@Alchemy.JsonInput, configs? : &@Alchemy.JsonInput, read_only_root_fs? : &@Alchemy.BoolInput, labels? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[Service, @Effect.NoError, R]
 
-pub fn[RIn : @Alchemy.HasAlchemyContext + HasDocker + @FileSystem.HasFileSystem + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] service_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+pub fn[R : HasProviders] service_json(String, @json.Json) -> @Effect.Effect[Service, @Effect.NoError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + HasDocker + @FileSystem.HasFileSystem + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] service_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Service]], @Effect.NoError, RIn]
+
+pub fn[R] service_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Service, @Effect.NoError, R]
 
 pub fn[R] start_command(plan~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -278,6 +282,25 @@ pub fn RemoteImage::props_json(Self) -> @json.Json
 pub fn RemoteImage::repo_digest(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
 pub fn RemoteImage::source_image_id(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
 pub fn RemoteImage::tag(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Service
+pub fn Service::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Service::code(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Service::context(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Service::created_at(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Service::endpoint_mode(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Service::fqn(Self) -> String
+pub fn Service::id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Service::image(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Service::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn Service::logical_id(Self) -> String
+pub fn Service::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Service::networks(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn Service::ports(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Service::props_json(Self) -> @json.Json
+pub fn Service::replicas(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Service::updated_at(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
 
 #external
 pub type Swarm

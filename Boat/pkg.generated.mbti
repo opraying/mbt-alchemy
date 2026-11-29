@@ -44,8 +44,6 @@ pub fn[A, R] connect_sandbox(@Alchemy.Resource[A], data? : @json.Json) -> @Effec
 
 pub fn[RIn] connect_sandbox_http() -> @Effect.Layer[@Effect.Provided[ConnectSandboxService], @Effect.NoError, RIn]
 
-pub fn[R : HasSandboxEvents] consume_sandbox_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] create_sandbox(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] create_sandbox_http() -> @Effect.Layer[@Effect.Provided[CreateSandboxService], @Effect.NoError, RIn]
@@ -86,7 +84,7 @@ pub fn[RIn : @Auth.HasAuthProviders + @Process.HasChildProcessSpawner + @FileSys
 
 pub fn[R : HasCredentials + @Http.HasHttpClient] revoke_api_key(api_key_id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
-pub fn[R] sandbox() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R : HasProviders] sandbox(String, name? : &@Alchemy.StringInput, type_? : &@Alchemy.StringInput, auto_stop? : &@Alchemy.JsonInput, env? : &@Alchemy.JsonInput, environment? : &@Alchemy.JsonInput, no_env? : &@Alchemy.BoolInput, snapshots? : &@Alchemy.BoolInput, monitoring? : &@Alchemy.BoolInput, setup_script? : &@Alchemy.StringInput, snapshot? : &@Alchemy.JsonInput, labels? : &@Alchemy.StringMapInput, subdomain? : &@Alchemy.StringInput, main_? : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, public_? : &@Alchemy.BoolInput, handler? : &@Alchemy.StringInput, build? : &@Alchemy.JsonInput, visibility? : &@Alchemy.StringInput, is_external? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[Sandbox, @Effect.NoError, R]
 
 pub fn[RIn] sandbox_events_live() -> @Effect.Layer[@Effect.Provided[SandboxEventsService], @Effect.NoError, RIn]
 
@@ -94,7 +92,11 @@ pub fn[R] sandbox_events_path(props~ : @json.Json) -> @Effect.Effect[String, @Al
 
 pub fn[R] sandbox_events_secret_env_name(path~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
 
-pub fn[RIn : HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] sandbox_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+pub fn[R : HasProviders] sandbox_json(String, @json.Json) -> @Effect.Effect[Sandbox, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] sandbox_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Sandbox]], @Effect.NoError, RIn]
+
+pub fn[R] sandbox_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Sandbox, @Effect.NoError, R]
 
 pub fn[R : HasProviders] snapshot(String, run~ : &@Alchemy.StringListInput, from? : &@Alchemy.JsonInput, env? : &@Alchemy.StringMapInput, cwd? : &@Alchemy.StringInput, type_? : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Snapshot, @Effect.NoError, R]
 
@@ -184,6 +186,31 @@ pub impl @Auth.HasProfileStore for Providers
 pub impl HasCredentials for Providers
 pub impl HasProviders for Providers
 pub impl @Http.HasHttpClient for Providers
+
+#external
+pub type Sandbox
+pub fn Sandbox::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Sandbox::environment(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Sandbox::environment_version(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Sandbox::fqn(Self) -> String
+pub fn Sandbox::labels(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+pub fn Sandbox::logical_id(Self) -> String
+pub fn Sandbox::machine_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Sandbox::memory_gb(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Sandbox::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Sandbox::org(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Sandbox::program(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Sandbox::props_json(Self) -> @json.Json
+pub fn Sandbox::sandbox_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Sandbox::setup_status(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Sandbox::state(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Sandbox::subdomain(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Sandbox::ttl_seconds(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Sandbox::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Sandbox::url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Sandbox::url_token(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Sandbox::vcpu(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Sandbox::visibility(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
 
 #external
 pub type SandboxEventsService

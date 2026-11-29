@@ -73,8 +73,6 @@ pub fn[R] alchemist_state_store() -> @Effect.Effect[@json.Json, @Alchemy.Alchemy
 
 pub fn[R : @Auth.HasAuthProviders + @Process.HasChildProcessSpawner + @Auth.HasProfileStore] alchemist_state_store_scope(name? : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R : @Cloudflare.HasNotificationEventSource] alerting_consume_notifications(policy~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[R : @Cloudflare.HasProviders] alerting_custom_alert(String, query~ : &@Alchemy.StringInput, trigger~ : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, description? : &@Alchemy.StringInput, every? : &@Alchemy.StringInput, mechanisms? : &@Alchemy.JsonInput, alert_interval? : &@Alchemy.StringInput, enabled? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[AlertingCustomAlert, @Effect.NoError, R]
 
 pub fn[R : @Cloudflare.HasProviders] alerting_custom_alert_json(String, @json.Json) -> @Effect.Effect[AlertingCustomAlert, @Effect.NoError, R]
@@ -229,7 +227,7 @@ pub fn[R] bridge_decode_rpc_byte_stream(bytes~ : @json.Json, encoding~ : String)
 
 pub fn[R] bridge_decode_rpc_response_stream(bytes~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] bridge_decode_rpc_result(value~ : @json.Json, revive? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R] bridge_decode_rpc_result(value~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] bridge_decode_rpc_value(value~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -503,8 +501,6 @@ pub fn[R] index_container_env_preamble(props~ : @json.Json) -> @Effect.Effect[St
 
 pub fn[R : @Cloudflare.HasContainersContainerProvider] index_container_json(String, @json.Json) -> @Effect.Effect[IndexContainer, @Effect.NoError, R]
 
-pub fn[R] index_container_platform() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
 pub fn[RIn : @Alchemy.HasAlchemyContext + @Alchemy.HasArtifacts + @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Docker.HasDocker + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] index_container_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[IndexContainer]], @Effect.NoError, RIn]
 
 pub fn[R] index_container_ref(String, stack? : String, stage? : String) -> @Effect.Effect[IndexContainer, @Effect.NoError, R]
@@ -514,8 +510,6 @@ pub fn[R] index_container_type_id() -> @Effect.Effect[@json.Json, @Alchemy.Alche
 pub fn[R] index_content_type_for_module(file_path~ : String, type_? : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
 
 pub fn[R : @Alchemy.HasResourceContext + @Alchemy.HasStack + @Alchemy.HasStage] index_create_container_application_name(id~ : String, name? : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
-
-pub fn[R] index_cron(expression~ : String, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] index_cron_event_source_live() -> @Effect.Layer[@Effect.Provided[@Cloudflare.CronEventSourceService], @Effect.NoError, RIn]
 
@@ -717,7 +711,7 @@ pub fn[RIn : @Alchemy.HasAlchemyContext + @CloudflareRuntime.HasAnalyticsEngine 
 
 pub fn[R] index_make_container_env(props~ : @json.Json, account_id~ : String, bindings? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] index_make_entrypoint_exports(call? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R] index_make_entrypoint_exports() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] index_make_event_lifetime(scope~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -737,7 +731,7 @@ pub fn[R] index_min_cloudflare_tracing_date() -> @Effect.Effect[@json.Json, @Alc
 
 pub fn[R] index_normalize_state_domains(domains? : @json.Json) -> @Effect.Effect[Array[String], @Alchemy.AlchemyError, R]
 
-pub fn[R] index_normalize_transferred_from(value? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R] index_normalize_transferred_from() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R : @Cloudflare.HasProviders] index_observability_destination(String, url~ : &@Alchemy.StringInput, logpush_dataset~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, headers? : &@Alchemy.JsonInput, enabled? : &@Alchemy.BoolInput, skip_preflight_check? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[IndexObservabilityDestination, @Effect.NoError, R]
 
@@ -794,8 +788,6 @@ pub fn[R] index_retry_for_container_application_readiness(operation~ : String, a
 pub fn[R] index_rpc_durable_object() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] index_rpc_worker() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] index_run_in_background(effect~ : @json.Json, register~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[R] index_schedule_event(id~ : String, run_at~ : @json.Json, payload~ : @json.Json, repeat_ms? : Double) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
@@ -899,8 +891,6 @@ pub fn[R : @Cloudflare.HasProviders] index_workflow_resource_json(String, @json.
 
 pub fn[R] index_workflow_resource_ref(String, stack? : String, stage? : String) -> @Effect.Effect[IndexWorkflowResource, @Effect.NoError, R]
 
-pub fn[R : @Cloudflare.HasStreamEventSource] k2_consume_stream_records(stream~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[R] k2_default_max_records() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn k2_is_k2_schema_error(@Alchemy.AlchemyError) -> Bool
@@ -960,8 +950,6 @@ pub fn[RIn : @Cloudflare.HasCredentials + @Http.HasHttpClient] k2_write_stream_l
 pub fn[R] local_account_id() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] local_account_id_2() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] local_gateway_dispatch_by_mode(resource_id~ : @json.Json, http_client~ : @json.Json, make_native~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] local_gateway_gateway_name(prefix~ : String, id~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
 

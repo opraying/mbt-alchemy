@@ -96,14 +96,6 @@ pub fn[R] migrations_table_columns(executor~ : @json.Json, table~ : String, sche
 
 pub fn[R] migrations_timestamp_prefix_millis(name~ : String) -> @Effect.Effect[Double?, @Alchemy.AlchemyError, R]
 
-pub fn[R] migrations_with_my_sql_connection(config~ : @json.Json, use_~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] migrations_with_my_sql_executor(config~ : @json.Json, use_~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] migrations_with_pg_client(config~ : @json.Json, use_~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] migrations_with_pg_executor(config~ : @json.Json, use_~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
 pub fn[R] my_sql(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] my_sql_driver_import_my_sql() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]

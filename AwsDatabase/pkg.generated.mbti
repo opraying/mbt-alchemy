@@ -71,8 +71,6 @@ pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Al
 
 pub fn[R] dax_subnet_group_ref(String, stack? : String, stage? : String) -> @Effect.Effect[DAXSubnetGroup, @Effect.NoError, R]
 
-pub fn[R : @Aws.HasEventSource] dms_consume_replication_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] dms_describe_connections(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] dms_describe_connections_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeConnectionsService], @Effect.NoError, RIn]
@@ -178,8 +176,6 @@ pub fn[A, R] doc_db_connect(@Alchemy.Resource[A], data? : @json.Json) -> @Effect
 pub fn[R] doc_db_connect_env_prefix(logical_id~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] doc_db_connect_http() -> @Effect.Layer[@Effect.Provided[@Aws.ConnectService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasClusterEventSource] doc_db_consume_cluster_changes(cluster~ : @json.Json, props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] doc_db_copy_db_cluster_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -371,8 +367,6 @@ pub fn[A, R] elasti_cache_connect_replication_group(@Alchemy.Resource[A], data? 
 
 pub fn[RIn] elasti_cache_connect_replication_group_http() -> @Effect.Layer[@Effect.Provided[@Aws.ConnectReplicationGroupService], @Effect.NoError, RIn]
 
-pub fn[R : @Aws.HasEventSource] elasti_cache_consume_cache_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] elasti_cache_copy_serverless_cache_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] elasti_cache_copy_serverless_cache_snapshot_http() -> @Effect.Layer[@Effect.Provided[@Aws.CopyServerlessCacheSnapshotService], @Effect.NoError, RIn]
@@ -554,8 +548,6 @@ pub fn[R] memory_db_user_ref(String, stack? : String, stage? : String) -> @Effec
 pub fn[A, R] neptune_apply_pending_maintenance_action(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] neptune_apply_pending_maintenance_action_http() -> @Effect.Layer[@Effect.Provided[@Aws.ApplyPendingMaintenanceActionService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasEventSource] neptune_consume_neptune_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] neptune_copy_db_cluster_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -854,8 +846,6 @@ pub fn[A, R] redshift_serverless_connect(@Alchemy.Resource[A], data? : @json.Jso
 pub fn[R] redshift_serverless_connect_env_prefix(logical_id~ : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] redshift_serverless_connect_http() -> @Effect.Layer[@Effect.Provided[@Aws.ConnectService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasEventSource] redshift_serverless_consume_redshift_serverless_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] redshift_serverless_convert_recovery_point_to_snapshot(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 

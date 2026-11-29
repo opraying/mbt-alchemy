@@ -28,8 +28,6 @@ pub fn[R] containers_container_env_preamble(props~ : @json.Json) -> @Effect.Effe
 
 pub fn[R : HasContainersContainerProvider] containers_container_json(String, @json.Json) -> @Effect.Effect[ContainersContainer, @Effect.NoError, R]
 
-pub fn[R] containers_container_platform() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
 pub fn[RIn : @Alchemy.HasAlchemyContext + @Alchemy.HasArtifacts + HasCloudflareEnvironment + HasCredentials + @Docker.HasDocker + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] containers_container_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[ContainersContainer]], @Effect.NoError, RIn]
 
 pub fn[R] containers_container_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ContainersContainer, @Effect.NoError, R]
@@ -138,6 +136,8 @@ pub fn[RIn : HasCloudflareEnvironment + HasCredentials + @Http.HasHttpClient + @
 
 pub fn[RIn : @Alchemy.HasStack + @Alchemy.HasStage] hyperdrive_provider_local() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[HyperdriveConnection]], @Effect.NoError, RIn]
 
+pub fn install_cf_worker_export(CfWorkerFetchHandler, global_key? : String) -> Unit
+
 pub fn is_edge_session_error(@Alchemy.AlchemyError) -> Bool
 
 pub fn[R] is_images(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
@@ -206,6 +206,10 @@ pub fn[RIn] kv_write_namespace_http() -> @Effect.Layer[@Effect.Provided[WriteNam
 
 pub fn[RIn : HasCloudflareEnvironment + HasCredentials + @Http.HasHttpClient] kv_write_namespace_local() -> @Effect.Layer[@Effect.Provided[WriteNamespaceService], @Effect.NoError, RIn]
 
+pub fn make_cf_fetch_handler((CfWorkerRequest, CfWorkerEnv) -> @Effect.Effect[CfWorkerResponse, @Effect.NoError, @Effect.NoEnv]) -> CfWorkerFetchHandler
+
+pub fn make_cf_worker_module(on_fetch~ : (CfWorkerRequest, CfWorkerEnv, CfExecutionContext) -> @Effect.Effect[CfWorkerResponse, @Effect.NoError, @Effect.NoEnv], on_scheduled? : (CfScheduledController, CfWorkerEnv, CfExecutionContext) -> @Effect.Effect[Unit, @Effect.NoError, @Effect.NoEnv], on_queue? : (CfMessageBatch, CfWorkerEnv, CfExecutionContext) -> @Effect.Effect[Unit, @Effect.NoError, @Effect.NoEnv]) -> CfWorkerFetchHandler
+
 pub fn[R : HasProviders] pages_deployment(String, project_name~ : &@Alchemy.StringInput, branch? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[PagesDeployment, @Effect.NoError, R]
 
 pub fn[R : HasProviders] pages_deployment_json(String, @json.Json) -> @Effect.Effect[PagesDeployment, @Effect.NoError, R]
@@ -239,8 +243,6 @@ pub fn[RIn : HasCloudflareEnvironment + HasCredentials + @Http.HasHttpClient + @
 pub fn[R] pages_project_ref(String, stack? : String, stage? : String) -> @Effect.Effect[PagesProject, @Effect.NoError, R]
 
 pub fn[RIn : @Alchemy.HasAlchemyContext + @Alchemy.HasArtifacts + @Auth.HasAuthProviders + @Process.HasChildProcessSpawner + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Effect.HasScope + @Crypto.HasSecureRandom + @Alchemy.HasStack + @Alchemy.HasStage] providers() -> @Effect.Layer[Providers, @Effect.NoError, RIn]
-
-pub fn[R : HasEventSource] queues_consume_queue_messages(queue~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[R : HasProviders] queues_consumer(String, queue_id~ : &@Alchemy.StringInput, script_name~ : &@Alchemy.StringInput, dead_letter_queue? : &@Alchemy.StringInput, settings? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[QueuesConsumer, @Effect.NoError, R]
 
@@ -506,15 +508,13 @@ pub fn[R] workers_cancel_event(id~ : String) -> @Effect.Effect[Unit, @Alchemy.Al
 
 pub fn[R] workers_content_type_for_module(file_path~ : String, type_? : String) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
 
-pub fn[R] workers_cron(expression~ : String, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[RIn] workers_cron_event_source_live() -> @Effect.Layer[@Effect.Provided[CronEventSourceService], @Effect.NoError, RIn]
 
 pub fn[R] workers_decode_rpc_byte_stream(bytes~ : @json.Json, encoding~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] workers_decode_rpc_response_stream(bytes~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] workers_decode_rpc_result(value~ : @json.Json, revive? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R] workers_decode_rpc_result(value~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] workers_decode_rpc_value(value~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -688,7 +688,7 @@ pub fn[RIn : @Alchemy.HasAlchemyContext + @CloudflareRuntime.HasAnalyticsEngine 
 
 pub fn[R] workers_make_durable_object_bridge(durable_object~ : @json.Json, options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] workers_make_entrypoint_exports(call? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R] workers_make_entrypoint_exports() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] workers_make_event_lifetime(scope~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -714,7 +714,7 @@ pub fn[R] workers_min_cloudflare_tracing_date() -> @Effect.Effect[@json.Json, @A
 
 pub fn[R] workers_normalize_state_domains(domains? : @json.Json) -> @Effect.Effect[Array[String], @Alchemy.AlchemyError, R]
 
-pub fn[R] workers_normalize_transferred_from(value? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R] workers_normalize_transferred_from() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R : HasProviders] workers_observability_destination(String, url~ : &@Alchemy.StringInput, logpush_dataset~ : &@Alchemy.StringInput, name? : &@Alchemy.StringInput, headers? : &@Alchemy.JsonInput, enabled? : &@Alchemy.BoolInput, skip_preflight_check? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[WorkersObservabilityDestination, @Effect.NoError, R]
 
@@ -771,8 +771,6 @@ pub fn[R] workers_rpc_path_prefix() -> @Effect.Effect[@json.Json, @Alchemy.Alche
 pub fn[R] workers_rpc_stream_header() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R] workers_rpc_worker() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] workers_run_in_background(effect~ : @json.Json, register~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[R] workers_schedule_event(id~ : String, run_at~ : @json.Json, payload~ : @json.Json, repeat_ms? : Double) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
@@ -913,6 +911,67 @@ pub type AccessService
 
 #external
 pub type BrowserService
+
+#external
+pub type CfExecutionContext
+pub fn CfExecutionContext::pass_through_on_exception(Self) -> Unit
+pub fn CfExecutionContext::wait_until(Self, @Effect.Effect[Unit, @Effect.NoError, @Effect.NoEnv]) -> Unit
+
+#external
+pub type CfMessageBatch
+pub fn CfMessageBatch::ack_all(Self) -> Unit
+pub fn CfMessageBatch::messages(Self) -> Array[CfQueueMessage]
+pub fn CfMessageBatch::queue(Self) -> String
+pub fn CfMessageBatch::retry_all(Self) -> Unit
+
+#external
+pub type CfQueueMessage
+pub fn CfQueueMessage::ack(Self) -> Unit
+pub fn CfQueueMessage::attempts(Self) -> Int32
+pub fn CfQueueMessage::body(Self) -> @json.Json
+pub fn CfQueueMessage::id(Self) -> String
+pub fn CfQueueMessage::retry(Self) -> Unit
+pub fn CfQueueMessage::timestamp(Self) -> Double
+
+#external
+pub type CfScheduledController
+pub fn CfScheduledController::cron(Self) -> String
+pub fn CfScheduledController::no_retry(Self) -> Unit
+pub fn CfScheduledController::scheduled_time(Self) -> Double
+
+#external
+pub type CfWorkerEnv
+pub fn CfWorkerEnv::binding_json(Self, String) -> @json.Json?
+pub fn CfWorkerEnv::from_json(@json.Json) -> Self
+pub fn CfWorkerEnv::get_string(Self, String) -> String?
+pub fn CfWorkerEnv::has_binding(Self, String) -> Bool
+pub fn[B] CfWorkerEnv::unsafe_raw_binding(Self, String) -> B?
+
+#external
+pub type CfWorkerFetchHandler
+pub fn[R] CfWorkerFetchHandler::dispatch(Self, CfWorkerRequest, env? : CfWorkerEnv, ctx? : CfExecutionContext) -> @Effect.Effect[CfWorkerResponse, @Alchemy.AlchemyError, R]
+
+#external
+pub type CfWorkerRequest
+pub fn CfWorkerRequest::from_url(String, method_? : String, headers? : ArrayView[(String, String)], body? : String) -> Self
+pub fn CfWorkerRequest::header(Self, String) -> String?
+pub fn[R] CfWorkerRequest::json(Self) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn CfWorkerRequest::method_(Self) -> String
+pub fn CfWorkerRequest::pathname(Self) -> String
+pub fn CfWorkerRequest::search_param(Self, String) -> String?
+pub fn[R] CfWorkerRequest::text(Self) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+pub fn CfWorkerRequest::url(Self) -> String
+
+#external
+pub type CfWorkerResponse
+pub fn[R] CfWorkerResponse::body_text(Self) -> @Effect.Effect[String, @Alchemy.AlchemyError, R]
+pub fn CfWorkerResponse::header(Self, String) -> String?
+pub fn CfWorkerResponse::html(String, status? : Int32, headers? : ArrayView[(String, String)]) -> Self
+pub fn CfWorkerResponse::json(@json.Json, status? : Int32, headers? : ArrayView[(String, String)]) -> Self
+pub fn CfWorkerResponse::redirect(String, status? : Int32) -> Self
+pub fn CfWorkerResponse::set_cookies(Self) -> Array[String]
+pub fn CfWorkerResponse::status(Self) -> Int32
+pub fn CfWorkerResponse::text(String, status? : Int32, headers? : ArrayView[(String, String)]) -> Self
 
 #external
 pub type CloudflareApiLiveOut

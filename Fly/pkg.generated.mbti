@@ -202,7 +202,7 @@ pub fn[R : HasCredentials + @Http.HasHttpClient] ip_assignment_sync_owned_app_ad
 
 pub fn[R : HasCredentials + @Http.HasHttpClient + @Effect.HasScope] leases_make_machine_leases(app_name~ : String) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] leases_using_machine_leases(app_name~ : String, existing? : @json.Json, use_? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R] leases_using_machine_leases(app_name~ : String, existing? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] list_objects_v2(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -508,11 +508,15 @@ pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy
 
 pub fn[R] secret_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Secret, @Effect.NoError, R]
 
-pub fn[R] service() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R : HasProviders] service(String, deploy? : &@Alchemy.JsonInput, shutdown? : &@Alchemy.JsonInput, checks? : &@Alchemy.JsonInput, app? : &@Alchemy.JsonInput, public_? : &@Alchemy.BoolInput, network? : &@Alchemy.StringInput, binding_port? : &@Alchemy.NumberInput, main_? : &@Alchemy.StringInput, context? : &@Alchemy.StringInput, region? : &@Alchemy.JsonInput, count? : &@Alchemy.NumberInput, guest? : &@Alchemy.JsonInput, port? : &@Alchemy.NumberInput, handler? : &@Alchemy.StringInput, env? : &@Alchemy.JsonInput, build? : &@Alchemy.JsonInput, image? : &@Alchemy.StringInput, services? : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, extra_files? : &@Alchemy.JsonInput, statics? : &@Alchemy.JsonInput, is_external? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[Service, @Effect.NoError, R]
 
 pub fn[R] service_is_service(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
 
-pub fn[RIn : @Alchemy.HasAlchemyContext + @Process.HasChildProcessSpawner + HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] service_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+pub fn[R : HasProviders] service_json(String, @json.Json) -> @Effect.Effect[Service, @Effect.NoError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Process.HasChildProcessSpawner + HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] service_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Service]], @Effect.NoError, RIn]
+
+pub fn[R] service_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Service, @Effect.NoError, R]
 
 pub fn[R] service_stack_network() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -520,7 +524,7 @@ pub fn[A, R] sign(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@j
 
 pub fn[RIn] sign_http() -> @Effect.Layer[@Effect.Provided[SignService], @Effect.NoError, RIn]
 
-pub fn[R] sprite() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R : HasProviders] sprite(String, main_~ : &@Alchemy.StringInput, is_external? : &@Alchemy.BoolInput, name? : &@Alchemy.StringInput, url_auth? : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, handler? : &@Alchemy.StringInput, env? : &@Alchemy.JsonInput, build? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[Sprite, @Effect.NoError, R]
 
 pub fn[R : HasCredentials + @Http.HasHttpClient] sprite_http_make_http_sprite_binding(options~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -530,7 +534,11 @@ pub fn[R] sprite_is_sprite(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy
 
 pub fn sprite_is_sprite_exec_failed(@Alchemy.AlchemyError) -> Bool
 
-pub fn[RIn : HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] sprite_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+pub fn[R : HasProviders] sprite_json(String, @json.Json) -> @Effect.Effect[Sprite, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] sprite_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Sprite]], @Effect.NoError, RIn]
+
+pub fn[R] sprite_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Sprite, @Effect.NoError, R]
 
 pub fn[A, R] verify(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -923,7 +931,50 @@ pub fn SecretKey::type_(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
 pub fn SecretKey::updated_at(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
 
 #external
+pub type Service
+pub fn Service::app_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Service::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Service::base_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Service::code(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Service::count(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Service::endpoints(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Service::fqn(Self) -> String
+pub fn Service::image_ref(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Service::logical_id(Self) -> String
+pub fn Service::machine_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Service::machine_ids(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn Service::mounts(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Service::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Service::network(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Service::org_slug(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Service::owns_app(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn Service::private_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Service::props_json(Self) -> @json.Json
+pub fn Service::region(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Service::regions(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn Service::replicas(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Service::rollout_pending(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn Service::secrets(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Service::secrets_version(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Service::state(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Service::url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+
+#external
 pub type SignService
+
+#external
+pub type Sprite
+pub fn Sprite::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Sprite::code(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Sprite::fqn(Self) -> String
+pub fn Sprite::logical_id(Self) -> String
+pub fn Sprite::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Sprite::org_slug(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Sprite::props_json(Self) -> @json.Json
+pub fn Sprite::sprite_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Sprite::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Sprite::url(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Sprite::url_auth(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
 
 #external
 pub type VerifyService

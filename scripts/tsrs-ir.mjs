@@ -12,7 +12,7 @@ import { join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { GENERATED_PACKAGE_SPECS, resolveSpecModules } from "./alchemy-manifest.mjs"
 
-const IR_SCHEMA_VERSION = 3
+const IR_SCHEMA_VERSION = 4
 const SHARD_DIR = "_build/tsrs-ir"
 const MERGED_CACHE = "_build/tsrs-ir.json"
 
@@ -260,11 +260,14 @@ function effectChannelsOf(chk, Sync, ty) {
 }
 
 // The provider requirement of a resource class: `R["Providers"]` (a collection) or `Provider<R>`.
-function resourceProviders(chk, Sync, sym, ty) {
+function resourceProviders(chk, Sync, sym, ty, fallbackResTy = undefined) {
   try {
     let targetSym = sym
     if (sym.flags & Sync.SymbolFlags.Alias) targetSym = chk.getAliasedSymbol(sym) ?? sym
     let rTy = chk.getDeclaredTypeOfSymbol?.(targetSym)
+    if (!rTy?.getProperty?.("Providers") && fallbackResTy?.getProperty?.("Providers")) {
+      rTy = fallbackResTy
+    }
     if (!rTy?.getProperty?.("Providers")) {
       for (const sig of chk.getSignaturesOfType(ty, Sync.SignatureKind.Call) ?? []) {
         const s = extractEffectSuccessType(chk, Sync, chk.getReturnTypeOfSignature(sig))
@@ -281,12 +284,35 @@ function resourceProviders(chk, Sync, sym, ty) {
   }
 }
 
+function resolvePlatformResourceType(chk, Sync, ty) {
+  const provSym = ty.getProperty?.("Provider")
+  if (provSym) {
+    const provTy = chk.getTypeOfSymbol(provSym)
+    const arg = provTy?.aliasTypeArguments?.[0] ?? chk.getTypeArguments?.(provTy)?.[0] ?? provTy?.typeArguments?.[0]
+    if (arg?.getProperty?.("Props") || arg?.getProperty?.("Attributes")) return arg
+  }
+  const sigs = chk.getSignaturesOfType(ty, Sync.SignatureKind.Call) ?? []
+  for (const sig of sigs) {
+    const s = extractEffectSuccessType(chk, Sync, chk.getReturnTypeOfSignature(sig))
+    if (s?.getProperty?.("Props") || s?.getProperty?.("Attributes")) return s
+  }
+  return undefined
+}
+
 function extractResourceInfo(chk, Sync, sym, ty) {
   const typeSym = ty.getProperty?.("Type")
-  const propsSym = ty.getProperty?.("Props")
-  if (!typeSym || !propsSym) return undefined
+  if (!typeSym) return undefined
   const resourceType = extractStringLiteral(chk, Sync, chk.getTypeOfSymbol(typeSym))
   if (!resourceType) return undefined
+
+  let propsSym = ty.getProperty?.("Props")
+  let platformResTy = undefined
+  if (!propsSym) {
+    platformResTy = resolvePlatformResourceType(chk, Sync, ty)
+    propsSym = platformResTy?.getProperty?.("Props")
+  }
+  if (!propsSym) return undefined
+
   const propsTy = chk.getTypeOfSymbol(propsSym)
   const propsFields = extractObjectFields(chk, Sync, propsTy, Infinity)
   let attrFields = []
@@ -296,7 +322,7 @@ function extractResourceInfo(chk, Sync, sym, ty) {
       targetSym = chk.getAliasedSymbol(sym) ?? sym
     }
     const declTy = chk.getDeclaredTypeOfSymbol?.(targetSym)
-    const declAttr = declTy?.getProperty?.("Attributes")
+    const declAttr = declTy?.getProperty?.("Attributes") ?? platformResTy?.getProperty?.("Attributes")
     if (declAttr) {
       attrFields = extractObjectFields(chk, Sync, chk.getTypeOfSymbol(declAttr), Infinity)
     }
@@ -313,7 +339,13 @@ function extractResourceInfo(chk, Sync, sym, ty) {
       }
     }
   }
-  return { kind: "resource", resourceType, propsFields, attrFields, providers: resourceProviders(chk, Sync, sym, ty) }
+  return {
+    kind: "resource",
+    resourceType,
+    propsFields,
+    attrFields,
+    providers: resourceProviders(chk, Sync, sym, ty, platformResTy),
+  }
 }
 
 function extractBindingInfo(chk, Sync, ty) {
@@ -354,12 +386,33 @@ function classifyExport(chk, Sync, sym, ty) {
   const sigs = chk.getSignaturesOfType(ty, Sync.SignatureKind.Call) ?? []
   if (sigs.length > 0) {
     const sig = sigs[0]
-    const params = sig.getParameters().map((p) => {
+    const isCallableType = (t) => {
+      if (!t) return false
+      if ((chk.getSignaturesOfType(t, Sync.SignatureKind.Call) ?? []).length > 0) return true
+      if (t.isUnionType?.()) {
+        return t.getTypes().some((u) => (chk.getSignaturesOfType(u, Sync.SignatureKind.Call) ?? []).length > 0)
+      }
+      return false
+    }
+    let hasRequiredCallback = false
+    const params = []
+    for (const p of sig.getParameters()) {
       const pt = chk.getTypeOfSymbol(p)
       const ptStr = sanitizeTypeStr(chk.typeToString(pt, undefined, Sync.TypeFormatFlags?.NoTruncation ?? 1))
       const optional = Boolean(p.flags & Sync.SymbolFlags.Optional) || /\|\s*undefined\b/.test(ptStr)
-      return { name: p.name, optional, typeStr: ptStr, ...fieldKind(chk, Sync, pt, ptStr) }
-    })
+      const nnPt = chk.getNonNullableType?.(pt) ?? pt
+      const cleanPtStr = ptStr.replace(/\s*\|\s*undefined\b/g, "").replace(/\bundefined\s*\|\s*/g, "").trim()
+      const isCallback = isCallableType(nnPt) || /^\s*(?:<[^>]+>\s*)?\([^)]*\)\s*=>/.test(cleanPtStr)
+      if (isCallback && !optional) hasRequiredCallback = true
+      params.push({
+        name: p.name,
+        optional,
+        typeStr: ptStr,
+        ...(isCallback && optional ? { isOmittedCallback: true } : {}),
+        ...(isCallback ? { isCallback: true } : {}),
+        ...fieldKind(chk, Sync, pt, ptStr),
+      })
+    }
     const retTy = chk.getReturnTypeOfSignature(sig)
     const retStr = sanitizeTypeStr(chk.typeToString(retTy, undefined, Sync.TypeFormatFlags?.NoTruncation ?? 1))
     const retProps = new Set((retTy.getProperties?.() ?? []).map((p) => p.name))
@@ -383,6 +436,17 @@ function classifyExport(chk, Sync, sym, ty) {
       if (retKind === "layer") chans = layerChannels(chk, Sync, retTy)
       else if (retKind === "effect") chans = effectChannelsOf(chk, Sync, retTy)
     } catch {}
+    if (hasRequiredCallback) {
+      return {
+        ...chans,
+        retMbtKind,
+        kind: "callback_fn",
+        params,
+        returnType: retStr,
+        retKind,
+        tsType: tStr,
+      }
+    }
     return {
       ...chans,
       retMbtKind,

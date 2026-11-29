@@ -75,26 +75,6 @@ pub fn[R] checkpoint_ref(String, stack? : String, stage? : String) -> @Effect.Ef
 
 pub fn[R : HasCredentials + @Http.HasHttpClient] checkpoint_take_checkpoint(disk_id~ : String, name~ : String, run~ : ArrayView[String]) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] clients_control_plane_share(authorize~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] clients_make_branch_disk_client(disk_id~ : @json.Json, authorize~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] clients_make_disk_delegations_client(ref_~ : @json.Json, authorize~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] clients_make_disk_handle(disk~ : @json.Json, authorize~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] clients_make_exec_disk_client(disk_id~ : @json.Json, authorize~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] clients_make_read_disk_client(ref_~ : @json.Json, run~ : @json.Json, share~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] clients_make_sandbox_handle(sandbox~ : @json.Json, authorize~ : @json.Json, fork_name? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] clients_make_sandbox_ops(sid~ : @json.Json, authorize~ : @json.Json, fork_name? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] clients_make_write_disk_client(ref_~ : @json.Json, run~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] clients_presigned_share(run~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] connect_sandbox(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] connect_sandbox_http() -> @Effect.Layer[@Effect.Provided[ConnectSandboxService], @Effect.NoError, RIn]
@@ -213,11 +193,13 @@ pub fn[A, R] read_disk(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effe
 
 pub fn[A, R] read_write_disk(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] sandbox() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R : HasProviders] sandbox(String, name? : &@Alchemy.StringInput, image? : &@Alchemy.StringInput, base_image? : &@Alchemy.StringInput, vcpu_count? : &@Alchemy.NumberInput, mem_size_mi_b? : &@Alchemy.NumberInput, ports? : &@Alchemy.JsonInput, enable_service_ingress? : &@Alchemy.BoolInput, env? : &@Alchemy.JsonInput, network? : &@Alchemy.JsonInput, mounts? : &@Alchemy.JsonInput, max_ttl_seconds? : &@Alchemy.NumberInput, idle_ttl_seconds? : &@Alchemy.NumberInput, max_concurrent_execs? : &@Alchemy.NumberInput, run? : &@Alchemy.StringListInput, main_? : &@Alchemy.StringInput, handler? : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, build? : &@Alchemy.JsonInput, extra_files? : &@Alchemy.JsonInput, push? : &@Alchemy.JsonInput, is_external? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[Sandbox, @Effect.NoError, R]
 
 pub fn[R : HasCredentials + @Http.HasHttpClient] sandbox_delete_sandbox(sid~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn sandbox_is_sandbox_setup_failed(@Alchemy.AlchemyError) -> Bool
+
+pub fn[R : HasProviders] sandbox_json(String, @json.Json) -> @Effect.Effect[Sandbox, @Effect.NoError, R]
 
 pub fn[R : HasCredentials + @Http.HasHttpClient] sandbox_observe_sandbox(sandbox~ : @json.Json, program? : @json.Json, derived_image? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -247,7 +229,9 @@ pub fn[R] sandbox_port_token_ref(String, stack? : String, stage? : String) -> @E
 
 pub fn[R : HasCredentials + @Http.HasHttpClient] sandbox_port_token_revoke_port_token(sid~ : String, token_id~ : String) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
-pub fn[RIn : @Process.HasChildProcessSpawner + HasCredentials + @Docker.HasDocker + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] sandbox_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+pub fn[RIn : @Process.HasChildProcessSpawner + HasCredentials + @Docker.HasDocker + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] sandbox_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Sandbox]], @Effect.NoError, RIn]
+
+pub fn[R] sandbox_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Sandbox, @Effect.NoError, R]
 
 pub fn[R] sandbox_to_create_sandbox_request(name? : String, props~ : @json.Json, mounts? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -398,6 +382,26 @@ pub type ReadDiskService
 
 #external
 pub type ReadWriteDiskService
+
+#external
+pub type Sandbox
+pub fn Sandbox::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Sandbox::base_image(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Sandbox::code(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Sandbox::derived_image(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Sandbox::endpoints(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Sandbox::fqn(Self) -> String
+pub fn Sandbox::image_digest(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Sandbox::logical_id(Self) -> String
+pub fn Sandbox::mem_size_mi_b(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Sandbox::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Sandbox::port(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Sandbox::props_json(Self) -> @json.Json
+pub fn Sandbox::sandbox_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Sandbox::setup_hash(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Sandbox::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Sandbox::url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Sandbox::vcpu_count(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
 
 #external
 pub type SandboxPortToken

@@ -764,8 +764,6 @@ pub fn[R : @Cloudflare.HasProviders] tunnel_json(String, @json.Json) -> @Effect.
 
 pub fn[R] tunnel_make_tunnel_auth(token~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R : @Cloudflare.HasCloudflareEnvironment] tunnel_make_tunnel_client(sid~ : String, permission_groups~ : @json.Json, make_client~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
 pub fn[RIn : @Cloudflare.HasCloudflareEnvironment + @Cloudflare.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] tunnel_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Tunnel]], @Effect.NoError, RIn]
 
 pub fn[R] tunnel_read_client(auth~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]

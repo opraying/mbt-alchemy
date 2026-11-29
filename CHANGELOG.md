@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.6.0 — 2026-11-29
+
+- **Breaking**:
+  - Renamed `CfWorkerEnv::raw_binding` to `CfWorkerEnv::unsafe_raw_binding` (`Cloudflare/worker_runtime.mbt`) to accurately mark unchecked generic binding casts.
+  - Hardened Cloudflare Worker fetch error responses: unhandled rejections/defects are logged server-side via `console.error` and return sanitized `{"error":"Internal Server Error"}` (status 500) instead of leaking internal exception messages to HTTP clients.
+  - Updated `CfWorkerFetchHandler::dispatch` to accept optional `ctx? : CfExecutionContext`.
+- **Added**:
+  - Full Worker entrypoint & lifecycle handles in `Cloudflare/worker_runtime.mbt`: `CfExecutionContext` (`wait_until`, `pass_through_on_exception`), `CfScheduledController` (`cron`, `scheduled_time`, `no_retry`), `CfMessageBatch` (`queue`, `messages`, `ack_all`, `retry_all`), `CfQueueMessage` (`id`, `timestamp`, `body`, `attempts`, `ack`, `retry`), `CfWorkerResponse::set_cookies`, and `make_cf_worker_module(on_fetch~, on_scheduled?, on_queue?)`.
+- **Fixed**:
+  - `ffi_cf_resp_make` now uses `Headers.append` for non-`Content-Type` headers so repeated headers such as multiple `Set-Cookie` headers are preserved instead of overwritten.
+- **Changed**:
+  - Upgraded `opraying/effect` dependency to `0.5.0`.
+
+## 0.5.0 — 2026-11-29
+
+- **Breaking**:
+  - Classified and removed 236 broken raw JS callback-taking exports across `@alchemy.run/*` provider bindings (`callback_fn`), eliminating uncallable raw JS function boundaries.
+- **IR & Generator (`scripts/tsrs-ir.mjs`, `scripts/gen-alchemy.mjs`)**:
+  - Promote `Platform<Resource, ...>` exports (resolving `Props`, `Attributes`, and `Providers` via `Provider` / call overload) from broken 0-arg functions into typed `kind: "resource"` bindings with full props, attributes, and `.ref`.
+  - Filter JS callback parameters: classify required-callback exports as `callback_fn` instead of emitting broken `Json` wrappers, and pass `undefined` for optional callback slots without shifting positional JS arguments.
+- **`Alchemy/`**: Add `ProviderCollection::empty()`, `stack_env()`, and `with_env()` (`0` uncallable public signatures across the ecosystem).
+- **`Cloudflare/`**: Add `Cloudflare/worker_runtime.mbt` runtime overlay (`CfWorkerRequest`, `CfWorkerResponse`, `CfWorkerEnv`, `CfWorkerFetchHandler`, `make_cf_fetch_handler`, `install_cf_worker_export`) for writing typed Effect-backed Cloudflare Workers compiled to MoonBit JS.
+
+## 0.4.2 — 2026-11-29
+
+- **Upgrade `opraying/effect` to `0.4.4`** (and `scripts/test-sdk-consumer.sh`), regenerating all 56 `@alchemy.run/*` provider packages on `effect@4.1.7`.
+
+## 0.4.1 — 2026-11-29
+
+- Aligned `opraying/effect` dependency to `0.4.3` and npm `effect` / `@effect/*` to `4.1.7`.
+
 ## 0.4.0
 
 - Async runtime moved from the standalone `moonbitlang/async@0.22.10` module to the standard library's `moonbitlang/core/async` (drop the module dep, acknowledge it via `allow-experimental-packages`; `gen-alchemy.mjs`, `check-tree.sh` and `test-sdk-consumer.sh` updated accordingly). `moonbitlang/async` is no longer downloaded.

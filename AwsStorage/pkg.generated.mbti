@@ -11,8 +11,6 @@ import {
 }
 
 // Values
-pub fn[R : @Aws.HasEventSource] backup_consume_backup_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] backup_delete_recovery_point(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] backup_delete_recovery_point_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteRecoveryPointService], @Effect.NoError, RIn]
@@ -149,8 +147,6 @@ pub fn[A, R] data_sync_cancel_task_execution(@Alchemy.Resource[A], data? : @json
 
 pub fn[RIn] data_sync_cancel_task_execution_http() -> @Effect.Layer[@Effect.Provided[@Aws.CancelTaskExecutionService], @Effect.NoError, RIn]
 
-pub fn[R : @Aws.HasEventSource] data_sync_consume_task_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] data_sync_describe_task(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] data_sync_describe_task_execution(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
@@ -194,8 +190,6 @@ pub fn[R] data_sync_task_ref(String, stack? : String, stage? : String) -> @Effec
 pub fn[A, R] data_sync_update_task_execution(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] data_sync_update_task_execution_http() -> @Effect.Layer[@Effect.Provided[@Aws.UpdateTaskExecutionService], @Effect.NoError, RIn]
-
-pub fn[R : @Aws.HasEventSource] dlm_consume_policy_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] dlm_get_lifecycle_policies(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 

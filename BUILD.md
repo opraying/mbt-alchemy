@@ -6,7 +6,7 @@ Architecture invariants live in [`AGENTS.md`](AGENTS.md); the codegen contract l
 ## 1. Prerequisites & Environment
 
 - **MoonBit toolchain (`moon` / `moonc` v0.10.22+)** and **Node.js (>= 22)** / **Bun**: provided via `flake.nix` / `.envrc`.
-- **NPM packages** (`alchemy@2.0.0-beta.87`, all 37 `@alchemy.run/*` packages, `effect@4.1.5`, `tsrs@7.1.0-beta.tsrs4`, `typescript@7.0.2`, `rolldown@1.3.3`): pinned in `package.json` / `bun.lock`.
+- **NPM packages** (`alchemy@2.0.0-beta.87`, all 37 `@alchemy.run/*` packages, `effect@4.1.7`, `tsrs@7.1.0-beta.tsrs4`, `typescript@7.0.2`, `rolldown@1.3.3`): pinned in `package.json` / `bun.lock`.
 
 ```bash
 ./scripts/alchemy-build.sh setup

@@ -239,13 +239,17 @@ pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy
 
 pub fn[R] server_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Server, @Effect.NoError, R]
 
-pub fn[R] service() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R : HasProviders] service(String, server~ : &@Alchemy.JsonInput, is_external? : &@Alchemy.BoolInput, main_? : &@Alchemy.StringInput, context? : &@Alchemy.StringInput, dockerfile? : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, handler? : &@Alchemy.StringInput, env? : &@Alchemy.JsonInput, build? : &@Alchemy.JsonInput, extra_files? : &@Alchemy.JsonInput, extra? : @json.Json) -> @Effect.Effect[Service, @Effect.NoError, R]
 
 pub fn[R] service_is_service(value~ : @json.Json) -> @Effect.Effect[Bool, @Alchemy.AlchemyError, R]
 
 pub fn service_is_service_error(@Alchemy.AlchemyError) -> Bool
 
-pub fn[RIn : @Process.HasChildProcessSpawner + HasCredentials + @Docker.HasDocker + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Effect.HasScope + @Crypto.HasSecureRandom + @Alchemy.HasStack + @Alchemy.HasStage] service_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+pub fn[R : HasProviders] service_json(String, @json.Json) -> @Effect.Effect[Service, @Effect.NoError, R]
+
+pub fn[RIn : @Process.HasChildProcessSpawner + HasCredentials + @Docker.HasDocker + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Effect.HasScope + @Crypto.HasSecureRandom + @Alchemy.HasStack + @Alchemy.HasStage] service_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Service]], @Effect.NoError, RIn]
+
+pub fn[R] service_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Service, @Effect.NoError, R]
 
 pub fn[A, R] ssh(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -634,6 +638,19 @@ pub fn Server::server_type(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
 pub fn Server::server_type_id(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
 pub fn Server::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
 pub fn Server::volume_ids(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+
+#external
+pub type Service
+pub fn Service::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Service::code(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Service::fqn(Self) -> String
+pub fn Service::ipv4(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn Service::logical_id(Self) -> String
+pub fn Service::port(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Service::props_json(Self) -> @json.Json
+pub fn Service::server_id(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn Service::unit_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Service::url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
 
 #external
 pub type SshKey

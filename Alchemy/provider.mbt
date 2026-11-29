@@ -474,6 +474,18 @@ pub type ProviderCollection
 extern "js" fn ffi_collection_get(col : @ffi.Js, type_name : String) -> @ffi.Js = "ProviderCollection"
 
 ///|
+extern "js" fn ffi_collection_empty() -> @ffi.Js =
+  #| () => ({ kind: "ProviderCollection", get: () => undefined, providers: {} })
+
+///|
+/// Construct an empty `ProviderCollection` lookup container (`get_provider` always returns `None`).
+///
+/// - **Extension**: empty `ProviderCollection` constructor for tests and offline composition.
+pub fn ProviderCollection::empty() -> ProviderCollection {
+  ffi_collection_empty().cast()
+}
+
+///|
 /// Look up the provider registered inside a collection for a given resource type.
 ///
 /// - **Upstream**: `alchemy/Provider.ProviderCollectionService.get`

@@ -32,8 +32,6 @@ pub fn[A, R] connect_sandbox(@Alchemy.Resource[A], data? : @json.Json) -> @Effec
 
 pub fn[RIn] connect_sandbox_http() -> @Effect.Layer[@Effect.Provided[ConnectSandboxService], @Effect.NoError, RIn]
 
-pub fn[R : HasSandboxEvents] consume_sandbox_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] create_sandbox(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] create_sandbox_http() -> @Effect.Layer[@Effect.Provided[CreateSandboxService], @Effect.NoError, RIn]
@@ -130,9 +128,13 @@ pub fn[RIn : HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy
 
 pub fn[R] snapshot_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Snapshot, @Effect.NoError, R]
 
-pub fn[R] template() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R : HasProviders] template(String, is_external? : &@Alchemy.BoolInput, dockerfile? : &@Alchemy.JsonInput, context? : &@Alchemy.StringInput, main_? : &@Alchemy.StringInput, handler? : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, build? : &@Alchemy.JsonInput, env? : &@Alchemy.JsonInput, name? : &@Alchemy.StringInput, tags? : &@Alchemy.StringListInput, cpu_count? : &@Alchemy.NumberInput, memory_mb? : &@Alchemy.NumberInput, min_free_disk_mb? : &@Alchemy.NumberInput, public_? : &@Alchemy.BoolInput, force? : &@Alchemy.BoolInput, image? : &@Alchemy.StringInput, from_template? : &@Alchemy.StringInput, files? : &@Alchemy.JsonInput, run? : &@Alchemy.StringListInput, registry? : &@Alchemy.JsonInput, start_cmd? : &@Alchemy.StringInput, ready_cmd? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[Template, @Effect.NoError, R]
 
-pub fn[RIn : HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] template_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+pub fn[R : HasProviders] template_json(String, @json.Json) -> @Effect.Effect[Template, @Effect.NoError, R]
+
+pub fn[RIn : HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] template_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[Template]], @Effect.NoError, RIn]
+
+pub fn[R] template_ref(String, stack? : String, stage? : String) -> @Effect.Effect[Template, @Effect.NoError, R]
 
 pub fn[R] to_secret_attributes(secret~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -263,6 +265,23 @@ pub fn Snapshot::props_json(Self) -> @json.Json
 pub fn Snapshot::setup_hash(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
 pub fn Snapshot::snapshot_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
 pub fn Snapshot::template_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
+pub type Template
+pub fn Template::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn Template::build_hash(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Template::build_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Template::cpu_count(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Template::fqn(Self) -> String
+pub fn Template::logical_id(Self) -> String
+pub fn Template::memory_mb(Self) -> @Alchemy.Output[Double?, @Effect.NoEnv]
+pub fn Template::mounts(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn Template::name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Template::names(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
+pub fn Template::props_json(Self) -> @json.Json
+pub fn Template::public_(Self) -> @Alchemy.Output[Bool, @Effect.NoEnv]
+pub fn Template::source_hash(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn Template::template_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
 
 #external
 pub type Volume

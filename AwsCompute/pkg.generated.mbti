@@ -136,8 +136,6 @@ pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Al
 
 pub fn[R] amplify_branch_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AmplifyBranch, @Effect.NoError, R]
 
-pub fn[R : @Aws.HasEventSource] amplify_consume_deployment_status_changes(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] amplify_create_deployment(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] amplify_create_deployment_http() -> @Effect.Layer[@Effect.Provided[@Aws.CreateDeploymentService], @Effect.NoError, RIn]
@@ -190,10 +188,6 @@ pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Al
 
 pub fn[R] app_runner_auto_scaling_configuration_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AppRunnerAutoScalingConfiguration, @Effect.NoError, R]
 
-pub fn[R : @Aws.HasEventSource] app_runner_consume_operation_status_changes(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
-pub fn[R : @Aws.HasEventSource] app_runner_consume_service_status_changes(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] app_runner_describe_custom_domains(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] app_runner_describe_custom_domains_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeCustomDomainsService], @Effect.NoError, RIn]
@@ -226,9 +220,13 @@ pub fn[A, R] app_runner_resume_service(@Alchemy.Resource[A], data? : @json.Json)
 
 pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient] app_runner_resume_service_http() -> @Effect.Layer[@Effect.Provided[@Aws.ResumeService], @Effect.NoError, RIn]
 
-pub fn[R] app_runner_service() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R : @Aws.HasProviders] app_runner_service(String, service_name? : &@Alchemy.StringInput, image_repository? : &@Alchemy.JsonInput, main_? : &@Alchemy.StringInput, handler? : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, env? : &@Alchemy.JsonInput, build? : &@Alchemy.JsonInput, docker? : &@Alchemy.JsonInput, auto_deployments_enabled? : &@Alchemy.BoolInput, access_role_arn? : &@Alchemy.StringInput, instance_configuration? : &@Alchemy.JsonInput, health_check_configuration? : &@Alchemy.JsonInput, network_configuration? : &@Alchemy.JsonInput, auto_scaling_configuration_arn? : &@Alchemy.StringInput, observability_configuration? : &@Alchemy.JsonInput, kms_key_arn? : &@Alchemy.StringInput, retain_log_groups? : &@Alchemy.BoolInput, tags? : &@Alchemy.StringMapInput, is_external? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[AppRunnerService, @Effect.NoError, R]
 
-pub fn[RIn : @Alchemy.HasAlchemyContext + @Aws.HasCredentials + @Docker.HasDocker + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] app_runner_service_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+pub fn[R : @Aws.HasProviders] app_runner_service_json(String, @json.Json) -> @Effect.Effect[AppRunnerService, @Effect.NoError, R]
+
+pub fn[RIn : @Alchemy.HasAlchemyContext + @Aws.HasCredentials + @Docker.HasDocker + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] app_runner_service_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AppRunnerService]], @Effect.NoError, RIn]
+
+pub fn[R] app_runner_service_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AppRunnerService, @Effect.NoError, R]
 
 pub fn[A, R] app_runner_start_deployment(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -241,8 +239,6 @@ pub fn[R : @Aws.HasProviders] app_runner_vpc_connector_json(String, @json.Json) 
 pub fn[RIn : @Aws.HasCredentials + @Http.HasHttpClient + @Alchemy.HasStack + @Alchemy.HasStage] app_runner_vpc_connector_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AppRunnerVpcConnector]], @Effect.NoError, RIn]
 
 pub fn[R] app_runner_vpc_connector_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AppRunnerVpcConnector, @Effect.NoError, R]
-
-pub fn[R : @Aws.HasEventSource] application_auto_scaling_consume_scaling_activity_events(target~ : @json.Json, props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] application_auto_scaling_describe_scaling_activities(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -282,10 +278,6 @@ pub fn[A, R] auto_scaling_complete_lifecycle_action(@Alchemy.Resource[A], data? 
 
 pub fn[RIn] auto_scaling_complete_lifecycle_action_http() -> @Effect.Layer[@Effect.Provided[@Aws.CompleteLifecycleActionService], @Effect.NoError, RIn]
 
-pub fn[R : @Aws.HasEventSource] auto_scaling_consume_instance_events(group~ : @json.Json, props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
-pub fn[R : @Aws.HasEventSource + @Aws.HasProviders] auto_scaling_consume_lifecycle_actions(group~ : @json.Json, props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] auto_scaling_describe_auto_scaling_group(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] auto_scaling_describe_auto_scaling_group_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeAutoScalingGroupService], @Effect.NoError, RIn]
@@ -312,9 +304,13 @@ pub fn[RIn] auto_scaling_instance_refresh_http() -> @Effect.Layer[@Effect.Provid
 
 pub fn auto_scaling_is_launch_template_conflict(@Alchemy.AlchemyError) -> Bool
 
-pub fn[R] auto_scaling_launch_template() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R : @Aws.HasProviders] auto_scaling_launch_template(String, image_id~ : &@Alchemy.StringInput, instance_type~ : &@Alchemy.StringInput, launch_template_name? : &@Alchemy.StringInput, security_group_ids? : &@Alchemy.JsonInput, key_name? : &@Alchemy.StringInput, instance_profile_name? : &@Alchemy.StringInput, user_data? : &@Alchemy.StringInput, associate_public_ip_address? : &@Alchemy.BoolInput, metadata_options? : &@Alchemy.JsonInput, enclave_options? : &@Alchemy.JsonInput, tags? : &@Alchemy.StringMapInput, main_? : &@Alchemy.StringInput, handler? : &@Alchemy.StringInput, port? : &@Alchemy.NumberInput, env? : &@Alchemy.JsonInput, build? : &@Alchemy.JsonInput, role_managed_policy_arns? : &@Alchemy.StringListInput, is_external? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[AutoScalingLaunchTemplate, @Effect.NoError, R]
 
-pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasAssets + @Aws.HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Aws.HasRegion + @Alchemy.HasStack + @Alchemy.HasStage] auto_scaling_launch_template_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+pub fn[R : @Aws.HasProviders] auto_scaling_launch_template_json(String, @json.Json) -> @Effect.Effect[AutoScalingLaunchTemplate, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasAssets + @Aws.HasCredentials + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Aws.HasRegion + @Alchemy.HasStack + @Alchemy.HasStage] auto_scaling_launch_template_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[AutoScalingLaunchTemplate]], @Effect.NoError, RIn]
+
+pub fn[R] auto_scaling_launch_template_ref(String, stack? : String, stage? : String) -> @Effect.Effect[AutoScalingLaunchTemplate, @Effect.NoError, R]
 
 pub fn[R : @Aws.HasProviders] auto_scaling_lifecycle_hook(String, auto_scaling_group~ : &@Alchemy.JsonInput, lifecycle_transition~ : &@Alchemy.StringInput, lifecycle_hook_name? : &@Alchemy.StringInput, heartbeat_timeout? : &@Alchemy.JsonInput, default_result? : &@Alchemy.StringInput, notification_target_arn? : &@Alchemy.StringInput, role_arn? : &@Alchemy.StringInput, notification_metadata? : &@Alchemy.StringInput, extra? : @json.Json) -> @Effect.Effect[AutoScalingLifecycleHook, @Effect.NoError, R]
 
@@ -374,8 +370,6 @@ pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient 
 
 pub fn[R] batch_compute_environment_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BatchComputeEnvironment, @Effect.NoError, R]
 
-pub fn[R : @Aws.HasEventSource] batch_consume_job_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] batch_describe_jobs(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] batch_describe_jobs_http() -> @Effect.Layer[@Effect.Provided[@Aws.DescribeJobsService], @Effect.NoError, RIn]
@@ -396,9 +390,13 @@ pub fn batch_is_job_queue_delete_timeout_error(@Alchemy.AlchemyError) -> Bool
 
 pub fn batch_is_no_default_vpc_error(@Alchemy.AlchemyError) -> Bool
 
-pub fn[R] batch_job_definition() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R : @Aws.HasProviders] batch_job_definition(String, job_definition_name? : &@Alchemy.StringInput, image? : &@Alchemy.StringInput, main_? : &@Alchemy.StringInput, handler? : &@Alchemy.StringInput, command? : &@Alchemy.StringListInput, vcpus? : &@Alchemy.NumberInput, memory? : &@Alchemy.NumberInput, environment? : &@Alchemy.StringMapInput, env? : &@Alchemy.JsonInput, job_role_arn? : &@Alchemy.StringInput, execution_role_arn? : &@Alchemy.StringInput, platform_capabilities? : &@Alchemy.JsonInput, assign_public_ip? : &@Alchemy.StringInput, parameters? : &@Alchemy.StringMapInput, retry_attempts? : &@Alchemy.NumberInput, timeout? : &@Alchemy.JsonInput, propagate_tags? : &@Alchemy.BoolInput, build? : &@Alchemy.JsonInput, docker? : &@Alchemy.JsonInput, job_role_managed_policy_arns? : &@Alchemy.StringListInput, tags? : &@Alchemy.StringMapInput, is_external? : &@Alchemy.BoolInput, extra? : @json.Json) -> @Effect.Effect[BatchJobDefinition, @Effect.NoError, R]
 
-pub fn[RIn : @Aws.HasAWSEnvironment + @Alchemy.HasAlchemyContext + @Aws.HasCredentials + @Docker.HasDocker + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] batch_job_definition_provider() -> @Effect.Layer[@Effect.NoEnv, @Effect.NoError, RIn]
+pub fn[R : @Aws.HasProviders] batch_job_definition_json(String, @json.Json) -> @Effect.Effect[BatchJobDefinition, @Effect.NoError, R]
+
+pub fn[RIn : @Aws.HasAWSEnvironment + @Alchemy.HasAlchemyContext + @Aws.HasCredentials + @Docker.HasDocker + @FileSystem.HasFileSystem + @Http.HasHttpClient + @Path.HasPath + @Alchemy.HasStack + @Alchemy.HasStage] batch_job_definition_provider() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[BatchJobDefinition]], @Effect.NoError, RIn]
+
+pub fn[R] batch_job_definition_ref(String, stack? : String, stage? : String) -> @Effect.Effect[BatchJobDefinition, @Effect.NoError, R]
 
 pub fn[R : @Aws.HasProviders] batch_job_queue(String, compute_environments~ : &@Alchemy.StringListInput, job_queue_name? : &@Alchemy.StringInput, priority? : &@Alchemy.NumberInput, state? : &@Alchemy.StringInput, tags? : &@Alchemy.StringMapInput, extra? : @json.Json) -> @Effect.Effect[BatchJobQueue, @Effect.NoError, R]
 
@@ -648,8 +646,6 @@ pub fn[RIn : @Aws.HasAWSEnvironment + @Aws.HasCredentials + @Http.HasHttpClient 
 
 pub fn[R] image_builder_component_ref(String, stack? : String, stage? : String) -> @Effect.Effect[ImageBuilderComponent, @Effect.NoError, R]
 
-pub fn[R : @Aws.HasEventSource] image_builder_consume_image_events(props~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
-
 pub fn[A, R] image_builder_delete_image(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[RIn] image_builder_delete_image_http() -> @Effect.Layer[@Effect.Provided[@Aws.DeleteImageService], @Effect.NoError, RIn]
@@ -751,8 +747,6 @@ pub fn[A, R] image_builder_start_image_pipeline_execution(@Alchemy.Resource[A], 
 pub fn[RIn] image_builder_start_image_pipeline_execution_http() -> @Effect.Layer[@Effect.Provided[@Aws.StartImagePipelineExecutionService], @Effect.NoError, RIn]
 
 pub fn[R] scheduler_at(date~ : @json.Json, options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
-
-pub fn[R] scheduler_consume_schedule(builder~ : @json.Json, process~ : @json.Json) -> @Effect.Effect[Unit, @Alchemy.AlchemyError, R]
 
 pub fn[A, R] scheduler_create_schedule(@Alchemy.Resource[A], data? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
@@ -956,6 +950,26 @@ pub fn AppRunnerObservabilityConfiguration::props_json(Self) -> @json.Json
 pub fn AppRunnerObservabilityConfiguration::trace_vendor(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
 
 #external
+pub type AppRunnerService
+pub fn AppRunnerService::access_role_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppRunnerService::access_role_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppRunnerService::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AppRunnerService::code_hash(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppRunnerService::fqn(Self) -> String
+pub fn AppRunnerService::image_uri(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppRunnerService::instance_role_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppRunnerService::instance_role_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppRunnerService::logical_id(Self) -> String
+pub fn AppRunnerService::props_json(Self) -> @json.Json
+pub fn AppRunnerService::repository_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppRunnerService::repository_uri(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppRunnerService::service_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppRunnerService::service_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppRunnerService::service_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AppRunnerService::service_url(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AppRunnerService::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+
+#external
 pub type AppRunnerVpcConnector
 pub fn AppRunnerVpcConnector::as_resource(Self) -> @Alchemy.Resource[Self]
 pub fn AppRunnerVpcConnector::fqn(Self) -> String
@@ -1040,6 +1054,27 @@ pub fn AutoScalingGroup::target_group_arns(Self) -> @Alchemy.Output[Array[String
 pub fn AutoScalingGroup::termination_policies(Self) -> @Alchemy.Output[Array[String], @Effect.NoEnv]
 
 #external
+pub type AutoScalingLaunchTemplate
+pub fn AutoScalingLaunchTemplate::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn AutoScalingLaunchTemplate::asset_prefix(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AutoScalingLaunchTemplate::code(Self) -> @Alchemy.Output[@json.Json, @Effect.NoEnv]
+pub fn AutoScalingLaunchTemplate::default_version_number(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn AutoScalingLaunchTemplate::fqn(Self) -> String
+pub fn AutoScalingLaunchTemplate::instance_profile_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AutoScalingLaunchTemplate::latest_version_number(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn AutoScalingLaunchTemplate::launch_template_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AutoScalingLaunchTemplate::launch_template_id(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AutoScalingLaunchTemplate::launch_template_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn AutoScalingLaunchTemplate::logical_id(Self) -> String
+pub fn AutoScalingLaunchTemplate::managed_iam(Self) -> @Alchemy.Output[Bool?, @Effect.NoEnv]
+pub fn AutoScalingLaunchTemplate::policy_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AutoScalingLaunchTemplate::props_json(Self) -> @json.Json
+pub fn AutoScalingLaunchTemplate::role_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AutoScalingLaunchTemplate::role_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AutoScalingLaunchTemplate::runtime_unit_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn AutoScalingLaunchTemplate::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
+
+#external
 pub type AutoScalingLifecycleHook
 pub fn AutoScalingLifecycleHook::as_resource(Self) -> @Alchemy.Resource[Self]
 pub fn AutoScalingLifecycleHook::auto_scaling_group_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
@@ -1104,6 +1139,26 @@ pub fn BatchComputeEnvironment::subnets(Self) -> @Alchemy.Output[Array[String], 
 pub fn BatchComputeEnvironment::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
 pub fn BatchComputeEnvironment::type_(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
 pub fn BatchComputeEnvironment::unmanagedv_cpus(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+
+#external
+pub type BatchJobDefinition
+pub fn BatchJobDefinition::as_resource(Self) -> @Alchemy.Resource[Self]
+pub fn BatchJobDefinition::code_hash(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BatchJobDefinition::execution_role_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BatchJobDefinition::execution_role_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BatchJobDefinition::fqn(Self) -> String
+pub fn BatchJobDefinition::image_uri(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BatchJobDefinition::job_definition_arn(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BatchJobDefinition::job_definition_name(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BatchJobDefinition::job_role_arn(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BatchJobDefinition::job_role_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BatchJobDefinition::logical_id(Self) -> String
+pub fn BatchJobDefinition::props_json(Self) -> @json.Json
+pub fn BatchJobDefinition::repository_name(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BatchJobDefinition::repository_uri(Self) -> @Alchemy.Output[String?, @Effect.NoEnv]
+pub fn BatchJobDefinition::revision(Self) -> @Alchemy.Output[Double, @Effect.NoEnv]
+pub fn BatchJobDefinition::status(Self) -> @Alchemy.Output[String, @Effect.NoEnv]
+pub fn BatchJobDefinition::tags(Self) -> @Alchemy.Output[Map[String, String], @Effect.NoEnv]
 
 #external
 pub type BatchJobQueue

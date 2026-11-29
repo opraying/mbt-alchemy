@@ -30,7 +30,7 @@ pub fn[R] login() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 pub fn[R : @Http.HasHttpClient] mint_token_from_oidc(config~ : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
-pub fn[R] secrets(options? : @json.Json) -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
+pub fn[R] secrets() -> @Effect.Effect[@json.Json, @Alchemy.AlchemyError, R]
 
 // Errors
 

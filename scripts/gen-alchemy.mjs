@@ -816,18 +816,33 @@ function generatePackage(spec, shardData, envModel, prealloc, obligations) {
         continue
       }
 
+      if (d.kind === "callback_fn") {
+        seenRootNames.add(rootKey)
+        continue
+      }
+
       if (d.kind === "layer_fn" || d.kind === "fn") {
         seenRootNames.add(rootKey)
         const baseFn = prefixDeclName(spec, mod.subpath, d.name, false)
         const fnName = allocUnique(usedFns, baseFn)
         const rawParams = d.params ?? []
         const usedParams = new Set()
-        const paramSpecs = rawParams.map((p, idx) => ({
-          pName: allocUnique(usedParams, safeIdent(p.name || `arg_${idx}`)),
-          optional: Boolean(p.optional),
-          mbtKind: p.mbtKind || "Json",
-          literals: p.literals,
-        }))
+        const allParamSlots = rawParams.map((p, idx) => {
+          if (p.isOmittedCallback) {
+            return { isOmittedCallback: true }
+          }
+          return {
+            isOmittedCallback: false,
+            pName: allocUnique(usedParams, safeIdent(p.name || `arg_${idx}`)),
+            optional: Boolean(p.optional),
+            mbtKind: p.mbtKind || "Json",
+            literals: p.literals,
+          }
+        })
+        while (allParamSlots.length > 0 && allParamSlots[allParamSlots.length - 1].isOmittedCallback) {
+          allParamSlots.pop()
+        }
+        const paramSpecs = allParamSlots.filter((p) => !p.isOmittedCallback)
         const docText = cleanDoc(d.doc) || `Invoke \`${mod.importSpec}.${d.name}\`.`
         modLoaderUsed = true
         const sigStr = paramSpecs.map((p) => `${p.pName}${p.optional ? "?" : "~"} : ${mbtParamType(p.mbtKind)}`).join(", ")
@@ -846,20 +861,22 @@ function generatePackage(spec, shardData, envModel, prealloc, obligations) {
         } else {
           lines.push(`pub fn[${env.genericParam("R", fReq)}] ${fnName}(${sigStr}) -> @Effect.Effect[${resTy}, @Alchemy.AlchemyError, R] {`)
         }
-        if (paramSpecs.length === 0) {
+        if (allParamSlots.length === 0) {
           lines.push(`  let _args : FixedArray[@ffi.Js] = []`)
         } else {
           lines.push(`  let _args : FixedArray[@ffi.Js] = [`)
-          for (let pi = 0; pi < paramSpecs.length; pi++) {
-            const p = paramSpecs[pi]
-            const expr = p.optional
-              ? `match ${p.pName} { Some(_v) => ${exprFromMbtToJs("_v", p.mbtKind)}; None => @ffi.ffi_undefined() }`
-              : exprFromMbtToJs(p.pName, p.mbtKind)
-            lines.push(`    ${expr}${pi < paramSpecs.length - 1 ? "," : ""}`)
+          for (let pi = 0; pi < allParamSlots.length; pi++) {
+            const p = allParamSlots[pi]
+            const expr = p.isOmittedCallback
+              ? `@ffi.ffi_undefined()`
+              : p.optional
+                ? `match ${p.pName} { Some(_v) => ${exprFromMbtToJs("_v", p.mbtKind)}; None => @ffi.ffi_undefined() }`
+                : exprFromMbtToJs(p.pName, p.mbtKind)
+            lines.push(`    ${expr}${pi < allParamSlots.length - 1 ? "," : ""}`)
           }
           lines.push(`  ]`)
         }
-        const hasArgs = paramSpecs.length > 0 ? "true" : "false"
+        const hasArgs = allParamSlots.length > 0 ? "true" : "false"
         if (d.kind === "layer_fn") {
           lines.push(`  @Effect.Layer::unsafe_from_promise(@ffi.ffi_lazy_layer_call_promise(${modLoaderFn}(), ${JSON.stringify(d.name)}, _args, ${hasArgs}))`)
         } else {
