@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.1 — 2026-11-29
+
+- **Fixed**:
+  - Updated `opraying/effect` dependency to `0.7.0`, bringing source-level `UpstreamError` normalization to `@Async.from_async` (`Async/async.mbt` delegates directly to `@effect_async.from_async`).
+- **Changed**:
+  - Aligned `scripts/test-sdk-consumer.sh` with `opraying/effect@0.7.0`.
+
 ## 0.7.0 — 2026-11-29
 
 - **Breaking**:
