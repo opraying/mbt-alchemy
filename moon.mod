@@ -4,7 +4,7 @@
 
 name = "opraying/alchemy"
 
-version = "0.6.0"
+version = "0.7.0"
 
 repository = "https://github.com/opraying/mbt-alchemy"
 
@@ -30,5 +30,5 @@ supported_targets = "js"
 description = "Alchemy (Infrastructure-as-Effects) for MoonBit: typed resources, providers, bindings, stacks, and cloud providers over opraying/effect"
 
 import {
-  "opraying/effect@0.5.0",
+  "opraying/effect@0.6.0",
 }

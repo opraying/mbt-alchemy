@@ -31,8 +31,6 @@ pub fn[R] is_alchemy_dev() -> @Effect.Effect[Bool, @Effect.NoError, R]
 
 pub fn[R] plan_destroy(String, String) -> @Effect.Effect[Plan[Unit], EngineError, R]
 
-pub fn[A, R] plan_make(@Alchemy.StackSpec, force? : Bool, include_? : ArrayView[String], exclude? : ArrayView[String]) -> @Effect.Effect[Plan[A], EngineError, R]
-
 pub fn[A] print_plan(Plan[A]) -> String
 
 // Errors
@@ -75,6 +73,7 @@ pub fn DriftResourceResult::to_repr(Self) -> @debug.Repr
 
 #external
 pub type Plan[A]
+pub fn[A, R] Plan::make(@Alchemy.StackSpec, force? : Bool, include_? : ArrayView[String], exclude? : ArrayView[String]) -> @Effect.Effect[Self[A], EngineError, R]
 
 #derive(Eq, @debug.Debug)
 pub(all) struct PlanDescription {

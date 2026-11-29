@@ -1,4 +1,4 @@
-// Integration tests covering plan_make, deploy, noop/update/delete, and drift detection.
+// Integration tests covering Plan::make, deploy, noop/update/delete, and drift detection.
 
 ///|
 async test "Engine full lifecycle: create, noop, update, and destroy" {

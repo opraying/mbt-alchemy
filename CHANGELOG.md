@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 — 2026-11-29
+
+- **Breaking**:
+  - Promoted `@Engine.plan_make` to static companion method `@Engine.Plan::make` (`Engine/engine.mbt`).
+- **Changed**:
+  - Upgraded `opraying/effect` dependency to `0.6.0`.
+  - Enforced non-skippable `check-callability.mjs` CI gate in `scripts/ci.sh` unless `SKIP_CALLABILITY=1`.
+
 ## 0.6.0 — 2026-11-29
 
 - **Breaking**:

@@ -115,7 +115,7 @@ fn[A, R] wrap_engine(
 }
 
 ///|
-/// Computed execution plan produced by `plan_make` or `plan_destroy`.
+/// Computed execution plan produced by `Plan::make` or `plan_destroy`.
 #external
 pub type Plan[A]
 
@@ -279,7 +279,7 @@ extern "js" fn ffi_drift_repair_opts(
 /// Compute a deployment `Plan[A]` by diffing a compiled `StackSpec` against the `State` store.
 ///
 /// - **Upstream**: `alchemy/Plan.make`
-pub fn[A, R] plan_make(
+pub fn[A, R] Plan::make(
   stack : @Alchemy.StackSpec,
   force~ : Bool = false,
   include_~ : ArrayView[String] = [],

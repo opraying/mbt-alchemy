@@ -94,6 +94,9 @@ cc_script="$(cd ../.. && pwd)/mbt-platforms/scripts/check-callability.mjs"
 if [[ -f "$cc_script" ]]; then
   echo "==> 13. .mbti API callability ratchet ($cc_script)"
   node "$cc_script" --repo mbt-alchemy
+elif [[ "${SKIP_CALLABILITY:-0}" != "1" ]]; then
+  echo "FAIL: check-callability.mjs not found at $cc_script (set SKIP_CALLABILITY=1 to bypass)" >&2
+  exit 1
 fi
 
 echo "ci: ok"

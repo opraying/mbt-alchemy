@@ -62,7 +62,7 @@ name = "demo/hello-alchemy"
 version = "0.1.0"
 import {
   "opraying/alchemy@${VERSION}",
-  "opraying/effect@0.5.0",
+  "opraying/effect@0.6.0",
 }
 preferred_target = "js"
 supported_targets = "js"
