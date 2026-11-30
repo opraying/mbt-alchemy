@@ -1,7 +1,13 @@
 # Changelog
 
+## 0.8.0 — 2026-11-30
+
+- **Breaking**:
+  - Re-release of `0.7.1` under a minor version. `0.7.1` moved `opraying/effect` from `0.6.0` to `0.7.0` in a patch release; `opraying/effect@0.7.0` renames the remaining companion constructors (`*_make` -> `Xxx::make`, see its changelog), so a consumer that calls them has to migrate. The public API and the code of `opraying/alchemy` are identical to `0.7.1`.
+
 ## 0.7.1 — 2026-11-29
 
+- **Superseded by `0.8.0`**: this patch release moves `opraying/effect` from `0.6.0` to `0.7.0`, which is a breaking change for consumers (see `0.8.0`). Use `0.8.0`, or stay on `0.7.0` to keep `opraying/effect@0.6.0`.
 - **Fixed**:
   - Updated `opraying/effect` dependency to `0.7.0`, bringing source-level `UpstreamError` normalization to `@Async.from_async` (`Async/async.mbt` delegates directly to `@effect_async.from_async`).
 - **Changed**:
