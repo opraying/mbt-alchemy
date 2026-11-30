@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.1 — 2026-11-30
+
+- **Added**:
+  - Fluent typed `Cloudflare.WorkerEnv` builder (`WorkerEnv::make`, `d1`, `kv`, `durable_object`, `durable_object_sqlite`, `var_`, `secret`, `binding`) implementing `@Alchemy.JsonInput` for `workers_worker(..., env=...)`.
+  - `Cloudflare.CfWorkerEnv::fetch_assets` (with automatic MIME normalization for local `workerd` `disk` services), `CfWorkerEnv::fetch_durable_object_by_name` (with optional `rewrite_pathname`), generic `install_cf_durable_object_router_class`, and `install_cf_worker_ready`.
+  - First-class `pure? : Bool` option on `Bundle.build` (controlling Alchemy's `annotate-pure` plugin).
+- **Changed**:
+  - Upgraded `opraying/effect` dependency to `0.7.2`.
+
 ## 0.8.0 — 2026-11-30
 
 - **Breaking**:

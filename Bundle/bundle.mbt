@@ -120,19 +120,35 @@ pub fn node_condition_names() -> Array[String] {
 }
 
 ///|
-/// Build a Rolldown bundle using JSON-compatible `input_options`, optional `output_options`, and optional `extra_options`.
+/// Build a Rolldown bundle using JSON-compatible `input_options`, optional
+/// `output_options`, optional `extra_options`, and optional `pure` toggle
+/// (controls Alchemy's `annotate-pure` plugin; pass `pure=false` for MoonBit
+/// browser bundles to preserve module side effects and speed up builds).
 ///
 /// - **Upstream**: `alchemy/Bundle.build`
 pub fn[R] build(
   input_options : Json,
   output_options? : Json,
   extra_options? : Json,
+  pure? : Bool,
 ) -> @Effect.Effect[BundleOutput, BundleError, R] {
   let out_js = match output_options {
     Some(o) => @ffi.ffi_json_to_js(o)
     None => @ffi.ffi_undefined()
   }
-  let extra_js = match extra_options {
+  let merged_extra : Json? = match (extra_options, pure) {
+    (Some(Object(m)), Some(p)) => {
+      let copy : Map[String, Json] = Map([])
+      for k, v in m {
+        copy.set(k, v)
+      }
+      copy.set("pure", Json::boolean(p))
+      Some(Json::object(copy))
+    }
+    (None, Some(p)) => Some(Json::object({ "pure": Json::boolean(p) }))
+    (other, _) => other
+  }
+  let extra_js = match merged_extra {
     Some(e) => @ffi.ffi_json_to_js(e)
     None => @ffi.ffi_undefined()
   }

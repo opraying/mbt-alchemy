@@ -168,6 +168,118 @@ extern "js" fn ffi_cf_env_get(env : @ffi.Js, key : String) -> @ffi.Js =
   #| (env, key) => env?.[key]
 
 ///|
+#module("effect/Redacted")
+extern "js" fn ffi_cf_redacted_make(value : String) -> @ffi.Js = "make"
+
+///|
+extern "js" fn ffi_cf_worker_env_new() -> @ffi.Js =
+  #| () => ({})
+
+///|
+extern "js" fn ffi_cf_worker_env_set(
+  env : @ffi.Js,
+  key : String,
+  value : @ffi.Js,
+) -> Unit =
+  #| (env, key, value) => { env[key] = value; }
+
+///|
+extern "js" fn ffi_cf_worker_env_set_do(
+  env : @ffi.Js,
+  key : String,
+  class_name : String,
+  storage : String,
+) -> Unit =
+  #| (env, key, className, storage) => {
+  #|   env[key] = {
+  #|     kind: "Cloudflare.DurableObject",
+  #|     name: key,
+  #|     className,
+  #|     storage,
+  #|   };
+  #| }
+
+///|
+extern "js" fn ffi_cf_env_fetch_assets_promise(
+  env : @ffi.Js,
+  binding : String,
+  req : @ffi.Js,
+  fallback_ct : String,
+) -> @ffi.Js =
+  #| async (env, binding, req, fallbackCt) => {
+  #|   const assets = env?.[binding];
+  #|   if (!assets || typeof assets.fetch !== "function") {
+  #|     return new Response(binding + " binding not configured", { status: 500 });
+  #|   }
+  #|   const res = await assets.fetch(req);
+  #|   if (!res.ok) return res;
+  #|   const ct = res.headers.get("content-type") || "";
+  #|   if (fallbackCt && (!ct || ct === "application/octet-stream")) {
+  #|     const headers = new Headers(res.headers);
+  #|     headers.set("content-type", fallbackCt);
+  #|     return new Response(res.body, {
+  #|       status: res.status,
+  #|       statusText: res.statusText,
+  #|       headers,
+  #|     });
+  #|   }
+  #|   return res;
+  #| }
+
+///|
+extern "js" fn ffi_cf_env_fetch_do_by_name_promise(
+  env : @ffi.Js,
+  binding : String,
+  name : String,
+  req : @ffi.Js,
+  rewrite_pathname : @ffi.Js,
+) -> @ffi.Js =
+  #| async (env, binding, name, req, rewritePathname) => {
+  #|   const ns = env?.[binding];
+  #|   if (!ns || typeof ns.idFromName !== "function") {
+  #|     return new Response(
+  #|       JSON.stringify({ error: binding + " binding not configured" }),
+  #|       { status: 500, headers: { "content-type": "application/json; charset=utf-8" } },
+  #|     );
+  #|   }
+  #|   let forwardReq = req;
+  #|   if (rewritePathname !== undefined) {
+  #|     const url = new URL(req.url);
+  #|     url.pathname = rewritePathname;
+  #|     forwardReq = new Request(url.toString(), req);
+  #|   }
+  #|   const id = ns.idFromName(name);
+  #|   return ns.get(id).fetch(forwardReq);
+  #| }
+
+///|
+extern "js" fn ffi_cf_install_do_router_class_promise(
+  global_key : String,
+  init_runtime : (@ffi.Js) -> @Effect.EffectRunPromiseOut,
+  dispatch : (@ffi.Js, @ffi.Js) -> @Effect.PromiseLike,
+) -> @ffi.Js =
+  #| async (globalKey, initRuntime, dispatch) => {
+  #|   const { DurableObject } = await import("cloudflare:workers");
+  #|   class MbtRouterDurableObject extends DurableObject {
+  #|     constructor(ctx, env) {
+  #|       super(ctx, env);
+  #|       this._runtimePromise = null;
+  #|     }
+  #|     _ensureRuntime() {
+  #|       if (!this._runtimePromise) {
+  #|         this._runtimePromise = Promise.resolve(initRuntime(this.ctx.storage));
+  #|       }
+  #|       return this._runtimePromise;
+  #|     }
+  #|     async fetch(request) {
+  #|       const rt = await this._ensureRuntime();
+  #|       return dispatch(rt, request);
+  #|     }
+  #|   }
+  #|   globalThis[globalKey] = MbtRouterDurableObject;
+  #| }
+
+///|
 extern "js" fn ffi_cf_make_worker_module(
   on_fetch : (@ffi.Js, @ffi.Js, @ffi.Js) -> @ffi.Js,
   on_scheduled : @ffi.Js,
@@ -779,4 +891,254 @@ pub fn[R] CfWorkerFetchHandler::dispatch(
     ),
   )
   @Alchemy.decode_alchemy_error(raw).map(fn(v) { v.cast() })
+}
+
+// ---- Fluent WorkerEnv Builder, Static Assets, DO Forwarding & DO Class Factory ----
+
+///|
+/// Fluent, type-safe Cloudflare Worker `env` binding builder implementing
+/// `@Alchemy.JsonInput` for `workers_worker(..., env=...)`.
+///
+/// Supports real Alchemy resources (`D1Database`, `KVNamespace`), SQLite/KV
+/// Durable Object declarations, plain-text vars, encrypted `Redacted` secrets,
+/// and arbitrary typed bindings without hand-written JS FFI.
+///
+/// - **Extension**: Typed Cloudflare Worker `env` builder in `opraying/alchemy/Cloudflare`.
+#external
+pub type WorkerEnv
+
+///|
+/// Create an empty `WorkerEnv` builder.
+///
+/// - **Extension**: `WorkerEnv` constructor in `opraying/alchemy/Cloudflare`.
+pub fn WorkerEnv::make() -> WorkerEnv {
+  ffi_cf_worker_env_new().cast()
+}
+
+///|
+/// Bind a `D1Database` resource at `key` (`type: "d1"`).
+///
+/// - **Extension**: Fluent D1 binding helper on `WorkerEnv`.
+pub fn WorkerEnv::d1(
+  self : WorkerEnv,
+  key : String,
+  db : D1Database,
+) -> WorkerEnv {
+  ffi_cf_worker_env_set(@ffi.js(self), key, @ffi.js(db))
+  self
+}
+
+///|
+/// Bind a `KVNamespace` resource at `key` (`type: "kv_namespace"`).
+///
+/// - **Extension**: Fluent KV binding helper on `WorkerEnv`.
+pub fn WorkerEnv::kv(
+  self : WorkerEnv,
+  key : String,
+  kv : KVNamespace,
+) -> WorkerEnv {
+  ffi_cf_worker_env_set(@ffi.js(self), key, @ffi.js(kv))
+  self
+}
+
+///|
+/// Declare a Cloudflare Durable Object namespace binding at `key` (`storage`
+/// defaults to `"sqlite"`, driving `new_sqlite_classes` migrations).
+///
+/// - **Extension**: Fluent Durable Object binding helper on `WorkerEnv`.
+pub fn WorkerEnv::durable_object(
+  self : WorkerEnv,
+  key : String,
+  class_name : String,
+  storage~ : String = "sqlite",
+) -> WorkerEnv {
+  ffi_cf_worker_env_set_do(@ffi.js(self), key, class_name, storage)
+  self
+}
+
+///|
+/// Declare a SQLite-backed Cloudflare Durable Object namespace binding at `key`.
+///
+/// - **Extension**: Fluent SQLite Durable Object binding helper on `WorkerEnv`.
+pub fn WorkerEnv::durable_object_sqlite(
+  self : WorkerEnv,
+  key : String,
+  class_name : String,
+) -> WorkerEnv {
+  self.durable_object(key, class_name, storage="sqlite")
+}
+
+///|
+/// Bind a plain-text environment variable at `key` (`type: "plain_text"`).
+///
+/// - **Extension**: Fluent plain-text var helper on `WorkerEnv`.
+pub fn WorkerEnv::var_(
+  self : WorkerEnv,
+  key : String,
+  value : String,
+) -> WorkerEnv {
+  ffi_cf_worker_env_set(@ffi.js(self), key, @ffi.js(value))
+  self
+}
+
+///|
+/// Bind an encrypted Cloudflare secret (`type: "secret_text"`) at `key` by
+/// wrapping `value` in `effect/Redacted`.
+///
+/// - **Extension**: Fluent encrypted secret helper on `WorkerEnv`.
+pub fn WorkerEnv::secret(
+  self : WorkerEnv,
+  key : String,
+  value : String,
+) -> WorkerEnv {
+  ffi_cf_worker_env_set(@ffi.js(self), key, ffi_cf_redacted_make(value))
+  self
+}
+
+///|
+/// Attach an arbitrary typed Alchemy resource, `Redacted`, or binding handle at `key`.
+///
+/// - **Extension**: Generic typed binding helper on `WorkerEnv`.
+pub fn[T] WorkerEnv::binding(
+  self : WorkerEnv,
+  key : String,
+  value : T,
+) -> WorkerEnv {
+  ffi_cf_worker_env_set(@ffi.js(self), key, @ffi.js(value))
+  self
+}
+
+///|
+pub impl @Alchemy.JsonInput for WorkerEnv with fn json_input(self) {
+  @ffi.js(self).cast()
+}
+
+///|
+pub extend WorkerEnv with @Alchemy.JsonInput::{json_input}
+
+///|
+fn infer_asset_content_type(pathname : String) -> String {
+  if pathname.has_suffix(".js") || pathname.has_suffix(".mjs") {
+    "application/javascript; charset=utf-8"
+  } else if pathname.has_suffix(".css") {
+    "text/css; charset=utf-8"
+  } else if pathname.has_suffix(".json") || pathname.has_suffix(".map") {
+    "application/json; charset=utf-8"
+  } else if pathname.has_suffix(".svg") {
+    "image/svg+xml"
+  } else if pathname.has_suffix(".png") {
+    "image/png"
+  } else if pathname.has_suffix(".ico") {
+    "image/x-icon"
+  } else if pathname.has_suffix(".html") {
+    "text/html; charset=utf-8"
+  } else {
+    ""
+  }
+}
+
+///|
+/// Delegate a static asset request to Cloudflare Workers Static Assets
+/// (`env.ASSETS`) or a local `workerd` read-only `disk` service.
+/// Automatically normalizes `application/octet-stream` responses using
+/// `fallback_content_type` (or inferred from the request pathname extension).
+///
+/// - **Extension**: Static asset fetcher helper on `CfWorkerEnv`.
+pub fn CfWorkerEnv::fetch_assets(
+  self : CfWorkerEnv,
+  req : CfWorkerRequest,
+  binding~ : String = "ASSETS",
+  fallback_content_type? : String,
+) -> @Effect.Effect[CfWorkerResponse, @Effect.NoError, @Effect.NoEnv] {
+  let ct = match fallback_content_type {
+    Some(v) => v
+    None => infer_asset_content_type(req.pathname())
+  }
+  let eff : @Effect.Effect[
+    @Effect.EffectPromiseResult,
+    @Effect.NoError,
+    @Effect.NoEnv,
+  ] = @Effect.promise(fn(_sig) {
+    ffi_cf_env_fetch_assets_promise(@ffi.js(self), binding, @ffi.js(req), ct).cast()
+  })
+  eff.map(fn(r) { @ffi.js(r).cast() })
+}
+
+///|
+/// Forward an incoming `CfWorkerRequest` to a named Durable Object instance via
+/// `env[binding].get(ns.idFromName(name)).fetch(req)`. Optional
+/// `rewrite_pathname` clones the request with a normalized pathname before
+/// forwarding (useful for normalizing trailing slashes such as `/rpc/` -> `/rpc`).
+///
+/// - **Extension**: Durable Object forwarding helper on `CfWorkerEnv`.
+pub fn CfWorkerEnv::fetch_durable_object_by_name(
+  self : CfWorkerEnv,
+  binding : String,
+  name : String,
+  req : CfWorkerRequest,
+  rewrite_pathname? : String,
+) -> @Effect.Effect[CfWorkerResponse, @Effect.NoError, @Effect.NoEnv] {
+  let rw = match rewrite_pathname {
+    Some(p) => @ffi.js(p)
+    None => @ffi.ffi_undefined()
+  }
+  let eff : @Effect.Effect[
+    @Effect.EffectPromiseResult,
+    @Effect.NoError,
+    @Effect.NoEnv,
+  ] = @Effect.promise(fn(_sig) {
+    ffi_cf_env_fetch_do_by_name_promise(
+      @ffi.js(self),
+      binding,
+      name,
+      @ffi.js(req),
+      rw,
+    ).cast()
+  })
+  eff.map(fn(r) { @ffi.js(r).cast() })
+}
+
+///|
+/// Dynamically construct a Cloudflare `DurableObject` subclass backed by an
+/// `@Http.RouterWebHandler` (lazily initialized once per DO instance from
+/// `this.ctx.storage`) and install it onto `globalThis[global_key]` for ESM
+/// re-export in a Worker entrypoint.
+///
+/// - **Extension**: Generic `RouterWebHandler`-backed Cloudflare Durable Object class factory.
+pub fn[Storage] install_cf_durable_object_router_class(
+  global_key~ : String,
+  init : (Storage) -> @Effect.Effect[
+    @Http.RouterWebHandler,
+    Error,
+    @Effect.NoEnv,
+  ],
+) -> @Effect.Effect[Unit, Error, @Effect.NoEnv] {
+  let eff : @Effect.Effect[
+    @Effect.EffectPromiseResult,
+    @Effect.NoError,
+    @Effect.NoEnv,
+  ] = @Effect.promise(fn(_sig) {
+    ffi_cf_install_do_router_class_promise(
+      global_key,
+      fn(storage_js) { @Effect.run_promise(init(storage_js.cast())) },
+      fn(web_js, req_js) {
+        let web : @Http.RouterWebHandler = web_js.cast()
+        web.handle_promise(req_js.cast())
+      },
+    ).cast()
+  })
+  eff.widen().map(fn(_) { () })
+}
+
+///|
+/// Run `ready` via `@Effect.run_promise` and store the resulting Promise on
+/// `globalThis[global_key]` so a Worker ESM entrypoint can `await globalThis.__mbt_worker_ready;`
+/// before exporting Durable Object classes.
+///
+/// - **Extension**: Global Worker async bootstrap bridge in `opraying/alchemy/Cloudflare`.
+pub fn install_cf_worker_ready(
+  ready : @Effect.Effect[Unit, Error, @Effect.NoEnv],
+  global_key~ : String = "__mbt_worker_ready",
+) -> Unit {
+  ffi_cf_install_global(global_key, @ffi.js(@Effect.run_promise(ready)))
 }

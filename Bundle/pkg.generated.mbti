@@ -9,7 +9,7 @@ import {
 }
 
 // Values
-pub fn[R] build(@json.Json, output_options? : @json.Json, extra_options? : @json.Json) -> @Effect.Effect[BundleOutput, BundleError, R]
+pub fn[R] build(@json.Json, output_options? : @json.Json, extra_options? : @json.Json, pure? : Bool) -> @Effect.Effect[BundleOutput, BundleError, R]
 
 pub fn bun_condition_names() -> Array[String]
 

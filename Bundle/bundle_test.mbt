@@ -14,6 +14,7 @@ async test "Bundle missing entrypoint raises typed BundleError" {
         Json::object({
           "input": Json::string("./does-not-exist-alchemy-entry.js"),
         }),
+        pure=false,
       ),
     )
     Ok(out)

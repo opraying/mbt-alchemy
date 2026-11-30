@@ -136,7 +136,11 @@ pub fn[RIn : HasCloudflareEnvironment + HasCredentials + @Http.HasHttpClient + @
 
 pub fn[RIn : @Alchemy.HasStack + @Alchemy.HasStage] hyperdrive_provider_local() -> @Effect.Layer[@Effect.Provided[@Alchemy.ProviderOf[HyperdriveConnection]], @Effect.NoError, RIn]
 
+pub fn[Storage] install_cf_durable_object_router_class(global_key~ : String, (Storage) -> @Effect.Effect[@Http.RouterWebHandler, Error, @Effect.NoEnv]) -> @Effect.Effect[Unit, Error, @Effect.NoEnv]
+
 pub fn install_cf_worker_export(CfWorkerFetchHandler, global_key? : String) -> Unit
+
+pub fn install_cf_worker_ready(@Effect.Effect[Unit, Error, @Effect.NoEnv], global_key? : String) -> Unit
 
 pub fn is_edge_session_error(@Alchemy.AlchemyError) -> Bool
 
@@ -942,6 +946,8 @@ pub fn CfScheduledController::scheduled_time(Self) -> Double
 #external
 pub type CfWorkerEnv
 pub fn CfWorkerEnv::binding_json(Self, String) -> @json.Json?
+pub fn CfWorkerEnv::fetch_assets(Self, CfWorkerRequest, binding? : String, fallback_content_type? : String) -> @Effect.Effect[CfWorkerResponse, @Effect.NoError, @Effect.NoEnv]
+pub fn CfWorkerEnv::fetch_durable_object_by_name(Self, String, String, CfWorkerRequest, rewrite_pathname? : String) -> @Effect.Effect[CfWorkerResponse, @Effect.NoError, @Effect.NoEnv]
 pub fn CfWorkerEnv::from_json(@json.Json) -> Self
 pub fn CfWorkerEnv::get_string(Self, String) -> String?
 pub fn CfWorkerEnv::has_binding(Self, String) -> Bool
@@ -1379,6 +1385,19 @@ pub fn VectorizeMetadataIndex::props_json(Self) -> @json.Json
 
 #external
 pub type VersionMetadataService
+
+#external
+pub type WorkerEnv
+pub fn[T] WorkerEnv::binding(Self, String, T) -> Self
+pub fn WorkerEnv::d1(Self, String, D1Database) -> Self
+pub fn WorkerEnv::durable_object(Self, String, String, storage? : String) -> Self
+pub fn WorkerEnv::durable_object_sqlite(Self, String, String) -> Self
+pub fn WorkerEnv::json_input(Self) -> @Alchemy.Input[@json.Json]
+pub fn WorkerEnv::kv(Self, String, KVNamespace) -> Self
+pub fn WorkerEnv::make() -> Self
+pub fn WorkerEnv::secret(Self, String, String) -> Self
+pub fn WorkerEnv::var_(Self, String, String) -> Self
+pub impl @Alchemy.JsonInput for WorkerEnv
 
 #external
 pub type WorkersAccountSetting

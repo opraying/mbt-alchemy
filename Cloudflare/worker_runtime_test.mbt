@@ -222,3 +222,71 @@ async test "CfWorkerResponse preserves Set-Cookie headers, sanitizes 500 errors,
   assert_eq(saw_queue, "jobs:m-1#1")
   assert_true(saw_ack)
 }
+
+///|
+extern "js" fn ffi_test_mock_assets_and_do_env() -> @Cloudflare.CfWorkerEnv =
+  #| () => ({
+  #|   ASSETS: {
+  #|     async fetch(_req) {
+  #|       return new Response("console.log(1);", {
+  #|         status: 200,
+  #|         headers: { "content-type": "application/octet-stream" },
+  #|       });
+  #|     },
+  #|   },
+  #|   WORKBENCH_OBJECT: {
+  #|     idFromName(name) { return "id:" + name; },
+  #|     get(id) {
+  #|       return {
+  #|         async fetch(req) {
+  #|           const u = new URL(req.url);
+  #|           return new Response(id + ":" + u.pathname, { status: 200 });
+  #|         },
+  #|       };
+  #|     },
+  #|   },
+  #| })
+
+///|
+async test "Cloudflare WorkerEnv builder, fetch_assets MIME normalization, and fetch_durable_object_by_name" {
+  let wenv = @Cloudflare.WorkerEnv::make()
+    .durable_object_sqlite("WORKBENCH_OBJECT", "WorkbenchStateObject")
+    .var_("APP_STAGE", "test")
+    .secret("API_TOKEN", "s3cr3t")
+  let _as_input : @Alchemy.Input[Json] = @Alchemy.JsonInput::json_input(wenv)
+
+  let env = ffi_test_mock_assets_and_do_env()
+  let asset_resp = @Async.wait(
+    env.fetch_assets(
+      @Cloudflare.CfWorkerRequest::from_url("https://example.test/app.js"),
+    ),
+  )
+  assert_eq(asset_resp.status(), 200)
+  assert_eq(
+    asset_resp.header("content-type"),
+    Some("application/javascript; charset=utf-8"),
+  )
+
+  let do_resp = @Async.wait(
+    env.fetch_durable_object_by_name(
+      "WORKBENCH_OBJECT",
+      "default",
+      @Cloudflare.CfWorkerRequest::from_url(
+        "https://example.test/rpc/",
+        method_="POST",
+      ),
+      rewrite_pathname="/rpc",
+    ),
+  )
+  assert_eq(do_resp.status(), 200)
+  assert_eq(@Async.wait(do_resp.body_text()), "id:default:/rpc")
+
+  let missing_resp = @Async.wait(
+    env.fetch_durable_object_by_name(
+      "NO_SUCH_DO",
+      "default",
+      @Cloudflare.CfWorkerRequest::from_url("https://example.test/x"),
+    ),
+  )
+  assert_eq(missing_resp.status(), 500)
+}
