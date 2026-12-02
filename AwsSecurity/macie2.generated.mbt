@@ -1,0 +1,1 @@
+../generated/AwsSecurity/macie2.generated.mbt

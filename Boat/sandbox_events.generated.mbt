@@ -1,0 +1,1 @@
+../generated/Boat/sandbox_events.generated.mbt

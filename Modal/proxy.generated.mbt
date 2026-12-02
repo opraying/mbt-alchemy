@@ -1,0 +1,1 @@
+../generated/Modal/proxy.generated.mbt

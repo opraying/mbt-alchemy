@@ -1,0 +1,1 @@
+../generated/Modal/auth_provider.generated.mbt

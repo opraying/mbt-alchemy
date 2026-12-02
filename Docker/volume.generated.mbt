@@ -1,0 +1,1 @@
+../generated/Docker/volume.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Modal/invoke_function.generated.mbt

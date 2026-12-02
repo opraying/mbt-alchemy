@@ -1,0 +1,1 @@
+../generated/Boat/credential_profile.generated.mbt

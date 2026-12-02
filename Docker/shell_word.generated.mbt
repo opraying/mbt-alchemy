@@ -1,0 +1,1 @@
+../generated/Docker/shell_word.generated.mbt

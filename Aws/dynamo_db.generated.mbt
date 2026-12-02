@@ -1,0 +1,1 @@
+../generated/Aws/dynamo_db.generated.mbt

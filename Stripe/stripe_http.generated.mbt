@@ -1,0 +1,1 @@
+../generated/Stripe/stripe_http.generated.mbt

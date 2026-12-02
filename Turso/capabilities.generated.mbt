@@ -1,0 +1,1 @@
+../generated/Turso/capabilities.generated.mbt

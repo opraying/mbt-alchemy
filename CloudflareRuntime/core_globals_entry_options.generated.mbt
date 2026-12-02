@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_globals_entry_options.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AwsAnalytics/athena.generated.mbt

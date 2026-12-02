@@ -1,0 +1,1 @@
+../generated/Prisma/write_bucket.generated.mbt

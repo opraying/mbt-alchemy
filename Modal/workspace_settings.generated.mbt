@@ -1,0 +1,1 @@
+../generated/Modal/workspace_settings.generated.mbt

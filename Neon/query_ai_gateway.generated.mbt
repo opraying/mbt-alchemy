@@ -1,0 +1,1 @@
+../generated/Neon/query_ai_gateway.generated.mbt

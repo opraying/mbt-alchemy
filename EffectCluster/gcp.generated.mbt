@@ -1,0 +1,1 @@
+../generated/EffectCluster/gcp.generated.mbt

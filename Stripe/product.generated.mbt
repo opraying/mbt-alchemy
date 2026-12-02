@@ -1,0 +1,1 @@
+../generated/Stripe/product.generated.mbt

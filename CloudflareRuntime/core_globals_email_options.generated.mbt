@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_globals_email_options.generated.mbt

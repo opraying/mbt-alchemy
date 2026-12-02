@@ -1,0 +1,1 @@
+../generated/Acme/dns.generated.mbt

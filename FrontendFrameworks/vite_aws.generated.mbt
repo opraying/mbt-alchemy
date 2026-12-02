@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/vite_aws.generated.mbt

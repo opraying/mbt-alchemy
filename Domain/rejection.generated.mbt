@@ -1,0 +1,1 @@
+../generated/Domain/rejection.generated.mbt

@@ -1,0 +1,1 @@
+../generated/BetterAuth/drizzle.generated.mbt

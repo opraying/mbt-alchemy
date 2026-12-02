@@ -1,0 +1,1 @@
+../generated/Domain/kernel.generated.mbt

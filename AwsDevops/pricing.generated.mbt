@@ -1,0 +1,1 @@
+../generated/AwsDevops/pricing.generated.mbt

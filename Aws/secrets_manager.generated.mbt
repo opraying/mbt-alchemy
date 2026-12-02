@@ -1,0 +1,1 @@
+../generated/Aws/secrets_manager.generated.mbt

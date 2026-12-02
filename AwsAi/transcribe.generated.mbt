@@ -1,0 +1,1 @@
+../generated/AwsAi/transcribe.generated.mbt

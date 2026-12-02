@@ -1,0 +1,1 @@
+../generated/GitHub/release.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Neon/write_object.generated.mbt

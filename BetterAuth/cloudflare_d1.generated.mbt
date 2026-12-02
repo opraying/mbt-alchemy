@@ -1,0 +1,1 @@
+../generated/BetterAuth/cloudflare_d1.generated.mbt

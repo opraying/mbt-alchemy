@@ -1,0 +1,1 @@
+../generated/Test/stray_output.generated.mbt

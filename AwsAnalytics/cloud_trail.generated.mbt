@@ -1,0 +1,1 @@
+../generated/AwsAnalytics/cloud_trail.generated.mbt

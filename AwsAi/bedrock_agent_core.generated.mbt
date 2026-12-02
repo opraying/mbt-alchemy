@@ -1,0 +1,1 @@
+../generated/AwsAi/bedrock_agent_core.generated.mbt

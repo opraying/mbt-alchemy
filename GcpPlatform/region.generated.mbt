@@ -1,0 +1,1 @@
+../generated/GcpPlatform/region.generated.mbt

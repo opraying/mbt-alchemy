@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_internal_internal_worker.generated.mbt

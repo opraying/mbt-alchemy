@@ -1,0 +1,1 @@
+../generated/Stripe/apple_pay_domain.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Fly/get_object_http.generated.mbt

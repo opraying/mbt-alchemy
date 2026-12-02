@@ -1,0 +1,1 @@
+../generated/BetterAuth/capabilities.generated.mbt

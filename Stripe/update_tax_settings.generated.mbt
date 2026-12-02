@@ -1,0 +1,1 @@
+../generated/Stripe/update_tax_settings.generated.mbt

@@ -1,0 +1,1 @@
+../generated/GcpPlatform/bare_metal_solution.generated.mbt

@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/waku_cloudflare.generated.mbt

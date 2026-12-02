@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/vinext_cloudflare.generated.mbt

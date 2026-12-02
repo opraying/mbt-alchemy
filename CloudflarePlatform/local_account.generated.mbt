@@ -1,0 +1,1 @@
+../generated/CloudflarePlatform/local_account.generated.mbt

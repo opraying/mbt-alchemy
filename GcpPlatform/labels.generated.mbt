@@ -1,0 +1,1 @@
+../generated/GcpPlatform/labels.generated.mbt

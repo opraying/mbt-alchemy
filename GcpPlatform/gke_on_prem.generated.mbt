@@ -1,0 +1,1 @@
+../generated/GcpPlatform/gke_on_prem.generated.mbt

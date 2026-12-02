@@ -1,0 +1,1 @@
+../generated/E2b/e2_b_bindings.generated.mbt

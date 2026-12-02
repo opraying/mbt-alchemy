@@ -1,0 +1,1 @@
+../generated/Prisma/compute_archive.generated.mbt

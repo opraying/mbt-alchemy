@@ -1,0 +1,1 @@
+../generated/CloudflarePlatform/resource_sharing.generated.mbt

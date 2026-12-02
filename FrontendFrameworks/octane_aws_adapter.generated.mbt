@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/octane_aws_adapter.generated.mbt

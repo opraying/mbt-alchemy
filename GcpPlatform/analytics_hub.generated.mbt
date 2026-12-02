@@ -1,0 +1,1 @@
+../generated/GcpPlatform/analytics_hub.generated.mbt

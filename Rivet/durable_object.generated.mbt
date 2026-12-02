@@ -1,0 +1,1 @@
+../generated/Rivet/durable_object.generated.mbt

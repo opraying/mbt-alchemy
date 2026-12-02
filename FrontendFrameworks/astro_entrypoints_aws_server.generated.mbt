@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/astro_entrypoints_aws_server.generated.mbt

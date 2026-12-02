@@ -1,0 +1,1 @@
+../generated/Stripe/retrieve_webhook_endpoint_http.generated.mbt

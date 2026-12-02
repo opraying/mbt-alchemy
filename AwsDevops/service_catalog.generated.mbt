@@ -1,0 +1,1 @@
+../generated/AwsDevops/service_catalog.generated.mbt

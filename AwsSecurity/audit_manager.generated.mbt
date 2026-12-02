@@ -1,0 +1,1 @@
+../generated/AwsSecurity/audit_manager.generated.mbt

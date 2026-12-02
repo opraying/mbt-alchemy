@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_internal_constants.generated.mbt

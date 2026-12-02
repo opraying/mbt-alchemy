@@ -1,0 +1,1 @@
+../generated/Stripe/radar_value_list_item.generated.mbt

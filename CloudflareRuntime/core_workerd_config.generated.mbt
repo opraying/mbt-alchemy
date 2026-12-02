@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_workerd_config.generated.mbt

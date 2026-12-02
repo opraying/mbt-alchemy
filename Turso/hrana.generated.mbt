@@ -1,0 +1,1 @@
+../generated/Turso/hrana.generated.mbt

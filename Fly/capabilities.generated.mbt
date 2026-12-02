@@ -1,0 +1,1 @@
+../generated/Fly/capabilities.generated.mbt

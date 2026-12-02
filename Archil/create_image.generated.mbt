@@ -1,0 +1,1 @@
+../generated/Archil/create_image.generated.mbt

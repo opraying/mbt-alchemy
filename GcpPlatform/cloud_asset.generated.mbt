@@ -1,0 +1,1 @@
+../generated/GcpPlatform/cloud_asset.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Archil/connect_sandbox.generated.mbt

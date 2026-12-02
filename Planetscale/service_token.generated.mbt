@@ -1,0 +1,1 @@
+../generated/Planetscale/service_token.generated.mbt

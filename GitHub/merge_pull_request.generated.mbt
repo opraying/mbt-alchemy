@@ -1,0 +1,1 @@
+../generated/GitHub/merge_pull_request.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Fly/hosted.generated.mbt

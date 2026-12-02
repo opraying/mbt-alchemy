@@ -1,0 +1,1 @@
+../generated/GcpPlatform/metastore.generated.mbt

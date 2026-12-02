@@ -1,0 +1,1 @@
+../generated/AwsDatabase/timestream.generated.mbt

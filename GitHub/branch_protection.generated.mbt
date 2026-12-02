@@ -1,0 +1,1 @@
+../generated/GitHub/branch_protection.generated.mbt

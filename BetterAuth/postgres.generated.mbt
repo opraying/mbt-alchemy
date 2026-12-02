@@ -1,0 +1,1 @@
+../generated/BetterAuth/postgres.generated.mbt

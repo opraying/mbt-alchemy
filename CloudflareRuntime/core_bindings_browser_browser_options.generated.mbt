@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_bindings_browser_browser_options.generated.mbt

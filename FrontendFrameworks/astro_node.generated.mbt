@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/astro_node.generated.mbt

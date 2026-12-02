@@ -1,0 +1,1 @@
+../generated/EffectCluster/workflow.generated.mbt

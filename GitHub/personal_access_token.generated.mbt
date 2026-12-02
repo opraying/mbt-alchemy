@@ -1,0 +1,1 @@
+../generated/GitHub/personal_access_token.generated.mbt

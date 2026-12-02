@@ -1,0 +1,1 @@
+../generated/Domain/read.generated.mbt

@@ -1,0 +1,1 @@
+../generated/GcpPlatform/managed_kafka.generated.mbt

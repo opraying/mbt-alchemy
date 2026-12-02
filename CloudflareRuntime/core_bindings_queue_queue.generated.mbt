@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_bindings_queue_queue.generated.mbt

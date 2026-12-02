@@ -1,0 +1,1 @@
+../generated/GcpStorage/redis.generated.mbt

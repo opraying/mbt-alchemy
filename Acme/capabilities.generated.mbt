@@ -1,0 +1,1 @@
+../generated/Acme/capabilities.generated.mbt

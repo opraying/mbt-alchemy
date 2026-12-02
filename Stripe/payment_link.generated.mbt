@@ -1,0 +1,1 @@
+../generated/Stripe/payment_link.generated.mbt

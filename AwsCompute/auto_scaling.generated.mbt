@@ -1,0 +1,1 @@
+../generated/AwsCompute/auto_scaling.generated.mbt

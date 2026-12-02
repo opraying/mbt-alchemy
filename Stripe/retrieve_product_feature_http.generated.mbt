@@ -1,0 +1,1 @@
+../generated/Stripe/retrieve_product_feature_http.generated.mbt

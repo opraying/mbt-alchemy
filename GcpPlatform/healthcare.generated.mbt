@@ -1,0 +1,1 @@
+../generated/GcpPlatform/healthcare.generated.mbt

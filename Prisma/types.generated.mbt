@@ -1,0 +1,1 @@
+../generated/Prisma/types.generated.mbt

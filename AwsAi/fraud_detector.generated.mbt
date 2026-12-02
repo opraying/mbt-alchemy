@@ -1,0 +1,1 @@
+../generated/AwsAi/fraud_detector.generated.mbt

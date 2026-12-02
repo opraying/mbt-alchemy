@@ -1,0 +1,1 @@
+../generated/Domain/event.generated.mbt

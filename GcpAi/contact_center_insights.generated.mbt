@@ -1,0 +1,1 @@
+../generated/GcpAi/contact_center_insights.generated.mbt

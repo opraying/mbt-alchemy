@@ -1,0 +1,1 @@
+../generated/GcpPlatform/blockchain_node_engine.generated.mbt

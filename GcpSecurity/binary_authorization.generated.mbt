@@ -1,0 +1,1 @@
+../generated/GcpSecurity/binary_authorization.generated.mbt

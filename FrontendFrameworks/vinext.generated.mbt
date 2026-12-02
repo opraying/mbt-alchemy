@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/vinext.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Turso/manage_databases.generated.mbt

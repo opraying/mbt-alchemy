@@ -6,9 +6,9 @@
 // Usage:
 //   node scripts/gen-alchemy.mjs [--pkg Name]... [--check] [--dry-run]
 import { spawnSync } from "node:child_process"
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs"
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
-import { join } from "node:path"
+import { dirname, join, relative } from "node:path"
 import { ALL_MBT_PACKAGES, GENERATED_PACKAGE_SPECS } from "./alchemy-manifest.mjs"
 import { loadAlchemyIR } from "./tsrs-ir.mjs"
 import { buildEnvModel } from "./gen-env.mjs"
@@ -1051,6 +1051,25 @@ for (const spec of targetSpecs) {
   }
 }
 
+function writeGenerated(outPath, content) {
+  const genPath = join("generated", outPath)
+  mkdirSync(dirname(genPath), { recursive: true })
+  writeFileSync(genPath, content)
+  const relTarget = relative(dirname(outPath), genPath)
+  try {
+    const st = lstatSync(outPath)
+    if (st.isSymbolicLink() && readlinkSync(outPath) === relTarget) return
+    unlinkSync(outPath)
+  } catch {}
+  mkdirSync(dirname(outPath), { recursive: true })
+  symlinkSync(relTarget, outPath)
+}
+
+function removeGenerated(stalePath) {
+  try { unlinkSync(stalePath) } catch {}
+  try { unlinkSync(join("generated", stalePath)) } catch {}
+}
+
 for (const [outPath, content] of Object.entries(formatted)) {
   const cur = existsSync(outPath) ? readFileSync(outPath, "utf8") : undefined
   if (checkMode) {
@@ -1059,7 +1078,7 @@ for (const [outPath, content] of Object.entries(formatted)) {
       stale++
     }
   } else if (!dryRun && cur !== content) {
-    writeFileSync(outPath, content)
+    writeGenerated(outPath, content)
     written++
   }
 }
@@ -1075,7 +1094,7 @@ for (const pkgName of Object.keys(expectedByPkg)) {
         console.error(`gen-alchemy: stale generated file ${p}`)
         stale++
       } else if (!dryRun) {
-        unlinkSync(p)
+        removeGenerated(p)
         written++
       }
     }

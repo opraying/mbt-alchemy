@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/nuxt.generated.mbt

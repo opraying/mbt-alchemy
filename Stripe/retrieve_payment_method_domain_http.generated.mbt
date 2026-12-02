@@ -1,0 +1,1 @@
+../generated/Stripe/retrieve_payment_method_domain_http.generated.mbt

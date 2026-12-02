@@ -1,0 +1,1 @@
+../generated/AwsMessaging/kinesis_analytics_v2.generated.mbt

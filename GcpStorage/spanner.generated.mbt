@@ -1,0 +1,1 @@
+../generated/GcpStorage/spanner.generated.mbt

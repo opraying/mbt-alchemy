@@ -1,0 +1,1 @@
+../generated/GcpPlatform/datastream.generated.mbt

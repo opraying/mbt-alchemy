@@ -1,0 +1,1 @@
+../generated/AwsDevops/geo_places.generated.mbt

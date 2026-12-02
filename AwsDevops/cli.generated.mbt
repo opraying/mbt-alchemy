@@ -1,0 +1,1 @@
+../generated/AwsDevops/cli.generated.mbt

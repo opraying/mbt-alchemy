@@ -1,0 +1,1 @@
+../generated/Railway/delete_object.generated.mbt

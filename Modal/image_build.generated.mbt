@@ -1,0 +1,1 @@
+../generated/Modal/image_build.generated.mbt

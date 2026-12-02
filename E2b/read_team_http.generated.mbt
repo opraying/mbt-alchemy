@@ -1,0 +1,1 @@
+../generated/E2b/read_team_http.generated.mbt

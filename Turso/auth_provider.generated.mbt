@@ -1,0 +1,1 @@
+../generated/Turso/auth_provider.generated.mbt

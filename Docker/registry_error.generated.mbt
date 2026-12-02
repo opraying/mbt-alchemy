@@ -1,0 +1,1 @@
+../generated/Docker/registry_error.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Planetscale/credentials.generated.mbt

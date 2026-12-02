@@ -1,0 +1,1 @@
+../generated/GitHub/get_pull_request_local.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Boat/snapshot.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Stripe/terminal_configuration.generated.mbt

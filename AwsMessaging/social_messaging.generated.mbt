@@ -1,0 +1,1 @@
+../generated/AwsMessaging/social_messaging.generated.mbt

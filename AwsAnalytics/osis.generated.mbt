@@ -1,0 +1,1 @@
+../generated/AwsAnalytics/osis.generated.mbt

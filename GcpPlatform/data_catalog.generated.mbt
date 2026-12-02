@@ -1,0 +1,1 @@
+../generated/GcpPlatform/data_catalog.generated.mbt

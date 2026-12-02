@@ -1,0 +1,1 @@
+../generated/Kubernetes/helm_chart.generated.mbt

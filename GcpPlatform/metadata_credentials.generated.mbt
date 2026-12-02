@@ -1,0 +1,1 @@
+../generated/GcpPlatform/metadata_credentials.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Stripe/retrieve_promotion_code.generated.mbt

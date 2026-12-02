@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_globals_scheduled_options.generated.mbt

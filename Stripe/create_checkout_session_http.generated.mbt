@@ -1,0 +1,1 @@
+../generated/Stripe/create_checkout_session_http.generated.mbt

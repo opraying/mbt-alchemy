@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/astro_entrypoints_node_server.generated.mbt

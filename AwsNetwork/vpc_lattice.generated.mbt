@@ -1,0 +1,1 @@
+../generated/AwsNetwork/vpc_lattice.generated.mbt

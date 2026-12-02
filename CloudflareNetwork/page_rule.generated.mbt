@@ -1,0 +1,1 @@
+../generated/CloudflareNetwork/page_rule.generated.mbt

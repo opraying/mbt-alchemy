@@ -1,0 +1,1 @@
+../generated/Stripe/shipping_rate.generated.mbt

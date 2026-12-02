@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/tanstack_start_aws.generated.mbt

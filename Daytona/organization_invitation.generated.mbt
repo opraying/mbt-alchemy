@@ -1,0 +1,1 @@
+../generated/Daytona/organization_invitation.generated.mbt

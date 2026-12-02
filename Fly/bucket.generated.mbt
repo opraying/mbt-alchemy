@@ -1,0 +1,1 @@
+../generated/Fly/bucket.generated.mbt

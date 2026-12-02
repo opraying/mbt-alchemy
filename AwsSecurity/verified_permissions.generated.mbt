@@ -1,0 +1,1 @@
+../generated/AwsSecurity/verified_permissions.generated.mbt

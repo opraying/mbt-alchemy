@@ -1,0 +1,1 @@
+../generated/GcpStorage/memcache.generated.mbt

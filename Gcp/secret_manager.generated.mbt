@@ -1,0 +1,1 @@
+../generated/Gcp/secret_manager.generated.mbt

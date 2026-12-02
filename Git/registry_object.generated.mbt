@@ -1,0 +1,1 @@
+../generated/Git/registry_object.generated.mbt

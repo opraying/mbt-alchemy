@@ -1,0 +1,1 @@
+../generated/Kubernetes/job.generated.mbt

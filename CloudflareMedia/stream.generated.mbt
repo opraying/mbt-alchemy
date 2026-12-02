@@ -1,0 +1,1 @@
+../generated/CloudflareMedia/stream.generated.mbt

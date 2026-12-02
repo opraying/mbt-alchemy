@@ -1,0 +1,1 @@
+../generated/GcpPlatform/firebase_rules.generated.mbt

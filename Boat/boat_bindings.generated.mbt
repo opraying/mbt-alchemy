@@ -1,0 +1,1 @@
+../generated/Boat/boat_bindings.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Turso/database_token.generated.mbt

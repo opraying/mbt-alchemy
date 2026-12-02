@@ -1,0 +1,1 @@
+../generated/Modal/dict_client.generated.mbt

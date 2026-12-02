@@ -1,0 +1,1 @@
+../generated/Rivet/web_socket.generated.mbt

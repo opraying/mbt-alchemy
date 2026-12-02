@@ -1,0 +1,1 @@
+../generated/AwsAi/capabilities.generated.mbt

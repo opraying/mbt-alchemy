@@ -1,0 +1,1 @@
+../generated/AwsAnalytics/data_brew.generated.mbt

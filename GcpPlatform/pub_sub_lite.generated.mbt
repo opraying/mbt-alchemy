@@ -1,0 +1,1 @@
+../generated/GcpPlatform/pub_sub_lite.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Stripe/auth_provider.generated.mbt

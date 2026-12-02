@@ -1,0 +1,1 @@
+../generated/Stripe/retrieve_apps_secret_http.generated.mbt

@@ -1,0 +1,1 @@
+../generated/CloudflarePlatform/fetcher.generated.mbt

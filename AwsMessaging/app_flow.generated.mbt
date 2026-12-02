@@ -1,0 +1,1 @@
+../generated/AwsMessaging/app_flow.generated.mbt

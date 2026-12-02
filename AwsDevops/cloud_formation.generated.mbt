@@ -1,0 +1,1 @@
+../generated/AwsDevops/cloud_formation.generated.mbt

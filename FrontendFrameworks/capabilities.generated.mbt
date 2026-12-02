@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/capabilities.generated.mbt

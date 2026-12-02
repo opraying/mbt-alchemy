@@ -1,0 +1,1 @@
+../generated/AwsDevops/ivs_chat.generated.mbt

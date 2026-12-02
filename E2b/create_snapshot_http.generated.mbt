@@ -1,0 +1,1 @@
+../generated/E2b/create_snapshot_http.generated.mbt

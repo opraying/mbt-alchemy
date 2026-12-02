@@ -1,0 +1,1 @@
+../generated/AwsMessaging/kafka.generated.mbt

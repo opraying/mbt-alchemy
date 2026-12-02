@@ -1,0 +1,1 @@
+../generated/AwsAnalytics/lake_formation.generated.mbt

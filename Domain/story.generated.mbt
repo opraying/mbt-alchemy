@@ -1,0 +1,1 @@
+../generated/Domain/story.generated.mbt

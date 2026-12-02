@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/octane_node_adapter.generated.mbt

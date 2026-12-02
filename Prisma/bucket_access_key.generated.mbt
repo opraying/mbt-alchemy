@@ -1,0 +1,1 @@
+../generated/Prisma/bucket_access_key.generated.mbt

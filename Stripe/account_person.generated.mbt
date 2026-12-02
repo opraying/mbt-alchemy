@@ -1,0 +1,1 @@
+../generated/Stripe/account_person.generated.mbt

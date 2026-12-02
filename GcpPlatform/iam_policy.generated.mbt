@@ -1,0 +1,1 @@
+../generated/GcpPlatform/iam_policy.generated.mbt

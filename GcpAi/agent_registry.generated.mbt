@@ -1,0 +1,1 @@
+../generated/GcpAi/agent_registry.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Domain/read_rpcs.generated.mbt

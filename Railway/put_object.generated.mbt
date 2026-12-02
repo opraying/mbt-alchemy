@@ -1,0 +1,1 @@
+../generated/Railway/put_object.generated.mbt

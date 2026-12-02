@@ -1,0 +1,1 @@
+../generated/Railway/template.generated.mbt

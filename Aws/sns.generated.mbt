@@ -1,0 +1,1 @@
+../generated/Aws/sns.generated.mbt

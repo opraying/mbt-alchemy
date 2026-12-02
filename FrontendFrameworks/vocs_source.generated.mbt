@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/vocs_source.generated.mbt

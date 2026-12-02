@@ -1,0 +1,1 @@
+../generated/Fly/put_object.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Hetzner/write_dns.generated.mbt

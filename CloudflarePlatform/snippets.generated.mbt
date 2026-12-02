@@ -1,0 +1,1 @@
+../generated/CloudflarePlatform/snippets.generated.mbt

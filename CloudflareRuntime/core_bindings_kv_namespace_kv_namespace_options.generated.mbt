@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_bindings_kv_namespace_kv_namespace_options.generated.mbt

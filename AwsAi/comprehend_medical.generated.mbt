@@ -1,0 +1,1 @@
+../generated/AwsAi/comprehend_medical.generated.mbt

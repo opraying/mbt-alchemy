@@ -1,0 +1,1 @@
+../generated/Domain/watch.generated.mbt

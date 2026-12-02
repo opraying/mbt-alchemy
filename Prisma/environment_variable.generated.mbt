@@ -1,0 +1,1 @@
+../generated/Prisma/environment_variable.generated.mbt

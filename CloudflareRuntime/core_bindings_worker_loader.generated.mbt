@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_bindings_worker_loader.generated.mbt

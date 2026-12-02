@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_bindings_version_metadata.generated.mbt

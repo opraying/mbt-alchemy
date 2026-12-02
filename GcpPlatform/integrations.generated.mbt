@@ -1,0 +1,1 @@
+../generated/GcpPlatform/integrations.generated.mbt

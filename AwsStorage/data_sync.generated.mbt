@@ -1,0 +1,1 @@
+../generated/AwsStorage/data_sync.generated.mbt

@@ -1,0 +1,1 @@
+../generated/GcpPlatform/eventarc.generated.mbt

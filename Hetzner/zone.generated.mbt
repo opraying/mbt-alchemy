@@ -1,0 +1,1 @@
+../generated/Hetzner/zone.generated.mbt

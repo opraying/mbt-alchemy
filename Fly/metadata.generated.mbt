@@ -1,0 +1,1 @@
+../generated/Fly/metadata.generated.mbt

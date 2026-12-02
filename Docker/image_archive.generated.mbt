@@ -1,0 +1,1 @@
+../generated/Docker/image_archive.generated.mbt

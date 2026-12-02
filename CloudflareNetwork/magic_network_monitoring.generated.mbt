@@ -1,0 +1,1 @@
+../generated/CloudflareNetwork/magic_network_monitoring.generated.mbt

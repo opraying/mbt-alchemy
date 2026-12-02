@@ -1,0 +1,1 @@
+../generated/Planetscale/my_sql.generated.mbt

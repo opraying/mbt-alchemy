@@ -1,0 +1,1 @@
+../generated/Test/alchemy.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Fly/service.generated.mbt

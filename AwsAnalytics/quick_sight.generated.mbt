@@ -1,0 +1,1 @@
+../generated/AwsAnalytics/quick_sight.generated.mbt

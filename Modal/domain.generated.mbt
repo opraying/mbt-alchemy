@@ -1,0 +1,1 @@
+../generated/Modal/domain.generated.mbt

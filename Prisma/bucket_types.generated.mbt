@@ -1,0 +1,1 @@
+../generated/Prisma/bucket_types.generated.mbt

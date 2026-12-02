@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/vinext_cache_s3.generated.mbt

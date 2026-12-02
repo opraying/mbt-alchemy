@@ -1,0 +1,1 @@
+../generated/Modal/scale_function.generated.mbt

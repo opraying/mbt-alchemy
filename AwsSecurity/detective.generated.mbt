@@ -1,0 +1,1 @@
+../generated/AwsSecurity/detective.generated.mbt

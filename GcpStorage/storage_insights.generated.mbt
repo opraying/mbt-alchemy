@@ -1,0 +1,1 @@
+../generated/GcpStorage/storage_insights.generated.mbt

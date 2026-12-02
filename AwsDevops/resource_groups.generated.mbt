@@ -1,0 +1,1 @@
+../generated/AwsDevops/resource_groups.generated.mbt

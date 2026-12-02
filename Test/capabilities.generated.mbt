@@ -1,0 +1,1 @@
+../generated/Test/capabilities.generated.mbt

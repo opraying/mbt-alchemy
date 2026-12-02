@@ -1,0 +1,1 @@
+../generated/GitHub/collaborator.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Docker/capabilities.generated.mbt

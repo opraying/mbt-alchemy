@@ -1,0 +1,1 @@
+../generated/Stripe/retrieve_billing_meter_http.generated.mbt

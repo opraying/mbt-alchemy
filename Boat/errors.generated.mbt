@@ -1,0 +1,1 @@
+../generated/Boat/errors.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Modal/image_plan.generated.mbt

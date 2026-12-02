@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_platform_proxy_get_platform_proxy.generated.mbt

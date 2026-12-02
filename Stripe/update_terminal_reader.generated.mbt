@@ -1,0 +1,1 @@
+../generated/Stripe/update_terminal_reader.generated.mbt

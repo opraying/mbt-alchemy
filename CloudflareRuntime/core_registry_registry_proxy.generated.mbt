@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_registry_registry_proxy.generated.mbt

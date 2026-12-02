@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/astro_image_passthrough_endpoint.generated.mbt

@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_bindings_send_email_send_email_options.generated.mbt

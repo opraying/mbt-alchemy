@@ -1,0 +1,1 @@
+../generated/Rivet/cloud.generated.mbt

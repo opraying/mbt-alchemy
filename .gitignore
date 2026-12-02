@@ -11,10 +11,10 @@ reference/
 
 # `pkg.generated.mbti` is tracked: `moon check` writes the public interface, and
 # the diff is the API review. Do not edit those files by hand.
-# Generated bindings (`*.generated.mbt`) stay out of git. `./scripts/alchemy-build.sh
-# generate` recreates them. `moon package` uses .moonignore and ships them.
+# Generated bindings live in the `generated/` git submodule (`opraying/mbt-generated`,
+# branch `alchemy`). Package-level `<Pkg>/*.generated.mbt` are relative symlinks
+# into `../generated/<Pkg>/...` and ARE tracked by git.
 # The baseline copy also lives in mbt-platforms/api-baselines/alchemy/<version>.
-**/*.generated.mbt
 
 # Example bundles for TypeScript (`./scripts/alchemy-build.sh example`).
 /examples/*/dist/

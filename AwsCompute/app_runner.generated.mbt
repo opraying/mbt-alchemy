@@ -1,0 +1,1 @@
+../generated/AwsCompute/app_runner.generated.mbt

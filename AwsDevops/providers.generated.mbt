@@ -1,0 +1,1 @@
+../generated/AwsDevops/providers.generated.mbt

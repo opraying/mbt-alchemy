@@ -1,0 +1,1 @@
+../generated/Hetzner/record_set.generated.mbt

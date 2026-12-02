@@ -1,0 +1,1 @@
+../generated/Stripe/terminal_location.generated.mbt

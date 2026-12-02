@@ -1,0 +1,1 @@
+../generated/GitHub/base_url.generated.mbt

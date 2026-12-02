@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_remote_bindings_remote_worker.generated.mbt

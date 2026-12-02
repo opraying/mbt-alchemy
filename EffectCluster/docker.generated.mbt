@@ -1,0 +1,1 @@
+../generated/EffectCluster/docker.generated.mbt

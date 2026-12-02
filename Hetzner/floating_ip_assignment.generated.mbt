@@ -1,0 +1,1 @@
+../generated/Hetzner/floating_ip_assignment.generated.mbt

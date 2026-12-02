@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/solidstart_node.generated.mbt

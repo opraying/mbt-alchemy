@@ -1,0 +1,1 @@
+../generated/Kubernetes/client.generated.mbt

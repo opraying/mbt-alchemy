@@ -1,0 +1,1 @@
+../generated/Stripe/update_issuing_card_http.generated.mbt

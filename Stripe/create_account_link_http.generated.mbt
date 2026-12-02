@@ -1,0 +1,1 @@
+../generated/Stripe/create_account_link_http.generated.mbt

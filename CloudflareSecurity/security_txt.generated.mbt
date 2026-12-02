@@ -1,0 +1,1 @@
+../generated/CloudflareSecurity/security_txt.generated.mbt

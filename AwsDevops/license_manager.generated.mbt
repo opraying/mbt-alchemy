@@ -1,0 +1,1 @@
+../generated/AwsDevops/license_manager.generated.mbt

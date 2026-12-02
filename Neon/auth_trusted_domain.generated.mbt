@@ -1,0 +1,1 @@
+../generated/Neon/auth_trusted_domain.generated.mbt

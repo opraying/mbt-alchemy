@@ -1,0 +1,1 @@
+../generated/GcpPlatform/logging.generated.mbt

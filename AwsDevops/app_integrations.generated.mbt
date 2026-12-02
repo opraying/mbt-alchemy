@@ -1,0 +1,1 @@
+../generated/AwsDevops/app_integrations.generated.mbt

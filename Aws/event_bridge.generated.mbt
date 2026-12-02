@@ -1,0 +1,1 @@
+../generated/Aws/event_bridge.generated.mbt

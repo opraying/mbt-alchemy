@@ -1,0 +1,1 @@
+../generated/GcpPlatform/beyond_corp.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Docker/swarm.generated.mbt

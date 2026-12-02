@@ -1,0 +1,1 @@
+../generated/AwsStorage/f_sx.generated.mbt

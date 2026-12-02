@@ -1,0 +1,1 @@
+../generated/Hetzner/placement_group.generated.mbt

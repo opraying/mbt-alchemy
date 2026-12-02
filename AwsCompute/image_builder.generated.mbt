@@ -1,0 +1,1 @@
+../generated/AwsCompute/image_builder.generated.mbt

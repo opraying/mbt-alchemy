@@ -1,0 +1,1 @@
+../generated/Archil/capabilities.generated.mbt

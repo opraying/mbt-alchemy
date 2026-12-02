@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_bindings_stream_stream_options.generated.mbt

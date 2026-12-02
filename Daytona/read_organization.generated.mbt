@@ -1,0 +1,1 @@
+../generated/Daytona/read_organization.generated.mbt

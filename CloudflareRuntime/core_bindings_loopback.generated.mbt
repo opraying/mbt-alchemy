@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_bindings_loopback.generated.mbt

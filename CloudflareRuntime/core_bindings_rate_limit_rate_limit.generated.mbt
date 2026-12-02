@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_bindings_rate_limit_rate_limit.generated.mbt

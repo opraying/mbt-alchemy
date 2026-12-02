@@ -1,0 +1,1 @@
+../generated/Stripe/restricted_api_key.generated.mbt

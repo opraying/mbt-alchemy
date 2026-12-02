@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/solidstart_aws.generated.mbt

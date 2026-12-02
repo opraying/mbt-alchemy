@@ -1,0 +1,1 @@
+../generated/Cloudflare/d1.generated.mbt

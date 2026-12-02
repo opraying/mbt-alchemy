@@ -1,0 +1,1 @@
+../generated/Kubernetes/objects.generated.mbt

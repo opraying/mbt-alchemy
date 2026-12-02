@@ -1,0 +1,1 @@
+../generated/GcpPlatform/connectors.generated.mbt

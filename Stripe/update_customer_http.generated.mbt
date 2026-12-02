@@ -1,0 +1,1 @@
+../generated/Stripe/update_customer_http.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Test/core.generated.mbt

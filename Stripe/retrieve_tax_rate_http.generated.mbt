@@ -1,0 +1,1 @@
+../generated/Stripe/retrieve_tax_rate_http.generated.mbt

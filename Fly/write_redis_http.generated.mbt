@@ -1,0 +1,1 @@
+../generated/Fly/write_redis_http.generated.mbt

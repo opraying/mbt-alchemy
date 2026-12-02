@@ -1,0 +1,1 @@
+../generated/Stripe/consume_events.generated.mbt

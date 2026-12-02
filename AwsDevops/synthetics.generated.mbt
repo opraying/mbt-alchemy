@@ -1,0 +1,1 @@
+../generated/AwsDevops/synthetics.generated.mbt

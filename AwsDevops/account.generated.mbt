@@ -1,0 +1,1 @@
+../generated/AwsDevops/account.generated.mbt

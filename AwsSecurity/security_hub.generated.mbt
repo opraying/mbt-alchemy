@@ -1,0 +1,1 @@
+../generated/AwsSecurity/security_hub.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AwsAi/rekognition.generated.mbt

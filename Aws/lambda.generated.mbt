@@ -1,0 +1,1 @@
+../generated/Aws/lambda.generated.mbt

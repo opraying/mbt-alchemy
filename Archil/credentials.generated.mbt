@@ -1,0 +1,1 @@
+../generated/Archil/credentials.generated.mbt

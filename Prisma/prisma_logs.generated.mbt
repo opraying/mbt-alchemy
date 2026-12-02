@@ -1,0 +1,1 @@
+../generated/Prisma/prisma_logs.generated.mbt

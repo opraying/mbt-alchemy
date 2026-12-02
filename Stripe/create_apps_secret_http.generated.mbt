@@ -1,0 +1,1 @@
+../generated/Stripe/create_apps_secret_http.generated.mbt

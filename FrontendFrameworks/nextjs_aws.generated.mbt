@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/nextjs_aws.generated.mbt

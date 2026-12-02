@@ -1,0 +1,1 @@
+../generated/AwsAnalytics/bcm_data_exports.generated.mbt

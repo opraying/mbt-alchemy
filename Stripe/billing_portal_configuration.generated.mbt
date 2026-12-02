@@ -1,0 +1,1 @@
+../generated/Stripe/billing_portal_configuration.generated.mbt

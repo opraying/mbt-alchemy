@@ -1,0 +1,1 @@
+../generated/Stripe/providers.generated.mbt

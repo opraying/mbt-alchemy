@@ -1,0 +1,1 @@
+../generated/Hetzner/certificate.generated.mbt

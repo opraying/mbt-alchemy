@@ -1,0 +1,1 @@
+../generated/Prisma/deployment.generated.mbt

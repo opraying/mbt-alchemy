@@ -1,0 +1,1 @@
+../generated/Stripe/update_credit_grant_http.generated.mbt

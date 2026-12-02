@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_bindings_analytics_engine.generated.mbt

@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/nextjs.generated.mbt

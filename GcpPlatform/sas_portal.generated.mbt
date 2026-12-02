@@ -1,0 +1,1 @@
+../generated/GcpPlatform/sas_portal.generated.mbt

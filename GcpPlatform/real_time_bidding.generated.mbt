@@ -1,0 +1,1 @@
+../generated/GcpPlatform/real_time_bidding.generated.mbt

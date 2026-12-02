@@ -1,0 +1,1 @@
+../generated/Railway/get_object.generated.mbt

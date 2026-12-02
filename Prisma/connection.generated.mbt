@@ -1,0 +1,1 @@
+../generated/Prisma/connection.generated.mbt

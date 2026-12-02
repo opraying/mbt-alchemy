@@ -1,0 +1,1 @@
+../generated/AwsDevops/endpoint.generated.mbt

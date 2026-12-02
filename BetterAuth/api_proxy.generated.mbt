@@ -1,0 +1,1 @@
+../generated/BetterAuth/api_proxy.generated.mbt

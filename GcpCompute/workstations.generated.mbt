@@ -1,0 +1,1 @@
+../generated/GcpCompute/workstations.generated.mbt

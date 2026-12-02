@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/waku_node.generated.mbt

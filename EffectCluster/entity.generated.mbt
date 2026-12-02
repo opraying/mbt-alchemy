@@ -1,0 +1,1 @@
+../generated/EffectCluster/entity.generated.mbt

@@ -1,0 +1,1 @@
+../generated/GitHub/pull_request.generated.mbt

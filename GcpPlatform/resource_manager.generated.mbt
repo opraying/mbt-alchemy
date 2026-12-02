@@ -1,0 +1,1 @@
+../generated/GcpPlatform/resource_manager.generated.mbt

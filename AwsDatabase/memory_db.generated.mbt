@@ -1,0 +1,1 @@
+../generated/AwsDatabase/memory_db.generated.mbt

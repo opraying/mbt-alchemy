@@ -1,0 +1,1 @@
+../generated/AwsAnalytics/capabilities.generated.mbt

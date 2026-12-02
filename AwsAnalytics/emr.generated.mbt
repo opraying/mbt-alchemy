@@ -1,0 +1,1 @@
+../generated/AwsAnalytics/emr.generated.mbt

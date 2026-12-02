@@ -1,0 +1,1 @@
+../generated/Stripe/retrieve_coupon.generated.mbt

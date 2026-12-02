@@ -1,0 +1,1 @@
+../generated/Aws/ecr.generated.mbt

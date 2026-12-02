@@ -1,0 +1,1 @@
+../generated/Boat/providers.generated.mbt

@@ -1,0 +1,1 @@
+../generated/GcpPlatform/data_pipelines.generated.mbt

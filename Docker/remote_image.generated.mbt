@@ -1,0 +1,1 @@
+../generated/Docker/remote_image.generated.mbt

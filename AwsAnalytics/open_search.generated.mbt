@@ -1,0 +1,1 @@
+../generated/AwsAnalytics/open_search.generated.mbt

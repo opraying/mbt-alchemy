@@ -1,0 +1,1 @@
+../generated/AwsDatabase/elasti_cache.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Hetzner/image.generated.mbt

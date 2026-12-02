@@ -1,0 +1,1 @@
+../generated/GitHub/ruleset.generated.mbt

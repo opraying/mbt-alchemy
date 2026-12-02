@@ -1,0 +1,1 @@
+../generated/AwsDatabase/doc_db_elastic.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Archil/disk_objects_http.generated.mbt

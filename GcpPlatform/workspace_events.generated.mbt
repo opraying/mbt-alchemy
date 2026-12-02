@@ -1,0 +1,1 @@
+../generated/GcpPlatform/workspace_events.generated.mbt

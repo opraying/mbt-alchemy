@@ -1,0 +1,1 @@
+../generated/BetterAuth/errors.generated.mbt

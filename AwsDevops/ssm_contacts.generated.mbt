@@ -1,0 +1,1 @@
+../generated/AwsDevops/ssm_contacts.generated.mbt

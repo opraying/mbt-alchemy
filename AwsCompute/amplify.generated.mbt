@@ -1,0 +1,1 @@
+../generated/AwsCompute/amplify.generated.mbt

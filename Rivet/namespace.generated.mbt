@@ -1,0 +1,1 @@
+../generated/Rivet/namespace.generated.mbt

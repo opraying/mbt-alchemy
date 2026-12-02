@@ -1,0 +1,1 @@
+../generated/AwsMessaging/notifications_contacts.generated.mbt

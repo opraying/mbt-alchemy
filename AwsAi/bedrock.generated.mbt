@@ -1,0 +1,1 @@
+../generated/AwsAi/bedrock.generated.mbt

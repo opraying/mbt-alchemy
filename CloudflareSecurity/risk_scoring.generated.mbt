@@ -1,0 +1,1 @@
+../generated/CloudflareSecurity/risk_scoring.generated.mbt

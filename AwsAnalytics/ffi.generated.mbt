@@ -1,0 +1,1 @@
+../generated/AwsAnalytics/ffi.generated.mbt

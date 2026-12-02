@@ -1,0 +1,1 @@
+../generated/GcpSecurity/security_posture.generated.mbt

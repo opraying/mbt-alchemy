@@ -1,0 +1,1 @@
+../generated/BetterAuth/neon.generated.mbt

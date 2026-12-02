@@ -1,0 +1,1 @@
+../generated/Modal/modal_bindings.generated.mbt

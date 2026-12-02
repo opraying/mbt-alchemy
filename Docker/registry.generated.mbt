@@ -1,0 +1,1 @@
+../generated/Docker/registry.generated.mbt

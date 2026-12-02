@@ -1,0 +1,1 @@
+../generated/GitHub/providers.generated.mbt

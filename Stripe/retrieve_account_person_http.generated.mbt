@@ -1,0 +1,1 @@
+../generated/Stripe/retrieve_account_person_http.generated.mbt

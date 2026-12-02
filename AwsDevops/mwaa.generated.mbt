@@ -1,0 +1,1 @@
+../generated/AwsDevops/mwaa.generated.mbt

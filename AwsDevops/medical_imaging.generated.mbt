@@ -1,0 +1,1 @@
+../generated/AwsDevops/medical_imaging.generated.mbt

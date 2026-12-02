@@ -1,0 +1,1 @@
+../generated/Hetzner/dns_adapter.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Stripe/account_external_account.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AwsDevops/kendra.generated.mbt

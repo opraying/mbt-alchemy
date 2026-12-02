@@ -1,0 +1,1 @@
+../generated/Turso/organization_invite.generated.mbt

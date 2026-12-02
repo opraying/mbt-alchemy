@@ -1,0 +1,1 @@
+../generated/GcpPlatform/monitoring.generated.mbt

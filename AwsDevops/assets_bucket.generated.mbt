@@ -1,0 +1,1 @@
+../generated/AwsDevops/assets_bucket.generated.mbt

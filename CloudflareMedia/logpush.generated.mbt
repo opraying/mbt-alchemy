@@ -1,0 +1,1 @@
+../generated/CloudflareMedia/logpush.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Planetscale/postgres.generated.mbt

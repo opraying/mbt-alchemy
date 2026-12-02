@@ -1,0 +1,1 @@
+../generated/Stripe/retrieve_plan_http.generated.mbt

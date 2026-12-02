@@ -1,0 +1,1 @@
+../generated/Axiom/capabilities.generated.mbt

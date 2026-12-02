@@ -1,0 +1,1 @@
+../generated/Stripe/capabilities.generated.mbt

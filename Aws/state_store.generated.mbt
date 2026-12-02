@@ -1,0 +1,1 @@
+../generated/Aws/state_store.generated.mbt

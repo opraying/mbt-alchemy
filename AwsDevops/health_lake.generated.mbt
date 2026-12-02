@@ -1,0 +1,1 @@
+../generated/AwsDevops/health_lake.generated.mbt

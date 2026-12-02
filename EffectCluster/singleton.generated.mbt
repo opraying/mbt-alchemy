@@ -1,0 +1,1 @@
+../generated/EffectCluster/singleton.generated.mbt

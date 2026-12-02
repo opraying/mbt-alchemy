@@ -1,0 +1,1 @@
+../generated/CloudflareNetwork/registrar.generated.mbt

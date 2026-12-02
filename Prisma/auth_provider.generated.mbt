@@ -1,0 +1,1 @@
+../generated/Prisma/auth_provider.generated.mbt

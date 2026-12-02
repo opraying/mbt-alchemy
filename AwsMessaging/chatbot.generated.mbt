@@ -1,0 +1,1 @@
+../generated/AwsMessaging/chatbot.generated.mbt

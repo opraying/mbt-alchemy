@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_bindings_durable_object_namespace.generated.mbt

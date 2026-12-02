@@ -1,0 +1,1 @@
+../generated/GcpPlatform/proto.generated.mbt

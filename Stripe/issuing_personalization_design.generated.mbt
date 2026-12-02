@@ -1,0 +1,1 @@
+../generated/Stripe/issuing_personalization_design.generated.mbt

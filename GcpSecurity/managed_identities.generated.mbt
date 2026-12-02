@@ -1,0 +1,1 @@
+../generated/GcpSecurity/managed_identities.generated.mbt

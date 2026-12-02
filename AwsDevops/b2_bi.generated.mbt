@@ -1,0 +1,1 @@
+../generated/AwsDevops/b2_bi.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AwsSecurity/cognito.generated.mbt

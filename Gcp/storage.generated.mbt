@@ -1,0 +1,1 @@
+../generated/Gcp/storage.generated.mbt

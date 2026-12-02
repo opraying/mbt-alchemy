@@ -1,0 +1,1 @@
+../generated/Rivet/services_2.generated.mbt

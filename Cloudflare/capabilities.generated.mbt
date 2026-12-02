@@ -1,0 +1,1 @@
+../generated/Cloudflare/capabilities.generated.mbt

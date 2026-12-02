@@ -1,0 +1,1 @@
+../generated/Modal/function_autoscaler.generated.mbt

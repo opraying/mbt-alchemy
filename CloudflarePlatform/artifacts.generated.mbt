@@ -1,0 +1,1 @@
+../generated/CloudflarePlatform/artifacts.generated.mbt

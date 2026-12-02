@@ -1,0 +1,1 @@
+../generated/GcpNetwork/service_directory.generated.mbt

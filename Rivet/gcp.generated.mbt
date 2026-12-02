@@ -1,0 +1,1 @@
+../generated/Rivet/gcp.generated.mbt

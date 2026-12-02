@@ -1,0 +1,1 @@
+../generated/AwsDevops/control_tower.generated.mbt

@@ -1,0 +1,1 @@
+../generated/EffectCluster/cron.generated.mbt

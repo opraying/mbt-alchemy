@@ -1,0 +1,1 @@
+../generated/Acme/client.generated.mbt

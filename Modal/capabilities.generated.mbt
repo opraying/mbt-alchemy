@@ -1,0 +1,1 @@
+../generated/Modal/capabilities.generated.mbt

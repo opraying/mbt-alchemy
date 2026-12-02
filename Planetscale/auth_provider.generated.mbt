@@ -1,0 +1,1 @@
+../generated/Planetscale/auth_provider.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Prisma/postgres_origin.generated.mbt

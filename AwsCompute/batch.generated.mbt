@@ -1,0 +1,1 @@
+../generated/AwsCompute/batch.generated.mbt

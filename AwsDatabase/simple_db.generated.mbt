@@ -1,0 +1,1 @@
+../generated/AwsDatabase/simple_db.generated.mbt

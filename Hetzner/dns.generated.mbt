@@ -1,0 +1,1 @@
+../generated/Hetzner/dns.generated.mbt

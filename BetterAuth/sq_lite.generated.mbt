@@ -1,0 +1,1 @@
+../generated/BetterAuth/sq_lite.generated.mbt

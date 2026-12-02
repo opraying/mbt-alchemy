@@ -1,0 +1,1 @@
+../generated/Boat/capabilities.generated.mbt

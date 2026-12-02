@@ -1,0 +1,1 @@
+../generated/Neon/function_trigger.generated.mbt

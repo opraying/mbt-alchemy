@@ -1,0 +1,1 @@
+../generated/AwsSecurity/inspector2.generated.mbt

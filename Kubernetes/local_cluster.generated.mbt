@@ -1,0 +1,1 @@
+../generated/Kubernetes/local_cluster.generated.mbt

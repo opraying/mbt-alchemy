@@ -1,0 +1,1 @@
+../generated/Stripe/metadata.generated.mbt

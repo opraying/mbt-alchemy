@@ -1,0 +1,1 @@
+../generated/GcpPlatform/cloud_controls_partner.generated.mbt

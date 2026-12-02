@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_bindings_dispatch_namespace_dispatch_namespace.generated.mbt

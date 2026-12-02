@@ -1,0 +1,1 @@
+../generated/GitHub/binding_http.generated.mbt

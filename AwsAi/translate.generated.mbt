@@ -1,0 +1,1 @@
+../generated/AwsAi/translate.generated.mbt

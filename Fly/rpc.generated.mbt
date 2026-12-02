@@ -1,0 +1,1 @@
+../generated/Fly/rpc.generated.mbt

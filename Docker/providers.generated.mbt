@@ -1,0 +1,1 @@
+../generated/Docker/providers.generated.mbt

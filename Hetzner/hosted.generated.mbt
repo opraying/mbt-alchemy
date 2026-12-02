@@ -1,0 +1,1 @@
+../generated/Hetzner/hosted.generated.mbt

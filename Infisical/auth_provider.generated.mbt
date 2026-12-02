@@ -1,0 +1,1 @@
+../generated/Infisical/auth_provider.generated.mbt

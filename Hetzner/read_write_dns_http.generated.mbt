@@ -1,0 +1,1 @@
+../generated/Hetzner/read_write_dns_http.generated.mbt

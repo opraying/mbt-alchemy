@@ -1,0 +1,1 @@
+../generated/AwsDatabase/redshift_data.generated.mbt

@@ -1,0 +1,1 @@
+../generated/GcpPlatform/big_query_data_policy.generated.mbt

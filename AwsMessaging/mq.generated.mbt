@@ -1,0 +1,1 @@
+../generated/AwsMessaging/mq.generated.mbt

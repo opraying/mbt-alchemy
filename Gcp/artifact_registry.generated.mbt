@@ -1,0 +1,1 @@
+../generated/Gcp/artifact_registry.generated.mbt

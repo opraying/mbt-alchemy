@@ -1,0 +1,1 @@
+../generated/Sql/capabilities.generated.mbt

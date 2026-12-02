@@ -1,0 +1,1 @@
+../generated/AwsNetwork/global_accelerator.generated.mbt

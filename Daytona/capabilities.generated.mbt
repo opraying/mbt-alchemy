@@ -1,0 +1,1 @@
+../generated/Daytona/capabilities.generated.mbt

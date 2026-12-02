@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_bindings_hyperdrive_hyperdrive.generated.mbt

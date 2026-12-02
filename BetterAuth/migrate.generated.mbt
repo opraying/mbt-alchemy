@@ -1,0 +1,1 @@
+../generated/BetterAuth/migrate.generated.mbt

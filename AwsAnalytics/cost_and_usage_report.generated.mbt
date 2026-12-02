@@ -1,0 +1,1 @@
+../generated/AwsAnalytics/cost_and_usage_report.generated.mbt

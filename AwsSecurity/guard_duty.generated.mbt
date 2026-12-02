@@ -1,0 +1,1 @@
+../generated/AwsSecurity/guard_duty.generated.mbt

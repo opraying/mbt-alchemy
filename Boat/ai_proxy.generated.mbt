@@ -1,0 +1,1 @@
+../generated/Boat/ai_proxy.generated.mbt

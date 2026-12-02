@@ -1,0 +1,1 @@
+../generated/AwsMessaging/transfer.generated.mbt

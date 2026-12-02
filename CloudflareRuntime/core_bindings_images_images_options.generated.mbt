@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_bindings_images_images_options.generated.mbt

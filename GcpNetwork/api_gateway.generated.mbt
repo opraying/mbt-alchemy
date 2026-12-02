@@ -1,0 +1,1 @@
+../generated/GcpNetwork/api_gateway.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Boat/auth_provider.generated.mbt

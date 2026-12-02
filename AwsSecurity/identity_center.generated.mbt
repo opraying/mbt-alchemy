@@ -1,0 +1,1 @@
+../generated/AwsSecurity/identity_center.generated.mbt

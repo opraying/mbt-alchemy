@@ -1,0 +1,1 @@
+../generated/Modal/write_app_http.generated.mbt

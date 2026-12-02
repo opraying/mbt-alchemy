@@ -1,0 +1,1 @@
+../generated/GcpCompute/container_analysis.generated.mbt

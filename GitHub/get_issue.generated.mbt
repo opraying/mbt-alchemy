@@ -1,0 +1,1 @@
+../generated/GitHub/get_issue.generated.mbt

@@ -1,0 +1,1 @@
+../generated/BetterAuth/my_sql.generated.mbt

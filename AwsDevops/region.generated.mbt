@@ -1,0 +1,1 @@
+../generated/AwsDevops/region.generated.mbt

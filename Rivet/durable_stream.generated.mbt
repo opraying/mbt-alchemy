@@ -1,0 +1,1 @@
+../generated/Rivet/durable_stream.generated.mbt

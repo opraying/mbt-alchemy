@@ -1,0 +1,1 @@
+../generated/GcpSecurity/assured_workloads.generated.mbt

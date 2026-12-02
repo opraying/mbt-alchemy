@@ -1,0 +1,1 @@
+../generated/Fly/sprite_http.generated.mbt

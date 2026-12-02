@@ -81,7 +81,7 @@ rsync -a \
   --exclude '/.zed/' \
   --exclude '/.envrc' \
   --exclude '/.mooncakes/' \
-  --exclude '.git/' \
+  --exclude '.git' \
   --exclude '.direnv/' \
   --exclude '_build/' \
   --exclude '_cache/' \

@@ -1,0 +1,1 @@
+../generated/Archil/checkpoint.generated.mbt

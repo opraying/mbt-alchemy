@@ -1,0 +1,1 @@
+../generated/AwsDevops/ivs_realtime.generated.mbt

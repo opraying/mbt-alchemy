@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/nuxt_cloudflare.generated.mbt

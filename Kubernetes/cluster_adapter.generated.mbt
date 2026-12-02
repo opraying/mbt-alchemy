@@ -1,0 +1,1 @@
+../generated/Kubernetes/cluster_adapter.generated.mbt

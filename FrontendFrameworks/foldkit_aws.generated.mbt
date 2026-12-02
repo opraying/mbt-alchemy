@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/foldkit_aws.generated.mbt

@@ -1,0 +1,1 @@
+../generated/GitHub/binding_local.generated.mbt

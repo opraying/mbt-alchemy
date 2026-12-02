@@ -1,0 +1,1 @@
+../generated/GcpPlatform/content_warehouse.generated.mbt

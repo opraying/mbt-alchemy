@@ -1,0 +1,1 @@
+../generated/GcpPlatform/http_binding.generated.mbt

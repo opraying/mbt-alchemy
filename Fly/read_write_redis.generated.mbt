@@ -1,0 +1,1 @@
+../generated/Fly/read_write_redis.generated.mbt

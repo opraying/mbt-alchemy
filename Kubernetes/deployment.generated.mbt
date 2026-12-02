@@ -1,0 +1,1 @@
+../generated/Kubernetes/deployment.generated.mbt

@@ -1,0 +1,1 @@
+../generated/GitHub/wiki_page.generated.mbt

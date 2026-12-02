@@ -1,0 +1,1 @@
+../generated/AwsDatabase/redshift_serverless.generated.mbt

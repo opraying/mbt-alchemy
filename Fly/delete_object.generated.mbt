@@ -1,0 +1,1 @@
+../generated/Fly/delete_object.generated.mbt

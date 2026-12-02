@@ -1,0 +1,1 @@
+../generated/AwsMessaging/pinpoint_sms_voice_v2.generated.mbt

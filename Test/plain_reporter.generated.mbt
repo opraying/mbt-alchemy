@@ -1,0 +1,1 @@
+../generated/Test/plain_reporter.generated.mbt

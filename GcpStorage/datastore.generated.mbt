@@ -1,0 +1,1 @@
+../generated/GcpStorage/datastore.generated.mbt

@@ -1,0 +1,1 @@
+../generated/GitHub/capabilities.generated.mbt

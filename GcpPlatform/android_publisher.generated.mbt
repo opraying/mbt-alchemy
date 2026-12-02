@@ -1,0 +1,1 @@
+../generated/GcpPlatform/android_publisher.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AwsAi/forecast.generated.mbt

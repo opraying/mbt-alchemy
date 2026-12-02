@@ -1,0 +1,1 @@
+../generated/Test/model.generated.mbt

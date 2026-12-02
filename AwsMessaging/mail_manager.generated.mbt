@@ -1,0 +1,1 @@
+../generated/AwsMessaging/mail_manager.generated.mbt

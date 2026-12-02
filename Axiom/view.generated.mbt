@@ -1,0 +1,1 @@
+../generated/Axiom/view.generated.mbt

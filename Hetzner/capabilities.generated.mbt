@@ -1,0 +1,1 @@
+../generated/Hetzner/capabilities.generated.mbt

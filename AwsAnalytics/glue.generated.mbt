@@ -1,0 +1,1 @@
+../generated/AwsAnalytics/glue.generated.mbt

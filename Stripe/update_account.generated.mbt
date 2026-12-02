@@ -1,0 +1,1 @@
+../generated/Stripe/update_account.generated.mbt

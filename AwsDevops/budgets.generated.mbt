@@ -1,0 +1,1 @@
+../generated/AwsDevops/budgets.generated.mbt

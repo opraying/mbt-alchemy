@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/sveltekit.generated.mbt

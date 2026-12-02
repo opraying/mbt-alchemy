@@ -1,0 +1,1 @@
+../generated/GcpPlatform/authorized_buyers_marketplace.generated.mbt

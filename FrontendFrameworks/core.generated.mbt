@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/core.generated.mbt

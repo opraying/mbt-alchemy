@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/aws_lambda.generated.mbt

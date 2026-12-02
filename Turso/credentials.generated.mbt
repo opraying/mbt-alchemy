@@ -1,0 +1,1 @@
+../generated/Turso/credentials.generated.mbt

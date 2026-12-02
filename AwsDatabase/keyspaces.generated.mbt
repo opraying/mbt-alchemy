@@ -1,0 +1,1 @@
+../generated/AwsDatabase/keyspaces.generated.mbt

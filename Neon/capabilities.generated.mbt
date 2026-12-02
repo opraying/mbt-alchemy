@@ -1,0 +1,1 @@
+../generated/Neon/capabilities.generated.mbt

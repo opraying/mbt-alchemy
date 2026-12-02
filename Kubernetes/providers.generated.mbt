@@ -1,0 +1,1 @@
+../generated/Kubernetes/providers.generated.mbt

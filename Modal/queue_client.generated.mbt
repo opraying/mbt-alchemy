@@ -1,0 +1,1 @@
+../generated/Modal/queue_client.generated.mbt

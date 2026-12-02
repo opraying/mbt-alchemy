@@ -1,0 +1,1 @@
+../generated/GcpPlatform/big_query_connection.generated.mbt

@@ -1,0 +1,1 @@
+../generated/E2b/sandbox_events.generated.mbt

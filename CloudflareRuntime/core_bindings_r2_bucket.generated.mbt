@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_bindings_r2_bucket.generated.mbt

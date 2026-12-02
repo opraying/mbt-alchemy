@@ -1,0 +1,1 @@
+../generated/GitHub/label.generated.mbt

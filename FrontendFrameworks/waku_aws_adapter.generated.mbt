@@ -1,0 +1,1 @@
+../generated/FrontendFrameworks/waku_aws_adapter.generated.mbt

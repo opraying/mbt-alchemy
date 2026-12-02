@@ -1,0 +1,1 @@
+../generated/AwsDevops/capabilities.generated.mbt

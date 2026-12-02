@@ -1,0 +1,1 @@
+../generated/AwsDevops/rum.generated.mbt

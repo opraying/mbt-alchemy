@@ -1,0 +1,1 @@
+../generated/Neon/storage_object_binding.generated.mbt

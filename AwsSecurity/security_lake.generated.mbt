@@ -1,0 +1,1 @@
+../generated/AwsSecurity/security_lake.generated.mbt

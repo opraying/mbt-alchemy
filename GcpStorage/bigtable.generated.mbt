@@ -1,0 +1,1 @@
+../generated/GcpStorage/bigtable.generated.mbt

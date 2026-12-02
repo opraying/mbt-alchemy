@@ -1,0 +1,1 @@
+../generated/AwsDevops/schemas_2.generated.mbt

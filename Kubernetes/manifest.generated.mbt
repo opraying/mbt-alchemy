@@ -1,0 +1,1 @@
+../generated/Kubernetes/manifest.generated.mbt

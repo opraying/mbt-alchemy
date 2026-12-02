@@ -1,0 +1,1 @@
+../generated/Neon/write_bucket_http.generated.mbt

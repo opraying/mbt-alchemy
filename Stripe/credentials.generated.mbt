@@ -1,0 +1,1 @@
+../generated/Stripe/credentials.generated.mbt

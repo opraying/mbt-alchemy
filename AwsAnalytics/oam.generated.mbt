@@ -1,0 +1,1 @@
+../generated/AwsAnalytics/oam.generated.mbt

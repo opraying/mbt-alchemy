@@ -1,0 +1,1 @@
+../generated/Boat/create_sandbox_http.generated.mbt

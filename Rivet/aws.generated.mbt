@@ -1,0 +1,1 @@
+../generated/Rivet/aws.generated.mbt

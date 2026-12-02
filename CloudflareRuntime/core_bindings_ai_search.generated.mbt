@@ -1,0 +1,1 @@
+../generated/CloudflareRuntime/core_bindings_ai_search.generated.mbt

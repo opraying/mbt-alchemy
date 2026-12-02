@@ -1,0 +1,1 @@
+../generated/Daytona/registry.generated.mbt

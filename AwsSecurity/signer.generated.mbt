@@ -1,0 +1,1 @@
+../generated/AwsSecurity/signer.generated.mbt

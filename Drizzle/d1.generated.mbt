@@ -1,0 +1,1 @@
+../generated/Drizzle/d1.generated.mbt

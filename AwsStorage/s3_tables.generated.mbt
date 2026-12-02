@@ -1,0 +1,1 @@
+../generated/AwsStorage/s3_tables.generated.mbt

@@ -1,0 +1,1 @@
+../generated/Stripe/file_link.generated.mbt

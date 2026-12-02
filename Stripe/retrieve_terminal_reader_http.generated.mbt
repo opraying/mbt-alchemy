@@ -1,0 +1,1 @@
+../generated/Stripe/retrieve_terminal_reader_http.generated.mbt

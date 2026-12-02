@@ -1,0 +1,1 @@
+../generated/Test/registry.generated.mbt

@@ -1,0 +1,1 @@
+../generated/GcpPlatform/rapid_migration_assessment.generated.mbt

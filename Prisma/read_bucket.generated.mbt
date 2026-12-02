@@ -1,0 +1,1 @@
+../generated/Prisma/read_bucket.generated.mbt
