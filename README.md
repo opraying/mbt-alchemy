@@ -35,6 +35,14 @@ let provider = @Alchemy.ProviderTag::succeed_json(
 
 The core is `Alchemy`, `Engine`, `State`, `Secrets`, `Auth`, `Bundle`, `Command`, and `Dns`. Generated packages cover the cloud providers. A resource prop accepts either a literal or an `Output`, and an `Output` resolves to the MoonBit value, not the JavaScript one.
 
+## Hand-written sources
+
+Cloud provider packages (`Aws/`, `Cloudflare/`, `Gcp/`, etc.) are generated bindings linked from the [`generated/`](generated/) submodule (`opraying/mbt-generated`, branch `alchemy`). Focus edits on the hand-written core and generator:
+
+- Core packages: [Alchemy/](Alchemy/), [Engine/](Engine/), [State/](State/), [Secrets/](Secrets/), [Auth/](Auth/), [Bundle/](Bundle/), [Command/](Command/), [Dns/](Dns/), [Async/](Async/), [Interop/](Interop/), [Util/](Util/).
+- Generator & ABI scripts: [`scripts/gen-alchemy.mjs`](scripts/gen-alchemy.mjs), [`scripts/alchemy-manifest.mjs`](scripts/alchemy-manifest.mjs), [`scripts/abi.mjs`](scripts/abi.mjs), [`scripts/tsrs-ir.mjs`](scripts/tsrs-ir.mjs), [`scripts/gen-env.mjs`](scripts/gen-env.mjs), [`scripts/gen-dts.mjs`](scripts/gen-dts.mjs), [`scripts/TRANSLATOR.md`](scripts/TRANSLATOR.md).
+- Build/CI scripts: [`scripts/alchemy-build.sh`](scripts/alchemy-build.sh), [`scripts/ci.sh`](scripts/ci.sh), [`package.json`](package.json).
+
 ## License
 
 Apache-2.0. Copyright the opraying contributors.
