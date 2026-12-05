@@ -30,5 +30,5 @@ supported_targets = "js"
 description = "Alchemy (Infrastructure-as-Effects) for MoonBit: typed resources, providers, bindings, stacks, and cloud providers over opraying/effect"
 
 import {
-  "opraying/effect@0.7.2",
+  "opraying/effect@0.9.0",
 }
