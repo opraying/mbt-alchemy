@@ -280,18 +280,21 @@ extern "js" fn ffi_cf_install_do_router_class_promise(
   #| }
 
 ///|
-extern "js" fn ffi_cf_make_worker_module(
+#module("effect/Effect")
+extern "js" fn ffi_cf_effect_run_promise(eff : @ffi.Js) -> @ffi.Js = "runPromise"
+
+///|
+extern "js" fn ffi_cf_make_worker_module_raw(
   on_fetch : (@ffi.Js, @ffi.Js, @ffi.Js) -> @ffi.Js,
   on_scheduled : @ffi.Js,
   on_queue : @ffi.Js,
+  run_promise : (@ffi.Js) -> @ffi.Js,
 ) -> @ffi.Js =
-  #| (onFetch, onScheduled, onQueue) => {
-  #|   const effModP = import("effect/Effect");
+  #| (onFetch, onScheduled, onQueue, runPromise) => {
   #|   const mod = {
   #|     async fetch(request, env, ctx) {
-  #|       const Eff = await effModP;
   #|       try {
-  #|         return await Eff.runPromise(onFetch(request, env, ctx));
+  #|         return await runPromise(onFetch(request, env, ctx));
   #|       } catch (err) {
   #|         console.error("mbt-alchemy worker fetch error:", err);
   #|         return new Response(JSON.stringify({ error: "Internal Server Error" }), {
@@ -303,18 +306,27 @@ extern "js" fn ffi_cf_make_worker_module(
   #|   };
   #|   if (onScheduled !== undefined) {
   #|     mod.scheduled = async (controller, env, ctx) => {
-  #|       const Eff = await effModP;
-  #|       await Eff.runPromise(onScheduled(controller, env, ctx));
+  #|       await runPromise(onScheduled(controller, env, ctx));
   #|     };
   #|   }
   #|   if (onQueue !== undefined) {
   #|     mod.queue = async (batch, env, ctx) => {
-  #|       const Eff = await effModP;
-  #|       await Eff.runPromise(onQueue(batch, env, ctx));
+  #|       await runPromise(onQueue(batch, env, ctx));
   #|     };
   #|   }
   #|   return mod;
   #| }
+
+///|
+fn ffi_cf_make_worker_module(
+  on_fetch : (@ffi.Js, @ffi.Js, @ffi.Js) -> @ffi.Js,
+  on_scheduled : @ffi.Js,
+  on_queue : @ffi.Js,
+) -> @ffi.Js {
+  ffi_cf_make_worker_module_raw(on_fetch, on_scheduled, on_queue, fn(eff) {
+    ffi_cf_effect_run_promise(eff)
+  })
+}
 
 ///|
 extern "js" fn ffi_cf_dispatch_fetch(
@@ -330,11 +342,15 @@ extern "js" fn ffi_cf_resp_get_set_cookie(resp : @ffi.Js) -> FixedArray[String] 
   #| (resp) => typeof resp?.headers?.getSetCookie === "function" ? resp.headers.getSetCookie() : []
 
 ///|
-extern "js" fn ffi_cf_ctx_wait_until(ctx : @ffi.Js, eff : @ffi.Js) -> Unit =
-  #| (ctx, eff) => {
-  #|   const p = import("effect/Effect").then((Eff) => Eff.runPromise(eff));
+extern "js" fn ffi_cf_ctx_wait_until_raw(ctx : @ffi.Js, p : @ffi.Js) -> Unit =
+  #| (ctx, p) => {
   #|   if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(p);
   #| }
+
+///|
+fn ffi_cf_ctx_wait_until(ctx : @ffi.Js, eff : @ffi.Js) -> Unit {
+  ffi_cf_ctx_wait_until_raw(ctx, ffi_cf_effect_run_promise(eff))
+}
 
 ///|
 extern "js" fn ffi_cf_ctx_pass_through(ctx : @ffi.Js) -> Unit =
