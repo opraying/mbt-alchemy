@@ -43,5 +43,6 @@ Alchemy v2 (`opraying/alchemy`, `js` target) built directly on `opraying/effect`
 ## Guardrails
 
 - **Write-if-changed**: `gen-alchemy.mjs` compares formatted `.mbt` text, writes into `generated/<Pkg>/` only on change, and preserves `<Pkg>/*.generated.mbt` symlinks so warm `moon check` stays incremental.
+- **moonfmt is canonical**: `alchemy-build.sh generate` ends with `scripts/check-fmt.sh write`, so `generated/**/*.generated.mbt` and every `moon.pkg` it rewrites are moonfmt output; `check-fmt.sh` (CI step 1d2) checks them too.
 - **Sharded IR cache**: `tsrs-ir.mjs` caches per-shard JSON in `_build/tsrs-ir/<shard>.json`; pass `--force` (`R14`) rather than deleting `_build/`.
 - **Regression check**: After modifying build/generator scripts, run `../../mbt-platforms/verify-script-ux.sh` and `../../mbt-platforms/bench-platforms.py --only alchemy`.

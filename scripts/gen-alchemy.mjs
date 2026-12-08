@@ -348,11 +348,12 @@ function formatWithMoonfmt(fileMap) {
       writeFileSync(tmpFile, fileMap[k])
       tmpPaths.push([k, tmpFile])
     }
-    const BATCH = 150
-    for (let i = 0; i < tmpPaths.length; i += BATCH) {
-      const batch = tmpPaths.slice(i, i + BATCH).map((x) => x[1])
-      spawnSync("moonfmt", ["-w", ...batch], { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 })
-    }
+    // `moonfmt -w a b c` only rewrites the last file: one file per moonfmt call.
+    spawnSync("xargs", ["-0", "-P", "8", "-n", "1", "moonfmt", "-w"], {
+      input: tmpPaths.map((x) => x[1]).join("\0"),
+      encoding: "utf8",
+      maxBuffer: 32 * 1024 * 1024,
+    })
     for (const [origKey, tmpFile] of tmpPaths) {
       out[origKey] = readFileSync(tmpFile, "utf8")
     }

@@ -174,7 +174,8 @@ for (let round = 1; round <= 100; round++) {
   }
   for (const p of touched) writeFileSync(p, files.get(p))
   if ([...touched].length > 0) {
-    spawnSync("moonfmt", ["-w", ...touched], { encoding: "utf8" })
+    // `moonfmt -w a b c` only rewrites the last file: one file per moonfmt call.
+    spawnSync("xargs", ["-0", "-n", "1", "moonfmt", "-w"], { input: [...touched].join("\0"), encoding: "utf8" })
     for (const p of touched) files.set(p, readFileSync(p, "utf8"))
   }
 }
