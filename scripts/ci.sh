@@ -3,6 +3,14 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
+# opraying/* dependencies resolve from the self-hosted local registry when it
+# is checked out beside this repo (same layout as the other mbt-* repos).
+registry_env="$(cd ../.. && pwd)/mbt-platforms/local-registry/env.sh"
+if [[ -z "${MOON_HOME:-}" && -f "${registry_env}" ]]; then
+  # shellcheck source=/dev/null
+  source "${registry_env}"
+fi
+
 echo "==> 0. npm dependencies (alchemy, @alchemy.run/*, effect, typescript, rolldown)"
 [[ -d node_modules/alchemy && -d node_modules/effect && -x node_modules/.bin/rolldown ]] || ./scripts/alchemy-build.sh setup
 
