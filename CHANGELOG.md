@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.8.1] - 2026-12-12
+
+_Changes since `5d46cb1e50b2633d5ed59132a4b019872f544a18`_
+
+### Features
+
+- feat(cloudflare,bundle): add fluent WorkerEnv builder, CfWorkerEnv DO/Assets helpers, DO router class factory, and Bundle pure option (v0.8.1) (`e68d507`)
+
+### Performance & Refactors
+
+- perf(cloudflare): use static #module for Effect.runPromise in worker runtime (`f4a623a`)
+
+### Other Changes
+
+- ci: source the local registry env.sh when present (`bbf5526`)
+- build: moonfmt output is canonical for generated code (`91f64a1`)
+- chore: bump opraying/effect to latest local version (`f7fa0f8`)
+- docs: unify AGENTS.md to standard mbt-* template (`4cdbf74`)
+- docs: add Hand-written sources map to README (`ed9616d`)
+- chore: manage generated bindings via mbt-generated submodule and tracked symlinks (`8daecfa`)
+- docs: rewrite the README around scripts, design, and an example (`0fe0205`)
+
 ## 0.8.1 — 2026-11-30
 
 - **Added**:
