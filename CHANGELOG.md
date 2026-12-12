@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.2] - 2026-12-12
+
+_Changes since `35283ed4724f716825fe08cc7c01d6da3002e216`_
+
+### Bug Fixes
+
+- fix(package): ship only packages and standard docs (#2) (`e206322`)
+
 ## [0.8.1] - 2026-12-12
 
 _Changes since `5d46cb1e50b2633d5ed59132a4b019872f544a18`_
@@ -140,3 +148,4 @@ _Changes since `5d46cb1e50b2633d5ed59132a4b019872f544a18`_
   - 12 handwritten core foundation packages (`internal/ffi`, `Alchemy`, `Async`, `Auth`, `Bundle`, `Command`, `Dns`, `Engine`, `Interop`, `Secrets`, `State`, `Util`) built directly on `opraying/effect@0.3.10`.
   - 56 sharded `tsrs`-generated packages covering all 37 published `@alchemy.run/*` packages (excluding `@alchemy.run/sigil`): 2,566 resource declarations, 3,660 capability bindings, and 42,937 MoonBit bindings with 0 extern ABI violations.
   - `gen-resource.mjs`, `gen-schema.mjs`, `gen-service.mjs`, `gen-dts.mjs`, `infer-env.mjs`, neutral IIFE `check-bundle.mjs`, type-inference matrix, and full SDK tarball packaging/verification.
+
