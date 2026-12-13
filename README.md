@@ -1,48 +1,93 @@
 # opraying/alchemy
 
-Alchemy for MoonBit. MoonBit compiles to JavaScript. A stack, a resource, or an output is the Alchemy object itself, typed with `Effect` from `opraying/effect`. There is no second runtime.
+Infrastructure-as-Effects (`alchemy` + `@alchemy.run/*`) for MoonBit (`js` target), built on `opraying/effect`. Stacks, resources, providers, and `Output` values wrap the upstream Alchemy runtime objects directly with typed Effect layers and MoonBit values.
 
-`@alchemy.run/sigil` is not bound. The core can build a neutral bundle that does not import Node or Bun.
+- **Supported targets**: `js`
+- **Dependencies**: `opraying/effect` (plus npm `alchemy`, `effect`, and any `@alchemy.run/*` provider packages your stack uses)
 
-## Scripts
+## Packages
 
-`./scripts/alchemy-build.sh` is the entry point: `setup`, `generate`, `check`, and `test`. `./scripts/ci.sh` is the full gate. `./scripts/new-app.sh` scaffolds an example. Commands and invariants are in `AGENTS.md`.
+### Core & Runtime (11)
 
-## Design
+| Package | Role |
+| --- | --- |
+| `opraying/alchemy/Alchemy` | `ResourceClass`, `ProviderTag`, `ConfiguredStack`, `Output`, `namespace_push`, `retain`, `renamed_id`, `adopt`, `AlchemyError` |
+| `opraying/alchemy/Engine` | Stack planning and execution (`apply`, `deploy`, `destroy`, `describe_plan`, `drift_detect`, `drift_plan`, `drift_repair`, `plan_destroy`) |
+| `opraying/alchemy/State` | State stores (`in_memory`, `local_state`, `state_service`, `read_state`, `list_state`, `export_state`, `sync_state`) |
+| `opraying/alchemy/Secrets` | Secret sources (`credentials_config`, `dot_env`, `process_env`, `stack_secrets_layer`) |
+| `opraying/alchemy/Auth` | Auth profiles and credential stores (`auth_providers_live`, `credentials_store_live`, `profile_store_live`) |
+| `opraying/alchemy/Bundle` | Pure-package JS bundling (`build`, `default_pure_packages`, `BundleOutput`, `BundleFile`) |
+| `opraying/alchemy/Command` | Local command resources and execution (`build`, `dev`, `exec`, `executor_live`, `providers`) |
+| `opraying/alchemy/Dns` | DNS adapter abstraction (`resolve`, `adapter_layer`, `DnsAdapter`, `DnsConfig`, `DnsRecord`) |
+| `opraying/alchemy/Async` | MoonBit `async` bridge (`wait`, `wait_on`, `from_async`, `from_async_map`, `ready`, `dispose`) |
+| `opraying/alchemy/Interop` | JS/JSON codecs and error tagging (`to_json`, `from_json`, `decode_error`, `is_resource`, `is_output`, `is_action`, `tagged`, `untag`) |
+| `opraying/alchemy/Util` | Hashing, JSON normalization, redaction (`sha256`, `md5`, `redact_json`, `stable_stringify`, `platform_services`) |
 
-The binding follows [Alchemy](https://alchemy.run): infrastructure described as Effects. Providers are generated from the published `@alchemy.run/*` packages. The stack, engine, state, and secrets are hand-written so a program can plan and apply without a generated provider. The upstream pin lives in the repository `package.json`.
+### Cloud & Service Providers (56)
 
-## Example
+| Category | Packages |
+| --- | --- |
+| AWS (10) | `Aws`, `AwsAi`, `AwsAnalytics`, `AwsCompute`, `AwsDatabase`, `AwsDevops`, `AwsMessaging`, `AwsNetwork`, `AwsSecurity`, `AwsStorage` |
+| Cloudflare (6) | `Cloudflare`, `CloudflareMedia`, `CloudflareNetwork`, `CloudflarePlatform`, `CloudflareRuntime`, `CloudflareSecurity` |
+| GCP (7) | `Gcp`, `GcpAi`, `GcpCompute`, `GcpNetwork`, `GcpPlatform`, `GcpSecurity`, `GcpStorage` |
+| Compute, Containers & Hosting (10) | `Daytona`, `Docker`, `E2b`, `Floci`, `Fly`, `Hetzner`, `Kubernetes`, `Modal`, `Railway`, `Rivet` |
+| Databases & State (7) | `Drizzle`, `Neon`, `Planetscale`, `Prisma`, `Redis`, `Sql`, `Turso` |
+| Auth, Secrets, VCS, DNS, Payments & Tooling (12) | `Acme`, `Archil`, `Axiom`, `BetterAuth`, `Domain`, `Doppler`, `Git`, `GitHub`, `Infisical`, `NodeUtils`, `Pkg`, `Stripe` |
+| Frameworks, Cluster & Testing (4) | `Boat`, `EffectCluster`, `FrontendFrameworks`, `Test` |
 
-`examples/app` defines a resource class, a provider, and a stack. The provider's `reconcile` returns the outputs later stages read:
+## Usage
 
-```moonbit
-let kv_cls : @Alchemy.ResourceClass[Json] = @Alchemy.ResourceClass::make("Core.KV")
-let provider = @Alchemy.ProviderTag::succeed_json(
-  kv_cls,
-  reconcile=fn(input) {
-    @Effect.succeed(Json::object({
-      "endpoint": Json::string("https://kv.internal/" + input.id()),
-    }))
-  },
-  delete=fn(_) { @Effect.succeed(()) },
-)
+Add `opraying/alchemy` to your `moon.mod` and install npm `alchemy` and `effect` (plus `@alchemy.run/<provider>` packages you import):
+
+```json
+{
+  "opraying/alchemy": "0.8.2"
+}
 ```
 
-`examples/cloud-stack` uses real providers. `examples/combinators` covers names, retention, and outputs. `examples/module` is the TypeScript consumer of the emitted `.d.ts`.
+Define a `ResourceClass`, provide a `ProviderTag`, compose resources with `namespace_push` / `retain` / `Output`, and configure a `ConfiguredStack`:
 
-## What is included
+```moonbit
+fn main {
+  let kv_cls : @Alchemy.ResourceClass[Json] = @Alchemy.ResourceClass::make(
+    "Core.KV",
+  )
+  let provider = @Alchemy.ProviderTag::succeed_json(
+    kv_cls,
+    reconcile=fn(input) {
+      @Effect.succeed(
+        Json::object({
+          "endpoint": Json::string("https://kv.internal/" + input.id()),
+        }),
+      )
+    },
+    delete=fn(_) { @Effect.succeed(()) },
+  )
+  let stack_prog = @Alchemy.namespace_push(
+    "edge",
+    @Alchemy.retain(
+      kv_cls.create_json(
+        "sessions",
+        Json::object({ "ttl": Json::number(3600.0) }),
+      ),
+    ).map(fn(res) { @Alchemy.Output::of(res).prop("endpoint") }),
+  )
+  let stack = @Alchemy.ConfiguredStack::create(
+    "pure-core-app",
+    providers=provider,
+    state=@State.in_memory(),
+    stack_prog,
+  )
+  println(stack.stack_name())
+}
+```
 
-The core is `Alchemy`, `Engine`, `State`, `Secrets`, `Auth`, `Bundle`, `Command`, and `Dns`. Generated packages cover the cloud providers. A resource prop accepts either a literal or an `Output`, and an `Output` resolves to the MoonBit value, not the JavaScript one.
+### Runtime Notes
 
-## Hand-written sources
+- **Target & scope**: `opraying/alchemy` compiles only for `--target js`. `@alchemy.run/sigil` is not bound.
+- **Neutral bundle purity**: Core (`Alchemy`, `Engine`, `State::in_memory`) avoids static Node/Bun imports and works in neutral JS bundles.
+- **MoonBit `async` boundary**: `Async` is the only package using MoonBit `async`; keep stack/resource definitions in `Effect` and call `@Async.wait` only at the entrypoint.
 
-Cloud provider packages (`Aws/`, `Cloudflare/`, `Gcp/`, etc.) are generated bindings linked from the [`generated/`](generated/) submodule (`opraying/mbt-generated`, branch `alchemy`). Focus edits on the hand-written core and generator:
+## Changelog & License
 
-- Core packages: [Alchemy/](Alchemy/), [Engine/](Engine/), [State/](State/), [Secrets/](Secrets/), [Auth/](Auth/), [Bundle/](Bundle/), [Command/](Command/), [Dns/](Dns/), [Async/](Async/), [Interop/](Interop/), [Util/](Util/).
-- Generator & ABI scripts: [`scripts/gen-alchemy.mjs`](scripts/gen-alchemy.mjs), [`scripts/alchemy-manifest.mjs`](scripts/alchemy-manifest.mjs), [`scripts/abi.mjs`](scripts/abi.mjs), [`scripts/tsrs-ir.mjs`](scripts/tsrs-ir.mjs), [`scripts/gen-env.mjs`](scripts/gen-env.mjs), [`scripts/gen-dts.mjs`](scripts/gen-dts.mjs), [`scripts/TRANSLATOR.md`](scripts/TRANSLATOR.md).
-- Build/CI scripts: [`scripts/alchemy-build.sh`](scripts/alchemy-build.sh), [`scripts/ci.sh`](scripts/ci.sh), [`package.json`](package.json).
-
-## License
-
-Apache-2.0. Copyright the opraying contributors.
+See [CHANGELOG.md](CHANGELOG.md) for release history and [LICENSE](LICENSE) (Apache-2.0). Copyright the opraying contributors.
