@@ -1,5 +1,6 @@
 ///|
 /// Build an Effect that plans and deploys a named resource bucket under the given stage.
+#export_name("deploy_plan")
 pub fn deploy_plan(
   name : String,
   stage : String,
@@ -36,6 +37,7 @@ pub fn deploy_plan(
 
 ///|
 /// Inspect the stack summary count for a resource prefix.
+#export_name("describe_stack")
 pub fn describe_stack(prefix : String, count : Int32) -> String {
   "\{prefix}:\{count}"
 }

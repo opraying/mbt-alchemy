@@ -5,12 +5,10 @@ import {
   "opraying/effect/Effect",
 }
 
-pkgtype(kind: "library")
+pkgtype(kind: "foreign_library")
 
 supported_targets = "js"
 
 options(
-  link: {
-    "js": { "exports": [ "deploy_plan", "describe_stack" ], "format": "esm" },
-  },
+  link: { "js": { "format": "esm" } },
 )
